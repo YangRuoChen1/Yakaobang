@@ -70,6 +70,7 @@
 <body class="bg-slate-100 text-slate-900 antialiased">
   <div id="root"></div>
 
+  <script src="./slides_data.js" onerror="window.__YKB_STATIC_SLIDES__=window.__YKB_STATIC_SLIDES__||null;"></script>
   <script type="text/babel">
     const { useState, useEffect, useMemo, useCallback, useRef } = React;
 
@@ -452,7 +453,11 @@
       return { text: val.text || "", images: Array.isArray(val.images) ? val.images : [], updatedAt: val.updatedAt || 0 };
     }
 
-    function normalizeSlide(x, idx = 0) {
+    const DEFAULT_SLIDE_SECTIONS = [
+      { id: "sec_diag", name: "诊断切片", desc: "诊断学实验课 · 血液/骨髓/尿沉渣图谱", order: 1 }
+    ];
+
+    function normalizeSlide(x, idx = 0, defaultSectionId = "sec_diag") {
       let features = x.features || "";
       if (!features && (x.diagnosticBasis || Array.isArray(x.morphologyFeatures))) {
         const parts = [];
@@ -478,6 +483,7 @@
       }));
       return {
         id: x.id || `sl_${Date.now()}_${idx}`,
+        sectionId: x.sectionId || defaultSectionId,
         name: x.name || `未命名切片 ${idx + 1}`,
         category: x.category || "镜检切片",
         image: x.image || "",
@@ -503,6 +509,7 @@
       const [curriculum, setCurriculum] = useState(DEFAULT_CURRICULUM);
       const [questions, setQuestions] = useState(SAMPLE_QUESTIONS);
       const [slides, setSlides] = useState(SAMPLE_SLIDES);
+      const [slideSections, setSlideSections] = useState(DEFAULT_SLIDE_SECTIONS);
       const [slidesEnabled, setSlidesEnabled] = useState(true);
 
       // Per-User Data
@@ -524,10 +531,11 @@
 
       // Load Global & User Data from IndexedDB on startup / user switch
       const loadUserFromIDB = useCallback(async (uname) => {
-        const [gCur, gQs, gSlides, gSlidesOn, uAtt, uMis, uMrk, uNot, uHl, uLog, uPos] = await Promise.all([
+        const [gCur, gQs, gSlides, gSlideSecs, gSlidesOn, uAtt, uMis, uMrk, uNot, uHl, uLog, uPos] = await Promise.all([
           idbGet("ykb_global_curriculum_v1", DEFAULT_CURRICULUM),
           idbGet("ykb_global_questions_v1", SAMPLE_QUESTIONS),
           idbGet("ykb_global_slides_v1", SAMPLE_SLIDES),
+          idbGet("ykb_global_slide_sections_v1", DEFAULT_SLIDE_SECTIONS),
           idbGet("ykb_slides_enabled_v1", true),
           idbGet(getUserKey(uname, "attempted"), {}),
           idbGet(getUserKey(uname, "mistakes"), []),
@@ -539,8 +547,36 @@
         ]);
         setCurriculum(gCur || DEFAULT_CURRICULUM);
         setQuestions(Array.isArray(gQs) ? gQs : SAMPLE_QUESTIONS);
-        setSlides(Array.isArray(gSlides) ? gSlides : SAMPLE_SLIDES);
-        setSlidesEnabled(gSlidesOn !== false);
+
+        let finalSecs = (Array.isArray(gSlideSecs) && gSlideSecs.length > 0) ? gSlideSecs : DEFAULT_SLIDE_SECTIONS;
+        let finalSlides = (Array.isArray(gSlides) ? gSlides : SAMPLE_SLIDES).map((x, idx) => ({ ...x, sectionId: x.sectionId || "sec_diag" }));
+
+        // Auto-load external ./slides_data.js when present and newer (or local only has demo slide)
+        const staticPkg = window.__YKB_STATIC_SLIDES__;
+        if (staticPkg && Array.isArray(staticPkg.slides) && staticPkg.slides.length > 0) {
+          const localStaticVer = Number(safeGetLS("ykb_local_static_slides_version", 0) || 0);
+          const pkgVer = Number(staticPkg.version || 1);
+          if (pkgVer > localStaticVer || finalSlides.length <= 1) {
+            if (Array.isArray(staticPkg.sections) && staticPkg.sections.length > 0) {
+              const secMap = new Map(staticPkg.sections.map(s => [s.id, s]));
+              finalSecs.forEach(s => { if (!secMap.has(s.id)) secMap.set(s.id, s); });
+              finalSecs = Array.from(secMap.values()).sort((a, b) => (a.order || 99) - (b.order || 99));
+            }
+            const pkgSlides = staticPkg.slides.map((x, idx) => normalizeSlide(x, idx, "sec_diag"));
+            if (finalSlides.length <= 1) {
+              finalSlides = pkgSlides;
+            } else {
+              const pkgMap = new Map(pkgSlides.map(s => [s.id, s]));
+              const extraLocal = finalSlides.filter(s => !pkgMap.has(s.id) && s.id !== "sl_sample_1");
+              finalSlides = [...pkgSlides, ...extraLocal];
+            }
+            safeSetLS("ykb_local_static_slides_version", pkgVer);
+          }
+        }
+
+        setSlideSections(finalSecs);
+        setSlides(finalSlides);
+        setSlidesEnabled(true);
         setAttemptedMap(uAtt || {});
         setMistakes(Array.isArray(uMis) ? uMis : []);
         setMarkedIds(Array.isArray(uMrk) ? uMrk : []);
@@ -562,6 +598,7 @@
       useEffect(() => { if (idbReady) idbSet("ykb_global_curriculum_v1", curriculum); }, [curriculum, idbReady]);
       useEffect(() => { if (idbReady) idbSet("ykb_global_questions_v1", questions); }, [questions, idbReady]);
       useEffect(() => { if (idbReady) idbSet("ykb_global_slides_v1", slides); }, [slides, idbReady]);
+      useEffect(() => { if (idbReady) idbSet("ykb_global_slide_sections_v1", slideSections); }, [slideSections, idbReady]);
       useEffect(() => { if (idbReady) idbSet("ykb_slides_enabled_v1", slidesEnabled); }, [slidesEnabled, idbReady]);
       useEffect(() => { if (idbReady && currentUser !== "guest") idbSet(getUserKey(currentUser, "attempted"), attemptedMap); }, [attemptedMap, currentUser, idbReady]);
       useEffect(() => { if (idbReady && currentUser !== "guest") idbSet(getUserKey(currentUser, "mistakes"), mistakes); }, [mistakes, currentUser, idbReady]);
@@ -627,6 +664,7 @@
 
       // Slides / Microscopy Exam Module States
       const [slideSearch, setSlideSearch] = useState("");
+      const [activeSlideSectionId, setActiveSlideSectionId] = useState("ALL");
       const [slideCatFilter, setSlideCatFilter] = useState("ALL");
       const [slideMode, setSlideMode] = useState("normal"); // normal | random
       const [slideQueue, setSlideQueue] = useState([]);
@@ -644,6 +682,15 @@
       // Admin Slide Editor & JSON Import States
       const [slJsonText, setSlJsonText] = useState("");
       const [slPreview, setSlPreview] = useState(null);
+      const [slSectionId, setSlSectionId] = useState("sec_diag");
+      const [newSecName, setNewSecName] = useState("");
+      const [newSecDesc, setNewSecDesc] = useState("");
+      const [editingSecId, setEditingSecId] = useState(null);
+      const [editingSecName, setEditingSecName] = useState("");
+      const [editingSecDesc, setEditingSecDesc] = useState("");
+      const [adminSlideSecFilter, setAdminSlideSecFilter] = useState("ALL");
+      const [selectedSlideIds, setSelectedSlideIds] = useState([]);
+      const [batchMoveSecId, setBatchMoveSecId] = useState("sec_diag");
       const [slName, setSlName] = useState("");
       const [slCat, setSlCat] = useState("尿液结晶");
       const [slImg, setSlImg] = useState("");
@@ -914,7 +961,8 @@
               loaded = loaded.concat(cRows?.[0]?.data?.items || []);
             }
           }
-          setSlides(loaded);
+          if (Array.isArray(meta.sections) && meta.sections.length > 0) setSlideSections(meta.sections);
+          setSlides(loaded.map((x, idx) => ({ ...x, sectionId: x.sectionId || "sec_diag" })));
           setSlidesEnabled(true);
           safeSetLS("ykb_local_slides_version", meta.version);
           setSyncProgress(null);
@@ -942,7 +990,7 @@
             if (!r.ok) throw new Error(await readErrMsg(r));
             doneBytes += chunks[i].bytes;
           }
-          const meta = { version: ver, cleared: false, totalSlides: slides.length, chunkCount: chunks.length, totalBytes, updatedAt: new Date().toISOString() };
+          const meta = { version: ver, cleared: false, sections: slideSections, totalSlides: slides.length, chunkCount: chunks.length, totalBytes, updatedAt: new Date().toISOString() };
           const smr = await restFetch(`${baseUrl}/rest/v1/${TABLE_NAME}`, { method: "POST", body: JSON.stringify({ username: SLIDES_META_KEY, data: meta }) }); if (!smr.ok) throw new Error(await readErrMsg(smr));
           safeSetLS("ykb_local_slides_version", ver);
           setSlidesEnabled(true);
@@ -950,6 +998,21 @@
           showToast(`已发布 ${slides.length} 张切片至全端！`, "success");
         } catch (e) { setSyncProgress(null); showToast("切片发布失败：" + e.message, "error"); }
         finally { setCloudBusy(false); }
+      };
+
+      const exportSlidesJS = () => {
+        const ver = Date.now();
+        const payload = { version: ver, sections: slideSections, slides };
+        const jsContent = `window.__YKB_STATIC_SLIDES__ = ${JSON.stringify(payload)};\n`;
+        const blob = new Blob([jsContent], { type: "application/javascript;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "slides_data.js";
+        a.click();
+        URL.revokeObjectURL(url);
+        safeSetLS("ykb_local_static_slides_version", ver);
+        showToast(`已导出 slides_data.js (${slides.length} 张切片，${slideSections.length} 个板块)，上传至 GitHub 同目录即可生效！`, "success");
       };
 
       const clearCloudSlides = async () => {
@@ -1655,11 +1718,9 @@
                         </div>
                       </div>
                       <div className="flex flex-wrap items-center gap-2">
-                        {(slidesEnabled || slides.length > 0 || isAdmin) && (
-                          <button onClick={() => setView("SLIDES_HOME")} className="px-3 py-1.5 rounded-lg bg-cyan-400 hover:bg-cyan-300 text-slate-950 text-xs font-extrabold shadow flex items-center gap-1">
-                            🔬 镜检切片 ({slides.length})
-                          </button>
-                        )}
+                        <button onClick={() => setView("SLIDES_HOME")} className="px-3 py-1.5 rounded-lg bg-cyan-400 hover:bg-cyan-300 text-slate-950 text-xs font-extrabold shadow flex items-center gap-1">
+                          🔬 镜检切片 ({slides.length})
+                        </button>
                         <button onClick={() => setView("MY_NOTEBOOK")} className="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold shadow flex items-center gap-1">
                           📓 My Notebook ({Object.keys(notesMap).filter(k => { const n = normalizeNote(notesMap[k]); return n.text || n.images.length > 0; }).length})
                         </button>
@@ -2253,11 +2314,16 @@
                 );
               })()}
 
-              {/* VIEW 6: SLIDES HOME (临时镜检切片考试主页) */}
+              {/* VIEW 6: SLIDES HOME (镜检切片固定板块主页) */}
               {view === "SLIDES_HOME" && (() => {
-                const cats = ["ALL", ...Array.from(new Set(slides.map(sl => sl.category).filter(Boolean)))];
+                const secMap = new Map(slideSections.map(s => [s.id, s]));
+                const activeSec = activeSlideSectionId === "ALL" ? null : secMap.get(activeSlideSectionId);
+                const sectionSlides = activeSlideSectionId === "ALL"
+                  ? slides
+                  : slides.filter(sl => (sl.sectionId || "sec_diag") === activeSlideSectionId);
+                const cats = ["ALL", ...Array.from(new Set(sectionSlides.map(sl => sl.category).filter(Boolean)))];
                 const kw = slideSearch.trim().toLowerCase();
-                const filtered = slides.filter(sl =>
+                const filtered = sectionSlides.filter(sl =>
                   (slideCatFilter === "ALL" || sl.category === slideCatFilter) &&
                   (!kw || (sl.name || "").toLowerCase().includes(kw) || (sl.category || "").toLowerCase().includes(kw) || (sl.features || "").toLowerCase().includes(kw) || (sl.confusing || "").toLowerCase().includes(kw))
                 );
@@ -2278,15 +2344,37 @@
                     <header className="bg-blue-900 text-white px-4 sm:px-6 py-3 shadow flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-3">
                         <button onClick={() => setView("DASHBOARD")} className="flex items-center gap-1 text-xs sm:text-sm font-bold hover:text-blue-200"><Icon name="chevronLeft" className="w-4 h-4" /> 返回题库</button>
-                        <h2 className="font-extrabold text-sm sm:text-base">🔬 诊断镜检切片特训 ({slides.length} 张)</h2>
+                        <h2 className="font-extrabold text-sm sm:text-base">🔬 镜检切片特训 · {activeSec ? activeSec.name : "全部板块"} ({sectionSlides.length} 张)</h2>
                       </div>
                       <div className="flex items-center gap-2">
-                        <button onClick={() => pullSlidesIncremental(false)} className="px-3 py-1.5 rounded-lg bg-blue-800 hover:bg-blue-700 text-xs font-bold">检查更新</button>
-                        {isAdmin && <button onClick={() => { setAdminTab("slides"); setShowAdminModal(true); }} className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-bold">管理/导入切片</button>}
+                        <button onClick={() => pullSlidesIncremental(false)} className="px-3 py-1.5 rounded-lg bg-blue-800 hover:bg-blue-700 text-xs font-bold">检查云端更新</button>
+                        {isAdmin && <button onClick={() => { setAdminTab("slides"); setShowAdminModal(true); }} className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-bold">管理板块/切片</button>}
                       </div>
                     </header>
 
                     <main className="max-w-7xl w-full mx-auto p-4 sm:p-6 space-y-5">
+                      {/* 切片板块切换栏 */}
+                      <div className="flex flex-wrap items-center gap-2">
+                        <button onClick={() => { setActiveSlideSectionId("ALL"); setSlideCatFilter("ALL"); }} className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold border transition shadow-sm ${activeSlideSectionId === "ALL" ? "bg-slate-900 text-white border-slate-900" : "bg-white text-slate-700 border-slate-200 hover:border-blue-400"}`}>
+                          📚 全部板块 ({slides.length})
+                        </button>
+                        {[...slideSections].sort((a, b) => (a.order || 99) - (b.order || 99)).map(sec => {
+                          const cnt = slides.filter(sl => (sl.sectionId || "sec_diag") === sec.id).length;
+                          const isAct = activeSlideSectionId === sec.id;
+                          return (
+                            <button key={sec.id} onClick={() => { setActiveSlideSectionId(sec.id); setSlideCatFilter("ALL"); }} className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold border transition shadow-sm ${isAct ? "bg-cyan-600 text-white border-cyan-600" : "bg-white text-slate-700 border-slate-200 hover:border-cyan-400"}`} title={sec.desc || ""}>
+                              🔬 {sec.name} ({cnt})
+                            </button>
+                          );
+                        })}
+                      </div>
+
+                      {activeSec?.desc && (
+                        <div className="px-4 py-2.5 rounded-xl bg-cyan-50 border border-cyan-200 text-xs text-cyan-900 flex items-center justify-between">
+                          <span><strong>{activeSec.name}：</strong>{activeSec.desc}</span>
+                        </div>
+                      )}
+
                       <div className="bg-white rounded-2xl border shadow-sm p-4 space-y-3">
                         <div className="flex flex-wrap items-center justify-between gap-3">
                           <div className="flex items-center gap-2 border rounded-xl px-3 py-2 bg-slate-50 flex-1 min-w-[220px]">
@@ -2304,14 +2392,14 @@
                         <div className="flex flex-wrap gap-1.5 text-xs">
                           {cats.map(c => (
                             <button key={c} onClick={() => setSlideCatFilter(c)} className={`px-3 py-1 rounded-full font-bold border ${slideCatFilter === c ? "bg-blue-700 text-white border-blue-700" : "bg-slate-50 text-slate-600"}`}>
-                              {c === "ALL" ? `全部 (${slides.length})` : c}
+                              {c === "ALL" ? `全部分类 (${sectionSlides.length})` : c}
                             </button>
                           ))}
                         </div>
                       </div>
 
                       {filtered.length === 0 ? (
-                        <div className="bg-white rounded-2xl border p-12 text-center text-sm text-slate-400">暂无匹配切片</div>
+                        <div className="bg-white rounded-2xl border p-12 text-center text-sm text-slate-400">该板块下暂无匹配切片</div>
                       ) : (
                         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5">
                           {filtered.map((sl, idx) => (
@@ -2321,8 +2409,13 @@
                               </div>
                               <div className="p-3 space-y-1 flex-1 flex flex-col justify-between">
                                 <div className="font-bold text-xs sm:text-sm text-slate-900 line-clamp-2">{sl.name}</div>
-                                <div className="flex items-center justify-between text-[10px] text-slate-400">
-                                  <span className="px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 font-semibold">{sl.category || "切片"}</span>
+                                <div className="flex flex-wrap items-center justify-between gap-1 text-[10px] text-slate-400">
+                                  <div className="flex flex-wrap gap-1">
+                                    {activeSlideSectionId === "ALL" && (
+                                      <span className="px-1.5 py-0.5 rounded bg-cyan-50 text-cyan-800 font-semibold">{secMap.get(sl.sectionId || "sec_diag")?.name || "诊断切片"}</span>
+                                    )}
+                                    <span className="px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 font-semibold">{sl.category || "切片"}</span>
+                                  </div>
                                   {Array.isArray(sl.annotations) && sl.annotations.length > 0 && <span>🎯 {sl.annotations.length}标注</span>}
                                 </div>
                               </div>
@@ -2722,19 +2815,89 @@
                         <div className="space-y-5">
                           <div className="p-4 rounded-xl bg-cyan-50 border border-cyan-200 flex flex-wrap items-center justify-between gap-3">
                             <div>
-                              <div className="font-bold text-cyan-950 text-sm">临时镜检切片库云端同步控制</div>
-                              <div className="text-[11px] text-cyan-800">考完试后点击右侧“清空云端”，所有同学端打开即自动移除该模块</div>
+                              <div className="font-bold text-cyan-950 text-sm">🔬 镜检切片固定板块 · 静态 JS 导出与云端同步</div>
+                              <div className="text-[11px] text-cyan-800">推荐点击「导出 slides_data.js」放到 GitHub 与 index.html 同目录，不占云端数据库空间；也可一键发布至云端</div>
                             </div>
                             <div className="flex flex-wrap gap-2">
-                              <button disabled={cloudBusy} onClick={publishSlidesChunked} className="px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold shadow">🚀 发布切片库至全端 ({slides.length})</button>
-                              <button disabled={cloudBusy} onClick={clearCloudSlides} className="px-4 py-2 rounded-xl bg-rose-600 text-white font-bold shadow">🗑 考完清空云端切片库</button>
+                              <button onClick={exportSlidesJS} className="px-4 py-2 rounded-xl bg-indigo-700 hover:bg-indigo-600 text-white font-bold shadow">📦 导出 slides_data.js ({slides.length}张)</button>
+                              <button disabled={cloudBusy} onClick={publishSlidesChunked} className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold shadow">🚀 发布至云端 ({slides.length})</button>
+                            </div>
+                          </div>
+
+                          {/* 切片板块管理（增添 / 改名 / 删除 / 预览） */}
+                          <div className="p-4 rounded-xl bg-slate-50 border space-y-3">
+                            <div className="flex flex-wrap justify-between items-center gap-2">
+                              <span className="font-bold text-slate-800 text-sm">🗂 切片板块管理（可自由增删改名与预览）</span>
+                              <span className="text-[11px] text-slate-500">共 {slideSections.length} 个板块</span>
+                            </div>
+                            <div className="space-y-2">
+                              {[...slideSections].sort((a, b) => (a.order || 99) - (b.order || 99)).map(sec => {
+                                const cnt = slides.filter(sl => (sl.sectionId || "sec_diag") === sec.id).length;
+                                const isEd = editingSecId === sec.id;
+                                return (
+                                  <div key={sec.id} className="p-2.5 rounded-xl bg-white border flex flex-wrap items-center justify-between gap-2">
+                                    {isEd ? (
+                                      <div className="flex-1 flex flex-wrap gap-2 items-center">
+                                        <input type="text" value={editingSecName} onChange={(e) => setEditingSecName(e.target.value)} placeholder="板块名称" className="border rounded-lg px-2.5 py-1 text-xs font-bold flex-1 min-w-[120px]" />
+                                        <input type="text" value={editingSecDesc} onChange={(e) => setEditingSecDesc(e.target.value)} placeholder="板块简介（可选）" className="border rounded-lg px-2.5 py-1 text-xs flex-1 min-w-[160px]" />
+                                        <button onClick={() => {
+                                          if (!editingSecName.trim()) { showToast("板块名称不能为空", "error"); return; }
+                                          setSlideSections(prev => prev.map(s => s.id === sec.id ? { ...s, name: editingSecName.trim(), desc: editingSecDesc.trim() } : s));
+                                          setEditingSecId(null);
+                                          showToast("板块已更新", "success");
+                                        }} className="px-3 py-1 rounded-lg bg-emerald-600 text-white font-bold text-xs">保存</button>
+                                        <button onClick={() => setEditingSecId(null)} className="px-2.5 py-1 rounded-lg border text-xs">取消</button>
+                                      </div>
+                                    ) : (
+                                      <>
+                                        <div>
+                                          <span className="font-bold text-slate-900 text-xs sm:text-sm">🔬 {sec.name}</span>
+                                          <span className="ml-2 px-2 py-0.5 rounded-full bg-cyan-50 text-cyan-800 text-[10px] font-bold">{cnt} 张切片</span>
+                                          {sec.desc && <div className="text-[11px] text-slate-500 mt-0.5">{sec.desc}</div>}
+                                        </div>
+                                        <div className="flex flex-wrap gap-1.5 text-xs">
+                                          <button onClick={() => { setActiveSlideSectionId(sec.id); setSlideCatFilter("ALL"); setShowAdminModal(false); setView("SLIDES_HOME"); }} className="px-2.5 py-1 rounded-lg bg-cyan-600 text-white font-bold">👁 预览板块</button>
+                                          <button onClick={() => { setEditingSecId(sec.id); setEditingSecName(sec.name); setEditingSecDesc(sec.desc || ""); }} className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold">✏️ 改名</button>
+                                          <button onClick={() => {
+                                            if (slideSections.length <= 1) { showToast("至少需要保留 1 个切片板块", "error"); return; }
+                                            const remaining = slideSections.filter(s => s.id !== sec.id);
+                                            const fallbackId = remaining[0].id;
+                                            setSlideSections(remaining);
+                                            setSlides(prev => prev.map(sl => (sl.sectionId || "sec_diag") === sec.id ? { ...sl, sectionId: fallbackId } : sl));
+                                            if (slSectionId === sec.id) setSlSectionId(fallbackId);
+                                            if (activeSlideSectionId === sec.id) setActiveSlideSectionId("ALL");
+                                            showToast(`已删除板块「${sec.name}」，原有切片已移至「${remaining[0].name}」`, "info");
+                                          }} className="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold">🗑 删除</button>
+                                        </div>
+                                      </>
+                                    )}
+                                  </div>
+                                );
+                              })}
+                            </div>
+                            <div className="flex flex-wrap gap-2 pt-1">
+                              <input type="text" value={newSecName} onChange={(e) => setNewSecName(e.target.value)} placeholder="新板块名称（如：病理切片、组织胚胎学切片）" className="border rounded-lg px-3 py-1.5 bg-white flex-1 min-w-[180px]" />
+                              <input type="text" value={newSecDesc} onChange={(e) => setNewSecDesc(e.target.value)} placeholder="板块说明（可选）" className="border rounded-lg px-3 py-1.5 bg-white flex-1 min-w-[160px]" />
+                              <button onClick={() => {
+                                if (!newSecName.trim()) { showToast("请输入新板块名称", "error"); return; }
+                                const id = `sec_${Date.now()}`;
+                                setSlideSections(prev => [...prev, { id, name: newSecName.trim(), desc: newSecDesc.trim(), order: prev.length + 1 }]);
+                                setSlSectionId(id);
+                                setNewSecName(""); setNewSecDesc("");
+                                showToast(`已新增板块「${newSecName.trim()}」`, "success");
+                              }} className="px-4 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-600 text-white font-bold">+ 添加板块</button>
                             </div>
                           </div>
 
                           {/* JSON Batch Import for Slides */}
                           <div className="p-4 rounded-xl bg-slate-50 border space-y-2.5">
                             <div className="flex flex-wrap justify-between items-center gap-2">
-                              <span className="font-bold text-slate-800">批量导入切片 JSON（含红框百分比坐标 annotations）</span>
+                              <div className="flex flex-wrap items-center gap-2">
+                                <span className="font-bold text-slate-800">批量导入切片 JSON（含红框百分比坐标 annotations）</span>
+                                <select value={slSectionId} onChange={(e) => setSlSectionId(e.target.value)} className="border rounded-lg px-2 py-1 bg-white text-xs font-bold text-cyan-800">
+                                  {slideSections.map(s => <option key={s.id} value={s.id}>导入至：{s.name}</option>)}
+                                </select>
+                              </div>
                               <div className="flex gap-2">
                                 <button onClick={() => {
                                   const tpl = JSON.stringify([{
@@ -2757,7 +2920,7 @@
                                   r.onload = (ev) => {
                                     try {
                                       const arr = JSON.parse(String(ev.target?.result || ""));
-                                      const list = (Array.isArray(arr) ? arr : [arr]).filter(x => x && x.name).map((x, idx) => normalizeSlide(x, idx));
+                                      const list = (Array.isArray(arr) ? arr : [arr]).filter(x => x && x.name).map((x, idx) => normalizeSlide(x, idx, slSectionId));
                                       setSlPreview(list);
                                     } catch { showToast("JSON 格式有误", "error"); }
                                   };
@@ -2779,7 +2942,7 @@
                                 {slJsonText.trim() && <button onClick={() => {
                                   try {
                                     const arr = JSON.parse(slJsonText.trim());
-                                    const list = (Array.isArray(arr) ? arr : [arr]).filter(x => x && x.name).map((x, idx) => normalizeSlide(x, idx));
+                                    const list = (Array.isArray(arr) ? arr : [arr]).filter(x => x && x.name).map((x, idx) => normalizeSlide(x, idx, slSectionId));
                                     setSlPreview(list); setSlJsonText("");
                                   } catch { showToast("JSON 格式有误", "error"); }
                                 }} className="px-4 py-1.5 rounded-lg bg-blue-700 text-white font-bold">解析 JSON</button>}
@@ -2826,7 +2989,10 @@
                           {/* Visual Red-Box Annotation Editor */}
                           <div className="p-4 rounded-xl bg-slate-50 border space-y-3">
                             <div className="font-bold text-slate-800">单张切片录入 & 可视化拖拽画红框标注器</div>
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                              <select value={slSectionId} onChange={(e) => setSlSectionId(e.target.value)} className="border rounded-lg px-3 py-2 bg-white font-bold text-cyan-900">
+                                {slideSections.map(s => <option key={s.id} value={s.id}>板块：{s.name}</option>)}
+                              </select>
                               <input type="text" value={slName} onChange={(e) => setSlName(e.target.value)} placeholder="切片名称（如：异型淋巴细胞）" className="border rounded-lg px-3 py-2 bg-white" />
                               <input type="text" value={slCat} onChange={(e) => setSlCat(e.target.value)} placeholder="分类（如：尿液结晶 / 外周血细胞）" className="border rounded-lg px-3 py-2 bg-white" />
                             </div>
@@ -2872,21 +3038,82 @@
                             <input type="text" value={slTips} onChange={(e) => setSlTips(e.target.value)} placeholder="记忆口诀 / 临床意义..." className="w-full border rounded-lg px-3 py-2 bg-white" />
                             <button onClick={() => {
                               if (!slName.trim() || !slImg) { showToast("请填写切片名称并上传/粘贴图片", "error"); return; }
-                              setSlides(p => [{ id: `sl_${Date.now()}`, name: slName.trim(), category: slCat.trim() || "切片", image: slImg, features: slFeatures.trim(), confusing: slConfusing.trim(), tips: slTips.trim(), annotations: slAnns }, ...p]);
+                              setSlides(p => [{ id: `sl_${Date.now()}`, sectionId: slSectionId || "sec_diag", name: slName.trim(), category: slCat.trim() || "切片", image: slImg, features: slFeatures.trim(), confusing: slConfusing.trim(), tips: slTips.trim(), annotations: slAnns }, ...p]);
                               setSlName(""); setSlImg(""); setSlFeatures(""); setSlConfusing(""); setSlTips(""); setSlAnns([]);
                               showToast("切片已添加至本地，记得点上方“发布切片库至全端”", "success");
                             }} className="w-full py-2 rounded-xl bg-blue-700 text-white font-bold">保存该张切片</button>
                           </div>
 
-                          {/* Current Slides List */}
-                          <div className="space-y-1.5 max-h-48 overflow-y-auto">
-                            {slides.map(sl => (
-                              <div key={sl.id} className="p-2 rounded-lg border flex justify-between items-center bg-white">
-                                <span className="font-bold">{sl.name} <span className="text-slate-400 font-normal">({sl.category} · {(sl.annotations || []).length}个红框)</span></span>
-                                <button onClick={() => setSlides(p => p.filter(x => x.id !== sl.id))} className="text-rose-600 font-bold">删除</button>
+                          {/* Current Slides List with Section Filter, Batch Move & Preview */}
+                          {(() => {
+                            const secMap = new Map(slideSections.map(s => [s.id, s]));
+                            const list = adminSlideSecFilter === "ALL" ? slides : slides.filter(sl => (sl.sectionId || "sec_diag") === adminSlideSecFilter);
+                            const allSel = list.length > 0 && list.every(sl => selectedSlideIds.includes(sl.id));
+                            return (
+                              <div className="p-4 rounded-xl bg-slate-50 border space-y-2.5">
+                                <div className="flex flex-wrap items-center justify-between gap-2">
+                                  <div className="flex flex-wrap items-center gap-2">
+                                    <span className="font-bold text-slate-800">现有切片管理 ({list.length})</span>
+                                    <select value={adminSlideSecFilter} onChange={(e) => { setAdminSlideSecFilter(e.target.value); setSelectedSlideIds([]); }} className="border rounded-lg px-2 py-1 bg-white text-xs">
+                                      <option value="ALL">全部板块 ({slides.length})</option>
+                                      {slideSections.map(s => <option key={s.id} value={s.id}>{s.name} ({slides.filter(sl => (sl.sectionId || "sec_diag") === s.id).length})</option>)}
+                                    </select>
+                                    <button onClick={() => setSelectedSlideIds(allSel ? [] : list.map(x => x.id))} className="px-2.5 py-1 rounded bg-white border text-xs font-bold">
+                                      {allSel ? "取消全选" : "全选当前"}
+                                    </button>
+                                  </div>
+                                  {selectedSlideIds.length > 0 && (
+                                    <div className="flex flex-wrap items-center gap-1.5 text-xs">
+                                      <select value={batchMoveSecId} onChange={(e) => setBatchMoveSecId(e.target.value)} className="border rounded-lg px-2 py-1 bg-white font-bold text-cyan-800">
+                                        {slideSections.map(s => <option key={s.id} value={s.id}>移至：{s.name}</option>)}
+                                      </select>
+                                      <button onClick={() => {
+                                        const selSet = new Set(selectedSlideIds);
+                                        setSlides(prev => prev.map(sl => selSet.has(sl.id) ? { ...sl, sectionId: batchMoveSecId } : sl));
+                                        showToast(`已将 ${selectedSlideIds.length} 张切片移至「${secMap.get(batchMoveSecId)?.name || ""}」`, "success");
+                                        setSelectedSlideIds([]);
+                                      }} className="px-2.5 py-1 rounded bg-cyan-600 text-white font-bold">批量移动 ({selectedSlideIds.length})</button>
+                                      <button onClick={() => {
+                                        const selSet = new Set(selectedSlideIds);
+                                        setSlides(prev => prev.filter(sl => !selSet.has(sl.id)));
+                                        showToast(`已删除 ${selectedSlideIds.length} 张切片`, "info");
+                                        setSelectedSlideIds([]);
+                                      }} className="px-2.5 py-1 rounded bg-rose-600 text-white font-bold">批量删除</button>
+                                    </div>
+                                  )}
+                                </div>
+                                <div className="space-y-1.5 max-h-60 overflow-y-auto">
+                                  {list.map((sl, idx) => (
+                                    <div key={sl.id} className="p-2 rounded-lg border flex flex-wrap justify-between items-center gap-2 bg-white">
+                                      <label className="flex items-center gap-2 cursor-pointer flex-1 min-w-[200px]">
+                                        <input type="checkbox" checked={selectedSlideIds.includes(sl.id)} onChange={(e) => {
+                                          setSelectedSlideIds(prev => e.target.checked ? [...prev, sl.id] : prev.filter(id => id !== sl.id));
+                                        }} />
+                                        <span className="font-bold text-slate-900">{sl.name}</span>
+                                        <span className="px-1.5 py-0.5 rounded bg-cyan-50 text-cyan-800 text-[10px] font-bold">{secMap.get(sl.sectionId || "sec_diag")?.name || "诊断切片"}</span>
+                                        <span className="text-slate-400 font-normal">({sl.category} · {(sl.annotations || []).length}个红框)</span>
+                                      </label>
+                                      <div className="flex items-center gap-2">
+                                        <button onClick={() => {
+                                          setActiveSlideSectionId(sl.sectionId || "sec_diag");
+                                          setSlideMode("normal");
+                                          setSlideQueue(list.map(x => x.id));
+                                          setSlideIdx(idx);
+                                          setSlideRevealed(true);
+                                          setSlideZoom(1);
+                                          setSlidePan({ x: 0, y: 0 });
+                                          setActiveAnnId(null);
+                                          setShowAdminModal(false);
+                                          setView("SLIDE_DETAIL");
+                                        }} className="text-cyan-700 font-bold">👁 预览</button>
+                                        <button onClick={() => setSlides(p => p.filter(x => x.id !== sl.id))} className="text-rose-600 font-bold">删除</button>
+                                      </div>
+                                    </div>
+                                  ))}
+                                </div>
                               </div>
-                            ))}
-                          </div>
+                            );
+                          })()}
                         </div>
                       )}
                     </div>
