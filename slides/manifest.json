@@ -1,23 +1,20 @@
 {
-  "name": "鸭考帮 · 医学课内智能刷题系统",
-  "short_name": "鸭考帮",
-  "start_url": "./index.html",
-  "scope": "./",
-  "display": "standalone",
-  "background_color": "#f1f5f9",
-  "theme_color": "#1e3a8a",
-  "icons": [
+  "version": 1796143179309,
+  "generatedAt": "2026-12-01T16:39:39.309Z",
+  "sections": [
     {
-      "src": "./icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
+      "id": "sec_parasit",
+      "name": "寄生虫切片",
+      "desc": "人体寄生虫学 · 虫卵/成虫/媒介标本图谱",
+      "order": 1,
+      "file": "parasitology.json"
     },
     {
-      "src": "./icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
+      "id": "sec_slides_data",
+      "name": "slides_data",
+      "desc": "",
+      "order": 2,
+      "file": "slides_data.js"
     }
   ]
 }
