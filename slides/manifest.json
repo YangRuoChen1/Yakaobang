@@ -1,20 +1,20 @@
 {
-  "version": 1796143179309,
-  "generatedAt": "2026-12-01T16:39:39.309Z",
+  "version": 1796143999000,
+  "generatedAt": "2026-12-01T16:53:19.000Z",
   "sections": [
+    {
+      "id": "sec_diag",
+      "name": "诊断切片",
+      "desc": "诊断学实验课 · 血液/骨髓/尿沉渣图谱",
+      "order": 1,
+      "file": "slides_data.js"
+    },
     {
       "id": "sec_parasit",
       "name": "寄生虫切片",
       "desc": "人体寄生虫学 · 虫卵/成虫/媒介标本图谱",
-      "order": 1,
-      "file": "parasitology.json"
-    },
-    {
-      "id": "sec_slides_data",
-      "name": "slides_data",
-      "desc": "",
       "order": 2,
-      "file": "slides_data.js"
+      "file": "parasitology.json"
     }
   ]
 }
