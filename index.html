@@ -615,7 +615,15 @@
       }, []);
 
       useEffect(() => { loadUserFromIDB(currentUser); }, [currentUser, loadUserFromIDB]);
-      useEffect(() => { if (idbReady) { pullStaticManifestSlides(true); pullExamsIncremental(true); } }, [idbReady, pullStaticManifestSlides, pullExamsIncremental]);
+      useEffect(() => { safeSetLS("ykb_knowledge_mastered_v1", knowledgeMasteredMap); }, [knowledgeMasteredMap]);
+      useEffect(() => {
+        if (idbReady) {
+          pullStaticManifestSlides(true);
+          pullStaticTestManifest(true);
+          if (isAdmin) pullStaticKnowledgeManifest(true);
+          pullExamsIncremental(true);
+        }
+      }, [idbReady, isAdmin, pullStaticManifestSlides, pullStaticTestManifest, pullStaticKnowledgeManifest, pullExamsIncremental]);
 
       useEffect(() => { safeSetLS(CURRENT_USER_KEY, currentUser); }, [currentUser]);
       useEffect(() => { safeSetLS("ykb_access_token_v1", userToken); }, [userToken]);
@@ -703,6 +711,18 @@
       const [slideMode, setSlideMode] = useState("normal"); // normal | random
       const [slideQueue, setSlideQueue] = useState([]);
       const [slideIdx, setSlideIdx] = useState(0);
+
+      // Static Test & Knowledge Mode States
+      const [knowledgeChapters, setKnowledgeChapters] = useState([]);
+      const [knowledgeMasteredMap, setKnowledgeMasteredMap] = useState(() => safeGetLS("ykb_knowledge_mastered_v1", {}));
+      const [activeKnowledgeSubject, setActiveKnowledgeSubject] = useState("ALL");
+      const [activeKnowledgeChapterId, setActiveKnowledgeChapterId] = useState(null);
+      const [knowledgeSearch, setKnowledgeSearch] = useState("");
+      const [showKnowledgeBetaModal, setShowKnowledgeBetaModal] = useState(false);
+      const [testManifestEntries, setTestManifestEntries] = useState([]);
+      const [testManifestBusy, setTestManifestBusy] = useState(false);
+      const [knowledgeManifestEntries, setKnowledgeManifestEntries] = useState([]);
+      const [knowledgeManifestBusy, setKnowledgeManifestBusy] = useState(false);
       const [slideRevealed, setSlideRevealed] = useState(true);
       const [slideZoom, setSlideZoom] = useState(1);
       const [slidePan, setSlidePan] = useState({ x: 0, y: 0 });
@@ -1227,6 +1247,358 @@
         showToast(`已将检测到的 ${newSlides.length} 张切片载入本地预览！`, "success");
       };
 
+      const pullStaticTestManifest = useCallback(async (silent = true) => {
+        if (window.location.protocol === "file:") {
+          if (!silent) showToast("本地 file:// 协议无法 fetch ./test/manifest.json，请在 GitHub Pages 或 HTTP 环境下检测，或使用下方文件选择器", "info");
+          return false;
+        }
+        try {
+          if (!silent) setSyncProgress({ label: "正在读取 ./test/manifest.json...", pct: 15, detail: "拉取静态题库清单" });
+          const res = await fetch(`./test/manifest.json?t=${Date.now()}`);
+          if (!res.ok) {
+            if (!silent) { setSyncProgress(null); showToast("未检测到 ./test/manifest.json（HTTP " + res.status + "）", "info"); }
+            return false;
+          }
+          const manifest = await res.json();
+          const entries = [];
+          if (Array.isArray(manifest?.entries)) {
+            manifest.entries.forEach(e => { if (e && e.file) entries.push(e); });
+          } else if (Array.isArray(manifest?.subjects)) {
+            manifest.subjects.forEach((sub, sIdx) => {
+              const chs = Array.isArray(sub.chapters) ? sub.chapters : [];
+              chs.forEach((ch, cIdx) => {
+                if (ch && ch.file) {
+                  entries.push({
+                    file: ch.file,
+                    semesterId: sub.semesterId || "sem_3b",
+                    semesterName: sub.semesterName || "本学期",
+                    subjectId: sub.id || `sub_test_${sIdx}`,
+                    subjectName: sub.name || `科目 ${sIdx + 1}`,
+                    subjectDesc: sub.desc || "",
+                    chapterId: ch.id || `ch_test_${sIdx}_${cIdx}`,
+                    chapterName: ch.name || `第 ${cIdx + 1} 章`,
+                    order: ch.order || (cIdx + 1)
+                  });
+                }
+              });
+            });
+          }
+          if (entries.length === 0) {
+            if (!silent) { setSyncProgress(null); showToast("./test/manifest.json 中暂无题库条目", "info"); }
+            return false;
+          }
+          const loadedQuestions = [];
+          const coveredChIds = new Set();
+          const newSemMap = new Map();
+          const newSubMap = new Map();
+          const newChMap = new Map();
+
+          for (let i = 0; i < entries.length; i++) {
+            const ent = entries[i];
+            const semId = ent.semesterId || "sem_3b";
+            const subId = ent.subjectId || `sub_t_${i}`;
+            const chId = ent.chapterId || `ch_t_${i}`;
+            coveredChIds.add(chId);
+            if (!newSemMap.has(semId)) newSemMap.set(semId, { id: semId, name: ent.semesterName || "期末总复习", order: ent.semesterOrder || 2 });
+            if (!newSubMap.has(subId)) newSubMap.set(subId, { id: subId, semesterId: semId, name: ent.subjectName || subId, desc: ent.subjectDesc || "", order: ent.subjectOrder || (newSubMap.size + 1) });
+            if (!newChMap.has(chId)) newChMap.set(chId, { id: chId, subjectId: subId, name: ent.chapterName || chId, order: ent.order || (i + 1) });
+
+            if (!silent) setSyncProgress({ label: `载入静态题库：${ent.subjectName || ""} · ${ent.chapterName || ent.file}`, pct: Math.min(90, 20 + Math.round(((i + 1) / entries.length) * 70)), detail: `${i + 1}/${entries.length}` });
+            const url = (ent.file.startsWith("./") || ent.file.startsWith("http") || ent.file.startsWith("test/")) ? ent.file : `./test/${ent.file}`;
+            try {
+              const fRes = await fetch(`${url}?t=${Date.now()}`);
+              if (!fRes.ok) continue;
+              const parsed = await fRes.json();
+              const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.questions) ? parsed.questions : []);
+              arr.forEach((q, qIdx) => {
+                if (!q || !q.stem) return;
+                loadedQuestions.push({
+                  ...q,
+                  id: q.id || `tq_${chId}_${qIdx}`,
+                  chapterId: q.chapterId || chId
+                });
+              });
+            } catch {}
+          }
+
+          setCurriculum(prev => {
+            const semMap = new Map((prev.semesters || []).map(s => [s.id, s]));
+            newSemMap.forEach((v, k) => { if (!semMap.has(k)) semMap.set(k, v); });
+            const subMap = new Map((prev.subjects || []).map(s => [s.id, s]));
+            newSubMap.forEach((v, k) => subMap.set(k, { ...(subMap.get(k) || {}), ...v }));
+            const chMap = new Map((prev.chapters || []).map(c => [c.id, c]));
+            newChMap.forEach((v, k) => chMap.set(k, { ...(chMap.get(k) || {}), ...v }));
+            return {
+              ...prev,
+              semesters: Array.from(semMap.values()).sort((a, b) => (a.order || 99) - (b.order || 99)),
+              subjects: Array.from(subMap.values()).sort((a, b) => (a.order || 99) - (b.order || 99)),
+              chapters: Array.from(chMap.values()).sort((a, b) => (a.order || 99) - (b.order || 99))
+            };
+          });
+
+          if (loadedQuestions.length > 0) {
+            const seenQIds = new Set();
+            const dedupQs = [];
+            loadedQuestions.forEach(q => {
+              if (!seenQIds.has(q.id)) {
+                seenQIds.add(q.id);
+                dedupQs.push(q);
+              }
+              coveredChIds.add(q.chapterId);
+            });
+            setQuestions(prev => {
+              const keepOther = prev.filter(q => !coveredChIds.has(q.chapterId) && !seenQIds.has(q.id));
+              return [...dedupQs, ...keepOther];
+            });
+          }
+
+          if (!silent) {
+            setSyncProgress({ label: "静态题库载入完成", pct: 100, detail: `${newChMap.size} 章节 · ${loadedQuestions.length} 题` });
+            setTimeout(() => setSyncProgress(null), 1500);
+            showToast(`已从 ./test/manifest.json 载入 ${newSubMap.size} 门科目、${newChMap.size} 个章节、${loadedQuestions.length} 道题目！`, "success");
+          }
+          return true;
+        } catch {
+          if (!silent) { setSyncProgress(null); showToast("读取 ./test/manifest.json 失败", "error"); }
+          return false;
+        }
+      }, []);
+
+      const pullStaticKnowledgeManifest = useCallback(async (silent = true) => {
+        if (!isAdmin) return false;
+        if (window.location.protocol === "file:") {
+          if (!silent) showToast("本地 file:// 协议无法 fetch ./knowledge/manifest.json，请在 GitHub Pages 或 HTTP 环境下检测", "info");
+          return false;
+        }
+        try {
+          if (!silent) setSyncProgress({ label: "正在读取 ./knowledge/manifest.json...", pct: 15, detail: "内测知识点库" });
+          const res = await fetch(`./knowledge/manifest.json?t=${Date.now()}`);
+          if (!res.ok) {
+            if (!silent) { setSyncProgress(null); showToast("未检测到 ./knowledge/manifest.json（HTTP " + res.status + "）", "info"); }
+            return false;
+          }
+          const manifest = await res.json();
+          const entries = Array.isArray(manifest?.chapters) ? manifest.chapters : (Array.isArray(manifest?.entries) ? manifest.entries : []);
+          if (entries.length === 0) {
+            if (!silent) { setSyncProgress(null); showToast("./knowledge/manifest.json 中暂无章节配置", "info"); }
+            return false;
+          }
+          const loaded = [];
+          for (let i = 0; i < entries.length; i++) {
+            const ent = entries[i];
+            if (!ent?.file) continue;
+            if (!silent) setSyncProgress({ label: `载入知识点：${ent.subjectName || ""} · ${ent.chapterName || ent.file}`, pct: Math.min(90, 20 + Math.round(((i + 1) / entries.length) * 70)), detail: `${i + 1}/${entries.length}` });
+            const url = (ent.file.startsWith("./") || ent.file.startsWith("http") || ent.file.startsWith("knowledge/")) ? ent.file : `./knowledge/${ent.file}`;
+            try {
+              const fRes = await fetch(`${url}?t=${Date.now()}`);
+              if (!fRes.ok) continue;
+              const data = await fRes.json();
+              const chList = Array.isArray(data) ? data : [data];
+              chList.forEach((ch, cIdx) => {
+                if (!ch) return;
+                loaded.push({
+                  id: ch.id || ent.id || `kn_${i}_${cIdx}`,
+                  subjectId: ch.subjectId || ent.subjectId || "sub_kn",
+                  subjectName: ch.subjectName || ent.subjectName || "未分类科目",
+                  chapterId: ch.chapterId || ent.chapterId || "",
+                  chapterName: ch.chapterName || ch.title || ent.chapterName || `第 ${i + 1} 章`,
+                  order: ch.order || ent.order || (i + 1),
+                  overview: ch.overview || "",
+                  testChapterId: ch.testChapterId || ent.testChapterId || "",
+                  testSubjectName: ch.testSubjectName || ent.testSubjectName || "",
+                  sections: Array.isArray(ch.sections) ? ch.sections : (Array.isArray(ch.modules) ? ch.modules : [])
+                });
+              });
+            } catch {}
+          }
+          setKnowledgeChapters(loaded.sort((a, b) => (a.order || 99) - (b.order || 99)));
+          if (!silent) {
+            setSyncProgress({ label: "知识点教材载入完成", pct: 100, detail: `共 ${loaded.length} 章` });
+            setTimeout(() => setSyncProgress(null), 1500);
+            showToast(`已从 ./knowledge/manifest.json 载入 ${loaded.length} 章知识点教材！`, "success");
+          }
+          return true;
+        } catch {
+          if (!silent) { setSyncProgress(null); showToast("读取 ./knowledge/manifest.json 失败", "error"); }
+          return false;
+        }
+      }, [isAdmin]);
+
+      const handleDetectTestFilesForManifest = async (fileList) => {
+        const files = Array.from(fileList || []).filter(f => /\.json$/i.test(f.name) && f.name.toLowerCase() !== "manifest.json");
+        if (files.length === 0) { showToast("请选择 ./test/ 文件夹内的 .json 题库文件（不含 manifest.json）", "error"); return; }
+        setTestManifestBusy(true);
+        try {
+          const entries = [];
+          for (let i = 0; i < files.length; i++) {
+            const f = files[i];
+            const raw = await f.text();
+            const parsed = JSON.parse(raw);
+            const qs = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.questions) ? parsed.questions : []);
+            const base = f.name.replace(/\.json$/i, "");
+            const parts = base.split(/[_\-]/).filter(Boolean);
+            const subName = parsed?.subjectName || parts[0] || "未命名科目";
+            const chName = parsed?.chapterName || parsed?.chapter || (parts.slice(1).join(" ") || base);
+            const subId = parsed?.subjectId || `sub_${subName.replace(/[^a-zA-Z0-9一-龥]/g, "_")}`;
+            const chId = parsed?.chapterId || qs[0]?.chapterId || `ch_${base.replace(/[^a-zA-Z0-9一-龥]/g, "_")}`;
+            entries.push({
+              file: f.name,
+              semesterId: parsed?.semesterId || "sem_3b",
+              semesterName: parsed?.semesterName || "本学期",
+              subjectId: subId,
+              subjectName: subName,
+              chapterId: chId,
+              chapterName: chName,
+              order: parsed?.order || (i + 1),
+              count: qs.length,
+              questions: qs.map((q, qIdx) => ({ ...q, id: q.id || `tq_${chId}_${qIdx}`, chapterId: q.chapterId || chId }))
+            });
+          }
+          setTestManifestEntries(entries);
+          showToast(`已检测 ${entries.length} 个题库文件，共识别 ${entries.reduce((a, e) => a + e.count, 0)} 道题目！`, "success");
+        } catch {
+          showToast("检测题库文件时出错，请检查 JSON 格式", "error");
+        } finally {
+          setTestManifestBusy(false);
+        }
+      };
+
+      const downloadGeneratedTestManifest = () => {
+        if (testManifestEntries.length === 0) { showToast("请先选择 ./test/ 内的 JSON 文件", "error"); return; }
+        const payload = {
+          version: Date.now(),
+          generatedAt: new Date().toISOString(),
+          entries: testManifestEntries.map((e, idx) => ({
+            file: e.file,
+            semesterId: e.semesterId.trim() || "sem_3b",
+            semesterName: e.semesterName.trim() || "本学期",
+            subjectId: e.subjectId.trim() || `sub_${idx}`,
+            subjectName: e.subjectName.trim() || e.file,
+            chapterId: e.chapterId.trim() || `ch_${idx}`,
+            chapterName: e.chapterName.trim() || e.file,
+            order: e.order || (idx + 1)
+          }))
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url; a.download = "manifest.json"; a.click();
+        URL.revokeObjectURL(url);
+        showToast("已生成并下载题库 manifest.json！请放入 GitHub 的 test/ 文件夹中", "success");
+      };
+
+      const applyTestManifestLocally = () => {
+        if (testManifestEntries.length === 0) return;
+        const newSemMap = new Map();
+        const newSubMap = new Map();
+        const newChMap = new Map();
+        const newQs = [];
+        const coveredChIds = new Set();
+        testManifestEntries.forEach((e, idx) => {
+          const semId = e.semesterId.trim() || "sem_3b";
+          const subId = e.subjectId.trim() || `sub_${idx}`;
+          const chId = e.chapterId.trim() || `ch_${idx}`;
+          coveredChIds.add(chId);
+          if (!newSemMap.has(semId)) newSemMap.set(semId, { id: semId, name: e.semesterName.trim() || "本学期", order: 2 });
+          if (!newSubMap.has(subId)) newSubMap.set(subId, { id: subId, semesterId: semId, name: e.subjectName.trim() || subId, desc: "", order: newSubMap.size + 1 });
+          if (!newChMap.has(chId)) newChMap.set(chId, { id: chId, subjectId: subId, name: e.chapterName.trim() || chId, order: e.order || (idx + 1) });
+          e.questions.forEach(q => newQs.push({ ...q, chapterId: chId }));
+        });
+        setCurriculum(prev => {
+          const semMap = new Map((prev.semesters || []).map(s => [s.id, s]));
+          newSemMap.forEach((v, k) => { if (!semMap.has(k)) semMap.set(k, v); });
+          const subMap = new Map((prev.subjects || []).map(s => [s.id, s]));
+          newSubMap.forEach((v, k) => subMap.set(k, { ...(subMap.get(k) || {}), ...v }));
+          const chMap = new Map((prev.chapters || []).map(c => [c.id, c]));
+          newChMap.forEach((v, k) => chMap.set(k, { ...(chMap.get(k) || {}), ...v }));
+          return {
+            ...prev,
+            semesters: Array.from(semMap.values()),
+            subjects: Array.from(subMap.values()),
+            chapters: Array.from(chMap.values())
+          };
+        });
+        setQuestions(prev => {
+          const seen = new Set(newQs.map(q => q.id));
+          return [...newQs, ...prev.filter(q => !coveredChIds.has(q.chapterId) && !seen.has(q.id))];
+        });
+        showToast(`已将检测到的 ${newQs.length} 道题目载入本地预览！`, "success");
+      };
+
+      const handleDetectKnowledgeFilesForManifest = async (fileList) => {
+        const files = Array.from(fileList || []).filter(f => /\.json$/i.test(f.name) && f.name.toLowerCase() !== "manifest.json");
+        if (files.length === 0) { showToast("请选择 ./knowledge/ 文件夹内的 .json 知识点文件（不含 manifest.json）", "error"); return; }
+        setKnowledgeManifestBusy(true);
+        try {
+          const entries = [];
+          for (let i = 0; i < files.length; i++) {
+            const f = files[i];
+            const raw = await f.text();
+            const data = JSON.parse(raw);
+            const ch = Array.isArray(data) ? data[0] : data;
+            const secs = Array.isArray(ch?.sections) ? ch.sections : (Array.isArray(ch?.modules) ? ch.modules : []);
+            const base = f.name.replace(/\.json$/i, "");
+            const parts = base.split(/[_\-]/).filter(Boolean);
+            entries.push({
+              file: f.name,
+              id: ch?.id || `kn_${base.replace(/[^a-zA-Z0-9一-龥]/g, "_")}`,
+              subjectName: ch?.subjectName || parts[0] || "未命名科目",
+              chapterName: ch?.chapterName || ch?.title || (parts.slice(1).join(" ") || base),
+              testChapterId: ch?.testChapterId || "",
+              order: ch?.order || (i + 1),
+              sectionCount: secs.length,
+              rawChapter: ch
+            });
+          }
+          setKnowledgeManifestEntries(entries);
+          showToast(`已检测 ${entries.length} 个知识点文件，共识别 ${entries.reduce((a, e) => a + e.sectionCount, 0)} 个知识模块！`, "success");
+        } catch {
+          showToast("检测知识点文件时出错，请检查 JSON 格式", "error");
+        } finally {
+          setKnowledgeManifestBusy(false);
+        }
+      };
+
+      const downloadGeneratedKnowledgeManifest = () => {
+        if (knowledgeManifestEntries.length === 0) { showToast("请先选择 ./knowledge/ 内的 JSON 文件", "error"); return; }
+        const payload = {
+          version: Date.now(),
+          generatedAt: new Date().toISOString(),
+          chapters: knowledgeManifestEntries.map((e, idx) => ({
+            id: e.id,
+            file: e.file,
+            subjectName: e.subjectName.trim() || "未命名科目",
+            chapterName: e.chapterName.trim() || e.file,
+            testChapterId: e.testChapterId.trim(),
+            order: e.order || (idx + 1)
+          }))
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url; a.download = "manifest.json"; a.click();
+        URL.revokeObjectURL(url);
+        showToast("已生成并下载知识点 manifest.json！请放入 GitHub 的 knowledge/ 文件夹中", "success");
+      };
+
+      const applyKnowledgeManifestLocally = () => {
+        if (knowledgeManifestEntries.length === 0) return;
+        const loaded = knowledgeManifestEntries.map((e, idx) => ({
+          id: e.id,
+          subjectId: e.rawChapter?.subjectId || "sub_kn",
+          subjectName: e.subjectName.trim() || "未分类科目",
+          chapterId: e.rawChapter?.chapterId || "",
+          chapterName: e.chapterName.trim() || e.file,
+          order: e.order || (idx + 1),
+          overview: e.rawChapter?.overview || "",
+          testChapterId: e.testChapterId.trim() || e.rawChapter?.testChapterId || "",
+          testSubjectName: e.rawChapter?.testSubjectName || "",
+          sections: Array.isArray(e.rawChapter?.sections) ? e.rawChapter.sections : (Array.isArray(e.rawChapter?.modules) ? e.rawChapter.modules : [])
+        }));
+        setKnowledgeChapters(loaded);
+        showToast(`已将 ${loaded.length} 章知识点载入本地预览！`, "success");
+      };
+
       const exportSlidesJS = () => {
         const ver = Date.now();
         const payload = { version: ver, sections: slideSections, slides };
@@ -1489,6 +1861,8 @@
           await pullGlobalIncremental(false, true);
           setSyncProgress({ label: "2/3 检查本地切片与考试动态...", pct: 45, detail: "版本比对中" });
           await pullStaticManifestSlides(true);
+          await pullStaticTestManifest(true);
+          if (isAdmin) await pullStaticKnowledgeManifest(true);
           await pullExamsIncremental(true, !silent);
           if (currentUser !== "guest") {
             setSyncProgress({ label: "3/3 增量同步个人进度与笔记...", pct: 75, detail: "双向合并" });
@@ -2053,6 +2427,16 @@
                       <div className="flex flex-wrap items-center gap-2">
                         <button onClick={() => setView("SLIDES_HOME")} className="px-3 py-1.5 rounded-lg bg-cyan-400 hover:bg-cyan-300 text-slate-950 text-xs font-extrabold shadow flex items-center gap-1">
                           🔬 镜检切片 ({slides.length})
+                        </button>
+                        <button onClick={() => {
+                          if (!isAdmin) {
+                            setShowKnowledgeBetaModal(true);
+                            showToast("🚧 知识点模式当前正在内测中，暂未开放", "info");
+                            return;
+                          }
+                          setView("KNOWLEDGE_HOME");
+                        }} className="px-3 py-1.5 rounded-lg bg-violet-400 hover:bg-violet-300 text-slate-950 text-xs font-extrabold shadow flex items-center gap-1">
+                          📖 知识点模式 {isAdmin ? `(${knowledgeChapters.length})` : "(内测)"}
                         </button>
                         <button onClick={() => setView("MY_NOTEBOOK")} className="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold shadow flex items-center gap-1">
                           📓 My Notebook ({Object.keys(notesMap).filter(k => { const n = normalizeNote(notesMap[k]); return n.text || n.images.length > 0; }).length})
@@ -3141,6 +3525,262 @@
                 );
               })()}
 
+              {/* VIEW 8: KNOWLEDGE HOME (ADMIN BETA) */}
+              {view === "KNOWLEDGE_HOME" && isAdmin && (() => {
+                const subjects = ["ALL", ...Array.from(new Set(knowledgeChapters.map(c => c.subjectName).filter(Boolean)))];
+                const kw = knowledgeSearch.trim().toLowerCase();
+                const filteredChs = knowledgeChapters.filter(c =>
+                  (activeKnowledgeSubject === "ALL" || c.subjectName === activeKnowledgeSubject) &&
+                  (!kw || (c.chapterName || "").toLowerCase().includes(kw) || (c.overview || "").toLowerCase().includes(kw) || (c.sections || []).some(s => (s.title || "").toLowerCase().includes(kw) || (s.summary || "").toLowerCase().includes(kw)))
+                );
+                return (
+                  <div className="flex-1 flex flex-col">
+                    <header className="bg-violet-950 text-white px-4 sm:px-6 py-3 shadow flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-3">
+                        <button onClick={() => setView("DASHBOARD")} className="flex items-center gap-1 text-xs sm:text-sm font-bold hover:text-violet-200"><Icon name="chevronLeft" className="w-4 h-4" /> 返回题库</button>
+                        <h2 className="font-extrabold text-sm sm:text-base">📖 知识点模式 · 零基础全书精讲 <span className="ml-1 px-2 py-0.5 rounded bg-amber-400 text-slate-950 text-[10px]">管理员内测</span></h2>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <button onClick={() => pullStaticKnowledgeManifest(false)} className="px-3 py-1.5 rounded-lg bg-violet-800 hover:bg-violet-700 text-xs font-bold">↻ 刷新本地知识点</button>
+                        <button onClick={() => { setAdminTab("knowledge"); setShowAdminModal(true); }} className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-bold">管理知识点 / Manifest</button>
+                      </div>
+                    </header>
+
+                    <main className="max-w-7xl w-full mx-auto p-4 sm:p-6 space-y-5">
+                      <div className="flex flex-wrap items-center gap-2">
+                        {subjects.map(sub => (
+                          <button key={sub} onClick={() => setActiveKnowledgeSubject(sub)} className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold border transition shadow-sm ${activeKnowledgeSubject === sub ? "bg-violet-700 text-white border-violet-700" : "bg-white text-slate-700 border-slate-200 hover:border-violet-400"}`}>
+                            {sub === "ALL" ? `📚 全部科目 (${knowledgeChapters.length})` : sub}
+                          </button>
+                        ))}
+                      </div>
+
+                      <div className="bg-white rounded-2xl border shadow-sm p-4">
+                        <div className="flex items-center gap-2 border rounded-xl px-3 py-2 bg-slate-50">
+                          <Icon name="search" className="w-4 h-4 text-slate-400" />
+                          <input type="text" value={knowledgeSearch} onChange={(e) => setKnowledgeSearch(e.target.value)} placeholder="搜索章节、知识点标题或核心机制..." className="w-full text-xs sm:text-sm bg-transparent outline-none" />
+                        </div>
+                      </div>
+
+                      {filteredChs.length === 0 ? (
+                        <div className="bg-white rounded-2xl border p-10 text-center space-y-3 text-slate-500 text-sm">
+                          <div>暂无已载入的知识点章节。</div>
+                          <div className="text-xs">将各科知识点 `.json` 放入仓库 `knowledge/` 目录并在「管理知识点 / Manifest」生成 `manifest.json` 后，点击右上角 <strong>↻ 刷新本地知识点</strong> 即可自动显示。</div>
+                        </div>
+                      ) : (
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                          {filteredChs.map(ch => {
+                            const secs = ch.sections || [];
+                            const doneCnt = secs.filter((s, idx) => knowledgeMasteredMap[`${ch.id}::${s.id || idx}`]).length;
+                            const pct = secs.length > 0 ? Math.round((doneCnt / secs.length) * 100) : 0;
+                            return (
+                              <div key={ch.id} onClick={() => { setActiveKnowledgeChapterId(ch.id); setView("KNOWLEDGE_READER"); }} className="bg-white rounded-2xl border border-slate-200 hover:border-violet-400 shadow-sm hover:shadow-md transition p-5 cursor-pointer flex flex-col justify-between space-y-3">
+                                <div className="space-y-2">
+                                  <div className="flex items-center justify-between gap-2">
+                                    <span className="px-2 py-0.5 rounded-full bg-violet-100 text-violet-800 text-[11px] font-extrabold">{ch.subjectName}</span>
+                                    <span className="text-[11px] text-slate-400 font-semibold">{secs.length} 个知识模块</span>
+                                  </div>
+                                  <h3 className="font-extrabold text-base text-slate-900">{ch.chapterName}</h3>
+                                  {ch.overview && <p className="text-xs text-slate-600 line-clamp-3">{ch.overview}</p>}
+                                </div>
+                                <div className="space-y-1.5 pt-2 border-t">
+                                  <div className="flex justify-between text-[11px] font-bold text-slate-500">
+                                    <span>学习进度：{doneCnt} / {secs.length}</span>
+                                    <span className="text-violet-700">{pct}%</span>
+                                  </div>
+                                  <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                                    <div className="h-full bg-violet-600 transition-all" style={{ width: `${pct}%` }} />
+                                  </div>
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </main>
+                  </div>
+                );
+              })()}
+
+              {/* VIEW 9: KNOWLEDGE READER (ADMIN BETA) */}
+              {view === "KNOWLEDGE_READER" && isAdmin && (() => {
+                const ch = knowledgeChapters.find(c => c.id === activeKnowledgeChapterId) || knowledgeChapters[0];
+                if (!ch) return null;
+                const secs = ch.sections || [];
+                const doneCnt = secs.filter((s, idx) => knowledgeMasteredMap[`${ch.id}::${s.id || idx}`]).length;
+                const jumpToPractice = () => {
+                  const targetCh = (curriculum.chapters || []).find(c =>
+                    (ch.testChapterId && c.id === ch.testChapterId) ||
+                    (ch.chapterId && c.id === ch.chapterId) ||
+                    (c.name && ch.chapterName && (c.name.includes(ch.chapterName) || ch.chapterName.includes(c.name)))
+                  );
+                  if (!targetCh) {
+                    showToast("暂未在题库中匹配到对应章节，请先载入该章 ./test/ 题库", "info");
+                    setView("DASHBOARD");
+                    return;
+                  }
+                  const targetSub = (curriculum.subjects || []).find(s => s.id === targetCh.subjectId);
+                  if (targetSub) {
+                    setSelectedSemesterId(targetSub.semesterId);
+                    setSelectedSubjectId(targetSub.id);
+                  }
+                  setActiveChapterId(targetCh.id);
+                  setView("CHAPTER_OVERVIEW");
+                };
+                return (
+                  <div className="flex-1 flex flex-col">
+                    <header className="bg-violet-950 text-white px-4 sm:px-6 py-3 shadow flex flex-wrap items-center justify-between gap-2 sticky top-0 z-30">
+                      <div className="flex items-center gap-3">
+                        <button onClick={() => setView("KNOWLEDGE_HOME")} className="flex items-center gap-1 text-xs sm:text-sm font-bold hover:text-violet-200"><Icon name="chevronLeft" className="w-4 h-4" /> 返回知识点目录</button>
+                        <div className="text-xs sm:text-sm font-extrabold truncate max-w-md">{ch.subjectName} · {ch.chapterName}</div>
+                      </div>
+                      <div className="flex items-center gap-2 text-xs">
+                        <span className="px-2.5 py-1 rounded-lg bg-violet-800 font-bold">已掌握 {doneCnt}/{secs.length}</span>
+                        <button onClick={jumpToPractice} className="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold shadow">✍️ 进入本章刷题</button>
+                      </div>
+                    </header>
+
+                    <div className="max-w-7xl w-full mx-auto p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+                      <aside className="lg:col-span-3 space-y-2 lg:sticky lg:top-16 lg:self-start max-h-[82vh] overflow-y-auto">
+                        <div className="bg-white rounded-2xl border p-4 space-y-2 shadow-sm">
+                          <div className="font-extrabold text-xs text-slate-500 uppercase">本章知识目录</div>
+                          {secs.map((s, idx) => {
+                            const key = `${ch.id}::${s.id || idx}`;
+                            const mastered = !!knowledgeMasteredMap[key];
+                            return (
+                              <a key={key} href={`#kn_sec_${idx}`} className={`flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-xs font-bold transition ${mastered ? "bg-emerald-50 text-emerald-800" : "hover:bg-violet-50 text-slate-700"}`}>
+                                <span className="truncate">{idx + 1}. {s.title || `模块 ${idx + 1}`}</span>
+                                {mastered && <span className="text-emerald-600 shrink-0">✓</span>}
+                              </a>
+                            );
+                          })}
+                        </div>
+                      </aside>
+
+                      <main className="lg:col-span-9 space-y-5">
+                        {ch.overview && (
+                          <div className="bg-gradient-to-br from-violet-50 to-indigo-50 rounded-2xl border-2 border-violet-200 p-5 space-y-2">
+                            <div className="font-extrabold text-sm text-violet-950">🧭 零基础导读与主线逻辑</div>
+                            <div className="text-xs sm:text-sm text-slate-800 leading-relaxed"><MarkdownLatex text={ch.overview} /></div>
+                          </div>
+                        )}
+
+                        {secs.map((s, idx) => {
+                          const key = `${ch.id}::${s.id || idx}`;
+                          const mastered = !!knowledgeMasteredMap[key];
+                          const toggleMaster = () => setKnowledgeMasteredMap(p => ({ ...p, [key]: !p[key] }));
+                          return (
+                            <section id={`kn_sec_${idx}`} key={key} className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4 scroll-mt-20">
+                              <div className="flex flex-wrap items-start justify-between gap-2 border-b pb-3">
+                                <div className="space-y-1">
+                                  <div className="flex flex-wrap items-center gap-2">
+                                    <span className="px-2 py-0.5 rounded bg-violet-100 text-violet-800 text-[11px] font-extrabold">模块 {idx + 1}</span>
+                                    {s.badge && <span className="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[11px] font-bold">{s.badge}</span>}
+                                  </div>
+                                  <h3 className="font-extrabold text-lg text-slate-900">{s.title}</h3>
+                                </div>
+                                <button onClick={toggleMaster} className={`px-3 py-1.5 rounded-xl text-xs font-extrabold border transition ${mastered ? "bg-emerald-600 text-white border-emerald-600" : "bg-slate-50 text-slate-700 border-slate-300 hover:border-emerald-500"}`}>
+                                  {mastered ? "✓ 已掌握" : "标记已掌握"}
+                                </button>
+                              </div>
+
+                              {s.summary && (
+                                <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-semibold text-slate-800">
+                                  💡 <strong>核心主线：</strong>{s.summary}
+                                </div>
+                              )}
+
+                              {(s.content || s.explanation) && (
+                                <div className="text-xs sm:text-sm text-slate-800 leading-relaxed">
+                                  <MarkdownLatex text={s.content || s.explanation} />
+                                </div>
+                              )}
+
+                              {Array.isArray(s.keyPoints) && s.keyPoints.length > 0 && (
+                                <div className="p-4 rounded-xl bg-blue-50/80 border border-blue-200 space-y-1.5">
+                                  <div className="font-extrabold text-xs text-blue-900">📌 必背核心考点</div>
+                                  <ul className="list-disc pl-5 space-y-1 text-xs sm:text-sm text-blue-950">
+                                    {s.keyPoints.map((kp, kIdx) => <li key={kIdx}><MarkdownLatex text={kp} /></li>)}
+                                  </ul>
+                                </div>
+                              )}
+
+                              {(s.memoryTips || s.mnemonic) && (
+                                <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 space-y-1">
+                                  <div className="font-extrabold text-xs text-emerald-900">🧠 记忆口诀 / 数值速记</div>
+                                  <div className="text-xs sm:text-sm text-emerald-950"><MarkdownLatex text={s.memoryTips || s.mnemonic} /></div>
+                                </div>
+                              )}
+
+                              {(s.pitfalls || s.traps) && (
+                                <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 space-y-1">
+                                  <div className="font-extrabold text-xs text-rose-900">⚠️ 难点与易错鉴别陷阱</div>
+                                  <div className="text-xs sm:text-sm text-rose-950"><MarkdownLatex text={s.pitfalls || s.traps} /></div>
+                                </div>
+                              )}
+
+                              {s.comparisonTable && Array.isArray(s.comparisonTable.headers) && Array.isArray(s.comparisonTable.rows) && (
+                                <div className="overflow-x-auto rounded-xl border">
+                                  <table className="w-full text-xs text-left border-collapse">
+                                    <thead className="bg-slate-100 text-slate-800">
+                                      <tr>{s.comparisonTable.headers.map((h, hi) => <th key={hi} className="p-2.5 border-b font-extrabold">{h}</th>)}</tr>
+                                    </thead>
+                                    <tbody>
+                                      {s.comparisonTable.rows.map((row, ri) => (
+                                        <tr key={ri} className="border-b last:border-0 hover:bg-slate-50">
+                                          {row.map((cell, ci) => <td key={ci} className="p-2.5">{cell}</td>)}
+                                        </tr>
+                                      ))}
+                                    </tbody>
+                                  </table>
+                                </div>
+                              )}
+
+                              {Array.isArray(s.images) && s.images.length > 0 && (
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                  {s.images.map((im, imIdx) => {
+                                    const src = typeof im === "string" ? im : im.src;
+                                    const cap = typeof im === "string" ? "" : im.caption;
+                                    return (
+                                      <div key={imIdx} className="border rounded-xl p-2 bg-slate-50 space-y-1.5">
+                                        <img src={src} alt={cap || ""} onClick={() => setZoomImage(src)} className="w-full max-h-64 object-contain rounded-lg cursor-zoom-in bg-white" />
+                                        {cap && <div className="text-[11px] text-slate-600 text-center font-semibold">{cap}</div>}
+                                      </div>
+                                    );
+                                  })}
+                                </div>
+                              )}
+                            </section>
+                          );
+                        })}
+
+                        <div className="bg-white rounded-2xl border-2 border-emerald-300 p-5 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+                          <div>
+                            <div className="font-extrabold text-sm text-slate-900">🎉 学完本章知识点了？</div>
+                            <div className="text-xs text-slate-500">直接进入配套习题模式巩固记忆、检验掌握程度</div>
+                          </div>
+                          <button onClick={jumpToPractice} className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-extrabold shadow">✍️ 一键进入本章刷题 →</button>
+                        </div>
+                      </main>
+                    </div>
+                  </div>
+                );
+              })()}
+
+              {/* MODAL: KNOWLEDGE BETA GATE (NON-ADMIN) */}
+              {showKnowledgeBetaModal && (
+                <div className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+                  <div className="w-full max-w-md bg-white rounded-2xl shadow-2xl p-6 text-center space-y-4">
+                    <div className="text-4xl">🚧</div>
+                    <h3 className="font-extrabold text-lg text-slate-900">知识点模式内测中</h3>
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                      该功能目前正由管理员进行期末教材内容录入与排版测试，暂时无法使用，敬请期待正式开放！
+                    </p>
+                    <button onClick={() => setShowKnowledgeBetaModal(false)} className="w-full py-2.5 rounded-xl bg-violet-700 hover:bg-violet-600 text-white text-xs sm:text-sm font-extrabold">我知道了</button>
+                  </div>
+                </div>
+              )}
+
               {/* MODAL: SINGLE QUESTION NOTE (MARKDOWN + LATEX + PHOTO PASTE/UPLOAD) */}
               {showNotesModal && session && (() => {
                 const curId = session.qIds[session.currentIndex];
@@ -3223,7 +3863,7 @@
                       </div>
                     </div>
                     <div className="px-5 pt-3 border-b flex flex-wrap gap-4 text-xs sm:text-sm font-semibold">
-                      {[["structure", "1. 学期/学科/章节"], ["import", "2. JSON 批量导入"], ["addQ", "3. 手动录题"], ["browse", `4. 题库管理 (${questions.length})`], ["invites", "5. 🔑 邀请码管理"], ["slides", `6. 🔬 镜检切片 (${slides.length})`]].map(([t, l]) => (
+                      {[["structure", "1. 学期/学科/章节"], ["import", "2. JSON 批量导入"], ["addQ", "3. 手动录题"], ["browse", `4. 题库管理 (${questions.length})`], ["invites", "5. 🔑 邀请码管理"], ["slides", `6. 🔬 镜检切片 (${slides.length})`], ["testManifest", "7. 📝 ./test/ 题库"], ["knowledge", `8. 📖 ./knowledge/ 知识点 (${knowledgeChapters.length})`]].map(([t, l]) => (
                         <button key={t} onClick={() => setAdminTab(t)} className={`pb-2.5 border-b-2 ${adminTab === t ? "border-blue-600 text-blue-700" : "border-transparent text-slate-500"}`}>{l}</button>
                       ))}
                     </div>
@@ -3686,6 +4326,96 @@
                               </div>
                             );
                           })()}
+                        </div>
+                      )}
+
+                      {adminTab === "testManifest" && (
+                        <div className="space-y-4">
+                          <div className="p-4 rounded-xl bg-blue-50 border-2 border-blue-200 space-y-3">
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                              <div>
+                                <div className="font-extrabold text-blue-950 text-sm">📝 GitHub 本地化 `./test/` 静态题库 Manifest 生成器</div>
+                                <div className="text-[11px] text-blue-800">将各科各章题目 `.json` 放进仓库 `test/` 文件夹后，在此全选检测即可一键生成 `manifest.json`，网站将自动识别科目与章节，无需提前预设！</div>
+                              </div>
+                              <div className="flex flex-wrap gap-2">
+                                <label className="px-3.5 py-2 rounded-xl bg-blue-700 hover:bg-blue-600 text-white font-extrabold cursor-pointer shadow">
+                                  {testManifestBusy ? "检测中..." : "📂 选择 test/ 内的 JSON 文件"}
+                                  <input type="file" multiple accept=".json" className="hidden" onChange={(e) => { handleDetectTestFilesForManifest(e.target.files); e.target.value = ""; }} />
+                                </label>
+                                <button onClick={() => pullStaticTestManifest(false)} className="px-3 py-2 rounded-xl bg-white border border-blue-300 text-blue-800 font-bold hover:bg-blue-100">
+                                  🌐 检测线上 ./test/manifest.json
+                                </button>
+                              </div>
+                            </div>
+                            {testManifestEntries.length > 0 && (
+                              <div className="p-3 rounded-xl bg-white border border-blue-200 space-y-2.5">
+                                <div className="flex flex-wrap items-center justify-between gap-2">
+                                  <span className="font-bold text-blue-900">已检测到 {testManifestEntries.length} 个题库文件：</span>
+                                  <div className="flex gap-2">
+                                    <button onClick={applyTestManifestLocally} className="px-3 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white font-bold">📥 载入本地预览</button>
+                                    <button onClick={downloadGeneratedTestManifest} className="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold shadow">⬇️ 生成并下载 manifest.json</button>
+                                  </div>
+                                </div>
+                                <div className="space-y-1.5 max-h-60 overflow-y-auto">
+                                  {testManifestEntries.map((ent, idx) => (
+                                    <div key={ent.file + idx} className="p-2 rounded-lg bg-slate-50 border flex flex-wrap items-center gap-2 text-xs">
+                                      <span className="font-mono font-bold text-blue-700 min-w-[130px]">{ent.file}</span>
+                                      <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">{ent.count} 题</span>
+                                      <input type="text" value={ent.semesterName} onChange={(e) => setTestManifestEntries(p => p.map((x, i) => i === idx ? { ...x, semesterName: e.target.value } : x))} placeholder="学期" className="border rounded px-2 py-1 bg-white w-24" />
+                                      <input type="text" value={ent.subjectName} onChange={(e) => setTestManifestEntries(p => p.map((x, i) => i === idx ? { ...x, subjectName: e.target.value } : x))} placeholder="科目" className="border rounded px-2 py-1 bg-white font-bold w-28" />
+                                      <input type="text" value={ent.chapterName} onChange={(e) => setTestManifestEntries(p => p.map((x, i) => i === idx ? { ...x, chapterName: e.target.value } : x))} placeholder="章节名称" className="border rounded px-2 py-1 bg-white flex-1 min-w-[140px]" />
+                                      <button onClick={() => setTestManifestEntries(p => p.filter((_, i) => i !== idx))} className="text-rose-600 font-bold px-1">移除</button>
+                                    </div>
+                                  ))}
+                                </div>
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      )}
+
+                      {adminTab === "knowledge" && (
+                        <div className="space-y-4">
+                          <div className="p-4 rounded-xl bg-violet-50 border-2 border-violet-200 space-y-3">
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                              <div>
+                                <div className="font-extrabold text-violet-950 text-sm">📖 GitHub 本地化 `./knowledge/` 知识点 Manifest 生成器（仅管理员内测可见）</div>
+                                <div className="text-[11px] text-violet-800">将各科各章知识点 `.json` 放进仓库 `knowledge/` 文件夹后，在此全选检测即可生成 `manifest.json`；普通用户点击知识点模式将显示“功能内测中”。</div>
+                              </div>
+                              <div className="flex flex-wrap gap-2">
+                                <label className="px-3.5 py-2 rounded-xl bg-violet-700 hover:bg-violet-600 text-white font-extrabold cursor-pointer shadow">
+                                  {knowledgeManifestBusy ? "检测中..." : "📂 选择 knowledge/ 内的 JSON 文件"}
+                                  <input type="file" multiple accept=".json" className="hidden" onChange={(e) => { handleDetectKnowledgeFilesForManifest(e.target.files); e.target.value = ""; }} />
+                                </label>
+                                <button onClick={() => pullStaticKnowledgeManifest(false)} className="px-3 py-2 rounded-xl bg-white border border-violet-300 text-violet-800 font-bold hover:bg-violet-100">
+                                  🌐 检测线上 ./knowledge/manifest.json
+                                </button>
+                              </div>
+                            </div>
+                            {knowledgeManifestEntries.length > 0 && (
+                              <div className="p-3 rounded-xl bg-white border border-violet-200 space-y-2.5">
+                                <div className="flex flex-wrap items-center justify-between gap-2">
+                                  <span className="font-bold text-violet-900">已检测到 {knowledgeManifestEntries.length} 个知识点文件：</span>
+                                  <div className="flex gap-2">
+                                    <button onClick={applyKnowledgeManifestLocally} className="px-3 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white font-bold">📥 载入本地预览</button>
+                                    <button onClick={downloadGeneratedKnowledgeManifest} className="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold shadow">⬇️ 生成并下载 manifest.json</button>
+                                  </div>
+                                </div>
+                                <div className="space-y-1.5 max-h-60 overflow-y-auto">
+                                  {knowledgeManifestEntries.map((ent, idx) => (
+                                    <div key={ent.file + idx} className="p-2 rounded-lg bg-slate-50 border flex flex-wrap items-center gap-2 text-xs">
+                                      <span className="font-mono font-bold text-violet-700 min-w-[130px]">{ent.file}</span>
+                                      <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">{ent.sectionCount} 模块</span>
+                                      <input type="text" value={ent.subjectName} onChange={(e) => setKnowledgeManifestEntries(p => p.map((x, i) => i === idx ? { ...x, subjectName: e.target.value } : x))} placeholder="科目" className="border rounded px-2 py-1 bg-white font-bold w-28" />
+                                      <input type="text" value={ent.chapterName} onChange={(e) => setKnowledgeManifestEntries(p => p.map((x, i) => i === idx ? { ...x, chapterName: e.target.value } : x))} placeholder="章节名称" className="border rounded px-2 py-1 bg-white flex-1 min-w-[140px]" />
+                                      <input type="text" value={ent.testChapterId} onChange={(e) => setKnowledgeManifestEntries(p => p.map((x, i) => i === idx ? { ...x, testChapterId: e.target.value } : x))} placeholder="关联题库章节ID(可选)" className="border rounded px-2 py-1 bg-white font-mono w-36" />
+                                      <button onClick={() => setKnowledgeManifestEntries(p => p.filter((_, i) => i !== idx))} className="text-rose-600 font-bold px-1">移除</button>
+                                    </div>
+                                  ))}
+                                </div>
+                              </div>
+                            )}
+                          </div>
                         </div>
                       )}
                     </div>
