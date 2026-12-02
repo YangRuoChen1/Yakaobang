@@ -761,6 +761,7 @@
       const [userMonitorList, setUserMonitorList] = useState([]);
       const [userMonitorBusy, setUserMonitorBusy] = useState(false);
       const [userMonitorDate, setUserMonitorDate] = useState(() => getStudyDateKey());
+      const [userDaysDrafts, setUserDaysDrafts] = useState({});
       const [slideRevealed, setSlideRevealed] = useState(true);
       const [slideZoom, setSlideZoom] = useState(1);
       const [slidePan, setSlidePan] = useState({ x: 0, y: 0 });
@@ -1809,11 +1810,8 @@
               return;
             }
             if (typeof rMeta.questionAccessUntil === "number") {
-              setQuestionAccessUntil(prev => {
-                const best = Math.max(prev || 0, rMeta.questionAccessUntil || 0);
-                safeSetLS(getUserKey(currentUser, "qAccessUntil"), best);
-                return best;
-              });
+              setQuestionAccessUntil(rMeta.questionAccessUntil);
+              safeSetLS(getUserKey(currentUser, "qAccessUntil"), rMeta.questionAccessUntil);
             }
             const localSyncAt = safeGetLS(getUserKey(currentUser, "lastSyncAt"), 0);
             if (mode === "auto_pull" && (rMeta.updatedAt || 0) <= localSyncAt) {
@@ -2116,7 +2114,7 @@
             const rows = await mRes.json();
             existing = rows?.[0]?.data || {};
           }
-          const bestUntil = Math.max(Number(existing.questionAccessUntil || 0), Number(safeGetLS(getUserKey(email, "qAccessUntil"), 0) || 0));
+          const bestUntil = typeof existing.questionAccessUntil === "number" ? Number(existing.questionAccessUntil) : Number(safeGetLS(getUserKey(email, "qAccessUntil"), 0) || 0);
           safeSetLS(getUserKey(email, "qAccessUntil"), bestUntil);
           setQuestionAccessUntil(bestUntil);
           await restFetch(`${baseUrl}/rest/v1/${TABLE_NAME}`, {
@@ -2221,6 +2219,39 @@
       };
 
       useEffect(() => { if (showAdminModal && adminTab === "invites" && isAdmin) fetchInvites(); }, [showAdminModal, adminTab, isAdmin]);
+      const handleAdminSetUserAccessDays = async (targetEmail, daysVal) => {
+        if (!isAdmin || !targetEmail) return;
+        const days = Math.max(0, Math.floor(Number(daysVal) || 0));
+        const nextUntil = days > 0 ? Date.now() + days * 24 * 60 * 60 * 1000 : 0;
+        const baseUrl = cloudCfg.url.replace(/\/rest\/v1\/?$/, "").replace(/\/$/, "");
+        const uMetaKey = `ykb_u_${targetEmail}_meta`;
+        try {
+          setSyncProgress({ label: `正在更新 ${targetEmail} 的题库有效期...`, pct: 45, detail: `${days} 天` });
+          let existing = {};
+          const mRes = await restFetch(`${baseUrl}/rest/v1/${TABLE_NAME}?username=eq.${encodeURIComponent(uMetaKey)}&select=data`, { method: "GET" }, false);
+          if (mRes.ok) {
+            const rows = await mRes.json();
+            existing = rows?.[0]?.data || {};
+          }
+          const r = await restFetch(`${baseUrl}/rest/v1/${TABLE_NAME}`, {
+            method: "POST",
+            body: JSON.stringify({
+              username: uMetaKey,
+              data: { ...existing, email: targetEmail, questionAccessUntil: nextUntil }
+            })
+          });
+          if (!r.ok) throw new Error(await readErrMsg(r));
+          setUserMonitorList(prev => prev.map(u => u.email === targetEmail ? { ...u, questionAccessUntil: nextUntil } : u));
+          setUserDaysDrafts(prev => ({ ...prev, [targetEmail]: String(days) }));
+          setSyncProgress({ label: "有效期已更新", pct: 100, detail: `${targetEmail} -> ${days} 天` });
+          setTimeout(() => setSyncProgress(null), 1200);
+          showToast(days > 0 ? `已将 ${targetEmail} 的题库权限设为 ${days} 天（至 ${new Date(nextUntil).toLocaleDateString("zh-CN")}）` : `已关闭 ${targetEmail} 的题库权限`, "success");
+        } catch (e) {
+          setSyncProgress(null);
+          showToast("修改有效期失败：" + (e?.message || "网络异常"), "error");
+        }
+      };
+
       useEffect(() => { if (showAdminModal && adminTab === "users" && isAdmin) fetchUserMonitorList(); }, [showAdminModal, adminTab, isAdmin]);
 
       const sendEmailLink = async (mode) => {
@@ -4684,6 +4715,25 @@
                                         <span>累计刷题：<strong>{u.totalDoneQ} 题</strong></span>
                                       </div>
                                     </div>
+                                    {!isAdm && (
+                                      <div className="p-2.5 rounded-lg bg-blue-50/70 border border-blue-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+                                        <span className="font-bold text-blue-900">⏱️ 调整题库有效天数：</span>
+                                        <div className="flex flex-wrap items-center gap-1.5">
+                                          <input
+                                            type="number"
+                                            min="0"
+                                            max="3650"
+                                            value={userDaysDrafts[u.email] ?? String(activeDaysLeft)}
+                                            onChange={(e) => setUserDaysDrafts(prev => ({ ...prev, [u.email]: e.target.value }))}
+                                            className="w-20 border border-blue-300 rounded-lg px-2 py-1 bg-white font-mono font-bold text-center"
+                                          />
+                                          <span className="text-slate-600">天</span>
+                                          <button onClick={() => handleAdminSetUserAccessDays(u.email, userDaysDrafts[u.email] ?? activeDaysLeft)} className="px-2.5 py-1 rounded-lg bg-blue-700 hover:bg-blue-600 text-white font-extrabold">保存</button>
+                                          <button onClick={() => handleAdminSetUserAccessDays(u.email, activeDaysLeft + 30)} className="px-2 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold">+30天</button>
+                                          <button onClick={() => handleAdminSetUserAccessDays(u.email, 0)} className="px-2 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold">设为0天</button>
+                                        </div>
+                                      </div>
+                                    )}
                                     <div className="p-2.5 rounded-lg bg-slate-50 border flex flex-wrap items-center justify-between gap-2 text-xs">
                                       <span className="font-bold text-slate-700">📅 所选日期（{userMonitorDate}）：</span>
                                       {dayLog ? (
