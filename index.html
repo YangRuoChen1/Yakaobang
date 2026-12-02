@@ -476,6 +476,27 @@
       };
     }
 
+    function getQuestionTypeTag(q) {
+      if (!q) return "其他题型";
+      if (q.subType && String(q.subType).trim()) return String(q.subType).trim();
+      const stem = String(q.stem || "");
+      if (q.type === "choice") return q.isMultiple ? "多选题" : "单选题";
+      if (q.type === "blank") {
+        if (/名解|名词解释|英文名解/.test(stem)) return "名词解释";
+        return "填空题";
+      }
+      if (q.type === "case") {
+        if (/病例|病案|案例|手术病例/.test(stem)) return "病例分析";
+        if (/论述|对比论述/.test(stem)) return "论述题";
+        return "简答题";
+      }
+      return "其他题型";
+    }
+
+    function encodePathSegments(relPath) {
+      return String(relPath || "").split("/").map(seg => encodeURIComponent(seg)).join("/");
+    }
+
     function getLocalDateStr(d = new Date()) {
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     }
@@ -625,7 +646,14 @@
         }
       }, [idbReady, isAdmin, pullStaticManifestSlides, pullStaticTestManifest, pullStaticKnowledgeManifest, pullExamsIncremental]);
 
-      useEffect(() => { safeSetLS(CURRENT_USER_KEY, currentUser); }, [currentUser]);
+      useEffect(() => {
+        safeSetLS(CURRENT_USER_KEY, currentUser);
+        if (currentUser && currentUser !== "guest") {
+          setQuestionAccessUntil(Number(safeGetLS(getUserKey(currentUser, "qAccessUntil"), 0) || 0));
+        } else {
+          setQuestionAccessUntil(0);
+        }
+      }, [currentUser]);
       useEffect(() => { safeSetLS("ykb_access_token_v1", userToken); }, [userToken]);
       useEffect(() => { safeSetLS("ykb_refresh_token_v1", refreshToken); }, [refreshToken]);
       useEffect(() => { if (idbReady) idbSet("ykb_global_curriculum_v1", curriculum); }, [curriculum, idbReady]);
@@ -723,6 +751,16 @@
       const [testManifestBusy, setTestManifestBusy] = useState(false);
       const [knowledgeManifestEntries, setKnowledgeManifestEntries] = useState([]);
       const [knowledgeManifestBusy, setKnowledgeManifestBusy] = useState(false);
+
+      // Multi-select Question Type Filter, 30-Day Invite Gate & Admin User Activity Monitor
+      const [selectedQTypes, setSelectedQTypes] = useState([]);
+      const [questionAccessUntil, setQuestionAccessUntil] = useState(0);
+      const [showUnlockModal, setShowUnlockModal] = useState(false);
+      const [unlockInviteInput, setUnlockInviteInput] = useState("");
+      const [unlockBusy, setUnlockBusy] = useState(false);
+      const [userMonitorList, setUserMonitorList] = useState([]);
+      const [userMonitorBusy, setUserMonitorBusy] = useState(false);
+      const [userMonitorDate, setUserMonitorDate] = useState(() => getStudyDateKey());
       const [slideRevealed, setSlideRevealed] = useState(true);
       const [slideZoom, setSlideZoom] = useState(1);
       const [slidePan, setSlidePan] = useState({ x: 0, y: 0 });
@@ -1304,7 +1342,7 @@
             if (!newChMap.has(chId)) newChMap.set(chId, { id: chId, subjectId: subId, name: ent.chapterName || chId, order: ent.order || (i + 1) });
 
             if (!silent) setSyncProgress({ label: `载入静态题库：${ent.subjectName || ""} · ${ent.chapterName || ent.file}`, pct: Math.min(90, 20 + Math.round(((i + 1) / entries.length) * 70)), detail: `${i + 1}/${entries.length}` });
-            const url = (ent.file.startsWith("./") || ent.file.startsWith("http") || ent.file.startsWith("test/")) ? ent.file : `./test/${ent.file}`;
+            const url = ent.file.startsWith("http") ? ent.file : `./test/${encodePathSegments(ent.file.replace(/^\.?\/?test\//, ""))}`;
             try {
               const fRes = await fetch(`${url}?t=${Date.now()}`);
               if (!fRes.ok) continue;
@@ -1388,7 +1426,7 @@
             const ent = entries[i];
             if (!ent?.file) continue;
             if (!silent) setSyncProgress({ label: `载入知识点：${ent.subjectName || ""} · ${ent.chapterName || ent.file}`, pct: Math.min(90, 20 + Math.round(((i + 1) / entries.length) * 70)), detail: `${i + 1}/${entries.length}` });
-            const url = (ent.file.startsWith("./") || ent.file.startsWith("http") || ent.file.startsWith("knowledge/")) ? ent.file : `./knowledge/${ent.file}`;
+            const url = ent.file.startsWith("http") ? ent.file : `./knowledge/${encodePathSegments(ent.file.replace(/^\.?\/?knowledge\//, ""))}`;
             try {
               const fRes = await fetch(`${url}?t=${Date.now()}`);
               if (!fRes.ok) continue;
@@ -1426,7 +1464,7 @@
 
       const handleDetectTestFilesForManifest = async (fileList) => {
         const files = Array.from(fileList || []).filter(f => /\.json$/i.test(f.name) && f.name.toLowerCase() !== "manifest.json");
-        if (files.length === 0) { showToast("请选择 ./test/ 文件夹内的 .json 题库文件（不含 manifest.json）", "error"); return; }
+        if (files.length === 0) { showToast("请选择 test/ 文件夹或其内的 .json 题库文件（不含 manifest.json）", "error"); return; }
         setTestManifestBusy(true);
         try {
           const entries = [];
@@ -1435,27 +1473,40 @@
             const raw = await f.text();
             const parsed = JSON.parse(raw);
             const qs = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.questions) ? parsed.questions : []);
+            const relRaw = String(f.webkitRelativePath || f.name).replace(/\\/g, "/").replace(/^\.?\/?test\//i, "");
+            const pathSegs = relRaw.split("/").filter(Boolean);
             const base = f.name.replace(/\.json$/i, "");
-            const parts = base.split(/[_\-]/).filter(Boolean);
-            const subName = parsed?.subjectName || parts[0] || "未命名科目";
-            const chName = parsed?.chapterName || parsed?.chapter || (parts.slice(1).join(" ") || base);
-            const subId = parsed?.subjectId || `sub_${subName.replace(/[^a-zA-Z0-9一-龥]/g, "_")}`;
-            const chId = parsed?.chapterId || qs[0]?.chapterId || `ch_${base.replace(/[^a-zA-Z0-9一-龥]/g, "_")}`;
+            const nameParts = base.split(/[_\-]/).filter(Boolean);
+            let folderSem = "", folderSub = "";
+            if (pathSegs.length >= 3) {
+              folderSem = pathSegs[0];
+              folderSub = pathSegs[1];
+            } else if (pathSegs.length === 2) {
+              folderSub = pathSegs[0];
+            }
+            const semName = folderSem || parsed?.semesterName || "大三上";
+            const semId = folderSem ? `sem_${folderSem.replace(/[^a-zA-Z0-9\u4e00-\u9fa5]/g, "_")}` : (parsed?.semesterId || "sem_3a");
+            const subName = folderSub || parsed?.subjectName || nameParts[0] || "未命名科目";
+            const subId = folderSub ? `sub_${semName}_${folderSub}`.replace(/[^a-zA-Z0-9\u4e00-\u9fa5]/g, "_") : (parsed?.subjectId || `sub_${subName.replace(/[^a-zA-Z0-9\u4e00-\u9fa5]/g, "_")}`);
+            const chName = parsed?.chapterName || parsed?.chapter || (nameParts.slice(1).join(" ") || base);
+            const chId = parsed?.chapterId || qs[0]?.chapterId || `ch_${subId}_${base.replace(/[^a-zA-Z0-9\u4e00-\u9fa5]/g, "_")}`;
+            const detectedTypes = Array.from(new Set(qs.map(q => getQuestionTypeTag(q))));
             entries.push({
-              file: f.name,
-              semesterId: parsed?.semesterId || "sem_3b",
-              semesterName: parsed?.semesterName || "本学期",
+              file: relRaw,
+              semesterId: semId,
+              semesterName: semName,
               subjectId: subId,
               subjectName: subName,
               chapterId: chId,
               chapterName: chName,
               order: parsed?.order || (i + 1),
               count: qs.length,
-              questions: qs.map((q, qIdx) => ({ ...q, id: q.id || `tq_${chId}_${qIdx}`, chapterId: q.chapterId || chId }))
+              questionTypes: detectedTypes,
+              questions: qs.map((q, qIdx) => ({ ...q, id: q.id || `tq_${chId}_${qIdx}`, chapterId: chId }))
             });
           }
           setTestManifestEntries(entries);
-          showToast(`已检测 ${entries.length} 个题库文件，共识别 ${entries.reduce((a, e) => a + e.count, 0)} 道题目！`, "success");
+          showToast(`已自动扫描 ${entries.length} 个题库文件，共识别 ${entries.reduce((a, e) => a + e.count, 0)} 道题目！`, "success");
         } catch {
           showToast("检测题库文件时出错，请检查 JSON 格式", "error");
         } finally {
@@ -1476,7 +1527,8 @@
             subjectName: e.subjectName.trim() || e.file,
             chapterId: e.chapterId.trim() || `ch_${idx}`,
             chapterName: e.chapterName.trim() || e.file,
-            order: e.order || (idx + 1)
+            order: e.order || (idx + 1),
+            questionTypes: e.questionTypes || []
           }))
         };
         const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
@@ -1537,12 +1589,18 @@
             const data = JSON.parse(raw);
             const ch = Array.isArray(data) ? data[0] : data;
             const secs = Array.isArray(ch?.sections) ? ch.sections : (Array.isArray(ch?.modules) ? ch.modules : []);
+            const relRaw = String(f.webkitRelativePath || f.name).replace(/\\/g, "/").replace(/^\.?\/?knowledge\//i, "");
+            const pathSegs = relRaw.split("/").filter(Boolean);
             const base = f.name.replace(/\.json$/i, "");
             const parts = base.split(/[_\-]/).filter(Boolean);
+            let folderSem = "", folderSub = "";
+            if (pathSegs.length >= 3) { folderSem = pathSegs[0]; folderSub = pathSegs[1]; }
+            else if (pathSegs.length === 2) { folderSub = pathSegs[0]; }
             entries.push({
-              file: f.name,
-              id: ch?.id || `kn_${base.replace(/[^a-zA-Z0-9一-龥]/g, "_")}`,
-              subjectName: ch?.subjectName || parts[0] || "未命名科目",
+              file: relRaw,
+              semesterName: folderSem || ch?.semesterName || "大三上",
+              id: ch?.id || `kn_${base.replace(/[^a-zA-Z0-9\u4e00-\u9fa5]/g, "_")}`,
+              subjectName: folderSub || ch?.subjectName || parts[0] || "未命名科目",
               chapterName: ch?.chapterName || ch?.title || (parts.slice(1).join(" ") || base),
               testChapterId: ch?.testChapterId || "",
               order: ch?.order || (i + 1),
@@ -1750,6 +1808,13 @@
               if (!silent) { setSyncProgress(null); showToast("云端暂无个人进度存档", "info"); }
               return;
             }
+            if (typeof rMeta.questionAccessUntil === "number") {
+              setQuestionAccessUntil(prev => {
+                const best = Math.max(prev || 0, rMeta.questionAccessUntil || 0);
+                safeSetLS(getUserKey(currentUser, "qAccessUntil"), best);
+                return best;
+              });
+            }
             const localSyncAt = safeGetLS(getUserKey(currentUser, "lastSyncAt"), 0);
             if (mode === "auto_pull" && (rMeta.updatedAt || 0) <= localSyncAt) {
               return; // Nothing changed on cloud! Skip download
@@ -1832,7 +1897,19 @@
             if (!useKeepalive) setSyncProgress({ label: "正在写入云端同步时间戳...", pct: 90, detail: "即将完成" });
             const mr = await fetch(`${baseUrl}/rest/v1/${TABLE_NAME}`, {
               method: "POST", headers: hdrs, keepalive: useKeepalive,
-              body: JSON.stringify({ username: uMetaKey, data: { updatedAt: nowMs, progUpdatedAt: nowMs, notesUpdatedAt: nowMs } })
+              body: JSON.stringify({
+                username: uMetaKey,
+                data: {
+                  email: currentUser,
+                  updatedAt: nowMs,
+                  progUpdatedAt: nowMs,
+                  notesUpdatedAt: nowMs,
+                  lastLoginAt: Number(safeGetLS(getUserKey(currentUser, "lastLoginAt"), nowMs) || nowMs),
+                  questionAccessUntil: Number(safeGetLS(getUserKey(currentUser, "qAccessUntil"), 0) || 0),
+                  totalDoneQ: Object.keys(attemptedMap || {}).length,
+                  recentLogs: Object.fromEntries(Object.entries(dailyLogs || {}).sort((a, b) => b[0].localeCompare(a[0])).slice(0, 14))
+                }
+              })
             });
             if (!mr.ok && !useKeepalive) throw new Error(await readErrMsg(mr));
             safeSetLS(getUserKey(currentUser, "lastSyncAt"), nowMs);
@@ -2012,7 +2089,139 @@
         finally { setInviteBusy(false); }
       };
 
+      const hasQuestionAccess = isAdmin || (currentUser !== "guest" && questionAccessUntil > Date.now());
+
+      const requireQuestionAccess = () => {
+        if (isAdmin) return true;
+        if (!currentUser || currentUser === "guest") {
+          setShowAuthModal(true);
+          showToast("请先登录账号并输入邀请码开通题库权限", "info");
+          return false;
+        }
+        if (questionAccessUntil > Date.now()) return true;
+        setShowUnlockModal(true);
+        return false;
+      };
+
+      const touchUserLoginMeta = useCallback(async (email) => {
+        if (!email || email === "guest") return;
+        const baseUrl = cloudCfg.url.replace(/\/rest\/v1\/?$/, "").replace(/\/$/, "");
+        const uMetaKey = `ykb_u_${email}_meta`;
+        const nowMs = Date.now();
+        safeSetLS(getUserKey(email, "lastLoginAt"), nowMs);
+        try {
+          let existing = {};
+          const mRes = await restFetch(`${baseUrl}/rest/v1/${TABLE_NAME}?username=eq.${encodeURIComponent(uMetaKey)}&select=data`, { method: "GET" }, false);
+          if (mRes.ok) {
+            const rows = await mRes.json();
+            existing = rows?.[0]?.data || {};
+          }
+          const bestUntil = Math.max(Number(existing.questionAccessUntil || 0), Number(safeGetLS(getUserKey(email, "qAccessUntil"), 0) || 0));
+          safeSetLS(getUserKey(email, "qAccessUntil"), bestUntil);
+          setQuestionAccessUntil(bestUntil);
+          await restFetch(`${baseUrl}/rest/v1/${TABLE_NAME}`, {
+            method: "POST",
+            body: JSON.stringify({
+              username: uMetaKey,
+              data: {
+                ...existing,
+                email,
+                lastLoginAt: nowMs,
+                questionAccessUntil: bestUntil
+              }
+            })
+          });
+        } catch {}
+      }, [userToken]);
+
+      useEffect(() => {
+        if (idbReady && currentUser && currentUser !== "guest") {
+          touchUserLoginMeta(currentUser);
+        }
+      }, [idbReady, currentUser, touchUserLoginMeta]);
+
+      const handleRedeemQuestionInvite = async () => {
+        if (!currentUser || currentUser === "guest") {
+          setShowUnlockModal(false);
+          setShowAuthModal(true);
+          showToast("请先登录账号后再输入邀请码", "error");
+          return;
+        }
+        const codeInput = unlockInviteInput.trim().toUpperCase();
+        if (!codeInput) { showToast("请输入有效的邀请码", "error"); return; }
+        setUnlockBusy(true);
+        try {
+          setSyncProgress({ label: "正在核验邀请码并开通 30 天题库权限...", pct: 40, detail: codeInput });
+          const codes = await fetchInvites();
+          const matched = codes.find(c => c.code.toUpperCase() === codeInput);
+          if (!matched) { setSyncProgress(null); showToast("邀请码无效，请向管理员索取", "error"); return; }
+          if (matched.status === "used") { setSyncProgress(null); showToast(`该邀请码已被 ${matched.usedBy || "他人"} 使用，不可重复使用`, "error"); return; }
+          const nowStr = new Date().toLocaleString("zh-CN", { hour12: false });
+          const updatedCodes = codes.map(c => c.code.toUpperCase() === codeInput ? { ...c, status: "used", usedBy: currentUser, usedAt: nowStr, usedFor: "题库月卡(30天)" } : c);
+          await saveInvitesToCloud(updatedCodes);
+          const nextUntil = Math.max(Date.now(), questionAccessUntil || 0) + 30 * 24 * 60 * 60 * 1000;
+          setQuestionAccessUntil(nextUntil);
+          safeSetLS(getUserKey(currentUser, "qAccessUntil"), nextUntil);
+          const baseUrl = cloudCfg.url.replace(/\/rest\/v1\/?$/, "").replace(/\/$/, "");
+          const uMetaKey = `ykb_u_${currentUser}_meta`;
+          let existing = {};
+          const mRes = await restFetch(`${baseUrl}/rest/v1/${TABLE_NAME}?username=eq.${encodeURIComponent(uMetaKey)}&select=data`, { method: "GET" }, false);
+          if (mRes.ok) { const r = await mRes.json(); existing = r?.[0]?.data || {}; }
+          await restFetch(`${baseUrl}/rest/v1/${TABLE_NAME}`, {
+            method: "POST",
+            body: JSON.stringify({
+              username: uMetaKey,
+              data: { ...existing, email: currentUser, lastLoginAt: Date.now(), questionAccessUntil: nextUntil }
+            })
+          });
+          setUnlockInviteInput("");
+          setShowUnlockModal(false);
+          setSyncProgress({ label: "30天题库权限开通成功", pct: 100, detail: "立即生效" });
+          setTimeout(() => setSyncProgress(null), 1500);
+          showToast(`🎉 开通成功！题库权限有效期至 ${new Date(nextUntil).toLocaleDateString("zh-CN")}`, "success");
+        } catch (e) {
+          setSyncProgress(null);
+          showToast("核销失败：" + (e?.message || "网络异常"), "error");
+        } finally {
+          setUnlockBusy(false);
+        }
+      };
+
+      const fetchUserMonitorList = async () => {
+        if (!isAdmin) return;
+        setUserMonitorBusy(true);
+        const baseUrl = cloudCfg.url.replace(/\/rest\/v1\/?$/, "").replace(/\/$/, "");
+        try {
+          setSyncProgress({ label: "正在拉取学员登录与学习状态...", pct: 45, detail: "云端汇总" });
+          const res = await restFetch(`${baseUrl}/rest/v1/${TABLE_NAME}?username=like.${encodeURIComponent("ykb_u_*_meta")}&select=username,data`, { method: "GET" }, false);
+          if (!res.ok) throw new Error(await readErrMsg(res));
+          const rows = await res.json();
+          const list = (Array.isArray(rows) ? rows : []).map(r => {
+            const d = r.data || {};
+            const email = d.email || String(r.username || "").replace(/^ykb_u_/, "").replace(/_meta$/, "");
+            return {
+              email,
+              lastLoginAt: Number(d.lastLoginAt || d.updatedAt || 0),
+              updatedAt: Number(d.updatedAt || 0),
+              questionAccessUntil: Number(d.questionAccessUntil || 0),
+              totalDoneQ: Number(d.totalDoneQ || 0),
+              recentLogs: d.recentLogs || {}
+            };
+          }).sort((a, b) => (b.lastLoginAt || 0) - (a.lastLoginAt || 0));
+          setUserMonitorList(list);
+          setSyncProgress({ label: "学员监控数据已刷新", pct: 100, detail: `共 ${list.length} 名学员` });
+          setTimeout(() => setSyncProgress(null), 1200);
+          showToast(`已刷新 ${list.length} 名学员的登录与学习状态！`, "success");
+        } catch (e) {
+          setSyncProgress(null);
+          showToast("获取学员状态失败：" + (e?.message || "网络异常"), "error");
+        } finally {
+          setUserMonitorBusy(false);
+        }
+      };
+
       useEffect(() => { if (showAdminModal && adminTab === "invites" && isAdmin) fetchInvites(); }, [showAdminModal, adminTab, isAdmin]);
+      useEffect(() => { if (showAdminModal && adminTab === "users" && isAdmin) fetchUserMonitorList(); }, [showAdminModal, adminTab, isAdmin]);
 
       const sendEmailLink = async (mode) => {
         if (otpCooldown > 0) return;
@@ -2044,7 +2253,7 @@
           const data = await res.json().catch(() => ({}));
           if (!res.ok) throw new Error(data.msg || data.error_description || data.message || ("HTTP " + res.status));
           if (mode === "register" && !isAdminEmail && codeInput) {
-            const updatedCodes = codes.map(c => c.code.toUpperCase() === codeInput ? { ...c, status: "used", usedBy: email, usedAt: new Date().toLocaleString("zh-CN", { hour12: false }) } : c);
+            const updatedCodes = codes.map(c => c.code.toUpperCase() === codeInput ? { ...c, status: "used", usedBy: email, usedAt: new Date().toLocaleString("zh-CN", { hour12: false }), usedFor: "账号注册" } : c);
             await saveInvitesToCloud(updatedCodes).catch(() => {});
           }
           setOtpSent(true); setOtpCooldown(60);
@@ -2154,8 +2363,10 @@
         return `${sem ? sem.name + " · " : ""}${sub ? sub.name + " · " : ""}${ch.name}`;
       }, [curriculum]);
 
-      const startChapterSession = (chapterId, mode, filterType = "all", startQid = null) => {
-        const chQs = questions.filter(q => q.chapterId === chapterId);
+      const startChapterSession = (chapterId, mode, filterType = "all", startQid = null, customTypeFilter = null) => {
+        if (!requireQuestionAccess()) return;
+        const typeSet = customTypeFilter !== null ? customTypeFilter : selectedQTypes;
+        const chQs = questions.filter(q => q.chapterId === chapterId && (typeSet.length === 0 || typeSet.includes(getQuestionTypeTag(q))));
         let targetQs = chQs;
         if (filterType === "unused") targetQs = chQs.filter(q => !attemptedMap[q.id]);
         else if (filterType === "wrong") targetQs = chQs.filter(q => attemptedMap[q.id] && !attemptedMap[q.id].lastCorrect);
@@ -2815,7 +3026,7 @@
                           <button key={sem.id} onClick={() => setSelectedSemesterId(sem.id)} className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition ${selectedSemesterId === sem.id ? "bg-blue-700 text-white shadow" : "text-slate-600 hover:bg-slate-100"}`}>{sem.name}</button>
                         ))}
                       </div>
-                      <button onClick={() => { setMistakeRevealed(false); setShowMistakeModal(true); }} className="px-4 py-2 rounded-xl bg-white border border-rose-300 text-rose-700 text-xs font-bold hover:bg-rose-50 shadow-sm">
+                      <button onClick={() => { if (!requireQuestionAccess()) return; setMistakeRevealed(false); setShowMistakeModal(true); }} className="px-4 py-2 rounded-xl bg-white border border-rose-300 text-rose-700 text-xs font-bold hover:bg-rose-50 shadow-sm">
                         FSRS 错题强化 ({dueMistakes.length} 到期 / {mistakes.length} 总)
                       </button>
                     </div>
@@ -2851,7 +3062,7 @@
                             const doneQs = chQs.filter(q => attemptedMap[q.id]);
                             const acc = doneQs.length > 0 ? Math.round((doneQs.filter(q => attemptedMap[q.id]?.lastCorrect).length / doneQs.length) * 100) : null;
                             return (
-                              <div key={ch.id} onClick={() => { setActiveChapterId(ch.id); setChapterSearchQuery(""); setView("CHAPTER_OVERVIEW"); }} className="p-4 rounded-xl border border-slate-200 hover:border-blue-400 hover:bg-blue-50/40 cursor-pointer transition flex flex-wrap items-center justify-between gap-3">
+                              <div key={ch.id} onClick={() => { if (!requireQuestionAccess()) return; setActiveChapterId(ch.id); setChapterSearchQuery(""); setSelectedQTypes([]); setView("CHAPTER_OVERVIEW"); }} className="p-4 rounded-xl border border-slate-200 hover:border-blue-400 hover:bg-blue-50/40 cursor-pointer transition flex flex-wrap items-center justify-between gap-3">
                                 <div className="space-y-1">
                                   <div className="font-bold text-sm text-slate-800">{ch.name}</div>
                                   <div className="flex flex-wrap gap-2 text-[11px] text-slate-500">
@@ -2872,7 +3083,15 @@
 
               {/* VIEW 2: CHAPTER OVERVIEW WITH KEYWORD SEARCH */}
               {view === "CHAPTER_OVERVIEW" && activeChapter && (() => {
-                const chQs = activeChapterQuestions;
+                const allChQs = activeChapterQuestions;
+                const typeCountMap = new Map();
+                allChQs.forEach(q => {
+                  const t = getQuestionTypeTag(q);
+                  typeCountMap.set(t, (typeCountMap.get(t) || 0) + 1);
+                });
+                const availTypes = Array.from(typeCountMap.entries());
+                const chQs = selectedQTypes.length === 0 ? allChQs : allChQs.filter(q => selectedQTypes.includes(getQuestionTypeTag(q)));
+                const toggleQType = (t) => setSelectedQTypes(prev => prev.includes(t) ? prev.filter(x => x !== t) : [...prev, t]);
                 const kw = chapterSearchQuery.trim().toLowerCase();
                 const matchedIndices = chQs.map((q, idx) => ({ q, idx })).filter(({ q }) => !kw || (q.stem || "").toLowerCase().includes(kw) || (q.explanation || "").toLowerCase().includes(kw) || (q.keyPoint || "").toLowerCase().includes(kw));
                 const doneCnt = chQs.filter(q => attemptedMap[q.id]).length;
@@ -2897,6 +3116,28 @@
                           <div className="p-2.5 rounded-xl bg-blue-50 border border-blue-100"><div className="text-[11px] text-slate-500">已做</div><div className="text-base font-extrabold text-blue-700">{doneCnt}</div></div>
                           <div className="p-2.5 rounded-xl bg-rose-50 border border-rose-100"><div className="text-[11px] text-slate-500">错题</div><div className="text-base font-extrabold text-rose-600">{wrongCnt}</div></div>
                           <div className="p-2.5 rounded-xl bg-emerald-50 border border-emerald-100"><div className="text-[11px] text-slate-500">正确率</div><div className="text-base font-extrabold text-emerald-700">{doneCnt > 0 ? `${acc}%` : "--"}</div></div>
+                        </div>
+                      </div>
+
+                      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="font-bold text-sm text-slate-800">🏷️ 题型组合筛选（可多选自由搭配，全不选默认全部）：</span>
+                          {selectedQTypes.length > 0 && (
+                            <button onClick={() => setSelectedQTypes([])} className="text-xs font-bold text-blue-700 hover:underline">重置为全部 ({allChQs.length}题)</button>
+                          )}
+                        </div>
+                        <div className="flex flex-wrap gap-2">
+                          <button onClick={() => setSelectedQTypes([])} className={`px-3 py-1.5 rounded-xl text-xs font-extrabold border transition ${selectedQTypes.length === 0 ? "bg-slate-900 text-white border-slate-900 shadow-sm" : "bg-slate-50 text-slate-700 border-slate-200 hover:border-blue-400"}`}>
+                            全部题型 ({allChQs.length})
+                          </button>
+                          {availTypes.map(([tName, tCnt]) => {
+                            const act = selectedQTypes.includes(tName);
+                            return (
+                              <button key={tName} onClick={() => toggleQType(tName)} className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition ${act ? "bg-blue-700 text-white border-blue-700 shadow-sm" : "bg-white text-slate-700 border-slate-200 hover:border-blue-400"}`}>
+                                {act ? "✓ " : ""}{tName} ({tCnt})
+                              </button>
+                            );
+                          })}
                         </div>
                       </div>
 
@@ -3781,6 +4022,28 @@
                 </div>
               )}
 
+              {/* MODAL: 30-DAY QUESTION ACCESS INVITE GATE */}
+              {showUnlockModal && (
+                <div className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+                  <div className="w-full max-w-md bg-white rounded-2xl shadow-2xl p-6 space-y-4">
+                    <div className="flex justify-between items-center">
+                      <h3 className="font-extrabold text-base text-slate-900">🔐 开通 30 天题目模式权限</h3>
+                      <button onClick={() => setShowUnlockModal(false)}><Icon name="x" className="w-5 h-5 text-slate-400" /></button>
+                    </div>
+                    <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 leading-relaxed">
+                      非管理员账号进入题目模式需使用<strong>一次性邀请码</strong>开通 <strong>30 天</strong>刷题权限（到期后需重新使用新邀请码续期）。每个邀请码仅限使用一次，与注册邀请码共用。
+                    </div>
+                    <div className="space-y-2">
+                      <label className="text-xs font-bold text-slate-700 block">输入邀请码（向管理员获取）：</label>
+                      <input type="text" value={unlockInviteInput} onChange={(e) => setUnlockInviteInput(e.target.value.toUpperCase())} placeholder="例如：YKB-XXXX-XXXX" className="w-full border-2 border-slate-300 focus:border-blue-600 rounded-xl px-3.5 py-2.5 text-sm font-mono font-bold uppercase outline-none" />
+                    </div>
+                    <button disabled={unlockBusy} onClick={handleRedeemQuestionInvite} className="w-full py-2.5 rounded-xl bg-blue-700 hover:bg-blue-600 disabled:opacity-50 text-white text-sm font-extrabold shadow">
+                      {unlockBusy ? "核验开通中..." : "立即核销邀请码并开通 30 天权限"}
+                    </button>
+                  </div>
+                </div>
+              )}
+
               {/* MODAL: SINGLE QUESTION NOTE (MARKDOWN + LATEX + PHOTO PASTE/UPLOAD) */}
               {showNotesModal && session && (() => {
                 const curId = session.qIds[session.currentIndex];
@@ -3863,7 +4126,7 @@
                       </div>
                     </div>
                     <div className="px-5 pt-3 border-b flex flex-wrap gap-4 text-xs sm:text-sm font-semibold">
-                      {[["structure", "1. 学期/学科/章节"], ["import", "2. JSON 批量导入"], ["addQ", "3. 手动录题"], ["browse", `4. 题库管理 (${questions.length})`], ["invites", "5. 🔑 邀请码管理"], ["slides", `6. 🔬 镜检切片 (${slides.length})`], ["testManifest", "7. 📝 ./test/ 题库"], ["knowledge", `8. 📖 ./knowledge/ 知识点 (${knowledgeChapters.length})`]].map(([t, l]) => (
+                      {[["structure", "1. 学期/学科/章节"], ["import", "2. JSON 批量导入"], ["addQ", "3. 手动录题"], ["browse", `4. 题库管理 (${questions.length})`], ["invites", "5. 🔑 邀请码管理"], ["slides", `6. 🔬 镜检切片 (${slides.length})`], ["testManifest", "7. 📝 ./test/ 题库"], ["knowledge", `8. 📖 ./knowledge/ 知识点 (${knowledgeChapters.length})`], ["users", `9. 👥 学员活跃监控 (${userMonitorList.length})`]].map(([t, l]) => (
                         <button key={t} onClick={() => setAdminTab(t)} className={`pb-2.5 border-b-2 ${adminTab === t ? "border-blue-600 text-blue-700" : "border-transparent text-slate-500"}`}>{l}</button>
                       ))}
                     </div>
@@ -3973,7 +4236,7 @@
                           </div>
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-64 overflow-y-auto">{inviteList.map(inv => (
                             <div key={inv.code} className={`p-3 rounded-xl border flex justify-between items-center ${inv.status === "used" ? "bg-slate-50 opacity-75" : "bg-white border-emerald-200"}`}>
-                              <div><div className="font-mono font-extrabold text-sm">{inv.code}</div><div className="text-[11px] text-slate-500">{inv.status === "used" ? `已由 ${inv.usedBy} 使用` : `未使用 · ${inv.note}`}</div></div>
+                              <div><div className="font-mono font-extrabold text-sm">{inv.code}</div><div className="text-[11px] text-slate-500">{inv.status === "used" ? `已由 ${inv.usedBy} 使用 (${inv.usedFor || "账号注册"}${inv.usedAt ? " · " + inv.usedAt : ""})` : `未使用 · ${inv.note}`}</div></div>
                               {inv.status === "unused" && <button onClick={() => { copyTextSafe(inv.code); showToast("已复制", "success"); }} className="px-2 py-1 rounded bg-emerald-100 text-emerald-800 font-bold">复制</button>}
                             </div>
                           ))}</div>
@@ -4339,7 +4602,11 @@
                               </div>
                               <div className="flex flex-wrap gap-2">
                                 <label className="px-3.5 py-2 rounded-xl bg-blue-700 hover:bg-blue-600 text-white font-extrabold cursor-pointer shadow">
-                                  {testManifestBusy ? "检测中..." : "📂 选择 test/ 内的 JSON 文件"}
+                                  {testManifestBusy ? "扫描中..." : "📁 选择整个 test/ 文件夹（自动识学期/科目/题型）"}
+                                  <input type="file" webkitdirectory="" directory="" multiple className="hidden" onChange={(e) => { handleDetectTestFilesForManifest(e.target.files); e.target.value = ""; }} />
+                                </label>
+                                <label className="px-3 py-2 rounded-xl bg-blue-100 hover:bg-blue-200 text-blue-900 font-bold cursor-pointer">
+                                  📄 单选 JSON
                                   <input type="file" multiple accept=".json" className="hidden" onChange={(e) => { handleDetectTestFilesForManifest(e.target.files); e.target.value = ""; }} />
                                 </label>
                                 <button onClick={() => pullStaticTestManifest(false)} className="px-3 py-2 rounded-xl bg-white border border-blue-300 text-blue-800 font-bold hover:bg-blue-100">
@@ -4360,7 +4627,7 @@
                                   {testManifestEntries.map((ent, idx) => (
                                     <div key={ent.file + idx} className="p-2 rounded-lg bg-slate-50 border flex flex-wrap items-center gap-2 text-xs">
                                       <span className="font-mono font-bold text-blue-700 min-w-[130px]">{ent.file}</span>
-                                      <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">{ent.count} 题</span>
+                                      <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">{ent.count} 题</span>{(ent.questionTypes || []).map(qt => <span key={qt} className="px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[10px] font-bold">{qt}</span>)}
                                       <input type="text" value={ent.semesterName} onChange={(e) => setTestManifestEntries(p => p.map((x, i) => i === idx ? { ...x, semesterName: e.target.value } : x))} placeholder="学期" className="border rounded px-2 py-1 bg-white w-24" />
                                       <input type="text" value={ent.subjectName} onChange={(e) => setTestManifestEntries(p => p.map((x, i) => i === idx ? { ...x, subjectName: e.target.value } : x))} placeholder="科目" className="border rounded px-2 py-1 bg-white font-bold w-28" />
                                       <input type="text" value={ent.chapterName} onChange={(e) => setTestManifestEntries(p => p.map((x, i) => i === idx ? { ...x, chapterName: e.target.value } : x))} placeholder="章节名称" className="border rounded px-2 py-1 bg-white flex-1 min-w-[140px]" />
@@ -4374,6 +4641,76 @@
                         </div>
                       )}
 
+                      {adminTab === "users" && (
+                        <div className="space-y-4">
+                          <div className="p-4 rounded-xl bg-slate-50 border-2 border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                              <div className="font-extrabold text-slate-900 text-sm">👥 学员最近登录时间与每日学习状态监控</div>
+                              <div className="text-[11px] text-slate-500">可查看每位使用者的最近登录时间、题库 30 天权限到期日，以及指定日期/近期每日学习时长与刷题量</div>
+                            </div>
+                            <div className="flex flex-wrap items-center gap-2">
+                              <input type="date" value={userMonitorDate} onChange={(e) => setUserMonitorDate(e.target.value)} className="border rounded-lg px-2.5 py-1.5 bg-white text-xs font-bold" />
+                              <button disabled={userMonitorBusy} onClick={fetchUserMonitorList} className="px-3.5 py-1.5 rounded-xl bg-blue-700 hover:bg-blue-600 text-white font-extrabold shadow">
+                                {userMonitorBusy ? "刷新中..." : "↻ 刷新学员状态"}
+                              </button>
+                            </div>
+                          </div>
+
+                          {userMonitorList.length === 0 ? (
+                            <div className="text-center py-10 text-slate-400">暂无云端学员记录（点击上方刷新获取）</div>
+                          ) : (
+                            <div className="space-y-2.5">
+                              {userMonitorList.map(u => {
+                                const isAdm = u.email.toLowerCase() === "yangrch2@gmail.com";
+                                const activeDaysLeft = u.questionAccessUntil > Date.now() ? Math.ceil((u.questionAccessUntil - Date.now()) / (24 * 60 * 60 * 1000)) : 0;
+                                const dayLog = u.recentLogs?.[userMonitorDate];
+                                const recentEntries = Object.entries(u.recentLogs || {}).sort((a, b) => b[0].localeCompare(a[0])).slice(0, 7);
+                                return (
+                                  <div key={u.email} className="p-4 rounded-xl bg-white border border-slate-200 shadow-sm space-y-2.5">
+                                    <div className="flex flex-wrap items-center justify-between gap-2">
+                                      <div className="flex flex-wrap items-center gap-2">
+                                        <span className="font-extrabold text-sm text-slate-900">{u.email}</span>
+                                        {isAdm ? (
+                                          <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">管理员 · 永久权限</span>
+                                        ) : activeDaysLeft > 0 ? (
+                                          <span className="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[10px] font-extrabold">题库有效 · 剩余 {activeDaysLeft} 天</span>
+                                        ) : (
+                                          <span className="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[10px] font-extrabold">题库未开通 / 已过期</span>
+                                        )}
+                                      </div>
+                                      <div className="text-[11px] text-slate-500 flex flex-wrap gap-3">
+                                        <span>最近登录：<strong>{u.lastLoginAt ? new Date(u.lastLoginAt).toLocaleString("zh-CN", { hour12: false }) : "暂无"}</strong></span>
+                                        <span>状态更新：<strong>{u.updatedAt ? new Date(u.updatedAt).toLocaleString("zh-CN", { hour12: false }) : "暂无"}</strong></span>
+                                        <span>累计刷题：<strong>{u.totalDoneQ} 题</strong></span>
+                                      </div>
+                                    </div>
+                                    <div className="p-2.5 rounded-lg bg-slate-50 border flex flex-wrap items-center justify-between gap-2 text-xs">
+                                      <span className="font-bold text-slate-700">📅 所选日期（{userMonitorDate}）：</span>
+                                      {dayLog ? (
+                                        <span className="text-emerald-700 font-extrabold">
+                                          学习 {Math.floor((dayLog.studySec || 0) / 60)} 分 {(dayLog.studySec || 0) % 60} 秒 · 刷题 {dayLog.qCount || 0} 题 · 正确率 {dayLog.qCount ? Math.round(((dayLog.qCorrect || 0) / dayLog.qCount) * 100) + "%" : "--"}
+                                        </span>
+                                      ) : (
+                                        <span className="text-slate-400">当日暂无学习记录</span>
+                                      )}
+                                    </div>
+                                    {recentEntries.length > 0 && (
+                                      <div className="flex flex-wrap gap-1.5 text-[11px]">
+                                        {recentEntries.map(([dt, lg]) => (
+                                          <span key={dt} className="px-2 py-1 rounded-lg bg-indigo-50 border border-indigo-100 text-indigo-900">
+                                            <strong>{dt}</strong>：{Math.floor((lg.studySec || 0) / 60)}分 · {lg.qCount || 0}题
+                                          </span>
+                                        ))}
+                                      </div>
+                                    )}
+                                  </div>
+                                );
+                              })}
+                            </div>
+                          )}
+                        </div>
+                      )}
+
                       {adminTab === "knowledge" && (
                         <div className="space-y-4">
                           <div className="p-4 rounded-xl bg-violet-50 border-2 border-violet-200 space-y-3">
@@ -4384,7 +4721,11 @@
                               </div>
                               <div className="flex flex-wrap gap-2">
                                 <label className="px-3.5 py-2 rounded-xl bg-violet-700 hover:bg-violet-600 text-white font-extrabold cursor-pointer shadow">
-                                  {knowledgeManifestBusy ? "检测中..." : "📂 选择 knowledge/ 内的 JSON 文件"}
+                                  {knowledgeManifestBusy ? "扫描中..." : "📁 选择整个 knowledge/ 文件夹（自动识学期/科目）"}
+                                  <input type="file" webkitdirectory="" directory="" multiple className="hidden" onChange={(e) => { handleDetectKnowledgeFilesForManifest(e.target.files); e.target.value = ""; }} />
+                                </label>
+                                <label className="px-3 py-2 rounded-xl bg-violet-100 hover:bg-violet-200 text-violet-900 font-bold cursor-pointer">
+                                  📄 单选 JSON
                                   <input type="file" multiple accept=".json" className="hidden" onChange={(e) => { handleDetectKnowledgeFilesForManifest(e.target.files); e.target.value = ""; }} />
                                 </label>
                                 <button onClick={() => pullStaticKnowledgeManifest(false)} className="px-3 py-2 rounded-xl bg-white border border-violet-300 text-violet-800 font-bold hover:bg-violet-100">
