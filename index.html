@@ -918,6 +918,15 @@
       const [selectedSlideIds, setSelectedSlideIds] = useState([]);
       const [batchMoveSecId, setBatchMoveSecId] = useState("sec_diag");
       const [manifestEntries, setManifestEntries] = useState([]);
+      const slidesDirHandleRef = useRef(null);
+      const testDirHandleRef = useRef(null);
+      const knowledgeDirHandleRef = useRef(null);
+      const slidesDirInputRef = useRef(null);
+      const testDirInputRef = useRef(null);
+      const knowledgeDirInputRef = useRef(null);
+      const [slidesDirName, setSlidesDirName] = useState("");
+      const [testDirName, setTestDirName] = useState("");
+      const [knowledgeDirName, setKnowledgeDirName] = useState("");
       const [manifestBusy, setManifestBusy] = useState(false);
       const [slName, setSlName] = useState("");
       const [slCat, setSlCat] = useState("尿液结晶");
@@ -1328,6 +1337,79 @@
         }
       }, []);
 
+      const collectFilesFromDirHandle = async (dirHandle, prefix = "", allowedExtRe = /\.json$/i) => {
+        const out = [];
+        for await (const [name, handle] of dirHandle.entries()) {
+          if (name.startsWith(".")) continue;
+          const rel = prefix ? `${prefix}/${name}` : name;
+          if (handle.kind === "directory") {
+            const nested = await collectFilesFromDirHandle(handle, rel, allowedExtRe);
+            out.push(...nested);
+          } else if (handle.kind === "file") {
+            if (allowedExtRe.test(name) && name.toLowerCase() !== "manifest.json") {
+              const file = await handle.getFile();
+              try { Object.defineProperty(file, "_ykbRelPath", { value: rel, configurable: true }); } catch { file._ykbRelPath = rel; }
+              out.push(file);
+            }
+          }
+        }
+        return out;
+      };
+
+      const writeManifestToDirOrDownload = async (dirHandle, payloadObj, fallbackFolderLabel) => {
+        const jsonText = JSON.stringify(payloadObj, null, 2);
+        if (dirHandle && typeof dirHandle.getFileHandle === "function") {
+          try {
+            if (typeof dirHandle.queryPermission === "function") {
+              let perm = await dirHandle.queryPermission({ mode: "readwrite" });
+              if (perm !== "granted" && typeof dirHandle.requestPermission === "function") {
+                perm = await dirHandle.requestPermission({ mode: "readwrite" });
+              }
+              if (perm !== "granted") throw new Error("未授予文件夹写入权限");
+            }
+            const fileHandle = await dirHandle.getFileHandle("manifest.json", { create: true });
+            const writable = await fileHandle.createWritable();
+            await writable.write(jsonText);
+            await writable.close();
+            showToast(`已直接在「${dirHandle.name}/」文件夹中覆盖写入 manifest.json！`, "success");
+            return true;
+          } catch (err) {
+            showToast(`直接写入「${dirHandle.name}/」失败（${err?.message || "权限不足"}），已切换为浏览器下载`, "info");
+          }
+        }
+        const blob = new Blob([jsonText], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "manifest.json";
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast(`已生成并下载 manifest.json！请放入 GitHub 的 ${fallbackFolderLabel} 文件夹中`, "success");
+        return false;
+      };
+
+      const pickDirectoryAndDetect = async (kind) => {
+        if (typeof window.showDirectoryPicker === "function") {
+          try {
+            const dirHandle = await window.showDirectoryPicker({ mode: "readwrite" });
+            const extRe = kind === "slides" ? /\.(json|js)$/i : /\.json$/i;
+            if (kind === "slides") { slidesDirHandleRef.current = dirHandle; setSlidesDirName(dirHandle.name); }
+            else if (kind === "test") { testDirHandleRef.current = dirHandle; setTestDirName(dirHandle.name); }
+            else if (kind === "knowledge") { knowledgeDirHandleRef.current = dirHandle; setKnowledgeDirName(dirHandle.name); }
+            const collected = await collectFilesFromDirHandle(dirHandle, "", extRe);
+            if (kind === "slides") await handleDetectSlideFilesForManifest(collected);
+            else if (kind === "test") await handleDetectTestFilesForManifest(collected);
+            else if (kind === "knowledge") await handleDetectKnowledgeFilesForManifest(collected);
+            return;
+          } catch (err) {
+            if (err && err.name === "AbortError") return;
+          }
+        }
+        if (kind === "slides" && slidesDirInputRef.current) slidesDirInputRef.current.click();
+        else if (kind === "test" && testDirInputRef.current) testDirInputRef.current.click();
+        else if (kind === "knowledge" && knowledgeDirInputRef.current) knowledgeDirInputRef.current.click();
+      };
+
       const handleDetectSlideFilesForManifest = async (fileList) => {
         const files = Array.from(fileList || []).filter(f => /\.(json|js)$/i.test(f.name) && f.name.toLowerCase() !== "manifest.json");
         if (files.length === 0) { showToast("请选择 .json 或 .js 切片数据文件（不含 manifest.json）", "error"); return; }
@@ -1353,7 +1435,8 @@
               secId = "sec_patho"; secName = "病理切片"; secDesc = "病理学镜检切片图谱";
             }
             const normalized = parsed.filter(x => x && x.name).map((x, idx) => normalizeSlide(x, idx, secId));
-            entries.push({ file: f.name, sectionId: secId, sectionName: secName, sectionDesc: secDesc, count: normalized.length, order: i + 1, slides: normalized });
+            const relSlide = String(f._ykbRelPath || f.webkitRelativePath || f.name).replace(/\\/g, "/").replace(/^\.?\/?slides\//i, "");
+            entries.push({ file: relSlide || f.name, sectionId: secId, sectionName: secName, sectionDesc: secDesc, count: normalized.length, order: i + 1, slides: normalized });
           }
           setManifestEntries(entries);
           showToast(`已检测 ${entries.length} 个文件，共识别 ${entries.reduce((a, e) => a + e.count, 0)} 张切片！`, "success");
@@ -1364,7 +1447,7 @@
         }
       };
 
-      const downloadGeneratedManifest = () => {
+      const downloadGeneratedManifest = async () => {
         if (manifestEntries.length === 0) { showToast("请先选择 slides 文件夹中的 JSON/JS 文件进行检测", "error"); return; }
         const secMap = new Map();
         manifestEntries.forEach((e, idx) => {
@@ -1381,14 +1464,7 @@
           generatedAt: new Date().toISOString(),
           sections: sectionsOut
         };
-        const blob = new Blob([JSON.stringify(manifestObj, null, 2)], { type: "application/json;charset=utf-8" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = "manifest.json";
-        a.click();
-        URL.revokeObjectURL(url);
-        showToast("已生成并下载 manifest.json！请放入 GitHub 的 slides/ 文件夹中", "success");
+        await writeManifestToDirOrDownload(slidesDirHandleRef.current, manifestObj, "slides/");
       };
 
       const applyManifestEntriesLocally = () => {
@@ -1613,7 +1689,7 @@
             const raw = await f.text();
             const parsed = JSON.parse(raw);
             const qs = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.questions) ? parsed.questions : []);
-            const relRaw = String(f.webkitRelativePath || f.name).replace(/\\/g, "/").replace(/^\.?\/?test\//i, "");
+            const relRaw = String(f._ykbRelPath || f.webkitRelativePath || f.name).replace(/\\/g, "/").replace(/^\.?\/?test\//i, "");
             const pathSegs = relRaw.split("/").filter(Boolean);
             const base = f.name.replace(/\.json$/i, "");
             const nameParts = base.split(/[_\-]/).filter(Boolean);
@@ -1654,7 +1730,7 @@
         }
       };
 
-      const downloadGeneratedTestManifest = () => {
+      const downloadGeneratedTestManifest = async () => {
         if (testManifestEntries.length === 0) { showToast("请先选择 ./test/ 内的 JSON 文件", "error"); return; }
         const payload = {
           version: Date.now(),
@@ -1671,12 +1747,7 @@
             questionTypes: e.questionTypes || []
           }))
         };
-        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url; a.download = "manifest.json"; a.click();
-        URL.revokeObjectURL(url);
-        showToast("已生成并下载题库 manifest.json！请放入 GitHub 的 test/ 文件夹中", "success");
+        await writeManifestToDirOrDownload(testDirHandleRef.current, payload, "test/");
       };
 
       const applyTestManifestLocally = () => {
@@ -1729,7 +1800,7 @@
             const data = JSON.parse(raw);
             const ch = Array.isArray(data) ? data[0] : data;
             const secs = Array.isArray(ch?.sections) ? ch.sections : (Array.isArray(ch?.modules) ? ch.modules : []);
-            const relRaw = String(f.webkitRelativePath || f.name).replace(/\\/g, "/").replace(/^\.?\/?knowledge\//i, "");
+            const relRaw = String(f._ykbRelPath || f.webkitRelativePath || f.name).replace(/\\/g, "/").replace(/^\.?\/?knowledge\//i, "");
             const pathSegs = relRaw.split("/").filter(Boolean);
             const base = f.name.replace(/\.json$/i, "");
             const parts = base.split(/[_\-]/).filter(Boolean);
@@ -1757,7 +1828,7 @@
         }
       };
 
-      const downloadGeneratedKnowledgeManifest = () => {
+      const downloadGeneratedKnowledgeManifest = async () => {
         if (knowledgeManifestEntries.length === 0) { showToast("请先选择 ./knowledge/ 内的 JSON 文件", "error"); return; }
         const payload = {
           version: Date.now(),
@@ -1771,12 +1842,7 @@
             order: e.order || (idx + 1)
           }))
         };
-        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url; a.download = "manifest.json"; a.click();
-        URL.revokeObjectURL(url);
-        showToast("已生成并下载知识点 manifest.json！请放入 GitHub 的 knowledge/ 文件夹中", "success");
+        await writeManifestToDirOrDownload(knowledgeDirHandleRef.current, payload, "knowledge/");
       };
 
       const applyKnowledgeManifestLocally = () => {
@@ -4570,15 +4636,24 @@
                                 <div className="text-[11px] text-indigo-800">把诊断、寄生虫等切片 `.json` / `.js` 放进仓库 `slides/` 文件夹后，在此全选检测即可一键生成 `manifest.json`，再放入 `slides/` 目录即可实现全端自动云端加载！</div>
                               </div>
                               <div className="flex flex-wrap gap-2">
-                                <label className="px-3.5 py-2 rounded-xl bg-indigo-700 hover:bg-indigo-600 text-white font-extrabold cursor-pointer shadow">
-                                  {manifestBusy ? "检测中..." : "📂 选择 slides/ 内的 JSON/JS 文件"}
-                                  <input type="file" multiple accept=".json,.js" className="hidden" onChange={(e) => { handleDetectSlideFilesForManifest(e.target.files); e.target.value = ""; }} />
+                                <button onClick={() => pickDirectoryAndDetect("slides")} className="px-3.5 py-2 rounded-xl bg-indigo-700 hover:bg-indigo-600 text-white font-extrabold shadow">
+                                  {manifestBusy ? "扫描中..." : "📁 选择 slides/ 文件夹（检测并记住目录）"}
+                                </button>
+                                <input ref={slidesDirInputRef} type="file" webkitdirectory="" directory="" multiple className="hidden" onChange={(e) => { slidesDirHandleRef.current = null; setSlidesDirName(""); handleDetectSlideFilesForManifest(e.target.files); e.target.value = ""; }} />
+                                <label className="px-3 py-2 rounded-xl bg-indigo-100 hover:bg-indigo-200 text-indigo-900 font-bold cursor-pointer">
+                                  📄 单选文件
+                                  <input type="file" multiple accept=".json,.js" className="hidden" onChange={(e) => { slidesDirHandleRef.current = null; setSlidesDirName(""); handleDetectSlideFilesForManifest(e.target.files); e.target.value = ""; }} />
                                 </label>
                                 <button onClick={() => pullStaticManifestSlides(false)} className="px-3 py-2 rounded-xl bg-white border border-indigo-300 text-indigo-800 font-bold hover:bg-indigo-100">
                                   🌐 检测线上 manifest.json
                                 </button>
                               </div>
                             </div>
+                            {slidesDirName && (
+                              <div className="text-[11px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-1.5">
+                                ✅ 已锁定文件夹：<span className="font-mono">{slidesDirName}/</span>（点击生成将直接覆盖写入该目录的 manifest.json）
+                              </div>
+                            )}
 
                             {manifestEntries.length > 0 && (
                               <div className="p-3 rounded-xl bg-white border border-indigo-200 space-y-2.5">
@@ -4586,7 +4661,9 @@
                                   <span className="font-bold text-indigo-900">已检测到 {manifestEntries.length} 个切片文件（可修改对应板块名）：</span>
                                   <div className="flex flex-wrap gap-2">
                                     <button onClick={applyManifestEntriesLocally} className="px-3 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white font-bold">📥 载入本地预览</button>
-                                    <button onClick={downloadGeneratedManifest} className="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold shadow">⬇️ 生成并下载 manifest.json</button>
+                                    <button onClick={downloadGeneratedManifest} className="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold shadow">
+                                      {slidesDirName ? `💾 直接覆盖写入 ${slidesDirName}/manifest.json` : "⬇️ 生成并下载 manifest.json"}
+                                    </button>
                                   </div>
                                 </div>
                                 <div className="space-y-1.5 max-h-48 overflow-y-auto">
@@ -4918,26 +4995,33 @@
                                 <div className="text-[11px] text-blue-800">将各科各章题目 `.json` 放进仓库 `test/` 文件夹后，在此全选检测即可一键生成 `manifest.json`，网站将自动识别科目与章节，无需提前预设！</div>
                               </div>
                               <div className="flex flex-wrap gap-2">
-                                <label className="px-3.5 py-2 rounded-xl bg-blue-700 hover:bg-blue-600 text-white font-extrabold cursor-pointer shadow">
-                                  {testManifestBusy ? "扫描中..." : "📁 选择整个 test/ 文件夹（自动识学期/科目/题型）"}
-                                  <input type="file" webkitdirectory="" directory="" multiple className="hidden" onChange={(e) => { handleDetectTestFilesForManifest(e.target.files); e.target.value = ""; }} />
-                                </label>
+                                <button onClick={() => pickDirectoryAndDetect("test")} className="px-3.5 py-2 rounded-xl bg-blue-700 hover:bg-blue-600 text-white font-extrabold shadow">
+                                  {testManifestBusy ? "扫描中..." : "📁 选择整个 test/ 文件夹（检测并记住目录）"}
+                                </button>
+                                <input ref={testDirInputRef} type="file" webkitdirectory="" directory="" multiple className="hidden" onChange={(e) => { testDirHandleRef.current = null; setTestDirName(""); handleDetectTestFilesForManifest(e.target.files); e.target.value = ""; }} />
                                 <label className="px-3 py-2 rounded-xl bg-blue-100 hover:bg-blue-200 text-blue-900 font-bold cursor-pointer">
                                   📄 单选 JSON
-                                  <input type="file" multiple accept=".json" className="hidden" onChange={(e) => { handleDetectTestFilesForManifest(e.target.files); e.target.value = ""; }} />
+                                  <input type="file" multiple accept=".json" className="hidden" onChange={(e) => { testDirHandleRef.current = null; setTestDirName(""); handleDetectTestFilesForManifest(e.target.files); e.target.value = ""; }} />
                                 </label>
                                 <button onClick={() => pullStaticTestManifest(false)} className="px-3 py-2 rounded-xl bg-white border border-blue-300 text-blue-800 font-bold hover:bg-blue-100">
                                   🌐 检测线上 ./test/manifest.json
                                 </button>
                               </div>
                             </div>
+                            {testDirName && (
+                              <div className="text-[11px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-1.5">
+                                ✅ 已锁定文件夹：<span className="font-mono">{testDirName}/</span>（点击生成将直接覆盖写入该目录的 manifest.json）
+                              </div>
+                            )}
                             {testManifestEntries.length > 0 && (
                               <div className="p-3 rounded-xl bg-white border border-blue-200 space-y-2.5">
                                 <div className="flex flex-wrap items-center justify-between gap-2">
                                   <span className="font-bold text-blue-900">已检测到 {testManifestEntries.length} 个题库文件：</span>
                                   <div className="flex gap-2">
                                     <button onClick={applyTestManifestLocally} className="px-3 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white font-bold">📥 载入本地预览</button>
-                                    <button onClick={downloadGeneratedTestManifest} className="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold shadow">⬇️ 生成并下载 manifest.json</button>
+                                    <button onClick={downloadGeneratedTestManifest} className="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold shadow">
+                                      {testDirName ? `💾 直接覆盖写入 ${testDirName}/manifest.json` : "⬇️ 生成并下载 manifest.json"}
+                                    </button>
                                   </div>
                                 </div>
                                 <div className="space-y-1.5 max-h-60 overflow-y-auto">
@@ -5056,26 +5140,33 @@
                                 <div className="text-[11px] text-violet-800">将各科各章知识点 `.json` 放进仓库 `knowledge/` 文件夹后，在此全选检测即可生成 `manifest.json`；普通用户点击知识点模式将显示“功能内测中”。</div>
                               </div>
                               <div className="flex flex-wrap gap-2">
-                                <label className="px-3.5 py-2 rounded-xl bg-violet-700 hover:bg-violet-600 text-white font-extrabold cursor-pointer shadow">
-                                  {knowledgeManifestBusy ? "扫描中..." : "📁 选择整个 knowledge/ 文件夹（自动识学期/科目）"}
-                                  <input type="file" webkitdirectory="" directory="" multiple className="hidden" onChange={(e) => { handleDetectKnowledgeFilesForManifest(e.target.files); e.target.value = ""; }} />
-                                </label>
+                                <button onClick={() => pickDirectoryAndDetect("knowledge")} className="px-3.5 py-2 rounded-xl bg-violet-700 hover:bg-violet-600 text-white font-extrabold shadow">
+                                  {knowledgeManifestBusy ? "扫描中..." : "📁 选择整个 knowledge/ 文件夹（检测并记住目录）"}
+                                </button>
+                                <input ref={knowledgeDirInputRef} type="file" webkitdirectory="" directory="" multiple className="hidden" onChange={(e) => { knowledgeDirHandleRef.current = null; setKnowledgeDirName(""); handleDetectKnowledgeFilesForManifest(e.target.files); e.target.value = ""; }} />
                                 <label className="px-3 py-2 rounded-xl bg-violet-100 hover:bg-violet-200 text-violet-900 font-bold cursor-pointer">
                                   📄 单选 JSON
-                                  <input type="file" multiple accept=".json" className="hidden" onChange={(e) => { handleDetectKnowledgeFilesForManifest(e.target.files); e.target.value = ""; }} />
+                                  <input type="file" multiple accept=".json" className="hidden" onChange={(e) => { knowledgeDirHandleRef.current = null; setKnowledgeDirName(""); handleDetectKnowledgeFilesForManifest(e.target.files); e.target.value = ""; }} />
                                 </label>
                                 <button onClick={() => pullStaticKnowledgeManifest(false)} className="px-3 py-2 rounded-xl bg-white border border-violet-300 text-violet-800 font-bold hover:bg-violet-100">
                                   🌐 检测线上 ./knowledge/manifest.json
                                 </button>
                               </div>
                             </div>
+                            {knowledgeDirName && (
+                              <div className="text-[11px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-1.5">
+                                ✅ 已锁定文件夹：<span className="font-mono">{knowledgeDirName}/</span>（点击生成将直接覆盖写入该目录的 manifest.json）
+                              </div>
+                            )}
                             {knowledgeManifestEntries.length > 0 && (
                               <div className="p-3 rounded-xl bg-white border border-violet-200 space-y-2.5">
                                 <div className="flex flex-wrap items-center justify-between gap-2">
                                   <span className="font-bold text-violet-900">已检测到 {knowledgeManifestEntries.length} 个知识点文件：</span>
                                   <div className="flex gap-2">
                                     <button onClick={applyKnowledgeManifestLocally} className="px-3 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white font-bold">📥 载入本地预览</button>
-                                    <button onClick={downloadGeneratedKnowledgeManifest} className="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold shadow">⬇️ 生成并下载 manifest.json</button>
+                                    <button onClick={downloadGeneratedKnowledgeManifest} className="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold shadow">
+                                      {knowledgeDirName ? `💾 直接覆盖写入 ${knowledgeDirName}/manifest.json` : "⬇️ 生成并下载 manifest.json"}
+                                    </button>
                                   </div>
                                 </div>
                                 <div className="space-y-1.5 max-h-60 overflow-y-auto">
