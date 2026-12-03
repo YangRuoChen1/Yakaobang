@@ -42,6 +42,11 @@
     .md-body table { border-collapse: collapse; width: 100%; margin: 0.5em 0; font-size: 0.9em; }
     .md-body th, .md-body td { border: 1px solid #cbd5e1; padding: 4px 8px; }
     .md-body img { max-height: 260px; border-radius: 8px; border: 1px solid #cbd5e1; margin: 6px 0; }
+    .md-body.md-inline { display: inline; }
+    .md-body.md-inline p { display: inline; margin: 0; }
+    .md-body.dark-md code { background: #1e293b; color: #e2e8f0; }
+    .md-body.dark-md blockquote { color: #cbd5e1; border-left-color: #60a5fa; }
+    .md-body.dark-md th, .md-body.dark-md td { border-color: #334155; }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.06); }
     ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.4); border-radius: 9999px; }
@@ -428,19 +433,44 @@
       }
     }
 
-    const MarkdownLatex = ({ text }) => {
+    function applyHighlightsToHtml(html, highlights) {
+      if (!html || !Array.isArray(highlights) || highlights.length === 0) return html;
+      const clean = highlights.filter(h => typeof h === "string" && h.trim().length > 0);
+      if (clean.length === 0) return html;
+      try {
+        const escaped = clean.map(h => h.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+        const re = new RegExp(`(${escaped.join("|")})`, "g");
+        return html.replace(/(<[^>]+>)|([^<]+)/g, (match, tag, txt) => {
+          if (tag) return tag;
+          return txt.replace(re, '<mark class="ykb-hl">$1</mark>');
+        });
+      } catch {
+        return html;
+      }
+    }
+
+    const MarkdownLatex = ({ text, className = "text-xs sm:text-sm text-slate-800", inline = false, highlights = null }) => {
       const ref = useRef(null);
       const safeStr = useMemo(() => toSafeMarkdownText(text), [text]);
       const html = useMemo(() => {
         if (!safeStr) return "";
+        let rendered = "";
         try {
           if (window.marked) {
-            const parsed = window.marked.parse(safeStr, { breaks: true, gfm: true });
-            if (typeof parsed === "string") return parsed;
+            if (inline && typeof window.marked.parseInline === "function") {
+              const p = window.marked.parseInline(safeStr, { breaks: true, gfm: true });
+              if (typeof p === "string") rendered = p;
+            } else {
+              const p = window.marked.parse(safeStr, { breaks: true, gfm: true });
+              if (typeof p === "string") rendered = inline ? p.replace(/^<p>([\s\S]*)<\/p>\s*$/i, "$1") : p;
+            }
           }
         } catch {}
-        return String(safeStr).replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\n/g, "<br/>");
-      }, [safeStr]);
+        if (!rendered) {
+          rendered = String(safeStr).replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\n/g, "<br/>");
+        }
+        return highlights && highlights.length > 0 ? applyHighlightsToHtml(rendered, highlights) : rendered;
+      }, [safeStr, inline, highlights]);
 
       useEffect(() => {
         if (!ref.current || !window.renderMathInElement) return;
@@ -457,7 +487,10 @@
         } catch {}
       }, [html]);
 
-      return <div ref={ref} className="md-body text-xs sm:text-sm text-slate-800" dangerouslySetInnerHTML={{ __html: html }} />;
+      if (inline) {
+        return <span ref={ref} className={`md-body md-inline ${className}`} dangerouslySetInnerHTML={{ __html: html }} />;
+      }
+      return <div ref={ref} className={`md-body ${className}`} dangerouslySetInnerHTML={{ __html: html }} />;
     };
 
     // FSRS Engine
@@ -2548,8 +2581,77 @@
         return false;
       };
 
+      const getQuestionStats = (qId) => {
+        const rec = attemptedMap[qId];
+        if (!rec || !rec.count) return { count: 0, correctCount: 0, acc: null, lastCorrect: null };
+        const count = Number(rec.count) || 0;
+        const correctCount = typeof rec.correctCount === "number" ? rec.correctCount : (rec.lastCorrect ? count : 0);
+        const acc = count > 0 ? Math.round((correctCount / count) * 100) : null;
+        return { count, correctCount, acc, lastCorrect: !!rec.lastCorrect };
+      };
+
+      const resetSingleQuestionState = (q) => {
+        if (!q) return;
+        const st = getQuestionStats(q.id);
+        const msg = st.count > 0
+          ? `确定重置本题学习状态吗？\n（将清零本题累计 ${st.count} 次作答与正确率记录，并从错题本移除；个人笔记与荧光笔高亮会保留）`
+          : "确定清空本题当前作答并重新作答吗？";
+        if (!window.confirm(msg)) return;
+        setAttemptedMap(prev => {
+          const next = { ...prev };
+          delete next[q.id];
+          return next;
+        });
+        setMistakes(prev => prev.filter(m => m.id !== q.id));
+        setSession(prev => {
+          if (!prev) return prev;
+          const nextChoice = { ...(prev.choiceAnswers || {}) }; delete nextChoice[q.id];
+          const nextBlank = { ...(prev.blankAnswers || {}) }; delete nextBlank[q.id];
+          const nextCase = { ...(prev.caseAnswers || {}) }; delete nextCase[q.id];
+          const nextSub = { ...(prev.submitted || {}) }; delete nextSub[q.id];
+          return { ...prev, choiceAnswers: nextChoice, blankAnswers: nextBlank, caseAnswers: nextCase, submitted: nextSub };
+        });
+        markProgDirty();
+        showToast("已重置本题学习状态，可重新作答", "success");
+      };
+
+      const resetChapterQuestionStates = (chapterId, targetQs, labelDesc = "本章") => {
+        const qIdSet = new Set((targetQs || []).map(q => q.id));
+        if (qIdSet.size === 0) { showToast("当前没有可重置的题目", "info"); return; }
+        const affectedCnt = Array.from(qIdSet).filter(id => attemptedMap[id]).length;
+        if (affectedCnt === 0) { showToast(`${labelDesc}暂无已作答记录，无需重置`, "info"); return; }
+        if (!window.confirm(`确定要重置「${labelDesc}」的题目学习状态吗？\n\n• 涉及题目：${qIdSet.size} 题（其中已作答 ${affectedCnt} 题）\n• 将清除：做题状态、累计作答次数与正确率、上次刷题位置、对应错题本记录\n• 将保留：个人笔记与荧光笔高亮`)) return;
+        setAttemptedMap(prev => {
+          const next = { ...prev };
+          qIdSet.forEach(id => { delete next[id]; });
+          return next;
+        });
+        setMistakes(prev => prev.filter(m => !qIdSet.has(m.id)));
+        setLastPosMap(prev => {
+          if (!prev[chapterId] || !qIdSet.has(prev[chapterId])) return prev;
+          const next = { ...prev };
+          delete next[chapterId];
+          return next;
+        });
+        markProgDirty();
+        showToast(`已重置 ${affectedCnt} 道题目的学习状态！`, "success");
+      };
+
       const commitQuestionResult = (q, isCorrect) => {
-        setAttemptedMap(prev => ({ ...prev, [q.id]: { lastCorrect: isCorrect, count: (prev[q.id]?.count || 0) + 1 } }));
+        setAttemptedMap(prev => {
+          const old = prev[q.id];
+          const oldCount = Number(old?.count) || 0;
+          const oldCorrect = typeof old?.correctCount === "number" ? old.correctCount : (oldCount > 0 ? (old.lastCorrect ? oldCount : 0) : 0);
+          return {
+            ...prev,
+            [q.id]: {
+              lastCorrect: isCorrect,
+              count: oldCount + 1,
+              correctCount: oldCorrect + (isCorrect ? 1 : 0),
+              lastAt: Date.now()
+            }
+          };
+        });
         setLastPosMap(prev => ({ ...prev, [q.chapterId]: q.id }));
         const dk = getStudyDateKey();
         const chLabel = getChapterLabel(q.chapterId);
@@ -3155,7 +3257,7 @@
                             <div key={q.id} onClick={() => { setActiveChapterId(q.chapterId); startChapterSession(q.chapterId, "practice", "all", q.id); }} className="p-2.5 rounded-xl border hover:border-blue-400 hover:bg-blue-50/40 cursor-pointer flex justify-between items-center gap-2">
                               <div className="min-w-0">
                                 <div className="font-bold text-blue-700 text-[11px]">{getChapterLabel(q.chapterId)}</div>
-                                <div className="text-slate-800 truncate">{q.stem}</div>
+                                <div className="text-slate-800 truncate">{toPlainText(q.stem, true)}</div>
                               </div>
                               <span className="px-2 py-1 rounded bg-blue-700 text-white text-[11px] font-bold shrink-0">直达本题</span>
                             </div>
@@ -3255,7 +3357,15 @@
 
                     <main className="max-w-5xl w-full mx-auto p-4 sm:p-6 space-y-5">
                       <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
-                        <div className="text-xs text-blue-700 font-bold">{getChapterLabel(activeChapter.id)}</div>
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div className="text-xs text-blue-700 font-bold">{getChapterLabel(activeChapter.id)}</div>
+                          <button
+                            onClick={() => resetChapterQuestionStates(activeChapter.id, chQs, selectedQTypes.length > 0 ? `${activeChapter.name}（当前已选题型）` : activeChapter.name)}
+                            className="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition"
+                          >
+                            ↺ 重置{selectedQTypes.length > 0 ? "当前筛选题目" : "本章"}学习状态
+                          </button>
+                        </div>
                         <div className="grid grid-cols-4 gap-2 text-center">
                           <div className="p-2.5 rounded-xl bg-slate-50 border"><div className="text-[11px] text-slate-500">总题数</div><div className="text-base font-extrabold">{chQs.length}</div></div>
                           <div className="p-2.5 rounded-xl bg-blue-50 border border-blue-100"><div className="text-[11px] text-slate-500">已做</div><div className="text-base font-extrabold text-blue-700">{doneCnt}</div></div>
@@ -3323,7 +3433,7 @@
                           <div className="space-y-1.5 text-xs">
                             {matchedIndices.length === 0 ? <div className="text-center py-6 text-slate-400">本章无匹配题目</div> : matchedIndices.map(({ q, idx }) => (
                               <div key={q.id} onClick={() => startChapterSession(activeChapter.id, selectedPracticeMode, "all", q.id)} className="p-2.5 rounded-xl border hover:border-blue-400 cursor-pointer flex justify-between items-center gap-2">
-                                <span className="truncate"><strong className="text-blue-700">#{idx + 1}</strong> {q.stem}</span>
+                                <span className="truncate"><strong className="text-blue-700">#{idx + 1}</strong> {toPlainText(q.stem, true)}</span>
                                 <span className="text-blue-700 font-bold shrink-0">开始 →</span>
                               </div>
                             ))}
@@ -3335,8 +3445,10 @@
                               const isM = markedIds.includes(q.id);
                               let cls = "bg-slate-50 border-slate-200 text-slate-700 hover:border-blue-400";
                               if (att) cls = att.lastCorrect ? "bg-emerald-50 border-emerald-400 text-emerald-800" : "bg-rose-50 border-rose-400 text-rose-800";
+                              const st = getQuestionStats(q.id);
+                              const tip = st.count > 0 ? `第 ${idx + 1} 题 · 累计做过 ${st.count} 次 · 正确率 ${st.acc}% (${st.correctCount}/${st.count})` : `第 ${idx + 1} 题 · 未作答`;
                               return (
-                                <button key={q.id} onClick={() => startChapterSession(activeChapter.id, selectedPracticeMode, "all", q.id)} className={`relative py-2 rounded-lg border text-xs font-bold transition ${cls}`}>
+                                <button key={q.id} title={tip} onClick={() => startChapterSession(activeChapter.id, selectedPracticeMode, "all", q.id)} className={`relative py-2 rounded-lg border text-xs font-bold transition ${cls}`}>
                                   {idx + 1}{isM && <span className="absolute top-0.5 right-0.5 w-1.5 h-1.5 rounded-full bg-amber-500" />}
                                 </button>
                               );
@@ -3361,6 +3473,14 @@
                 const modeLabel = { practice: "练习模式", quick: "快刷模式", recite: "背题模式", test: "测试模式" }[session.mode];
                 const typeLabel = q.type === "choice" ? (q.isMultiple ? "多选题" : "单选题") : q.type === "blank" ? "填空题" : "案例分析题";
                 const isCorrect = isRevealed ? evaluateQuestion(q, session) : null;
+                const qStats = getQuestionStats(q.id);
+                const statToneCls = qStats.count === 0
+                  ? (darkMode ? "bg-slate-800 text-slate-300 border-slate-700" : "bg-slate-100 text-slate-600 border-slate-200")
+                  : qStats.acc >= 80
+                    ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                    : qStats.acc >= 50
+                      ? "bg-amber-50 text-amber-800 border-amber-200"
+                      : "bg-rose-50 text-rose-700 border-rose-200";
 
                 return (
                   <div className="flex-1 flex flex-col h-screen overflow-hidden">
@@ -3405,17 +3525,29 @@
 
                       <main className={`flex-1 overflow-y-auto p-4 sm:p-8 ${darkMode ? "bg-slate-950 text-slate-100" : "bg-white text-slate-900"}`}>
                         <div className="max-w-4xl mx-auto space-y-6 pb-16">
-                          <div className="flex justify-between items-center text-xs">
-                            <span className="px-2.5 py-1 rounded-full bg-blue-100 text-blue-800 font-bold">{typeLabel}</span>
-                            <button onClick={() => {
-                              const sel = window.getSelection()?.toString().trim();
-                              if (sel && sel.length >= 2) { setHighlightsMap(p => ({ ...p, [q.id]: [...(p[q.id] || []), sel] })); markProgDirty(); }
-                            }} className="px-2 py-0.5 rounded bg-yellow-100 text-yellow-900 border border-yellow-300">高亮选中</button>
+                          <div className="flex flex-wrap justify-between items-center gap-2 text-xs">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <span className="px-2.5 py-1 rounded-full bg-blue-100 text-blue-800 font-bold">{typeLabel}</span>
+                              <span className={`px-2.5 py-1 rounded-full border font-bold ${statToneCls}`}>
+                                {qStats.count > 0 ? `📊 累计做过 ${qStats.count} 次 · 正确率 ${qStats.acc}% (${qStats.correctCount}/${qStats.count})` : "📊 尚未作答过"}
+                              </span>
+                            </div>
+                            <div className="flex items-center gap-1.5">
+                              {(qStats.count > 0 || session.submitted[q.id]) && !isTest && (
+                                <button onClick={() => resetSingleQuestionState(q)} className="px-2.5 py-1 rounded bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold">
+                                  ↺ 重置本题状态
+                                </button>
+                              )}
+                              <button onClick={() => {
+                                const sel = window.getSelection()?.toString().trim();
+                                if (sel && sel.length >= 2) { setHighlightsMap(p => ({ ...p, [q.id]: [...(p[q.id] || []), sel] })); markProgDirty(); }
+                              }} className="px-2 py-1 rounded bg-yellow-100 text-yellow-900 border border-yellow-300">高亮选中</button>
+                            </div>
                           </div>
 
-                          <p onMouseUp={() => { if (!highlightMode) return; const sel = window.getSelection()?.toString().trim(); if (sel && sel.length >= 2) { setHighlightsMap(p => ({ ...p, [q.id]: [...(p[q.id] || []), sel] })); markProgDirty(); } }} className={`leading-relaxed whitespace-pre-line font-medium ${fontSizeCls}`}>
-                            {renderHighlightedText(q.stem, highlightsMap[q.id] || [])}
-                          </p>
+                          <div onMouseUp={() => { if (!highlightMode) return; const sel = window.getSelection()?.toString().trim(); if (sel && sel.length >= 2) { setHighlightsMap(p => ({ ...p, [q.id]: [...(p[q.id] || []), sel] })); markProgDirty(); } }} className={`leading-relaxed font-medium ${fontSizeCls}`}>
+                            <MarkdownLatex text={q.stem} className={`${fontSizeCls} ${darkMode ? "text-slate-100 dark-md" : "text-slate-900"}`} highlights={highlightsMap[q.id] || []} />
+                          </div>
                           {q.image && <img src={q.image} alt="" onClick={() => setZoomImage(q.image)} className="max-h-72 rounded-lg border mx-auto cursor-zoom-in" />}
 
                           {q.type === "choice" && q.options && (
@@ -3437,7 +3569,7 @@
                                     }
                                   }} className={`w-full text-left flex items-start gap-3 px-3 py-2.5 rounded-lg border transition ${cls}`}>
                                     <span className={`w-6 h-6 rounded-full border flex items-center justify-center text-xs font-bold shrink-0 ${isSel ? "bg-blue-700 text-white border-blue-700" : ""}`}>{key}</span>
-                                    <span className={fontSizeCls}>{text}</span>
+                                    <span className={fontSizeCls}><MarkdownLatex text={text} inline className={`${fontSizeCls} text-inherit ${darkMode && !isRevealed && !isSel ? "dark-md" : ""}`} /></span>
                                   </button>
                                 );
                               })}
@@ -3453,7 +3585,7 @@
                                   <div key={idx} className="space-y-1">
                                     <label className="text-xs font-bold text-slate-600">第 {idx + 1} 空：</label>
                                     <input type="text" disabled={isRevealed} value={userVal} onChange={(e) => { const arr = [...(session.blankAnswers[q.id] || [])]; arr[idx] = e.target.value; setSession(p => ({ ...p, blankAnswers: { ...p.blankAnswers, [q.id]: arr } })); }} placeholder={`输入第 ${idx + 1} 空答案...`} className={`w-full border rounded-xl px-3.5 py-2.5 text-sm bg-white text-slate-900 ${isRevealed ? (matched ? "border-emerald-500 bg-emerald-50" : "border-rose-400 bg-rose-50") : "border-slate-300"}`} />
-                                    {isRevealed && <div className="text-xs font-bold text-emerald-700">参考答案：{exp}</div>}
+                                    {isRevealed && <div className="text-xs font-bold text-emerald-700">参考答案：<MarkdownLatex text={exp} inline className="text-xs font-bold text-emerald-700" /></div>}
                                   </div>
                                 );
                               })}
@@ -3466,7 +3598,7 @@
                                 const uSubVal = (session.caseAnswers[q.id] || {})[sIdx] || "";
                                 return (
                                   <div key={sIdx} className="p-4 rounded-xl border border-slate-200 bg-slate-50/80 text-slate-900 space-y-2.5">
-                                    <div className="font-bold text-sm">{sub.stem}</div>
+                                    <div className="font-bold text-sm"><MarkdownLatex text={sub.stem} className="font-bold text-sm text-slate-900" /></div>
                                     {sub.type === "choice" && sub.options ? (
                                       <div className="space-y-1.5">
                                         {Object.entries(sub.options).map(([ok, ov]) => {
@@ -3474,11 +3606,11 @@
                                           let cCls = "bg-white border-slate-200";
                                           if (!isRevealed && isSel) cCls = "bg-blue-100 border-blue-500";
                                           if (isRevealed) { if (isRight) cCls = "bg-emerald-50 border-emerald-500 font-bold"; else if (isSel) cCls = "bg-rose-50 border-rose-500"; }
-                                          return <button key={ok} disabled={isRevealed} onClick={() => { const prevMap = session.caseAnswers[q.id] || {}; setSession(p => ({ ...p, caseAnswers: { ...p.caseAnswers, [q.id]: { ...prevMap, [sIdx]: ok } } })); }} className={`w-full text-left px-3 py-2 rounded-lg border text-xs sm:text-sm flex items-center gap-2 ${cCls}`}><span className="font-bold">{ok}.</span><span>{ov}</span></button>;
+                                          return <button key={ok} disabled={isRevealed} onClick={() => { const prevMap = session.caseAnswers[q.id] || {}; setSession(p => ({ ...p, caseAnswers: { ...p.caseAnswers, [q.id]: { ...prevMap, [sIdx]: ok } } })); }} className={`w-full text-left px-3 py-2 rounded-lg border text-xs sm:text-sm flex items-start gap-2 ${cCls}`}><span className="font-bold shrink-0">{ok}.</span><span><MarkdownLatex text={ov} inline className="text-xs sm:text-sm text-inherit" /></span></button>;
                                         })}
                                       </div>
                                     ) : <textarea rows={3} disabled={isRevealed} value={uSubVal} onChange={(e) => { const prevMap = session.caseAnswers[q.id] || {}; setSession(p => ({ ...p, caseAnswers: { ...p.caseAnswers, [q.id]: { ...prevMap, [sIdx]: e.target.value } } })); }} placeholder="输入你的临床分析思路..." className="w-full border rounded-xl p-3 text-xs sm:text-sm bg-white" />}
-                                    {isRevealed && <div className="p-3 rounded-lg bg-emerald-50/80 border border-emerald-200 text-xs space-y-1"><div className="font-bold text-emerald-800">参考答案：{sub.answer}</div>{sub.explanation && <div className="text-slate-700 whitespace-pre-line">{sub.explanation}</div>}</div>}
+                                    {isRevealed && <div className="p-3 rounded-lg bg-emerald-50/80 border border-emerald-200 text-xs space-y-1.5"><div className="font-bold text-emerald-800">参考答案：</div><MarkdownLatex text={sub.answer} className="text-xs text-emerald-950" />{sub.explanation && <div className="pt-1 border-t border-emerald-200/70"><MarkdownLatex text={sub.explanation} className="text-xs text-slate-700" /></div>}</div>}
                                   </div>
                                 );
                               })}
@@ -3491,11 +3623,16 @@
 
                           {isRevealed && (
                             <div className="rounded-xl border border-slate-200 bg-slate-50 text-slate-900 p-5 space-y-3">
-                              <div className="flex justify-between items-center pb-2 border-b">
+                              <div className="flex flex-wrap justify-between items-center gap-2 pb-2 border-b">
                                 {!isRecite ? <span className={`font-extrabold text-sm ${isCorrect ? "text-emerald-600" : "text-rose-600"}`}>{isCorrect ? "✓ 回答正确" : `✗ 回答有误${q.type === "choice" ? ` · 正确答案：${q.answer}` : ""}`}</span> : <span className="font-extrabold text-sm text-indigo-700">📖 背题模式 · {q.type === "choice" ? `正确答案：${q.answer}` : "标准答案见上方"}</span>}
+                                {qStats.count > 0 && (
+                                  <span className="text-[11px] font-bold text-slate-500">
+                                    历史统计：共做 {qStats.count} 次 · 正确 {qStats.correctCount} 次 · 正确率 {qStats.acc}%
+                                  </span>
+                                )}
                               </div>
-                              {q.explanation && <div className="space-y-1"><div className="text-xs font-extrabold text-blue-700">详细解析</div><p className="text-xs sm:text-sm leading-relaxed whitespace-pre-line text-slate-800">{q.explanation}</p></div>}
-                              {q.keyPoint && <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-200"><div className="text-xs font-extrabold text-amber-800 mb-0.5">核心考点</div><p className="text-xs sm:text-sm text-amber-950 whitespace-pre-line">{q.keyPoint}</p></div>}
+                              {q.explanation && <div className="space-y-1"><div className="text-xs font-extrabold text-blue-700">详细解析</div><MarkdownLatex text={q.explanation} className="text-xs sm:text-sm leading-relaxed text-slate-800" /></div>}
+                              {q.keyPoint && <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-200 space-y-1"><div className="text-xs font-extrabold text-amber-800">核心考点</div><MarkdownLatex text={q.keyPoint} className="text-xs sm:text-sm text-amber-950" /></div>}
                             </div>
                           )}
                         </div>
@@ -4974,8 +5111,8 @@
                         return (
                           <div className="space-y-4">
                             <div className="text-xs font-bold text-blue-700">{getChapterLabel(mq.chapterId)}</div>
-                            <p className="text-sm whitespace-pre-line">{mq.stem}</p>
-                            {mistakeRevealed && <div className="p-4 rounded-xl bg-slate-50 border text-xs"><div className="font-bold text-emerald-700">参考答案：{mq.type === "choice" ? mq.answer : mq.type === "blank" ? (mq.blanks || []).join(" / ") : "见解析"}</div><p className="mt-1">{mq.explanation}</p></div>}
+                            <MarkdownLatex text={mq.stem} className="text-sm text-slate-900" />
+                            {mistakeRevealed && <div className="p-4 rounded-xl bg-slate-50 border text-xs space-y-2"><div className="font-bold text-emerald-700">参考答案：<MarkdownLatex text={mq.type === "choice" ? mq.answer : mq.type === "blank" ? (mq.blanks || []).join(" / ") : "见解析"} inline className="text-xs font-bold text-emerald-700" /></div>{mq.explanation && <MarkdownLatex text={mq.explanation} className="text-xs text-slate-800" />}</div>}
                             {!mistakeRevealed ? <button onClick={() => setMistakeRevealed(true)} className="w-full py-2.5 rounded-xl bg-blue-700 text-white font-bold text-sm">显示答案</button> : (
                               <div className="grid grid-cols-4 gap-2">{[[1, "Again", "bg-rose-600"], [2, "Hard", "bg-amber-600"], [3, "Good", "bg-emerald-600"], [4, "Easy", "bg-sky-600"]].map(([g, l, c]) => (
                                 <button key={g} onClick={() => { const next = fsrsSchedule(dueMistakes[0].fsrs, g); setMistakes(p => p.map(m => m.id === mq.id ? { ...m, fsrs: next } : m)); markProgDirty(); setMistakeRevealed(false); }} className={`${c} text-white rounded-xl py-2 text-xs font-bold`}>{l} ({formatFsrsInterval(fsrsSchedule(dueMistakes[0].fsrs, g))})</button>
