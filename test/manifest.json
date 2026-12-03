@@ -1,6 +1,6 @@
 {
-  "version": 1796290823267,
-  "generatedAt": "2026-12-03T09:40:23.267Z",
+  "version": 1796302801326,
+  "generatedAt": "2026-12-03T13:00:01.326Z",
   "entries": [
     {
       "file": "大三上/局部解剖学/test_ana_ch01_lower_limb.json",
@@ -17,6 +17,89 @@
         "填空题",
         "简答题",
         "病例分析"
+      ]
+    },
+    {
+      "file": "大三上/局部解剖学/test_ana_ch02_upper_limb.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_局部解剖学",
+      "subjectName": "局部解剖学",
+      "chapterId": "ch_ana_02",
+      "chapterName": "第二章 上肢",
+      "order": 2,
+      "questionTypes": [
+        "单选题",
+        "名词解释",
+        "填空题",
+        "简答题",
+        "病例分析"
+      ]
+    },
+    {
+      "file": "大三上/局部解剖学/test_ana_ch03_vertebral_region.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_局部解剖学",
+      "subjectName": "局部解剖学",
+      "chapterId": "ch_ana_03",
+      "chapterName": "第三章 脊柱区",
+      "order": 3,
+      "questionTypes": [
+        "单选题",
+        "填空题",
+        "名词解释",
+        "简答题"
+      ]
+    },
+    {
+      "file": "大三上/局部解剖学/test_ana_ch04_head_face.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_局部解剖学",
+      "subjectName": "局部解剖学",
+      "chapterId": "ch_ana_04",
+      "chapterName": "第四章 头面部",
+      "order": 4,
+      "questionTypes": [
+        "单选题",
+        "填空题",
+        "名词解释",
+        "简答题"
+      ]
+    },
+    {
+      "file": "大三上/局部解剖学/test_ana_ch05_neck.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_局部解剖学",
+      "subjectName": "局部解剖学",
+      "chapterId": "ch_ana_05",
+      "chapterName": "第五章 颈部",
+      "order": 5,
+      "questionTypes": [
+        "单选题",
+        "名词解释",
+        "填空题",
+        "简答题",
+        "病例分析"
+      ]
+    },
+    {
+      "file": "大三上/局部解剖学/test_ana_ch06_thorax.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_局部解剖学",
+      "subjectName": "局部解剖学",
+      "chapterId": "ch_ana_06",
+      "chapterName": "第六章 胸部",
+      "order": 6,
+      "questionTypes": [
+        "单选题",
+        "名词解释",
+        "填空题",
+        "病例分析",
+        "简答题"
       ]
     }
   ]

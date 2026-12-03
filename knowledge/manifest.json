@@ -1,6 +1,6 @@
 {
-  "version": 1796290841779,
-  "generatedAt": "2026-12-03T09:40:41.779Z",
+  "version": 1796302831894,
+  "generatedAt": "2026-12-03T13:00:31.894Z",
   "chapters": [
     {
       "id": "kn_ana_ch01",
@@ -9,6 +9,46 @@
       "chapterName": "第一章 下肢",
       "testChapterId": "ch_ana_01",
       "order": 1
+    },
+    {
+      "id": "kn_ana_ch02",
+      "file": "大三上/局部解剖学/knowledge_ana_ch02_upper_limb.json",
+      "subjectName": "局部解剖学",
+      "chapterName": "第二章 上肢",
+      "testChapterId": "ch_ana_02",
+      "order": 2
+    },
+    {
+      "id": "kn_ana_ch03",
+      "file": "大三上/局部解剖学/knowledge_ana_ch03_vertebral_region.json",
+      "subjectName": "局部解剖学",
+      "chapterName": "第三章 脊柱区",
+      "testChapterId": "ch_ana_03",
+      "order": 3
+    },
+    {
+      "id": "kn_ana_ch04",
+      "file": "大三上/局部解剖学/knowledge_ana_ch04_head_face.json",
+      "subjectName": "局部解剖学",
+      "chapterName": "第四章 头面部",
+      "testChapterId": "ch_ana_04",
+      "order": 4
+    },
+    {
+      "id": "kn_ana_ch05",
+      "file": "大三上/局部解剖学/knowledge_ana_ch05_neck.json",
+      "subjectName": "局部解剖学",
+      "chapterName": "第五章 颈部",
+      "testChapterId": "ch_ana_05",
+      "order": 5
+    },
+    {
+      "id": "kn_ana_ch06",
+      "file": "大三上/局部解剖学/knowledge_ana_ch06_thorax.json",
+      "subjectName": "局部解剖学",
+      "chapterName": "第六章 胸部",
+      "testChapterId": "ch_ana_06",
+      "order": 6
     }
   ]
 }
