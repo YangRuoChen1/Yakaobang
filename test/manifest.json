@@ -1,0 +1,23 @@
+{
+  "version": 1796290823267,
+  "generatedAt": "2026-12-03T09:40:23.267Z",
+  "entries": [
+    {
+      "file": "大三上/局部解剖学/test_ana_ch01_lower_limb.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_局部解剖学",
+      "subjectName": "局部解剖学",
+      "chapterId": "ch_ana_01",
+      "chapterName": "第一章 下肢",
+      "order": 1,
+      "questionTypes": [
+        "单选题",
+        "名词解释",
+        "填空题",
+        "简答题",
+        "病例分析"
+      ]
+    }
+  ]
+}
