@@ -332,15 +332,115 @@
       });
     }
 
+    function toSafeMarkdownText(val, depth = 0) {
+      if (val === null || val === undefined) return "";
+      if (typeof val === "string") return val;
+      if (typeof val === "number" || typeof val === "boolean") return String(val);
+      if (depth > 4) {
+        try { return JSON.stringify(val); } catch { return String(val); }
+      }
+      if (Array.isArray(val)) {
+        return val
+          .map(item => toSafeMarkdownText(item, depth + 1).trim())
+          .filter(Boolean)
+          .map(line => (/^([-*+]|\d+\.|#|>)\s/.test(line) ? line : `- ${line}`))
+          .join("\n");
+      }
+      if (typeof val === "object") {
+        const title = val.title || val.name || val.term || val.label || val.point || val.heading;
+        const body = val.content || val.detail || val.details || val.description || val.explanation || val.text || val.value || val.summary;
+        if (title && body) {
+          return `**${toSafeMarkdownText(title, depth + 1)}**：${toSafeMarkdownText(body, depth + 1)}`;
+        }
+        return Object.entries(val)
+          .filter(([, v]) => v !== null && v !== undefined && v !== "")
+          .map(([k, v]) => `- **${k}**：${toSafeMarkdownText(v, depth + 1)}`)
+          .join("\n");
+      }
+      return String(val);
+    }
+
+    function toPlainText(val, stripMd = false) {
+      const s = toSafeMarkdownText(val);
+      if (!stripMd) return s;
+      return s
+        .replace(/^#{1,6}\s+/gm, "")
+        .replace(/\*\*(.*?)\*\*/g, "$1")
+        .replace(/__(.*?)__/g, "$1")
+        .replace(/`([^`]+)`/g, "$1")
+        .replace(/\n+/g, " ")
+        .trim();
+    }
+
+    class ErrorBoundary extends React.Component {
+      constructor(props) {
+        super(props);
+        this.state = { hasError: false, error: null };
+      }
+      static getDerivedStateFromError(error) {
+        return { hasError: true, error };
+      }
+      componentDidCatch(error, info) {
+        console.error("[YKB ErrorBoundary]", error, info);
+      }
+      render() {
+        if (this.state.hasError) {
+          return (
+            <div className="min-h-[60vh] flex items-center justify-center p-6">
+              <div className="max-w-lg w-full bg-white rounded-2xl border-2 border-rose-200 shadow-lg p-6 space-y-4">
+                <div className="flex items-center gap-2 text-rose-700 font-extrabold text-base">
+                  <span>⚠️</span>
+                  <span>{this.props.title || "页面渲染遇到异常"}</span>
+                </div>
+                <div className="text-xs text-slate-600 leading-relaxed">
+                  已自动拦截渲染报错，避免白屏。常见原因为某个章节 JSON 中存在异常字段格式：
+                </div>
+                <pre className="text-[11px] bg-rose-50 text-rose-900 border border-rose-200 rounded-xl p-3 overflow-x-auto whitespace-pre-wrap break-all">
+                  {String(this.state.error?.message || this.state.error || "Unknown error")}
+                </pre>
+                <div className="flex flex-wrap gap-2 pt-1">
+                  {this.props.onBack && (
+                    <button
+                      onClick={() => { this.setState({ hasError: false, error: null }); this.props.onBack(); }}
+                      className="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-extrabold shadow"
+                    >
+                      ← 返回目录
+                    </button>
+                  )}
+                  <button
+                    onClick={() => this.setState({ hasError: false, error: null })}
+                    className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold"
+                  >
+                    重试渲染
+                  </button>
+                  <button
+                    onClick={() => window.location.reload()}
+                    className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold"
+                  >
+                    刷新页面
+                  </button>
+                </div>
+              </div>
+            </div>
+          );
+        }
+        return this.props.children;
+      }
+    }
+
     const MarkdownLatex = ({ text }) => {
       const ref = useRef(null);
+      const safeStr = useMemo(() => toSafeMarkdownText(text), [text]);
       const html = useMemo(() => {
-        if (!text) return "";
+        if (!safeStr) return "";
         try {
-          if (window.marked) return window.marked.parse(text, { breaks: true, gfm: true });
+          if (window.marked) {
+            const parsed = window.marked.parse(safeStr, { breaks: true, gfm: true });
+            if (typeof parsed === "string") return parsed;
+          }
         } catch {}
-        return text.replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\n/g, "<br/>");
-      }, [text]);
+        return String(safeStr).replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\n/g, "<br/>");
+      }, [safeStr]);
 
       useEffect(() => {
         if (!ref.current || !window.renderMathInElement) return;
@@ -1423,6 +1523,7 @@
             return false;
           }
           const loaded = [];
+          const usedKnIds = new Set();
           for (let i = 0; i < entries.length; i++) {
             const ent = entries[i];
             if (!ent?.file) continue;
@@ -1434,17 +1535,22 @@
               const data = await fRes.json();
               const chList = Array.isArray(data) ? data : [data];
               chList.forEach((ch, cIdx) => {
-                if (!ch) return;
+                if (!ch || typeof ch !== "object") return;
+                let baseId = String(ch.id || ent.id || `kn_${i}_${cIdx}`);
+                let uniqId = baseId;
+                let dupN = 2;
+                while (usedKnIds.has(uniqId)) { uniqId = `${baseId}_${dupN++}`; }
+                usedKnIds.add(uniqId);
                 loaded.push({
-                  id: ch.id || ent.id || `kn_${i}_${cIdx}`,
-                  subjectId: ch.subjectId || ent.subjectId || "sub_kn",
-                  subjectName: ch.subjectName || ent.subjectName || "未分类科目",
-                  chapterId: ch.chapterId || ent.chapterId || "",
-                  chapterName: ch.chapterName || ch.title || ent.chapterName || `第 ${i + 1} 章`,
-                  order: ch.order || ent.order || (i + 1),
+                  id: uniqId,
+                  subjectId: toPlainText(ch.subjectId || ent.subjectId || "sub_kn"),
+                  subjectName: toPlainText(ch.subjectName || ent.subjectName || "未分类科目"),
+                  chapterId: toPlainText(ch.chapterId || ent.chapterId || ""),
+                  chapterName: toPlainText(ch.chapterName || ch.title || ent.chapterName || `第 ${i + 1} 章`),
+                  order: Number(ch.order || ent.order || (i + 1)) || (i + 1),
                   overview: ch.overview || "",
-                  testChapterId: ch.testChapterId || ent.testChapterId || "",
-                  testSubjectName: ch.testSubjectName || ent.testSubjectName || "",
+                  testChapterId: toPlainText(ch.testChapterId || ent.testChapterId || ""),
+                  testSubjectName: toPlainText(ch.testSubjectName || ent.testSubjectName || ""),
                   sections: Array.isArray(ch.sections) ? ch.sections : (Array.isArray(ch.modules) ? ch.modules : [])
                 });
               });
@@ -1642,18 +1748,26 @@
 
       const applyKnowledgeManifestLocally = () => {
         if (knowledgeManifestEntries.length === 0) return;
-        const loaded = knowledgeManifestEntries.map((e, idx) => ({
-          id: e.id,
-          subjectId: e.rawChapter?.subjectId || "sub_kn",
-          subjectName: e.subjectName.trim() || "未分类科目",
-          chapterId: e.rawChapter?.chapterId || "",
-          chapterName: e.chapterName.trim() || e.file,
-          order: e.order || (idx + 1),
-          overview: e.rawChapter?.overview || "",
-          testChapterId: e.testChapterId.trim() || e.rawChapter?.testChapterId || "",
-          testSubjectName: e.rawChapter?.testSubjectName || "",
-          sections: Array.isArray(e.rawChapter?.sections) ? e.rawChapter.sections : (Array.isArray(e.rawChapter?.modules) ? e.rawChapter.modules : [])
-        }));
+        const usedKnIds = new Set();
+        const loaded = knowledgeManifestEntries.map((e, idx) => {
+          let baseId = String(e.id || `kn_local_${idx}`);
+          let uniqId = baseId;
+          let dupN = 2;
+          while (usedKnIds.has(uniqId)) { uniqId = `${baseId}_${dupN++}`; }
+          usedKnIds.add(uniqId);
+          return {
+            id: uniqId,
+            subjectId: toPlainText(e.rawChapter?.subjectId || "sub_kn"),
+            subjectName: toPlainText(e.subjectName || "未分类科目").trim() || "未分类科目",
+            chapterId: toPlainText(e.rawChapter?.chapterId || ""),
+            chapterName: toPlainText(e.chapterName || e.file).trim() || e.file,
+            order: Number(e.order || (idx + 1)) || (idx + 1),
+            overview: e.rawChapter?.overview || "",
+            testChapterId: toPlainText(e.testChapterId || e.rawChapter?.testChapterId || "").trim(),
+            testSubjectName: toPlainText(e.rawChapter?.testSubjectName || ""),
+            sections: Array.isArray(e.rawChapter?.sections) ? e.rawChapter.sections : (Array.isArray(e.rawChapter?.modules) ? e.rawChapter.modules : [])
+          };
+        });
         setKnowledgeChapters(loaded);
         showToast(`已将 ${loaded.length} 章知识点载入本地预览！`, "success");
       };
@@ -3803,7 +3917,7 @@
                 const kw = knowledgeSearch.trim().toLowerCase();
                 const filteredChs = knowledgeChapters.filter(c =>
                   (activeKnowledgeSubject === "ALL" || c.subjectName === activeKnowledgeSubject) &&
-                  (!kw || (c.chapterName || "").toLowerCase().includes(kw) || (c.overview || "").toLowerCase().includes(kw) || (c.sections || []).some(s => (s.title || "").toLowerCase().includes(kw) || (s.summary || "").toLowerCase().includes(kw)))
+                  (!kw || toPlainText(c.chapterName).toLowerCase().includes(kw) || toPlainText(c.overview).toLowerCase().includes(kw) || (c.sections || []).some(s => s && (toPlainText(s.title).toLowerCase().includes(kw) || toPlainText(s.summary).toLowerCase().includes(kw))))
                 );
                 return (
                   <div className="flex-1 flex flex-col">
@@ -3853,7 +3967,7 @@
                                     <span className="text-[11px] text-slate-400 font-semibold">{secs.length} 个知识模块</span>
                                   </div>
                                   <h3 className="font-extrabold text-base text-slate-900">{ch.chapterName}</h3>
-                                  {ch.overview && <p className="text-xs text-slate-600 line-clamp-3">{ch.overview}</p>}
+                                  {ch.overview && <p className="text-xs text-slate-600 line-clamp-3">{toPlainText(ch.overview, true)}</p>}
                                 </div>
                                 <div className="space-y-1.5 pt-2 border-t">
                                   <div className="flex justify-between text-[11px] font-bold text-slate-500">
@@ -3878,7 +3992,7 @@
               {view === "KNOWLEDGE_READER" && isAdmin && (() => {
                 const ch = knowledgeChapters.find(c => c.id === activeKnowledgeChapterId) || knowledgeChapters[0];
                 if (!ch) return null;
-                const secs = ch.sections || [];
+                const secs = (Array.isArray(ch.sections) ? ch.sections : []).filter(s => s && typeof s === "object");
                 const doneCnt = secs.filter((s, idx) => knowledgeMasteredMap[`${ch.id}::${s.id || idx}`]).length;
                 const jumpToPractice = () => {
                   const targetCh = (curriculum.chapters || []).find(c =>
@@ -3899,143 +4013,178 @@
                   setActiveChapterId(targetCh.id);
                   setView("CHAPTER_OVERVIEW");
                 };
+                const renderSafeTable = (tbl, tKey) => {
+                  if (!tbl || typeof tbl !== "object") return null;
+                  const headers = Array.isArray(tbl.headers) ? tbl.headers : (Array.isArray(tbl.columns) ? tbl.columns : []);
+                  const rawRows = Array.isArray(tbl.rows) ? tbl.rows : [];
+                  if (headers.length === 0 && rawRows.length === 0) return null;
+                  return (
+                    <div key={tKey} className="overflow-x-auto rounded-xl border">
+                      {tbl.title && <div className="px-3 py-2 bg-slate-50 border-b text-xs font-extrabold text-slate-700">{toPlainText(tbl.title)}</div>}
+                      <table className="w-full text-xs text-left border-collapse">
+                        {headers.length > 0 && (
+                          <thead className="bg-slate-100 text-slate-800">
+                            <tr>{headers.map((h, hi) => <th key={hi} className="p-2.5 border-b font-extrabold">{toPlainText(h)}</th>)}</tr>
+                          </thead>
+                        )}
+                        <tbody>
+                          {rawRows.map((row, ri) => {
+                            let cells = [];
+                            if (Array.isArray(row)) {
+                              cells = row;
+                            } else if (row && typeof row === "object") {
+                              const headerKeysMatch = headers.length > 0 && headers.some(h => Object.prototype.hasOwnProperty.call(row, h));
+                              cells = headerKeysMatch ? headers.map(h => row[h]) : Object.values(row);
+                            } else {
+                              cells = [row];
+                            }
+                            return (
+                              <tr key={ri} className="border-b last:border-0 hover:bg-slate-50 align-top">
+                                {cells.map((cell, ci) => (
+                                  <td key={ci} className="p-2.5"><MarkdownLatex text={cell} /></td>
+                                ))}
+                              </tr>
+                            );
+                          })}
+                        </tbody>
+                      </table>
+                    </div>
+                  );
+                };
                 return (
-                  <div className="flex-1 flex flex-col">
-                    <header className="bg-violet-950 text-white px-4 sm:px-6 py-3 shadow flex flex-wrap items-center justify-between gap-2 sticky top-0 z-30">
-                      <div className="flex items-center gap-3">
-                        <button onClick={() => setView("KNOWLEDGE_HOME")} className="flex items-center gap-1 text-xs sm:text-sm font-bold hover:text-violet-200"><Icon name="chevronLeft" className="w-4 h-4" /> 返回知识点目录</button>
-                        <div className="text-xs sm:text-sm font-extrabold truncate max-w-md">{ch.subjectName} · {ch.chapterName}</div>
-                      </div>
-                      <div className="flex items-center gap-2 text-xs">
-                        <span className="px-2.5 py-1 rounded-lg bg-violet-800 font-bold">已掌握 {doneCnt}/{secs.length}</span>
-                        <button onClick={jumpToPractice} className="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold shadow">✍️ 进入本章刷题</button>
-                      </div>
-                    </header>
+                  <ErrorBoundary key={ch.id} title={`章节「${toPlainText(ch.chapterName)}」渲染异常`} onBack={() => setView("KNOWLEDGE_HOME")}>
+                    <div className="flex-1 flex flex-col">
+                      <header className="bg-violet-950 text-white px-4 sm:px-6 py-3 shadow flex flex-wrap items-center justify-between gap-2 sticky top-0 z-30">
+                        <div className="flex items-center gap-3">
+                          <button onClick={() => setView("KNOWLEDGE_HOME")} className="flex items-center gap-1 text-xs sm:text-sm font-bold hover:text-violet-200"><Icon name="chevronLeft" className="w-4 h-4" /> 返回知识点目录</button>
+                          <div className="text-xs sm:text-sm font-extrabold truncate max-w-md">{toPlainText(ch.subjectName)} · {toPlainText(ch.chapterName)}</div>
+                        </div>
+                        <div className="flex items-center gap-2 text-xs">
+                          <span className="px-2.5 py-1 rounded-lg bg-violet-800 font-bold">已掌握 {doneCnt}/{secs.length}</span>
+                          <button onClick={jumpToPractice} className="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold shadow">✍️ 进入本章刷题</button>
+                        </div>
+                      </header>
 
-                    <div className="max-w-7xl w-full mx-auto p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
-                      <aside className="lg:col-span-3 space-y-2 lg:sticky lg:top-16 lg:self-start max-h-[82vh] overflow-y-auto">
-                        <div className="bg-white rounded-2xl border p-4 space-y-2 shadow-sm">
-                          <div className="font-extrabold text-xs text-slate-500 uppercase">本章知识目录</div>
+                      <div className="max-w-7xl w-full mx-auto p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <aside className="lg:col-span-3 space-y-2 lg:sticky lg:top-16 lg:self-start max-h-[82vh] overflow-y-auto">
+                          <div className="bg-white rounded-2xl border p-4 space-y-2 shadow-sm">
+                            <div className="font-extrabold text-xs text-slate-500 uppercase">本章知识目录</div>
+                            {secs.map((s, idx) => {
+                              const key = `${ch.id}::${s.id || idx}`;
+                              const mastered = !!knowledgeMasteredMap[key];
+                              return (
+                                <a key={key} href={`#kn_sec_${idx}`} className={`flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-xs font-bold transition ${mastered ? "bg-emerald-50 text-emerald-800" : "hover:bg-violet-50 text-slate-700"}`}>
+                                  <span className="truncate">{idx + 1}. {toPlainText(s.title) || `模块 ${idx + 1}`}</span>
+                                  {mastered && <span className="text-emerald-600 shrink-0">✓</span>}
+                                </a>
+                              );
+                            })}
+                          </div>
+                        </aside>
+
+                        <main className="lg:col-span-9 space-y-5">
+                          {ch.overview && (
+                            <div className="bg-gradient-to-br from-violet-50 to-indigo-50 rounded-2xl border-2 border-violet-200 p-5 space-y-2">
+                              <div className="font-extrabold text-sm text-violet-950">🧭 零基础导读与主线逻辑</div>
+                              <div className="text-xs sm:text-sm text-slate-800 leading-relaxed"><MarkdownLatex text={ch.overview} /></div>
+                            </div>
+                          )}
+
                           {secs.map((s, idx) => {
                             const key = `${ch.id}::${s.id || idx}`;
                             const mastered = !!knowledgeMasteredMap[key];
+                            const toggleMaster = () => setKnowledgeMasteredMap(p => ({ ...p, [key]: !p[key] }));
+                            const keyPointsList = Array.isArray(s.keyPoints) ? s.keyPoints : (s.keyPoints ? [s.keyPoints] : []);
+                            const tablesList = [];
+                            if (s.comparisonTable) {
+                              if (Array.isArray(s.comparisonTable)) tablesList.push(...s.comparisonTable);
+                              else tablesList.push(s.comparisonTable);
+                            }
+                            if (Array.isArray(s.comparisonTables)) tablesList.push(...s.comparisonTables);
+                            const imgList = Array.isArray(s.images) ? s.images.filter(Boolean) : [];
                             return (
-                              <a key={key} href={`#kn_sec_${idx}`} className={`flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-xs font-bold transition ${mastered ? "bg-emerald-50 text-emerald-800" : "hover:bg-violet-50 text-slate-700"}`}>
-                                <span className="truncate">{idx + 1}. {s.title || `模块 ${idx + 1}`}</span>
-                                {mastered && <span className="text-emerald-600 shrink-0">✓</span>}
-                              </a>
+                              <section id={`kn_sec_${idx}`} key={key} className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4 scroll-mt-20">
+                                <div className="flex flex-wrap items-start justify-between gap-2 border-b pb-3">
+                                  <div className="space-y-1">
+                                    <div className="flex flex-wrap items-center gap-2">
+                                      <span className="px-2 py-0.5 rounded bg-violet-100 text-violet-800 text-[11px] font-extrabold">模块 {idx + 1}</span>
+                                      {s.badge && <span className="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[11px] font-bold">{toPlainText(s.badge)}</span>}
+                                    </div>
+                                    <h3 className="font-extrabold text-lg text-slate-900">{toPlainText(s.title) || `模块 ${idx + 1}`}</h3>
+                                  </div>
+                                  <button onClick={toggleMaster} className={`px-3 py-1.5 rounded-xl text-xs font-extrabold border transition ${mastered ? "bg-emerald-600 text-white border-emerald-600" : "bg-slate-50 text-slate-700 border-slate-300 hover:border-emerald-500"}`}>
+                                    {mastered ? "✓ 已掌握" : "标记已掌握"}
+                                  </button>
+                                </div>
+
+                                {s.summary && (
+                                  <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-semibold text-slate-800 space-y-1">
+                                    <div>💡 <strong>核心主线：</strong></div>
+                                    <MarkdownLatex text={s.summary} />
+                                  </div>
+                                )}
+
+                                {(s.content || s.explanation) && (
+                                  <div className="text-xs sm:text-sm text-slate-800 leading-relaxed">
+                                    <MarkdownLatex text={s.content || s.explanation} />
+                                  </div>
+                                )}
+
+                                {keyPointsList.length > 0 && (
+                                  <div className="p-4 rounded-xl bg-blue-50/80 border border-blue-200 space-y-1.5">
+                                    <div className="font-extrabold text-xs text-blue-900">📌 必背核心考点</div>
+                                    <ul className="list-disc pl-5 space-y-1 text-xs sm:text-sm text-blue-950">
+                                      {keyPointsList.map((kp, kIdx) => <li key={kIdx}><MarkdownLatex text={kp} /></li>)}
+                                    </ul>
+                                  </div>
+                                )}
+
+                                {(s.memoryTips || s.mnemonic) && (
+                                  <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 space-y-1">
+                                    <div className="font-extrabold text-xs text-emerald-900">🧠 记忆口诀 / 数值速记</div>
+                                    <div className="text-xs sm:text-sm text-emerald-950"><MarkdownLatex text={s.memoryTips || s.mnemonic} /></div>
+                                  </div>
+                                )}
+
+                                {(s.pitfalls || s.traps) && (
+                                  <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 space-y-1">
+                                    <div className="font-extrabold text-xs text-rose-900">⚠️ 难点与易错鉴别陷阱</div>
+                                    <div className="text-xs sm:text-sm text-rose-950"><MarkdownLatex text={s.pitfalls || s.traps} /></div>
+                                  </div>
+                                )}
+
+                                {tablesList.map((tbl, ti) => renderSafeTable(tbl, ti))}
+
+                                {imgList.length > 0 && (
+                                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    {imgList.map((im, imIdx) => {
+                                      const imgSrc = typeof im === "string" ? im : (im && typeof im === "object" ? (im.src || im.url || "") : "");
+                                      const cap = typeof im === "string" ? "" : toPlainText(im && im.caption);
+                                      if (!imgSrc) return null;
+                                      return (
+                                        <div key={imIdx} className="border rounded-xl p-2 bg-slate-50 space-y-1.5">
+                                          <img src={imgSrc} alt={cap || ""} onClick={() => setZoomImage(imgSrc)} className="w-full max-h-64 object-contain rounded-lg cursor-zoom-in bg-white" />
+                                          {cap && <div className="text-[11px] text-slate-600 text-center font-semibold">{cap}</div>}
+                                        </div>
+                                      );
+                                    })}
+                                  </div>
+                                )}
+                              </section>
                             );
                           })}
-                        </div>
-                      </aside>
 
-                      <main className="lg:col-span-9 space-y-5">
-                        {ch.overview && (
-                          <div className="bg-gradient-to-br from-violet-50 to-indigo-50 rounded-2xl border-2 border-violet-200 p-5 space-y-2">
-                            <div className="font-extrabold text-sm text-violet-950">🧭 零基础导读与主线逻辑</div>
-                            <div className="text-xs sm:text-sm text-slate-800 leading-relaxed"><MarkdownLatex text={ch.overview} /></div>
+                          <div className="bg-white rounded-2xl border-2 border-emerald-300 p-5 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+                            <div>
+                              <div className="font-extrabold text-sm text-slate-900">🎉 学完本章知识点了？</div>
+                              <div className="text-xs text-slate-500">直接进入配套习题模式巩固记忆、检验掌握程度</div>
+                            </div>
+                            <button onClick={jumpToPractice} className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-extrabold shadow">✍️ 一键进入本章刷题 →</button>
                           </div>
-                        )}
-
-                        {secs.map((s, idx) => {
-                          const key = `${ch.id}::${s.id || idx}`;
-                          const mastered = !!knowledgeMasteredMap[key];
-                          const toggleMaster = () => setKnowledgeMasteredMap(p => ({ ...p, [key]: !p[key] }));
-                          return (
-                            <section id={`kn_sec_${idx}`} key={key} className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4 scroll-mt-20">
-                              <div className="flex flex-wrap items-start justify-between gap-2 border-b pb-3">
-                                <div className="space-y-1">
-                                  <div className="flex flex-wrap items-center gap-2">
-                                    <span className="px-2 py-0.5 rounded bg-violet-100 text-violet-800 text-[11px] font-extrabold">模块 {idx + 1}</span>
-                                    {s.badge && <span className="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[11px] font-bold">{s.badge}</span>}
-                                  </div>
-                                  <h3 className="font-extrabold text-lg text-slate-900">{s.title}</h3>
-                                </div>
-                                <button onClick={toggleMaster} className={`px-3 py-1.5 rounded-xl text-xs font-extrabold border transition ${mastered ? "bg-emerald-600 text-white border-emerald-600" : "bg-slate-50 text-slate-700 border-slate-300 hover:border-emerald-500"}`}>
-                                  {mastered ? "✓ 已掌握" : "标记已掌握"}
-                                </button>
-                              </div>
-
-                              {s.summary && (
-                                <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-semibold text-slate-800">
-                                  💡 <strong>核心主线：</strong>{s.summary}
-                                </div>
-                              )}
-
-                              {(s.content || s.explanation) && (
-                                <div className="text-xs sm:text-sm text-slate-800 leading-relaxed">
-                                  <MarkdownLatex text={s.content || s.explanation} />
-                                </div>
-                              )}
-
-                              {Array.isArray(s.keyPoints) && s.keyPoints.length > 0 && (
-                                <div className="p-4 rounded-xl bg-blue-50/80 border border-blue-200 space-y-1.5">
-                                  <div className="font-extrabold text-xs text-blue-900">📌 必背核心考点</div>
-                                  <ul className="list-disc pl-5 space-y-1 text-xs sm:text-sm text-blue-950">
-                                    {s.keyPoints.map((kp, kIdx) => <li key={kIdx}><MarkdownLatex text={kp} /></li>)}
-                                  </ul>
-                                </div>
-                              )}
-
-                              {(s.memoryTips || s.mnemonic) && (
-                                <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 space-y-1">
-                                  <div className="font-extrabold text-xs text-emerald-900">🧠 记忆口诀 / 数值速记</div>
-                                  <div className="text-xs sm:text-sm text-emerald-950"><MarkdownLatex text={s.memoryTips || s.mnemonic} /></div>
-                                </div>
-                              )}
-
-                              {(s.pitfalls || s.traps) && (
-                                <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 space-y-1">
-                                  <div className="font-extrabold text-xs text-rose-900">⚠️ 难点与易错鉴别陷阱</div>
-                                  <div className="text-xs sm:text-sm text-rose-950"><MarkdownLatex text={s.pitfalls || s.traps} /></div>
-                                </div>
-                              )}
-
-                              {s.comparisonTable && Array.isArray(s.comparisonTable.headers) && Array.isArray(s.comparisonTable.rows) && (
-                                <div className="overflow-x-auto rounded-xl border">
-                                  <table className="w-full text-xs text-left border-collapse">
-                                    <thead className="bg-slate-100 text-slate-800">
-                                      <tr>{s.comparisonTable.headers.map((h, hi) => <th key={hi} className="p-2.5 border-b font-extrabold">{h}</th>)}</tr>
-                                    </thead>
-                                    <tbody>
-                                      {s.comparisonTable.rows.map((row, ri) => (
-                                        <tr key={ri} className="border-b last:border-0 hover:bg-slate-50">
-                                          {row.map((cell, ci) => <td key={ci} className="p-2.5">{cell}</td>)}
-                                        </tr>
-                                      ))}
-                                    </tbody>
-                                  </table>
-                                </div>
-                              )}
-
-                              {Array.isArray(s.images) && s.images.length > 0 && (
-                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                  {s.images.map((im, imIdx) => {
-                                    const src = typeof im === "string" ? im : im.src;
-                                    const cap = typeof im === "string" ? "" : im.caption;
-                                    return (
-                                      <div key={imIdx} className="border rounded-xl p-2 bg-slate-50 space-y-1.5">
-                                        <img src={src} alt={cap || ""} onClick={() => setZoomImage(src)} className="w-full max-h-64 object-contain rounded-lg cursor-zoom-in bg-white" />
-                                        {cap && <div className="text-[11px] text-slate-600 text-center font-semibold">{cap}</div>}
-                                      </div>
-                                    );
-                                  })}
-                                </div>
-                              )}
-                            </section>
-                          );
-                        })}
-
-                        <div className="bg-white rounded-2xl border-2 border-emerald-300 p-5 flex flex-wrap items-center justify-between gap-3 shadow-sm">
-                          <div>
-                            <div className="font-extrabold text-sm text-slate-900">🎉 学完本章知识点了？</div>
-                            <div className="text-xs text-slate-500">直接进入配套习题模式巩固记忆、检验掌握程度</div>
-                          </div>
-                          <button onClick={jumpToPractice} className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-extrabold shadow">✍️ 一键进入本章刷题 →</button>
-                        </div>
-                      </main>
+                        </main>
+                      </div>
                     </div>
-                  </div>
+                  </ErrorBoundary>
                 );
               })()}
 
@@ -4906,7 +5055,7 @@
     }
 
     const root = ReactDOM.createRoot(document.getElementById("root"));
-    root.render(<App />);
+    root.render(<ErrorBoundary title="鸭考帮页面渲染异常"><App /></ErrorBoundary>);
   </script>
 </body>
 </html>
