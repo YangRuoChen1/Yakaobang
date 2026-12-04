@@ -1,22 +1,21 @@
 {
-  "version": 1796309992548,
-  "generatedAt": "2026-12-03T14:59:52.548Z",
+  "version": 1796375157280,
+  "generatedAt": "2026-12-04T09:05:57.280Z",
   "entries": [
     {
-      "file": "大三上/局部解剖学/test_ana_ch01_lower_limb.json",
+      "file": "大三上/局部解剖学/test_ana_ch04_head_face.json",
       "semesterId": "sem_大三上",
       "semesterName": "大三上",
       "subjectId": "sub_大三上_局部解剖学",
       "subjectName": "局部解剖学",
-      "chapterId": "ch_ana_01",
-      "chapterName": "第一章 下肢",
-      "order": 1,
+      "chapterId": "ch_ana_04",
+      "chapterName": "第四章 头面部",
+      "order": 4,
       "questionTypes": [
         "单选题",
-        "名词解释",
         "填空题",
-        "简答题",
-        "病例分析"
+        "名词解释",
+        "简答题"
       ]
     },
     {
@@ -37,6 +36,23 @@
       ]
     },
     {
+      "file": "大三上/局部解剖学/test_ana_ch01_lower_limb.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_局部解剖学",
+      "subjectName": "局部解剖学",
+      "chapterId": "ch_ana_01",
+      "chapterName": "第一章 下肢",
+      "order": 1,
+      "questionTypes": [
+        "单选题",
+        "名词解释",
+        "填空题",
+        "简答题",
+        "病例分析"
+      ]
+    },
+    {
       "file": "大三上/局部解剖学/test_ana_ch03_vertebral_region.json",
       "semesterId": "sem_大三上",
       "semesterName": "大三上",
@@ -45,22 +61,6 @@
       "chapterId": "ch_ana_03",
       "chapterName": "第三章 脊柱区",
       "order": 3,
-      "questionTypes": [
-        "单选题",
-        "填空题",
-        "名词解释",
-        "简答题"
-      ]
-    },
-    {
-      "file": "大三上/局部解剖学/test_ana_ch04_head_face.json",
-      "semesterId": "sem_大三上",
-      "semesterName": "大三上",
-      "subjectId": "sub_大三上_局部解剖学",
-      "subjectName": "局部解剖学",
-      "chapterId": "ch_ana_04",
-      "chapterName": "第四章 头面部",
-      "order": 4,
       "questionTypes": [
         "单选题",
         "填空题",
@@ -100,6 +100,231 @@
         "填空题",
         "病例分析",
         "简答题"
+      ]
+    },
+    {
+      "file": "大三上/病理生理学/pp_ch01_02_intro_disease_test.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_病理生理学",
+      "subjectName": "病理生理学",
+      "chapterId": "ch_pathophys_01_02",
+      "chapterName": "第1-2章 绪论与疾病概论",
+      "order": 1,
+      "questionTypes": [
+        "单选题",
+        "名词解释",
+        "填空题",
+        "简答题",
+        "病例分析"
+      ]
+    },
+    {
+      "file": "大三上/病理生理学/pp_ch03_05_pathogenesis_test.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_病理生理学",
+      "subjectName": "病理生理学",
+      "chapterId": "ch_pathophys_03_05",
+      "chapterName": "第3-5章 细胞增殖、分化、死亡、信号转导与衰老（疾病发生）",
+      "order": 2,
+      "questionTypes": [
+        "单选题",
+        "名词解释",
+        "填空题",
+        "简答题",
+        "病例分析"
+      ]
+    },
+    {
+      "file": "大三上/病理生理学/pp_ch07_water_electrolyte_test.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_病理生理学",
+      "subjectName": "病理生理学",
+      "chapterId": "ch_pathophys_07",
+      "chapterName": "第7章 水、电解质代谢紊乱",
+      "order": 4,
+      "questionTypes": [
+        "单选题",
+        "名词解释",
+        "填空题",
+        "简答题",
+        "病例分析"
+      ]
+    },
+    {
+      "file": "大三上/病理生理学/pp_ch08_acid_base_test.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_病理生理学",
+      "subjectName": "病理生理学",
+      "chapterId": "ch_pathophys_08",
+      "chapterName": "第8章 酸碱平衡紊乱",
+      "order": 5,
+      "questionTypes": [
+        "单选题",
+        "名词解释",
+        "填空题",
+        "简答题",
+        "病例分析"
+      ]
+    },
+    {
+      "file": "大三上/病理生理学/pp_ch06_stress_test.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_病理生理学",
+      "subjectName": "病理生理学",
+      "chapterId": "ch_pathophys_06",
+      "chapterName": "第六章 应激",
+      "order": 3,
+      "questionTypes": [
+        "单选题",
+        "名词解释",
+        "填空题",
+        "简答题",
+        "病例分析"
+      ]
+    },
+    {
+      "file": "大三上/病理生理学/pp_ch09_glucose_lipid_test.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_病理生理学",
+      "subjectName": "病理生理学",
+      "chapterId": "ch_pathophys_09",
+      "chapterName": "第9章 糖脂代谢紊乱",
+      "order": 6,
+      "questionTypes": [
+        "单选题",
+        "名词解释",
+        "填空题",
+        "简答题",
+        "病例分析"
+      ]
+    },
+    {
+      "file": "大三上/病理生理学/pp_ch10_hypoxia_test.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_病理生理学",
+      "subjectName": "病理生理学",
+      "chapterId": "ch_pathophys_10",
+      "chapterName": "第10章 缺氧",
+      "order": 7,
+      "questionTypes": [
+        "单选题",
+        "名词解释",
+        "填空题",
+        "简答题",
+        "病例分析"
+      ]
+    },
+    {
+      "file": "大三上/病理生理学/pp_ch13_shock_test.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_病理生理学",
+      "subjectName": "病理生理学",
+      "chapterId": "ch_pathophys_13",
+      "chapterName": "第13章 休克",
+      "order": 10,
+      "questionTypes": [
+        "单选题",
+        "多选题",
+        "名词解释",
+        "填空题",
+        "简答题",
+        "病例分析"
+      ]
+    },
+    {
+      "file": "大三上/病理生理学/pp_ch11_fever_test.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_病理生理学",
+      "subjectName": "病理生理学",
+      "chapterId": "ch_pathophys_11",
+      "chapterName": "第11章 发热",
+      "order": 8,
+      "questionTypes": [
+        "单选题",
+        "名词解释",
+        "填空题",
+        "简答题",
+        "病例分析"
+      ]
+    },
+    {
+      "file": "大三上/病理生理学/pp_ch17_hepatic_insufficiency_test.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_病理生理学",
+      "subjectName": "病理生理学",
+      "chapterId": "ch_pathophys_17",
+      "chapterName": "第17章 肝功能不全",
+      "order": 13,
+      "questionTypes": [
+        "单选题",
+        "多选题",
+        "名词解释",
+        "填空题",
+        "简答题",
+        "病例分析"
+      ]
+    },
+    {
+      "file": "大三上/病理生理学/pp_ch12_iri_test.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_病理生理学",
+      "subjectName": "病理生理学",
+      "chapterId": "ch_pathophys_12",
+      "chapterName": "第12章 缺血-再灌注损伤",
+      "order": 9,
+      "questionTypes": [
+        "单选题",
+        "名词解释",
+        "填空题",
+        "简答题",
+        "病例分析"
+      ]
+    },
+    {
+      "file": "大三上/病理生理学/pp_ch14_coagulation_dic_test.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_病理生理学",
+      "subjectName": "病理生理学",
+      "chapterId": "ch_pathophys_14",
+      "chapterName": "第14章 凝血与抗凝血平衡紊乱",
+      "order": 11,
+      "questionTypes": [
+        "单选题",
+        "多选题",
+        "名词解释",
+        "填空题",
+        "简答题",
+        "病例分析"
+      ]
+    },
+    {
+      "file": "大三上/病理生理学/pp_ch15_cardiac_insufficiency_test.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_病理生理学",
+      "subjectName": "病理生理学",
+      "chapterId": "ch_pathophys_15",
+      "chapterName": "第15章 心功能不全",
+      "order": 12,
+      "questionTypes": [
+        "单选题",
+        "多选题",
+        "名词解释",
+        "填空题",
+        "简答题",
+        "病例分析"
       ]
     }
   ]

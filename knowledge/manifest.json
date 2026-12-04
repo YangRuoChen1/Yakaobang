@@ -1,7 +1,15 @@
 {
-  "version": 1796302831894,
-  "generatedAt": "2026-12-03T13:00:31.894Z",
+  "version": 1796375191208,
+  "generatedAt": "2026-12-04T09:06:31.208Z",
   "chapters": [
+    {
+      "id": "kn_ana_ch03",
+      "file": "大三上/局部解剖学/knowledge_ana_ch03_vertebral_region.json",
+      "subjectName": "局部解剖学",
+      "chapterName": "第三章 脊柱区",
+      "testChapterId": "ch_ana_03",
+      "order": 3
+    },
     {
       "id": "kn_ana_ch01",
       "file": "大三上/局部解剖学/knowledge_ana_ch01_lower_limb.json",
@@ -19,20 +27,20 @@
       "order": 2
     },
     {
-      "id": "kn_ana_ch03",
-      "file": "大三上/局部解剖学/knowledge_ana_ch03_vertebral_region.json",
-      "subjectName": "局部解剖学",
-      "chapterName": "第三章 脊柱区",
-      "testChapterId": "ch_ana_03",
-      "order": 3
-    },
-    {
       "id": "kn_ana_ch04",
       "file": "大三上/局部解剖学/knowledge_ana_ch04_head_face.json",
       "subjectName": "局部解剖学",
       "chapterName": "第四章 头面部",
       "testChapterId": "ch_ana_04",
       "order": 4
+    },
+    {
+      "id": "kn_ana_ch06",
+      "file": "大三上/局部解剖学/knowledge_ana_ch06_thorax.json",
+      "subjectName": "局部解剖学",
+      "chapterName": "第六章 胸部",
+      "testChapterId": "ch_ana_06",
+      "order": 6
     },
     {
       "id": "kn_ana_ch05",
@@ -43,12 +51,108 @@
       "order": 5
     },
     {
-      "id": "kn_ana_ch06",
-      "file": "大三上/局部解剖学/knowledge_ana_ch06_thorax.json",
-      "subjectName": "局部解剖学",
-      "chapterName": "第六章 胸部",
-      "testChapterId": "ch_ana_06",
+      "id": "kn_pathophys_ch01_02",
+      "file": "大三上/病理生理学/pp_ch01_02_intro_disease_knowledge.json",
+      "subjectName": "病理生理学",
+      "chapterName": "第1-2章 绪论与疾病概论",
+      "testChapterId": "ch_pathophys_01_02",
+      "order": 1
+    },
+    {
+      "id": "kn_pathophys_06",
+      "file": "大三上/病理生理学/pp_ch06_stress_knowledge.json",
+      "subjectName": "病理生理学",
+      "chapterName": "第六章 应激",
+      "testChapterId": "ch_pathophys_06",
+      "order": 3
+    },
+    {
+      "id": "kn_pathophys_ch07",
+      "file": "大三上/病理生理学/pp_ch07_water_electrolyte_knowledge.json",
+      "subjectName": "病理生理学",
+      "chapterName": "第7章 水、电解质代谢紊乱",
+      "testChapterId": "ch_pathophys_07",
+      "order": 4
+    },
+    {
+      "id": "kn_pathophys_ch03_05",
+      "file": "大三上/病理生理学/pp_ch03_05_pathogenesis_knowledge.json",
+      "subjectName": "病理生理学",
+      "chapterName": "第3-5章 细胞增殖、分化、死亡、信号转导与衰老（疾病发生）",
+      "testChapterId": "ch_pathophys_03_05",
+      "order": 2
+    },
+    {
+      "id": "kn_pathophys_ch08",
+      "file": "大三上/病理生理学/pp_ch08_acid_base_knowledge.json",
+      "subjectName": "病理生理学",
+      "chapterName": "第8章 酸碱平衡紊乱",
+      "testChapterId": "ch_pathophys_08",
+      "order": 5
+    },
+    {
+      "id": "kn_pathophys_ch09",
+      "file": "大三上/病理生理学/pp_ch09_glucose_lipid_knowledge.json",
+      "subjectName": "病理生理学",
+      "chapterName": "第9章 糖脂代谢紊乱",
+      "testChapterId": "ch_pathophys_09",
       "order": 6
+    },
+    {
+      "id": "kn_pathophys_ch10",
+      "file": "大三上/病理生理学/pp_ch10_hypoxia_knowledge.json",
+      "subjectName": "病理生理学",
+      "chapterName": "第10章 缺氧",
+      "testChapterId": "ch_pathophys_10",
+      "order": 7
+    },
+    {
+      "id": "kn_pathophys_ch11",
+      "file": "大三上/病理生理学/pp_ch11_fever_knowledge.json",
+      "subjectName": "病理生理学",
+      "chapterName": "第11章 发热",
+      "testChapterId": "ch_pathophys_11",
+      "order": 8
+    },
+    {
+      "id": "kn_pathophys_ch13",
+      "file": "大三上/病理生理学/pp_ch13_shock_knowledge.json",
+      "subjectName": "病理生理学",
+      "chapterName": "第13章 休克",
+      "testChapterId": "ch_pathophys_13",
+      "order": 10
+    },
+    {
+      "id": "kn_pathophys_ch17",
+      "file": "大三上/病理生理学/pp_ch17_hepatic_insufficiency_knowledge.json",
+      "subjectName": "病理生理学",
+      "chapterName": "第17章 肝功能不全",
+      "testChapterId": "ch_pathophys_17",
+      "order": 13
+    },
+    {
+      "id": "kn_pathophys_ch15",
+      "file": "大三上/病理生理学/pp_ch15_cardiac_insufficiency_knowledge.json",
+      "subjectName": "病理生理学",
+      "chapterName": "第15章 心功能不全",
+      "testChapterId": "ch_pathophys_15",
+      "order": 12
+    },
+    {
+      "id": "kn_pathophys_ch12",
+      "file": "大三上/病理生理学/pp_ch12_iri_knowledge.json",
+      "subjectName": "病理生理学",
+      "chapterName": "第12章 缺血-再灌注损伤",
+      "testChapterId": "ch_pathophys_12",
+      "order": 9
+    },
+    {
+      "id": "kn_pathophys_ch14",
+      "file": "大三上/病理生理学/pp_ch14_coagulation_dic_knowledge.json",
+      "subjectName": "病理生理学",
+      "chapterName": "第14章 凝血与抗凝血平衡紊乱",
+      "testChapterId": "ch_pathophys_14",
+      "order": 11
     }
   ]
 }
