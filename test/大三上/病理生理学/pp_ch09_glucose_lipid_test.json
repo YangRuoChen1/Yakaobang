@@ -840,6 +840,295 @@
       ],
       "explanation": "精准梳理脂蛋白代谢核心分子病，杜绝概念混淆。",
       "keyPoint": "LDLR、ABCA1 与 CETP 相关脂代谢异常对比"
+    },
+    {
+      "id": "q_pp09_058",
+      "chapterId": "ch_pathophys_09",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "在胰岛素经典信号转导通路中，胰岛素结合受体（IR）后激活下游促进骨骼肌与脂肪细胞GLUT4囊泡向细胞膜转位的关键通路是：",
+      "options": {
+        "A": "IRS → PI3K → Akt（PKB）通路",
+        "B": "Gs → AC → cAMP → PKA通路",
+        "C": "Fas → FADD → Caspase-8通路",
+        "D": "JAK → STAT3 → SOCS通路",
+        "E": "RIPK1 → RIPK3 → MLKL通路"
+      },
+      "answer": "A",
+      "explanation": "胰岛素通过IR酪氨酸激酶磷酸化IRS-1/2酪氨酸位点→激活PI3K-Akt通路→促GLUT4膜转位摄取葡萄糖；当炎症因子（TNF-α）或FFA通过JNK/IKK使IRS丝氨酸磷酸化时，即阻断PI3K激活引发胰岛素抵抗。",
+      "difficulty": "基础",
+      "tags": [
+        "胰岛素信号",
+        "IR机制"
+      ]
+    },
+    {
+      "id": "q_pp09_059",
+      "chapterId": "ch_pathophys_09",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于1型糖尿病（T1DM）与2型糖尿病（T2DM）在急性代谢并发症倾向上的核心对比，下列匹配正确的是：",
+      "options": {
+        "A": "T1DM胰岛素绝对缺乏，脂肪大量动员极易发生糖尿病酮症酸中毒（DKA）；T2DM多保留一定基础胰岛素抑制脂肪分解，更常见高渗性高血糖状态（HHS）",
+        "B": "T1DM从不发生酮症酸中毒",
+        "C": "T2DM患者100%存在胰岛β细胞自身抗体",
+        "D": "HHS的血糖通常低于 10 mmol/L 且伴极重度酮症",
+        "E": "DKA不会出现阴离子间隙（AG）升高"
+      },
+      "answer": "A",
+      "explanation": "T1DM绝对缺胰岛素→脂肪分解酮体↑→DKA（高AG代酸、Kussmaul深大呼吸、烂苹果味）；T2DM老年患者残存胰岛素足以抑制酮体生成，但严重高血糖（常>33.3 mmol/L）致高渗性脱水昏迷（HHS）。",
+      "difficulty": "基础",
+      "tags": [
+        "DKA vs HHS"
+      ]
+    },
+    {
+      "id": "q_pp09_060",
+      "chapterId": "ch_pathophys_09",
+      "type": "choice",
+      "isMultiple": true,
+      "stem": "持续高血糖引起糖尿病慢性血管并发症（微血管与大血管病变）的四大经典分子机制包括：（多选）",
+      "options": {
+        "A": "多元醇通路激活（醛糖还原酶消耗NADPH生成山梨醇致渗透损伤与氧化应激）",
+        "B": "晚期糖基化终末产物（AGEs）大量形成并交联胶原、激活RAGE受体引发炎症",
+        "C": "甘油二酯（DAG）-蛋白激酶C（PKC）通路异常激活",
+        "D": "己糖胺通路通量增加",
+        "E": "线粒体呼吸链超氧化物生成减少"
+      },
+      "answer": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "explanation": "Brownlee经典四大学说：多元醇通路、AGEs形成、DAG-PKC激活、己糖胺通路，其共同上游枢纽均是高血糖导致线粒体超氧化物（ROS）生成**增多**而非减少。",
+      "difficulty": "提高",
+      "tags": [
+        "慢性并发症机制"
+      ]
+    },
+    {
+      "id": "q_pp09_061",
+      "chapterId": "ch_pathophys_09",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "临床诊断低血糖症经典的“Whipple三联征”不包括下列哪项？",
+      "options": {
+        "A": "出现低血糖典型症状（交感兴奋或神经缺糖症状）",
+        "B": "发作时测得静脉血浆葡萄糖浓度低于 2.8 mmol/L（糖尿病患者≤3.9 mmol/L）",
+        "C": "给予葡萄糖后症状迅速缓解",
+        "D": "血浆胰岛素浓度必然超过正常上限100倍"
+      },
+      "answer": "D",
+      "explanation": "Whipple三联征为：低血糖症状 + 发作时血糖<2.8 mmol/L + 补糖后症状迅速缓解。",
+      "difficulty": "基础",
+      "tags": [
+        "Whipple三联征"
+      ]
+    },
+    {
+      "id": "q_pp09_062",
+      "chapterId": "ch_pathophys_09",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于血浆脂蛋白核心生理功能及载脂蛋白（Apo）的配对，下列哪项是错误的？",
+      "options": {
+        "A": "乳糜微粒（CM）：主要转运外源性甘油三酯（特征载脂蛋白ApoB48）",
+        "B": "极低密度脂蛋白（VLDL）：主要转运肝合成的内源性甘油三酯（ApoB100）",
+        "C": "低密度脂蛋白（LDL）：将胆固醇从肝脏运往外周组织，是主要致动脉粥样硬化脂蛋白",
+        "D": "高密度脂蛋白（HDL）：胆固醇逆向转运（外周→肝脏清除，特征ApoAⅠ），抗动脉粥样硬化",
+        "E": "氧化修饰的LDL（ox-LDL）经巨噬细胞表面LDL受体途径受负反馈限制吞噬"
+      },
+      "answer": "E",
+      "explanation": "经典考点：正常LDL受体受胞内胆固醇负反馈调节；而**ox-LDL**被巨噬细胞表面**清道夫受体（SR）**识别，**不受负反馈限制**而无休止吞噬形成泡沫细胞！",
+      "difficulty": "基础",
+      "tags": [
+        "脂蛋白代谢",
+        "泡沫细胞"
+      ]
+    },
+    {
+      "id": "q_pp09_063",
+      "chapterId": "ch_pathophys_09",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "家族性高胆固醇血症（FH）患者幼年即可出现黄色瘤和早发冠心病，其最经典的遗传性分子缺陷是：",
+      "options": {
+        "A": "LDL受体（LDLR）基因突变导致LDL清除障碍，血浆胆固醇与LDL-C剧增",
+        "B": "葡萄糖-6-磷酸酶基因突变",
+        "C": "脂肪酶（LPL）活性极度亢进",
+        "D": "ApoAⅠ过量合成",
+        "E": "胰岛素受体过表达"
+      },
+      "answer": "A",
+      "explanation": "FH最常见为LDLR基因功能缺失突变（亦可为ApoB100或PCSK9功能获得性突变），导致血浆LDL无法被肝细胞内吞清除。",
+      "difficulty": "基础",
+      "tags": [
+        "遗传性高脂血症"
+      ]
+    },
+    {
+      "id": "q_pp09_064",
+      "chapterId": "ch_pathophys_09",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "在血脂异常治疗中，他汀类（Statins）药物降胆固醇的分子机制及其继发效应是：",
+      "options": {
+        "A": "抑制胆固醇合成限速酶HMG-CoA还原酶→肝细胞内游离胆固醇↓→激活SREBP-2→反馈性上调肝细胞膜LDL受体数量加速清除血LDL-C",
+        "B": "直接溶解血管壁已钙化的斑块",
+        "C": "抑制HDL合成",
+        "D": "促进小肠大量吸收外源性胆固醇",
+        "E": "直接激活PCSK9降解LDL受体"
+      },
+      "answer": "A",
+      "explanation": "他汀类抑HMG-CoA还原酶→肝内胆固醇↓→代偿性上调LDLR，是降低LDL-C的核心机制；而PCSK9抑制剂则是阻止LDLR被溶酶体降解。",
+      "difficulty": "提高",
+      "tags": [
+        "降脂药理联系"
+      ]
+    },
+    {
+      "id": "q_pp09_065",
+      "chapterId": "ch_pathophys_09",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "代谢综合征（Metabolic syndrome）的两大演化与遗传假说“节俭基因假说”与“节俭表型假说”分别强调：",
+      "options": {
+        "A": "前者强调远古饥荒选择出高效储能基因在现代富营养下致病；后者强调胎儿期宫内营养不良造成代谢编程改变（成年后易发IR与肥胖）",
+        "B": "两者均认为代谢综合征完全由急性病毒感染引起",
+        "C": "节俭表型假说认为胎儿期过度营养必然导致瘦弱",
+        "D": "节俭基因假说仅适用于1型糖尿病",
+        "E": "两者均否认胰岛素抵抗的核心地位"
+      },
+      "answer": "A",
+      "explanation": "课堂重点拓展：节俭基因（Thrifty genotype）侧重进化遗传适应；节俭表型（Thrifty phenotype / Barker假说）侧重宫内营养不良导致的代谢重编程。",
+      "difficulty": "提高",
+      "tags": [
+        "代谢综合征",
+        "课堂拓展"
+      ]
+    },
+    {
+      "id": "q_pp09_066",
+      "chapterId": "ch_pathophys_09",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "高糖饮食者即使摄入极少脂肪，仍极易出现高甘油三酯血症（以VLDL升高为主），其生化机制是：",
+      "options": {
+        "A": "过量葡萄糖经糖酵解生成乙酰CoA和磷酸甘油，在肝脏大量从头合成脂肪酸和甘油三酯并组装为VLDL分泌入血",
+        "B": "葡萄糖直接转化为乳糜微粒（CM）",
+        "C": "高糖饮食激活LPL加速分解VLDL",
+        "D": "高糖饮食抑制肝脏所有脂质合成",
+        "E": "葡萄糖直接抑制胆固醇合成"
+      },
+      "answer": "A",
+      "explanation": "糖脂代谢交叉关键点：碳水化合物过剩→高胰岛素激活ACC与FAS从头合成脂肪（DNL）+提供磷酸甘油骨架→肝VLDL合成与分泌激增。",
+      "difficulty": "基础",
+      "tags": [
+        "糖脂交叉"
+      ]
+    },
+    {
+      "id": "q_pp09_067",
+      "chapterId": "ch_pathophys_09",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "患者因急性重症胰腺炎或严重高甘油三酯血症入院，血浆呈“牛奶样乳糜微粒外观”，此现象主要反映血中哪两种富含甘油三酯的脂蛋白极度蓄积？",
+      "options": {
+        "A": "LDL 和 HDL",
+        "B": "CM（乳糜微粒）和 VLDL",
+        "C": "仅 HDL",
+        "D": "仅白蛋白",
+        "E": "仅游离胆固醇"
+      },
+      "answer": "B",
+      "explanation": "CM与VLDL颗粒大、富含甘油三酯，显著升高时（尤其TG>11.3 mmol/L）使血浆浑浊呈乳糜状，易诱发急性胰腺炎。",
+      "difficulty": "基础",
+      "tags": [
+        "高脂血症"
+      ]
+    },
+    {
+      "id": "q_pp09_068",
+      "chapterId": "ch_pathophys_09",
+      "type": "blank",
+      "stem": "【英文名解】Insulin resistance (IR)：请写出中文名词及三大发生水平。",
+      "answer": "胰岛素抵抗；指胰岛素作用的靶器官（肝、骨骼肌、脂肪组织）对生理浓度胰岛素的敏感性或反应性降低，需要高于正常水平的胰岛素才能维持正常血糖代谢；分为受体前水平、受体水平和受体后水平",
+      "explanation": "采分点：定义 + 靶器官 + 三大水平。",
+      "difficulty": "基础",
+      "tags": [
+        "英文名解"
+      ]
+    },
+    {
+      "id": "q_pp09_069",
+      "chapterId": "ch_pathophys_09",
+      "type": "blank",
+      "stem": "【英文名解】Diabetic ketoacidosis (DKA)：请写出中文名词及酸碱失衡特征。",
+      "answer": "糖尿病酮症酸中毒；胰岛素严重不足及升糖激素升高引起脂肪大量动员、肝脏酮体（乙酰乙酸、β-羟丁酸、丙酮）生成远超外周利用而蓄积导致的急性高AG代谢性酸中毒",
+      "explanation": "采分点：胰岛素不足 + 脂肪动员酮体↑ + 高AG代酸。",
+      "difficulty": "基础",
+      "tags": [
+        "英文名解"
+      ]
+    },
+    {
+      "id": "q_pp09_072",
+      "chapterId": "ch_pathophys_09",
+      "type": "blank",
+      "stem": "【英文名解】Reverse cholesterol transport (RCT)：请写出中文名词及核心介导脂蛋白。",
+      "answer": "胆固醇逆向转运；指高密度脂蛋白（HDL，特征载脂蛋白ApoAⅠ）将外周组织（包括动脉壁巨噬细胞/泡沫细胞）中多余的胆固醇转运回肝脏进行代谢和经胆汁排泄的过程，具有抗动脉粥样硬化作用",
+      "explanation": "采分点：外周→肝脏清除 + HDL/ApoAⅠ + 抗AS。",
+      "difficulty": "基础",
+      "tags": [
+        "英文名解"
+      ]
+    },
+    {
+      "id": "q_pp09_070",
+      "chapterId": "ch_pathophys_09",
+      "type": "case",
+      "stem": "【简答机制】为什么说糖尿病患者的“三多一少（多饮、多食、多尿、体重减轻）”具有严密的因果链？其中“多食”为何与高血糖本身看似矛盾？",
+      "subQuestions": [
+        {
+          "id": "q_pp09_070_1",
+          "stem": "1. 请依次写出多尿、多饮与体重减轻的因果推导。",
+          "answer": "高血糖超过肾糖阈（约8.9～10.0 mmol/L）→葡萄糖随尿排出产生渗透性利尿（多尿）→失水引起血浆渗透压↑刺激下丘脑口渴中枢（多饮）；葡萄糖无法被有效利用且大量丢失，机体被迫加速分解脂肪和蛋白质供能（体重减轻）。",
+          "explanation": "渗透性利尿是三多一少的起点。"
+        },
+        {
+          "id": "q_pp09_070_2",
+          "stem": "2. 为什么血糖已经很高，下丘脑“饱腹中枢”却不抑制食欲反而出现多食？",
+          "answer": "下丘脑腹内侧核“饱腹中枢”细胞摄取利用葡萄糖需要胰岛素协助；当胰岛素绝对或相对不足（或IR）时，饱腹中枢细胞内处于“缺糖”状态无法产生饱腹冲动，摄食中枢占优势，故出现“细胞内饥饿”驱动的多食。",
+          "explanation": "“饱腹中枢胰岛素依赖性摄糖障碍”是经典高频机理。"
+        }
+      ],
+      "explanation": "完美串联三多一少机制。",
+      "difficulty": "提高",
+      "tags": [
+        "简答题",
+        "三多一少"
+      ]
+    },
+    {
+      "id": "q_pp09_071",
+      "chapterId": "ch_pathophys_09",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "在脂肪肝与2型糖尿病患者中，“脂毒性（Lipotoxicity）”促进胰岛β细胞功能衰竭及外周胰岛素抵抗的核心脂质介质是：",
+      "options": {
+        "A": "高密度脂蛋白胆固醇（HDL-C）",
+        "B": "过量游离脂肪酸（FFA）、神经酰胺（Ceramide）及甘油二酯（DAG）",
+        "C": "维生素D",
+        "D": "磷脂酰胆碱",
+        "E": "胆汁酸盐"
+      },
+      "answer": "B",
+      "explanation": "异位脂质沉积产生的FFA、DAG（激活PKCθ/ε）和神经酰胺（抑制Akt磷酸化）直接诱发IR及β细胞内质网应激凋亡。",
+      "difficulty": "提高",
+      "tags": [
+        "脂毒性"
+      ]
     }
   ]
 }

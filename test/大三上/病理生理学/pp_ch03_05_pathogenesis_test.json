@@ -783,6 +783,290 @@
       ],
       "explanation": "整合第3章分子遗传易位与第4章自身免疫受体异常的两大高频临床靶向/机制病例。",
       "keyPoint": "t(9;22) BCR-ABL→伊马替尼；Graves病（刺激型TSHR抗体） vs 桥本病（阻断型抗体）。"
+    },
+    {
+      "id": "pp_ch03_05_q051",
+      "chapterId": "ch_pathophys_03_05",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "在细胞周期G1/S期转换调控中，Cyclin D-CDK4/6复合物磷酸化Rb蛋白后带来的直接效应是：",
+      "options": {
+        "A": "Rb蛋白与E2F结合更紧密，阻断细胞进入S期",
+        "B": "磷酸化Rb蛋白释放转录因子E2F，激活S期DNA复制相关基因转录，推动细胞跨越限制点",
+        "C": "立即激活Caspase-3引起细胞凋亡",
+        "D": "直接降解p53蛋白",
+        "E": "使细胞永久停留在G0期"
+      },
+      "answer": "B",
+      "explanation": "低磷酸化Rb结合并抑制E2F；Cyclin D-CDK4/6与Cyclin E-CDK2使Rb高度磷酸化后释放E2F，启动S期基因表达。",
+      "difficulty": "基础",
+      "tags": [
+        "细胞周期调控"
+      ]
+    },
+    {
+      "id": "pp_ch03_05_q052",
+      "chapterId": "ch_pathophys_03_05",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "当细胞发生DNA损伤时，“基因组卫士”p53蛋白激活后，除诱导细胞凋亡外，主要通过转录激活哪种CDK抑制因子（CKI）使细胞周期阻滞于G1期进行修复？",
+      "options": {
+        "A": "Cyclin B",
+        "B": "p21（WAF1/CIP1）",
+        "C": "Bcl-2",
+        "D": "MDM2",
+        "E": "Ras"
+      },
+      "answer": "B",
+      "explanation": "DNA损伤激活p53→转录上调p21→广泛抑制Cyclin-CDK复合物活性→Rb维持低磷酸化→G1/S期阻滞以便DNA修复；若损伤不可修复则上调Bax/PUMA促凋亡。",
+      "difficulty": "基础",
+      "tags": [
+        "p53",
+        "检查点"
+      ]
+    },
+    {
+      "id": "pp_ch03_05_q053",
+      "chapterId": "ch_pathophys_03_05",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于细胞凋亡（Apoptosis）内源性线粒体通路的核心复合物“凋亡小体（Apoptosome）”的组成，正确的是：",
+      "options": {
+        "A": "FasL + FADD + pro-Caspase-8",
+        "B": "细胞色素c（Cyto c） + Apaf-1 + dATP + pro-Caspase-9",
+        "C": "Bcl-2 + Bcl-xL + Bax",
+        "D": "RIPK1 + RIPK3 + MLKL",
+        "E": "LC3-Ⅱ + Beclin-1 + p62"
+      },
+      "answer": "B",
+      "explanation": "线粒体外膜通透化（MOMP）释放Cyto c至胞质，与Apaf-1、dATP及pro-Caspase-9组装成凋亡小体，激活Caspase-9进而激活效应Caspase-3/7。",
+      "difficulty": "提高",
+      "tags": [
+        "凋亡通路"
+      ]
+    },
+    {
+      "id": "pp_ch03_05_q054",
+      "chapterId": "ch_pathophys_03_05",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列哪组蛋白属于Bcl-2家族中的“抗凋亡”成员，其过表达常见于滤泡性淋巴瘤等肿瘤？",
+      "options": {
+        "A": "Bax 和 Bak",
+        "B": "Bcl-2 和 Bcl-xL",
+        "C": "Bid 和 Bad",
+        "D": "Caspase-8 和 Caspase-9",
+        "E": "AIF 和 Smac"
+      },
+      "answer": "B",
+      "explanation": "Bcl-2、Bcl-xL稳定线粒体外膜抑制凋亡；Bax、Bak形成孔道促凋亡；Bid、Bad、Bim属BH3-only促凋亡蛋白。",
+      "difficulty": "基础",
+      "tags": [
+        "Bcl-2家族"
+      ]
+    },
+    {
+      "id": "pp_ch03_05_q055",
+      "chapterId": "ch_pathophys_03_05",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于细胞凋亡与细胞坏死（Necrosis）在生化与形态学上的本质区别，下列说法错误的是：",
+      "options": {
+        "A": "凋亡是主动耗能的基因调控过程，坏死多为被动不耗能过程",
+        "B": "凋亡时细胞膜保持完整并形成凋亡小体，一般不引起周围炎症反应",
+        "C": "凋亡DNA被核酸内切酶在核小体连接处随机断裂，电泳呈180～200 bp整数倍“梯状条带（DNA ladder）”",
+        "D": "坏死时DNA随机降解，琼脂糖凝胶电泳呈弥漫性“涂片状（Smear）”",
+        "E": "凋亡时溶酶体大量破裂释放水解酶并伴随剧烈中性粒细胞浸润"
+      },
+      "answer": "E",
+      "explanation": "溶酶体破裂、细胞膜破损内容物外溢及强烈炎症反应是细胞坏死的特征；凋亡全程细胞膜完整，凋亡小体被巨噬细胞吞噬，不引发炎症。",
+      "difficulty": "基础",
+      "tags": [
+        "凋亡vs坏死"
+      ]
+    },
+    {
+      "id": "pp_ch03_05_q056",
+      "chapterId": "ch_pathophys_03_05",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "在细胞自噬（Autophagy）过程中，作为自噬体膜形成与成熟的最经典分子标志物是：",
+      "options": {
+        "A": "LC3-Ⅰ转化为LC3-Ⅱ（与PE结合定位于自噬体膜）",
+        "B": "Caspase-3剪切PARP",
+        "C": "MLKL磷酸化寡聚化",
+        "D": "GPX4表达极度升高",
+        "E": "FasL二聚化"
+      },
+      "answer": "A",
+      "explanation": "自噬发生时胞质型LC3-Ⅰ经脂化与磷脂酰乙醇胺（PE）结合转化为膜型LC3-Ⅱ，是监测自噬流的核心标志。",
+      "difficulty": "提高",
+      "tags": [
+        "细胞自噬"
+      ]
+    },
+    {
+      "id": "pp_ch03_05_q057",
+      "chapterId": "ch_pathophys_03_05",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "霍乱弧菌分泌的霍乱毒素（Cholera toxin）引起剧烈水样腹泻的G蛋白信号转导异常机制是：",
+      "options": {
+        "A": "ADP-核糖基化修饰Giα，使腺苷酸环化酶持续受抑",
+        "B": "ADP-核糖基化修饰Gsα亚基并抑制其GTP酶活性，使Gsα持续激活腺苷酸环化酶（AC），胞内cAMP剧增导致肠上皮Cl⁻与水大量分泌",
+        "C": "直接阻断细胞膜上所有水通道蛋白AQP",
+        "D": "抑制JAK-STAT信号通路",
+        "E": "直接激活细胞凋亡通路"
+      },
+      "answer": "B",
+      "explanation": "经典考点对比：霍乱毒素锁死Gsα处于GTP结合激活态→cAMP↑↑→CFTR开放→分泌性腹泻；百日咳毒素则ADP-核糖基化Giα使其丧失抑制AC的能力，同样导致cAMP↑。",
+      "difficulty": "提高",
+      "tags": [
+        "信号转导异常",
+        "经典实例"
+      ]
+    },
+    {
+      "id": "pp_ch03_05_q058",
+      "chapterId": "ch_pathophys_03_05",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "慢性心力衰竭患者长期高浓度儿茶酚胺刺激导致心肌β₁-肾上腺素能受体脱敏（Desensitization），其核心分子机制是：",
+      "options": {
+        "A": "G蛋白偶联受体激酶2（GRK2）上调使β₁受体磷酸化并招募β-arrestin，促使受体内吞与下调",
+        "B": "心肌细胞膜β₁受体基因发生大规模扩增",
+        "C": "Gsα蛋白数量无限增加",
+        "D": "磷酸二酯酶（PDE）完全消失",
+        "E": "ACh大量释放替代去甲肾上腺素"
+      },
+      "answer": "A",
+      "explanation": "受体内化与脱敏：持续激动使GRK2磷酸化受体→招募β-arrestin阻断Gs偶联并介导受体内吞降解。",
+      "difficulty": "提高",
+      "tags": [
+        "受体脱敏"
+      ]
+    },
+    {
+      "id": "pp_ch03_05_q059",
+      "chapterId": "ch_pathophys_03_05",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于内质网应激相关细胞凋亡的特异性起始蛋白酶以及氧化铁依赖性脂质过氧化细胞死亡方式，分别是：",
+      "options": {
+        "A": "Caspase-8；坏死性凋亡",
+        "B": "Caspase-12（及CHOP/JNK通路）；铁死亡（Ferroptosis，GPX4↓）",
+        "C": "Caspase-9；细胞焦亡",
+        "D": "MLKL；自噬",
+        "E": "GSDMD；凋亡"
+      },
+      "answer": "B",
+      "explanation": "内质网应激过强激活Caspase-12与CHOP；铁死亡由Fe²⁺依赖的脂质过氧化驱动，关键抑制酶GPX4活性↓；细胞焦亡由GSDMD打孔介导，坏死性凋亡由RIPK1-RIPK3-MLKL介导。",
+      "difficulty": "提高",
+      "tags": [
+        "细胞死亡新类型"
+      ]
+    },
+    {
+      "id": "pp_ch03_05_q060",
+      "chapterId": "ch_pathophys_03_05",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "甲状腺功能亢进症伴发“假性甲亢”或某些甲状腺自主高功能腺瘤，若因TSH受体基因发生功能获得性突变导致无TSH刺激时腺苷酸环化酶仍持续激活，这属于信号转导异常的：",
+      "options": {
+        "A": "信号分子数量过多",
+        "B": "受体本身结构/功能异常（受体持续激活）",
+        "C": "核转录因子缺失",
+        "D": "凋亡小体形成障碍",
+        "E": "通道蛋白完全闭锁"
+      },
+      "answer": "B",
+      "explanation": "TSH受体（GPCR）功能获得性突变无需配体即持续激活下游Gs-cAMP通路，属于受体环节异常。",
+      "difficulty": "基础",
+      "tags": [
+        "信号转导环节"
+      ]
+    },
+    {
+      "id": "pp_ch03_05_q061",
+      "chapterId": "ch_pathophys_03_05",
+      "type": "blank",
+      "stem": "【英文名解】Cell cycle checkpoint：请写出中文名词及四大核心检查点。",
+      "answer": "细胞周期检查点；监控细胞周期各阶段DNA复制与染色体分配完整性的检验机制，包括G1/S检查点（限制点）、S期检查点、G2/M检查点和纺锤体组装检查点",
+      "explanation": "采分点：定义 + 四大检查点名称。",
+      "difficulty": "基础",
+      "tags": [
+        "英文名解"
+      ]
+    },
+    {
+      "id": "pp_ch03_05_q062",
+      "chapterId": "ch_pathophys_03_05",
+      "type": "blank",
+      "stem": "【英文名解】Receptor desensitization：请写出中文名词及关键介导蛋白。",
+      "answer": "受体脱敏；受体长期暴露于高浓度激动剂后对刺激反应性下降的现象，主要由G蛋白偶联受体激酶（GRK）磷酸化受体并招募β-arrestin介导",
+      "explanation": "采分点：反应性下降 + GRK/β-arrestin。",
+      "difficulty": "基础",
+      "tags": [
+        "英文名解"
+      ]
+    },
+    {
+      "id": "pp_ch03_05_q063",
+      "chapterId": "ch_pathophys_03_05",
+      "type": "blank",
+      "stem": "【英文名解】Necroptosis & Pyroptosis：请写出两者中文名词及各自的关键执行蛋白。",
+      "answer": "坏死性凋亡（关键执行蛋白MLKL，由RIPK1/RIPK3磷酸化激活）与细胞焦亡（关键执行蛋白Gasdermin D / GSDMD，由Caspase-1/4/5/11剪切激活并伴IL-1β/IL-18释放）",
+      "explanation": "采分点：名称 + 执行蛋白 + 炎症特征。",
+      "difficulty": "提高",
+      "tags": [
+        "英文名解"
+      ]
+    },
+    {
+      "id": "pp_ch03_05_q064",
+      "chapterId": "ch_pathophys_03_05",
+      "type": "case",
+      "stem": "【简答机制】试比较细胞凋亡的内源性（线粒体）通路与外源性（死亡受体）通路的起始激活机制，并说明两者如何汇合。",
+      "subQuestions": [
+        {
+          "id": "pp_ch03_05_q064_1",
+          "stem": "1. 外源性与内源性通路分别由何种复合物和起始Caspase启动？",
+          "answer": "外源性通路：死亡配体（FasL/TNFα）结合死亡受体（Fas/TNFR1）→招募接头蛋白FADD及pro-Caspase-8形成死亡诱导信号复合物（DISC）→激活Caspase-8。内源性通路：应激致Bax/Bak使线粒体外膜透化（MOMP）→释放Cyto c→与Apaf-1、dATP及pro-Caspase-9形成凋亡小体→激活Caspase-9。",
+          "explanation": "起始复合物（DISC vs 凋亡小体）和起始酶（Caspase-8 vs Caspase-9）是必背对比。"
+        },
+        {
+          "id": "pp_ch03_05_q064_2",
+          "stem": "2. 两条通路在何处汇合？Caspase-8还可通过何种蛋白放大内源性通路？",
+          "answer": "两者最终共同激活下游效应酶Caspase-3/6/7剪切CAD抑制物ICAD及底物蛋白完成凋亡；此外Caspase-8可剪切Bid生成tBid，转位至线粒体促进Bax/Bak寡聚化从而放大线粒体通路。",
+          "explanation": "tBid是连接外源与内源通路的经典桥梁。"
+        }
+      ],
+      "explanation": "系统掌握两条经典凋亡通路的起止与交互。",
+      "difficulty": "提高",
+      "tags": [
+        "简答题",
+        "凋亡通路"
+      ]
+    },
+    {
+      "id": "pp_ch03_05_q065",
+      "chapterId": "ch_pathophys_03_05",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列关于细胞衰老（Cellular senescence）典型特征“衰老相关分泌表型（SASP）”的叙述，正确的是：",
+      "options": {
+        "A": "衰老细胞完全停止任何蛋白质分泌活动",
+        "B": "衰老细胞大量分泌促炎细胞因子（IL-6、IL-8）、趋化因子、蛋白酶（MMPs）及生长因子，可诱发慢性低度炎症并影响微环境",
+        "C": "SASP仅见于胚胎发育期，与老年退行性疾病无关",
+        "D": "衰老细胞端粒长度必然大幅延长",
+        "E": "衰老细胞对p16^INK4a和p21的表达完全沉默"
+      },
+      "answer": "B",
+      "explanation": "衰老细胞虽永久退出细胞周期（p16/p21高表达、SA-β-gal染色阳性、端粒缩短），但代谢活跃并持续分泌SASP因子引发“炎性衰老”。",
+      "difficulty": "基础",
+      "tags": [
+        "细胞衰老"
+      ]
     }
   ]
 }
