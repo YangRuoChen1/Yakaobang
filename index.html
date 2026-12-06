@@ -11,17 +11,171 @@
   <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
   <link rel="manifest" href="./manifest.json" />
   <title>鸭考帮 · 医学课内智能刷题系统</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin></script>
-  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
-  <script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
-  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="./vendor/tailwindcss.js"></script>
+  <script src="./vendor/react.production.min.js"></script>
+  <script src="./vendor/react-dom.production.min.js"></script>
+  <script src="./vendor/babel.min.js"></script>
+  <script src="./vendor/marked.min.js"></script>
+  <link rel="stylesheet" href="./vendor/katex/katex.min.css" />
+  <script src="./vendor/katex/katex.min.js"></script>
+  <script src="./vendor/katex/auto-render.min.js"></script>
+  <script>
+    // =========================================================================
+    // NATIVE FILE CACHE LAYER (Capacitor Android + Tauri v2 Windows)
+    // =========================================================================
+    (function () {
+      function isTauri() {
+        return Boolean(window.__TAURI__ && window.__TAURI__.core && typeof window.__TAURI__.core.invoke === "function");
+      }
+      function isCapacitorNative() {
+        try {
+          if (window.Capacitor) {
+            if (typeof window.Capacitor.isNativePlatform === "function") return window.Capacitor.isNativePlatform();
+            return Boolean(window.Capacitor.Plugins && window.Capacitor.Plugins.Filesystem);
+          }
+        } catch {}
+        return false;
+      }
+      function safeFileName(name) {
+        return String(name || "cache.json").replace(/[^a-zA-Z0-9._-]/g, "_");
+      }
+
+      window.__YaKaoBangFS = {
+        getStaticBase: function () {
+          try {
+            if (window.Capacitor && typeof window.Capacitor.isNativePlatform === "function" && window.Capacitor.isNativePlatform()) {
+              return "https://yangruochen1.github.io/Yakaobang";
+            }
+            if (window.__TAURI__) {
+              return "https://yangruochen1.github.io/Yakaobang";
+            }
+          } catch {}
+          return ".";
+        },
+        isNative: function () {
+          return isTauri() || isCapacitorNative();
+        },
+        platform: function () {
+          if (isTauri()) return "windows";
+          if (isCapacitorNative()) return "android";
+          return "web";
+        },
+        read: async function (filename) {
+          const fname = safeFileName(filename);
+          try {
+            if (isTauri()) {
+              return await window.__TAURI__.core.invoke("read_cache_file", { filename: fname });
+            }
+            if (isCapacitorNative() && window.Capacitor.Plugins && window.Capacitor.Plugins.Filesystem) {
+              const res = await window.Capacitor.Plugins.Filesystem.readFile({
+                path: "yakaobang_cache/" + fname,
+                directory: "DATA",
+                encoding: "utf8"
+              });
+              return res && typeof res.data === "string" ? res.data : null;
+            }
+            return localStorage.getItem("__ykb_fs_" + fname);
+          } catch {
+            return null;
+          }
+        },
+        write: async function (filename, content) {
+          const fname = safeFileName(filename);
+          const payload = typeof content === "string" ? content : JSON.stringify(content);
+          try {
+            if (isTauri()) {
+              await window.__TAURI__.core.invoke("write_cache_file", { filename: fname, content: payload });
+              return true;
+            }
+            if (isCapacitorNative() && window.Capacitor.Plugins && window.Capacitor.Plugins.Filesystem) {
+              await window.Capacitor.Plugins.Filesystem.writeFile({
+                path: "yakaobang_cache/" + fname,
+                data: payload,
+                directory: "DATA",
+                encoding: "utf8",
+                recursive: true
+              });
+              return true;
+            }
+            localStorage.setItem("__ykb_fs_" + fname, payload);
+            return true;
+          } catch {
+            return false;
+          }
+        },
+        readJSON: async function (filename, fallback) {
+          const raw = await this.read(filename);
+          if (!raw) return fallback;
+          try { return JSON.parse(raw); } catch { return fallback; }
+        },
+        writeJSON: async function (filename, data) {
+          return await this.write(filename, JSON.stringify(data));
+        }
+      };
+
+      // =========================================================================
+      // IN-APP AUTO UPDATE CHECK (GitHub Releases latest-build)
+      // =========================================================================
+      window.__YAKAOBANG_BUILD_TIME__ = "2026-12-06T07:00:00Z";
+      window.YAKAOBANG_AUTO_UPDATE_CHECK = async function () {
+        try {
+          if (!window.__YaKaoBangFS || !window.__YaKaoBangFS.isNative()) return;
+          if (typeof navigator !== "undefined" && navigator.onLine === false) return;
+
+          const apiUrl = "https://api.github.com/repos/YangRuoChen1/Yakaobang/releases/tags/latest-build";
+          const res = await fetch(apiUrl, {
+            headers: { "Accept": "application/vnd.github+json" },
+            cache: "no-store"
+          });
+          if (!res.ok) return;
+          const release = await res.json();
+          const remoteTimeStr = release.published_at || release.created_at;
+          if (!remoteTimeStr) return;
+
+          const remoteMs = Date.parse(remoteTimeStr);
+          const localTimeStr = localStorage.getItem("yakaobang_build_time") || window.__YAKAOBANG_BUILD_TIME__;
+          const localMs = Date.parse(localTimeStr);
+          if (!Number.isFinite(remoteMs) || !Number.isFinite(localMs)) return;
+
+          const dismissed = localStorage.getItem("yakaobang_dismissed_release_time");
+          if (dismissed === remoteTimeStr) return;
+
+          if (remoteMs > localMs + 60000) {
+            const releaseUrl = release.html_url || "https://github.com/YangRuoChen1/Yakaobang/releases/tag/latest-build";
+            const localDateText = new Date(remoteMs).toLocaleString("zh-CN");
+            const overlay = document.createElement("div");
+            overlay.id = "ykb-update-modal";
+            overlay.style.cssText = "position:fixed;inset:0;z-index:99999;background:rgba(15,23,42,0.6);display:flex;align-items:center;justify-content:center;padding:16px;";
+            overlay.innerHTML =
+              '<div style="background:#fff;border-radius:16px;max-width:400px;width:100%;padding:20px;box-shadow:0 20px 40px rgba(0,0,0,0.2);font-family:sans-serif;">' +
+              '<div style="font-size:18px;font-weight:800;color:#1e3a8a;margin-bottom:8px;">发现鸭考帮新版本</div>' +
+              '<div style="font-size:13px;color:#475569;line-height:1.6;margin-bottom:16px;">检测到 GitHub Releases 有更新的构建版本（构建时间：' + localDateText + '）。建议前往下载最新安装包或便携版。</div>' +
+              '<div style="display:flex;gap:10px;justify-content:flex-end;">' +
+              '<button id="ykb-upd-skip" style="padding:8px 14px;border-radius:10px;border:1px solid #cbd5e1;background:#f8fafc;color:#475569;font-size:13px;font-weight:700;cursor:pointer;">暂不更新</button>' +
+              '<button id="ykb-upd-go" style="padding:8px 16px;border-radius:10px;border:none;background:#1d4ed8;color:#fff;font-size:13px;font-weight:700;cursor:pointer;">前往 Releases 下载</button>' +
+              '</div></div>';
+            document.body.appendChild(overlay);
+            document.getElementById("ykb-upd-skip").onclick = function () {
+              try { localStorage.setItem("yakaobang_dismissed_release_time", remoteTimeStr); } catch {}
+              overlay.remove();
+            };
+            document.getElementById("ykb-upd-go").onclick = function () {
+              try { window.open(releaseUrl, "_blank", "noopener,noreferrer"); } catch { location.href = releaseUrl; }
+              overlay.remove();
+            };
+          }
+        } catch {}
+      };
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", function () {
+          setTimeout(function () { window.YAKAOBANG_AUTO_UPDATE_CHECK(); }, 1500);
+        });
+      } else {
+        setTimeout(function () { window.YAKAOBANG_AUTO_UPDATE_CHECK(); }, 1500);
+      }
+    })();
+  </script>
   <style>
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
@@ -133,10 +287,34 @@
           return parsed;
         }
       } catch {}
+      // Fallback to native file cache if IndexedDB missed
+      try {
+        if (window.__YaKaoBangFS && window.__YaKaoBangFS.isNative()) {
+          const nativeVal = await window.__YaKaoBangFS.readJSON(key + ".json", undefined);
+          if (nativeVal !== undefined) {
+            idbSet(key, nativeVal);
+            return nativeVal;
+          }
+        }
+      } catch {}
       return fallback;
     }
 
+    const __ykbNativeWriteTimers = new Map();
+    function scheduleNativeFSWrite(key, value) {
+      try {
+        if (!window.__YaKaoBangFS || !window.__YaKaoBangFS.isNative()) return;
+        const prev = __ykbNativeWriteTimers.get(key);
+        if (prev) clearTimeout(prev);
+        __ykbNativeWriteTimers.set(key, setTimeout(() => {
+          __ykbNativeWriteTimers.delete(key);
+          window.__YaKaoBangFS.writeJSON(key + ".json", value).catch(() => {});
+        }, 3000));
+      } catch {}
+    }
+
     async function idbSet(key, value) {
+      scheduleNativeFSWrite(key, value);
       try {
         const db = await idbPromise;
         if (db) {
@@ -770,14 +948,28 @@
 
       useEffect(() => { loadUserFromIDB(currentUser); }, [currentUser, loadUserFromIDB]);
       useEffect(() => { safeSetLS("ykb_knowledge_mastered_v1", knowledgeMasteredMap); }, [knowledgeMasteredMap]);
+      const slidesLazyLoadedRef = useRef(false);
+      const knowledgeLazyLoadedRef = useRef(false);
       useEffect(() => {
         if (idbReady) {
-          pullStaticManifestSlides(true);
           pullStaticTestManifest(true);
-          if (isAdmin) pullStaticKnowledgeManifest(true);
           pullExamsIncremental(true);
         }
-      }, [idbReady, isAdmin, pullStaticManifestSlides, pullStaticTestManifest, pullStaticKnowledgeManifest, pullExamsIncremental]);
+      }, [idbReady, pullStaticTestManifest, pullExamsIncremental]);
+
+      useEffect(() => {
+        if (idbReady && String(view).startsWith("SLIDE") && !slidesLazyLoadedRef.current) {
+          slidesLazyLoadedRef.current = true;
+          pullStaticManifestSlides(true);
+        }
+      }, [idbReady, view, pullStaticManifestSlides]);
+
+      useEffect(() => {
+        if (idbReady && isAdmin && String(view).startsWith("KNOWLEDGE") && !knowledgeLazyLoadedRef.current) {
+          knowledgeLazyLoadedRef.current = true;
+          pullStaticKnowledgeManifest(true);
+        }
+      }, [idbReady, isAdmin, view, pullStaticKnowledgeManifest]);
 
       useEffect(() => {
         safeSetLS(CURRENT_USER_KEY, currentUser);
@@ -1022,11 +1214,11 @@
           const dk = getStudyDateKey();
           setDailyLogs(prev => {
             const cur = prev[dk] || { studySec: 0, qCount: 0, qCorrect: 0, tasks: {} };
-            return { ...prev, [dk]: { ...cur, studySec: (cur.studySec || 0) + 1 } };
+            return { ...prev, [dk]: { ...cur, studySec: (cur.studySec || 0) + 5 } };
           });
           markProgDirty();
-          setSession(prev => prev ? { ...prev, elapsedSec: (prev.elapsedSec || 0) + 1 } : prev);
-        }, 1000);
+          setSession(prev => prev ? { ...prev, elapsedSec: (prev.elapsedSec || 0) + 5 } : prev);
+        }, 5000);
         return () => clearInterval(timer);
       }, [view, currentUser]);
 
@@ -1255,15 +1447,45 @@
       const parseSlideFileContent = (rawText) => parseSlideFilePayload(rawText).slides;
 
       const pullStaticManifestSlides = useCallback(async (silent = true) => {
-        if (window.location.protocol === "file:") {
+        const staticBase = window.__YaKaoBangFS?.getStaticBase?.() || ".";
+        if (staticBase === "." && window.location.protocol === "file:") {
           if (!silent) showToast("本地 file:// 协议无法 fetch ./slides/manifest.json，请在 GitHub Pages 或 HTTP 环境下检测，或使用下方文件选择器", "info");
           return false;
         }
+        const applySlidesBundle = (bundle) => {
+          if (!bundle) return false;
+          const bSecs = Array.isArray(bundle.sections) ? bundle.sections : [];
+          const bSlides = Array.isArray(bundle.slides) ? bundle.slides : [];
+          const covIds = new Set(bSecs.map(s => s.id));
+          bSlides.forEach(sl => covIds.add(sl.sectionId || "sec_diag"));
+          if (bSecs.length > 0) {
+            setSlideSections(prev => {
+              const map = new Map(prev.map(s => [s.id, s]));
+              bSecs.forEach(s => map.set(s.id, { ...(map.get(s.id) || {}), ...s }));
+              return Array.from(map.values()).sort((a, b) => (a.order || 99) - (b.order || 99));
+            });
+          }
+          if (bSlides.length > 0) {
+            const seenIds = new Set(bSlides.map(s => s.id));
+            setSlides(prev => {
+              const keepOther = prev.filter(sl => !covIds.has(sl.sectionId || "sec_diag") && !seenIds.has(sl.id) && sl.id !== "slide_demo_1");
+              return [...bSlides, ...keepOther];
+            });
+            setSlidesEnabled(true);
+            return true;
+          }
+          return false;
+        };
         try {
-          if (!silent) setSyncProgress({ label: "正在读取 ./slides/manifest.json...", pct: 15, detail: "拉取本地切片清单" });
-          const res = await fetch(`./slides/manifest.json?t=${Date.now()}`);
+          if (!silent) setSyncProgress({ label: "正在读取 slides/manifest.json...", pct: 15, detail: "拉取切片清单" });
+          const res = await fetch(`${staticBase}/slides/manifest.json?t=${Date.now()}`);
           if (!res.ok) {
-            if (!silent) { setSyncProgress(null); showToast("未检测到 ./slides/manifest.json（HTTP " + res.status + "）", "info"); }
+            const cached = await window.__YaKaoBangFS?.readJSON?.("static_slides_bundle.json", null);
+            if (applySlidesBundle(cached)) {
+              if (!silent) { setSyncProgress(null); showToast("网络请求失败，已从本地缓存恢复切片数据", "info"); }
+              return true;
+            }
+            if (!silent) { setSyncProgress(null); showToast("未检测到 slides/manifest.json（HTTP " + res.status + "）", "info"); }
             return false;
           }
           const manifest = await res.json();
@@ -1284,7 +1506,7 @@
             if (!silent) setSyncProgress({ label: `正在载入切片板块：${sec.name || secId}`, pct: Math.min(90, 20 + Math.round(((i + 1) / mSecs.length) * 70)), detail: `${i + 1}/${mSecs.length}` });
             for (const fname of fileList) {
               if (!fname) continue;
-              const url = (fname.startsWith("./") || fname.startsWith("http") || fname.startsWith("slides/")) ? fname : `./slides/${fname}`;
+              const url = fname.startsWith("http") ? fname : `${staticBase}/slides/${fname.replace(/^\.?\/?slides\//, "")}`;
               try {
                 const fRes = await fetch(`${url}?t=${Date.now()}`);
                 if (!fRes.ok) continue;
@@ -1324,15 +1546,21 @@
             });
             setSlidesEnabled(true);
             if (manifest.version) safeSetLS("ykb_local_manifest_version", manifest.version);
+            window.__YaKaoBangFS?.writeJSON?.("static_slides_bundle.json", { sections: loadedSections, slides: dedupLoaded, version: manifest.version || "" }).catch(() => {});
           }
           if (!silent) {
             setSyncProgress({ label: "本地切片载入完成", pct: 100, detail: `${loadedSections.length} 个板块 · ${finalLoadedCount} 张` });
             setTimeout(() => setSyncProgress(null), 1500);
-            showToast(`已从 ./slides/manifest.json 载入 ${loadedSections.length} 个板块、${finalLoadedCount} 张切片！`, "success");
+            showToast(`已从 slides/manifest.json 载入 ${loadedSections.length} 个板块、${finalLoadedCount} 张切片！`, "success");
           }
           return true;
         } catch {
-          if (!silent) { setSyncProgress(null); showToast("读取 ./slides/manifest.json 失败", "error"); }
+          const cached = await window.__YaKaoBangFS?.readJSON?.("static_slides_bundle.json", null);
+          if (applySlidesBundle(cached)) {
+            if (!silent) { setSyncProgress(null); showToast("网络异常，已自动加载本地缓存切片", "info"); }
+            return true;
+          }
+          if (!silent) { setSyncProgress(null); showToast("读取 slides/manifest.json 失败", "error"); }
           return false;
         }
       }, []);
@@ -1496,15 +1724,48 @@
       };
 
       const pullStaticTestManifest = useCallback(async (silent = true) => {
-        if (window.location.protocol === "file:") {
+        const staticBase = window.__YaKaoBangFS?.getStaticBase?.() || ".";
+        if (staticBase === "." && window.location.protocol === "file:") {
           if (!silent) showToast("本地 file:// 协议无法 fetch ./test/manifest.json，请在 GitHub Pages 或 HTTP 环境下检测，或使用下方文件选择器", "info");
           return false;
         }
+        const applyTestBundle = (bundle) => {
+          if (!bundle || !Array.isArray(bundle.questions) || bundle.questions.length === 0) return false;
+          const bSems = Array.isArray(bundle.semesters) ? bundle.semesters : [];
+          const bSubs = Array.isArray(bundle.subjects) ? bundle.subjects : [];
+          const bChs = Array.isArray(bundle.chapters) ? bundle.chapters : [];
+          setCurriculum(prev => {
+            const semMap = new Map((prev.semesters || []).map(s => [s.id, s]));
+            bSems.forEach(v => { if (!semMap.has(v.id)) semMap.set(v.id, v); });
+            const subMap = new Map((prev.subjects || []).map(s => [s.id, s]));
+            bSubs.forEach(v => subMap.set(v.id, { ...(subMap.get(v.id) || {}), ...v }));
+            const chMap = new Map((prev.chapters || []).map(c => [c.id, c]));
+            bChs.forEach(v => chMap.set(v.id, { ...(chMap.get(v.id) || {}), ...v }));
+            return {
+              ...prev,
+              semesters: Array.from(semMap.values()).sort((a, b) => (a.order || 99) - (b.order || 99)),
+              subjects: Array.from(subMap.values()).sort((a, b) => (a.order || 99) - (b.order || 99)),
+              chapters: Array.from(chMap.values()).sort((a, b) => (a.order || 99) - (b.order || 99))
+            };
+          });
+          const seenQIds = new Set(bundle.questions.map(q => q.id));
+          const covChIds = new Set(bundle.questions.map(q => q.chapterId));
+          setQuestions(prev => {
+            const keepOther = prev.filter(q => !covChIds.has(q.chapterId) && !seenQIds.has(q.id));
+            return [...bundle.questions, ...keepOther];
+          });
+          return true;
+        };
         try {
-          if (!silent) setSyncProgress({ label: "正在读取 ./test/manifest.json...", pct: 15, detail: "拉取静态题库清单" });
-          const res = await fetch(`./test/manifest.json?t=${Date.now()}`);
+          if (!silent) setSyncProgress({ label: "正在读取 test/manifest.json...", pct: 15, detail: "拉取静态题库清单" });
+          const res = await fetch(`${staticBase}/test/manifest.json?t=${Date.now()}`);
           if (!res.ok) {
-            if (!silent) { setSyncProgress(null); showToast("未检测到 ./test/manifest.json（HTTP " + res.status + "）", "info"); }
+            const cached = await window.__YaKaoBangFS?.readJSON?.("static_test_bundle.json", null);
+            if (applyTestBundle(cached)) {
+              if (!silent) { setSyncProgress(null); showToast("网络请求失败，已从本地缓存恢复题库", "info"); }
+              return true;
+            }
+            if (!silent) { setSyncProgress(null); showToast("未检测到 test/manifest.json（HTTP " + res.status + "）", "info"); }
             return false;
           }
           const manifest = await res.json();
@@ -1532,7 +1793,7 @@
             });
           }
           if (entries.length === 0) {
-            if (!silent) { setSyncProgress(null); showToast("./test/manifest.json 中暂无题库条目", "info"); }
+            if (!silent) { setSyncProgress(null); showToast("test/manifest.json 中暂无题库条目", "info"); }
             return false;
           }
           const loadedQuestions = [];
@@ -1552,7 +1813,7 @@
             if (!newChMap.has(chId)) newChMap.set(chId, { id: chId, subjectId: subId, name: ent.chapterName || chId, order: ent.order || (i + 1) });
 
             if (!silent) setSyncProgress({ label: `载入静态题库：${ent.subjectName || ""} · ${ent.chapterName || ent.file}`, pct: Math.min(90, 20 + Math.round(((i + 1) / entries.length) * 70)), detail: `${i + 1}/${entries.length}` });
-            const url = ent.file.startsWith("http") ? ent.file : `./test/${encodePathSegments(ent.file.replace(/^\.?\/?test\//, ""))}`;
+            const url = ent.file.startsWith("http") ? ent.file : `${staticBase}/test/${encodePathSegments(ent.file.replace(/^\.?\/?test\//, ""))}`;
             try {
               const fRes = await fetch(`${url}?t=${Date.now()}`);
               if (!fRes.ok) continue;
@@ -1598,37 +1859,55 @@
               const keepOther = prev.filter(q => !coveredChIds.has(q.chapterId) && !seenQIds.has(q.id));
               return [...dedupQs, ...keepOther];
             });
+            window.__YaKaoBangFS?.writeJSON?.("static_test_bundle.json", {
+              semesters: Array.from(newSemMap.values()),
+              subjects: Array.from(newSubMap.values()),
+              chapters: Array.from(newChMap.values()),
+              questions: dedupQs
+            }).catch(() => {});
           }
 
           if (!silent) {
             setSyncProgress({ label: "静态题库载入完成", pct: 100, detail: `${newChMap.size} 章节 · ${loadedQuestions.length} 题` });
             setTimeout(() => setSyncProgress(null), 1500);
-            showToast(`已从 ./test/manifest.json 载入 ${newSubMap.size} 门科目、${newChMap.size} 个章节、${loadedQuestions.length} 道题目！`, "success");
+            showToast(`已从 test/manifest.json 载入 ${newSubMap.size} 门科目、${newChMap.size} 个章节、${loadedQuestions.length} 道题目！`, "success");
           }
           return true;
         } catch {
-          if (!silent) { setSyncProgress(null); showToast("读取 ./test/manifest.json 失败", "error"); }
+          const cached = await window.__YaKaoBangFS?.readJSON?.("static_test_bundle.json", null);
+          if (applyTestBundle(cached)) {
+            if (!silent) { setSyncProgress(null); showToast("网络异常，已自动加载本地缓存题库", "info"); }
+            return true;
+          }
+          if (!silent) { setSyncProgress(null); showToast("读取 test/manifest.json 失败", "error"); }
           return false;
         }
       }, []);
 
       const pullStaticKnowledgeManifest = useCallback(async (silent = true) => {
         if (!isAdmin) return false;
-        if (window.location.protocol === "file:") {
+        const staticBase = window.__YaKaoBangFS?.getStaticBase?.() || ".";
+        if (staticBase === "." && window.location.protocol === "file:") {
           if (!silent) showToast("本地 file:// 协议无法 fetch ./knowledge/manifest.json，请在 GitHub Pages 或 HTTP 环境下检测", "info");
           return false;
         }
         try {
-          if (!silent) setSyncProgress({ label: "正在读取 ./knowledge/manifest.json...", pct: 15, detail: "内测知识点库" });
-          const res = await fetch(`./knowledge/manifest.json?t=${Date.now()}`);
+          if (!silent) setSyncProgress({ label: "正在读取 knowledge/manifest.json...", pct: 15, detail: "内测知识点库" });
+          const res = await fetch(`${staticBase}/knowledge/manifest.json?t=${Date.now()}`);
           if (!res.ok) {
-            if (!silent) { setSyncProgress(null); showToast("未检测到 ./knowledge/manifest.json（HTTP " + res.status + "）", "info"); }
+            const cached = await window.__YaKaoBangFS?.readJSON?.("static_knowledge_bundle.json", null);
+            if (Array.isArray(cached) && cached.length > 0) {
+              setKnowledgeChapters(cached);
+              if (!silent) { setSyncProgress(null); showToast("网络请求失败，已从本地缓存恢复知识点", "info"); }
+              return true;
+            }
+            if (!silent) { setSyncProgress(null); showToast("未检测到 knowledge/manifest.json（HTTP " + res.status + "）", "info"); }
             return false;
           }
           const manifest = await res.json();
           const entries = Array.isArray(manifest?.chapters) ? manifest.chapters : (Array.isArray(manifest?.entries) ? manifest.entries : []);
           if (entries.length === 0) {
-            if (!silent) { setSyncProgress(null); showToast("./knowledge/manifest.json 中暂无章节配置", "info"); }
+            if (!silent) { setSyncProgress(null); showToast("knowledge/manifest.json 中暂无章节配置", "info"); }
             return false;
           }
           const loaded = [];
@@ -1637,7 +1916,7 @@
             const ent = entries[i];
             if (!ent?.file) continue;
             if (!silent) setSyncProgress({ label: `载入知识点：${ent.subjectName || ""} · ${ent.chapterName || ent.file}`, pct: Math.min(90, 20 + Math.round(((i + 1) / entries.length) * 70)), detail: `${i + 1}/${entries.length}` });
-            const url = ent.file.startsWith("http") ? ent.file : `./knowledge/${encodePathSegments(ent.file.replace(/^\.?\/?knowledge\//, ""))}`;
+            const url = ent.file.startsWith("http") ? ent.file : `${staticBase}/knowledge/${encodePathSegments(ent.file.replace(/^\.?\/?knowledge\//, ""))}`;
             try {
               const fRes = await fetch(`${url}?t=${Date.now()}`);
               if (!fRes.ok) continue;
@@ -1665,15 +1944,25 @@
               });
             } catch {}
           }
-          setKnowledgeChapters(loaded.sort((a, b) => (a.order || 99) - (b.order || 99)));
+          const sortedKn = loaded.sort((a, b) => (a.order || 99) - (b.order || 99));
+          setKnowledgeChapters(sortedKn);
+          if (sortedKn.length > 0) {
+            window.__YaKaoBangFS?.writeJSON?.("static_knowledge_bundle.json", sortedKn).catch(() => {});
+          }
           if (!silent) {
-            setSyncProgress({ label: "知识点教材载入完成", pct: 100, detail: `共 ${loaded.length} 章` });
+            setSyncProgress({ label: "知识点教材载入完成", pct: 100, detail: `共 ${sortedKn.length} 章` });
             setTimeout(() => setSyncProgress(null), 1500);
-            showToast(`已从 ./knowledge/manifest.json 载入 ${loaded.length} 章知识点教材！`, "success");
+            showToast(`已从 knowledge/manifest.json 载入 ${sortedKn.length} 章知识点教材！`, "success");
           }
           return true;
         } catch {
-          if (!silent) { setSyncProgress(null); showToast("读取 ./knowledge/manifest.json 失败", "error"); }
+          const cached = await window.__YaKaoBangFS?.readJSON?.("static_knowledge_bundle.json", null);
+          if (Array.isArray(cached) && cached.length > 0) {
+            setKnowledgeChapters(cached);
+            if (!silent) { setSyncProgress(null); showToast("网络异常，已自动加载本地缓存知识点", "info"); }
+            return true;
+          }
+          if (!silent) { setSyncProgress(null); showToast("读取 knowledge/manifest.json 失败", "error"); }
           return false;
         }
       }, [isAdmin]);

@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist-apk/
+dist-exe/
+
+# Tauri / Rust build artifacts
+src-tauri/target/
+
+# Android / Gradle build artifacts
+android/app/build/
+android/build/
+android/.gradle/
+android/capacitor-cordova-android-plugins/build/
+android/local.properties
+*.apk
+*.aab
+
+# Windows portable runtime data
+YaKaoBangData/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.log
