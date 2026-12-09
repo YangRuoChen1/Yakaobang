@@ -890,6 +890,7 @@
           idbGet("ykb_global_slide_sections_v1", DEFAULT_SLIDE_SECTIONS),
           idbGet("ykb_slides_enabled_v1", true),
           idbGet("ykb_global_exams_v1", []),
+          idbGet("ykb_global_knowledge_v1", []),
           idbGet(getUserKey(uname, "attempted"), {}),
           idbGet(getUserKey(uname, "mistakes"), []),
           idbGet(getUserKey(uname, "marked"), []),
@@ -939,6 +940,7 @@
         setDailyLogs(uLog || {});
         setLastPosMap(uPos || {});
         setExams(Array.isArray(gExams) ? gExams : []);
+        setKnowledgeChapters(Array.isArray(gKn) ? gKn : []);
         setExamRoomsMap(uRooms || {});
         dirtyProgRef.current = false;
         dirtyNotesRef.current = false;
@@ -950,12 +952,7 @@
       useEffect(() => { safeSetLS("ykb_knowledge_mastered_v1", knowledgeMasteredMap); }, [knowledgeMasteredMap]);
       const slidesLazyLoadedRef = useRef(false);
       const knowledgeLazyLoadedRef = useRef(false);
-      useEffect(() => {
-        if (idbReady) {
-          pullStaticTestManifest(true);
-          pullExamsIncremental(true);
-        }
-      }, [idbReady, pullStaticTestManifest, pullExamsIncremental]);
+      /* 启动同步已统一由 runStartupForcedSync 强同步门禁接管 */
 
       useEffect(() => {
         if (idbReady && String(view).startsWith("SLIDE") && !slidesLazyLoadedRef.current) {
@@ -994,6 +991,7 @@
       useEffect(() => { if (idbReady && currentUser !== "guest") idbSet(getUserKey(currentUser, "dailyLogs"), dailyLogs); }, [dailyLogs, currentUser, idbReady]);
       useEffect(() => { if (idbReady && currentUser !== "guest") idbSet(getUserKey(currentUser, "lastPos"), lastPosMap); }, [lastPosMap, currentUser, idbReady]);
       useEffect(() => { if (idbReady) idbSet("ykb_global_exams_v1", exams); }, [exams, idbReady]);
+      useEffect(() => { if (idbReady) idbSet("ykb_global_knowledge_v1", knowledgeChapters); }, [knowledgeChapters, idbReady]);
       useEffect(() => { if (idbReady && currentUser !== "guest") idbSet(getUserKey(currentUser, "examRooms"), examRoomsMap); }, [examRoomsMap, currentUser, idbReady]);
 
       const markProgDirty = () => { dirtyProgRef.current = true; setHasUnsynced(true); };
@@ -1072,6 +1070,18 @@
       const [activeKnowledgeChapterId, setActiveKnowledgeChapterId] = useState(null);
       const [knowledgeSearch, setKnowledgeSearch] = useState("");
       const [showKnowledgeBetaModal, setShowKnowledgeBetaModal] = useState(false);
+      const [accessCtrl, setAccessCtrl] = useState(() => safeGetLS("ykb_access_ctrl_cache_v1", {
+        updatedAt: 0,
+        test: { mode: "all", allowedUsers: [], maintenanceMsg: "题库系统正在维护更新中，请稍后再试" },
+        knowledge: { mode: "closed", allowedUsers: [], maintenanceMsg: "知识点模式正在维护/内测中，暂未对当前账号开放" }
+      }));
+      const [accessCtrlBusy, setAccessCtrlBusy] = useState(false);
+      const [maintenanceModal, setMaintenanceModal] = useState(null);
+      const [startupGate, setStartupGate] = useState({ status: "syncing", text: "正在强制同步云端权限与最新状态...", errMsg: "" });
+      const [closingSyncOverlay, setClosingSyncOverlay] = useState(false);
+      const allowTauriCloseRef = useRef(false);
+      const knowledgeChaptersRef = useRef([]);
+      useEffect(() => { knowledgeChaptersRef.current = knowledgeChapters; }, [knowledgeChapters]);
       const [testManifestEntries, setTestManifestEntries] = useState([]);
       const [testManifestBusy, setTestManifestBusy] = useState(false);
       const [knowledgeManifestEntries, setKnowledgeManifestEntries] = useState([]);
@@ -1884,8 +1894,21 @@
         }
       }, []);
 
-      const pullStaticKnowledgeManifest = useCallback(async (silent = true) => {
-        if (!isAdmin) return false;
+      const canAccessModule = useCallback((modKey, ctrlObj = accessCtrl, usr = currentUser) => {
+        if (String(usr || "").toLowerCase() === "yangrch2@gmail.com") return true;
+        const cfg = ctrlObj?.[modKey];
+        if (!cfg) return modKey === "test";
+        if (cfg.mode === "closed") return false;
+        if (cfg.mode === "whitelist") {
+          const em = String(usr || "").toLowerCase().trim();
+          if (!em || em === "guest") return false;
+          return Array.isArray(cfg.allowedUsers) && cfg.allowedUsers.map(x => String(x).toLowerCase().trim()).includes(em);
+        }
+        return true;
+      }, [accessCtrl, currentUser]);
+
+      const pullStaticKnowledgeManifest = useCallback(async (silent = true, force = false, ctrlOverride = null) => {
+        if (!canAccessModule("knowledge", ctrlOverride || accessCtrl)) return false;
         const staticBase = window.__YaKaoBangFS?.getStaticBase?.() || ".";
         if (staticBase === "." && window.location.protocol === "file:") {
           if (!silent) showToast("本地 file:// 协议无法 fetch ./knowledge/manifest.json，请在 GitHub Pages 或 HTTP 环境下检测", "info");
@@ -1906,6 +1929,12 @@
           }
           const manifest = await res.json();
           const entries = Array.isArray(manifest?.chapters) ? manifest.chapters : (Array.isArray(manifest?.entries) ? manifest.entries : []);
+          const remoteVer = manifest?.version || 0;
+          const localVer = Number(safeGetLS("ykb_local_knowledge_version", 0) || 0);
+          if (!force && remoteVer && remoteVer === localVer && (knowledgeChaptersRef.current || []).length > 0) {
+            if (!silent) showToast("本地知识点已是最新版本", "success");
+            return true;
+          }
           if (entries.length === 0) {
             if (!silent) { setSyncProgress(null); showToast("knowledge/manifest.json 中暂无章节配置", "info"); }
             return false;
@@ -2434,12 +2463,11 @@
         isSyncingRef.current = true;
         setIsSyncing(true);
         try {
-          setSyncProgress({ label: "1/3 检查云端题库更新...", pct: 15, detail: "版本比对中" });
-          await pullGlobalIncremental(false, true);
-          setSyncProgress({ label: "2/3 检查本地切片与考试动态...", pct: 45, detail: "版本比对中" });
-          await pullStaticManifestSlides(true);
+          setSyncProgress({ label: "1/3 同步模块开放权限与静态清单...", pct: 20, detail: "强制校验中" });
+          const latestCtrl = await pullAccessControl();
+          setSyncProgress({ label: "2/3 检查题库、知识点与考试动态...", pct: 50, detail: "版本比对中" });
           await pullStaticTestManifest(true);
-          if (isAdmin) await pullStaticKnowledgeManifest(true);
+          if (canAccessModule("knowledge", latestCtrl || accessCtrl)) await pullStaticKnowledgeManifest(true, false, latestCtrl);
           await pullExamsIncremental(true, !silent);
           if (currentUser !== "guest") {
             setSyncProgress({ label: "3/3 增量同步个人进度与笔记...", pct: 75, detail: "双向合并" });
@@ -2484,9 +2512,66 @@
         return () => window.removeEventListener("beforeunload", onBeforeUnload);
       }, [currentUser, syncUserProgress]);
 
-      // Startup: hash callback, auto-login, incremental global & user sync
+      const runStartupForcedSync = useCallback(async () => {
+        setStartupGate({ status: "syncing", text: "正在强制同步云端权限、题库与最新进度...", errMsg: "" });
+        try {
+          const latestCtrl = await pullAccessControl();
+          await pullStaticTestManifest(true);
+          if (canAccessModule("knowledge", latestCtrl || accessCtrl)) {
+            await pullStaticKnowledgeManifest(true, false, latestCtrl);
+          }
+          await pullExamsIncremental(true, true);
+          if (currentUser && currentUser !== "guest") {
+            await syncUserProgress("auto_pull", true);
+          }
+          setStartupGate({ status: "ready", text: "", errMsg: "" });
+        } catch (err) {
+          setStartupGate({ status: "error", text: "启动强制同步失败（请检查网络连接）", errMsg: String(err?.message || "网络异常") });
+        }
+      }, [currentUser, pullAccessControl, pullStaticTestManifest, pullStaticKnowledgeManifest, pullExamsIncremental, syncUserProgress, canAccessModule, accessCtrl]);
+
       useEffect(() => {
-        pullGlobalIncremental(false, true);
+        if (!idbReady) return;
+        runStartupForcedSync();
+      }, [idbReady]);
+
+      // Tauri v2 EXE：点 X 关闭窗口前强制同步进度，完成后自动退出
+      useEffect(() => {
+        const winApi = window.__TAURI__?.window;
+        if (!winApi?.getCurrentWindow) return;
+        let unlisten = null;
+        let mounted = true;
+        (async () => {
+          try {
+            const appWin = winApi.getCurrentWindow();
+            unlisten = await appWin.onCloseRequested(async (event) => {
+              if (allowTauriCloseRef.current) return;
+              event.preventDefault();
+              setClosingSyncOverlay(true);
+              try {
+                await Promise.race([
+                  (async () => {
+                    if (currentUser && currentUser !== "guest") {
+                      await syncUserProgress("push", true);
+                    }
+                  })(),
+                  new Promise(r => setTimeout(r, 8000))
+                ]);
+              } catch {}
+              allowTauriCloseRef.current = true;
+              try { await appWin.destroy(); } catch { try { await appWin.close(); } catch {} }
+            });
+            if (!mounted && typeof unlisten === "function") unlisten();
+          } catch {}
+        })();
+        return () => {
+          mounted = false;
+          if (typeof unlisten === "function") unlisten();
+        };
+      }, [currentUser, syncUserProgress]);
+
+      // Startup: hash callback, auto-login
+      useEffect(() => {
         const hash = window.location.hash || "";
         if (hash.includes("access_token=")) {
           const params = new URLSearchParams(hash.replace(/^#/, ""));
@@ -2591,8 +2676,52 @@
 
       const hasQuestionAccess = isAdmin || (currentUser !== "guest" && questionAccessUntil > Date.now());
 
+      const pullAccessControl = useCallback(async () => {
+        const baseUrl = cloudCfg.url.replace(/\/rest\/v1\/?$/, "").replace(/\/$/, "");
+        try {
+          const res = await restFetch(`${baseUrl}/rest/v1/${TABLE_NAME}?username=eq.${encodeURIComponent(ACCESS_CTRL_KEY)}&select=data`, { method: "GET" }, false);
+          if (!res.ok) return null;
+          const rows = await res.json();
+          const d = rows?.[0]?.data;
+          if (d && (d.test || d.knowledge)) {
+            setAccessCtrl(d);
+            safeSetLS("ykb_access_ctrl_cache_v1", d);
+            return d;
+          }
+        } catch {}
+        return null;
+      }, []);
+
+      const saveAccessControl = async (nextCtrl) => {
+        if (!isAdmin) return;
+        setAccessCtrlBusy(true);
+        const payload = { ...nextCtrl, updatedAt: Date.now() };
+        const baseUrl = cloudCfg.url.replace(/\/rest\/v1\/?$/, "").replace(/\/$/, "");
+        try {
+          const res = await restFetch(`${baseUrl}/rest/v1/${TABLE_NAME}`, {
+            method: "POST",
+            body: JSON.stringify({ username: ACCESS_CTRL_KEY, data: payload })
+          });
+          if (!res.ok) throw new Error(await readErrMsg(res));
+          setAccessCtrl(payload);
+          safeSetLS("ykb_access_ctrl_cache_v1", payload);
+          showToast("✅ 模块开放状态与白名单已保存并全端生效！", "success");
+        } catch (e) {
+          showToast("保存模块开关失败：" + (e?.message || "网络异常"), "error");
+        } finally {
+          setAccessCtrlBusy(false);
+        }
+      };
+
       const requireQuestionAccess = () => {
         if (isAdmin) return true;
+        if (!canAccessModule("test")) {
+          setMaintenanceModal({
+            title: "题库模式维护中",
+            msg: accessCtrl?.test?.maintenanceMsg || "题库系统正在维护更新中，暂未对当前账号开放，请稍后再试"
+          });
+          return false;
+        }
         if (!currentUser || currentUser === "guest") {
           setShowAuthModal(true);
           showToast("请先登录账号并输入邀请码开通题库权限", "info");
@@ -3242,14 +3371,17 @@
                           🔬 镜检切片 ({slides.length})
                         </button>
                         <button onClick={() => {
-                          if (!isAdmin) {
-                            setShowKnowledgeBetaModal(true);
-                            showToast("🚧 知识点模式当前正在内测中，暂未开放", "info");
+                          if (!canAccessModule("knowledge")) {
+                            setMaintenanceModal({
+                              title: "知识点模式维护中",
+                              msg: accessCtrl?.knowledge?.maintenanceMsg || "知识点模式当前正在维护或暂未对您的账号开放，请联系管理员"
+                            });
                             return;
                           }
+                          if (knowledgeChapters.length === 0) pullStaticKnowledgeManifest(false, true);
                           setView("KNOWLEDGE_HOME");
                         }} className="px-3 py-1.5 rounded-lg bg-violet-400 hover:bg-violet-300 text-slate-950 text-xs font-extrabold shadow flex items-center gap-1">
-                          📖 知识点模式 {isAdmin ? `(${knowledgeChapters.length})` : "(内测)"}
+                          📖 知识点模式 {canAccessModule("knowledge") ? `(${knowledgeChapters.length})` : "(维护)"}
                         </button>
                         <button onClick={() => setView("MY_NOTEBOOK")} className="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold shadow flex items-center gap-1">
                           📓 My Notebook ({Object.keys(notesMap).filter(k => { const n = normalizeNote(notesMap[k]); return n.text || n.images.length > 0; }).length})
@@ -4404,7 +4536,7 @@
               })()}
 
               {/* VIEW 8: KNOWLEDGE HOME (ADMIN BETA) */}
-              {view === "KNOWLEDGE_HOME" && isAdmin && (() => {
+              {view === "KNOWLEDGE_HOME" && canAccessModule("knowledge") && (() => {
                 const subjects = ["ALL", ...Array.from(new Set(knowledgeChapters.map(c => c.subjectName).filter(Boolean)))];
                 const kw = knowledgeSearch.trim().toLowerCase();
                 const filteredChs = knowledgeChapters.filter(c =>
@@ -4481,7 +4613,7 @@
               })()}
 
               {/* VIEW 9: KNOWLEDGE READER (ADMIN BETA) */}
-              {view === "KNOWLEDGE_READER" && isAdmin && (() => {
+              {view === "KNOWLEDGE_READER" && canAccessModule("knowledge") && (() => {
                 const ch = knowledgeChapters.find(c => c.id === activeKnowledgeChapterId) || knowledgeChapters[0];
                 if (!ch) return null;
                 const secs = (Array.isArray(ch.sections) ? ch.sections : []).filter(s => s && typeof s === "object");
@@ -4681,6 +4813,45 @@
               })()}
 
               {/* MODAL: KNOWLEDGE BETA GATE (NON-ADMIN) */}
+              {startupGate.status !== "ready" && (
+                <div className="fixed inset-0 z-[90] bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+                  <div className="w-full max-w-md bg-white rounded-2xl shadow-2xl p-6 text-center space-y-4">
+                    <div className="text-3xl">{startupGate.status === "syncing" ? "🔄" : "📡"}</div>
+                    <h3 className="font-extrabold text-base text-slate-900">{startupGate.status === "syncing" ? "正在强制同步最新状态" : "启动同步受阻"}</h3>
+                    <p className="text-xs text-slate-600 leading-relaxed">{startupGate.text}{startupGate.errMsg ? `（${startupGate.errMsg}）` : ""}</p>
+                    {startupGate.status === "syncing" ? (
+                      <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden"><div className="h-full bg-blue-600 animate-pulse w-2/3 rounded-full" /></div>
+                    ) : (
+                      <div className="flex gap-2 pt-1">
+                        <button onClick={runStartupForcedSync} className="flex-1 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-600 text-white text-xs font-extrabold">↻ 重试同步</button>
+                        <button onClick={() => setStartupGate({ status: "ready", text: "", errMsg: "" })} className="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">使用本地缓存</button>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {closingSyncOverlay && (
+                <div className="fixed inset-0 z-[95] bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4">
+                  <div className="w-full max-w-sm bg-white rounded-2xl shadow-2xl p-6 text-center space-y-3">
+                    <div className="text-3xl animate-spin inline-block">🔄</div>
+                    <h3 className="font-extrabold text-base text-slate-900">正在同步学习进度到云端...</h3>
+                    <p className="text-xs text-slate-500">同步完成后将自动关闭窗口，请稍候</p>
+                  </div>
+                </div>
+              )}
+
+              {maintenanceModal && (
+                <div className="fixed inset-0 z-[80] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+                  <div className="w-full max-w-md bg-white rounded-2xl shadow-2xl p-6 text-center space-y-4">
+                    <div className="text-4xl">🚧</div>
+                    <h3 className="font-extrabold text-lg text-slate-900">{maintenanceModal.title}</h3>
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{maintenanceModal.msg}</p>
+                    <button onClick={() => setMaintenanceModal(null)} className="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-extrabold">我知道了</button>
+                  </div>
+                </div>
+              )}
+
               {showKnowledgeBetaModal && (
                 <div className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
                   <div className="w-full max-w-md bg-white rounded-2xl shadow-2xl p-6 text-center space-y-4">
@@ -4793,7 +4964,7 @@
                         <p className="text-[11px] text-slate-500">支持 200KB 动态分片发布，同学端启动自动比对版本号并按需增量拉取</p>
                       </div>
                       <div className="flex items-center gap-2">
-                        <button disabled={cloudBusy} onClick={publishGlobalChunked} className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow">{cloudBusy ? "分片发布中..." : "🚀 发布并强制同步至全端"}</button>
+                        <span className="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-600 text-[11px] font-bold">静态 JSON 仓库直连模式</span>
                         <button onClick={() => setShowAdminModal(false)}><Icon name="x" className="w-5 h-5 text-slate-400" /></button>
                       </div>
                     </div>
@@ -5333,6 +5504,62 @@
 
                       {adminTab === "users" && (
                         <div className="space-y-4">
+                          {/* 模块总开关与指定人权限控制 */}
+                          <div className="p-4 rounded-xl bg-indigo-50/80 border-2 border-indigo-200 space-y-3">
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                              <div>
+                                <div className="font-extrabold text-indigo-950 text-sm">🛡️ 模块总开关、维护状态与指定人开放</div>
+                                <div className="text-[11px] text-indigo-700">管理员本人永远不受关闭限制；普通用户每次启动软件/刷新都会强制同步最新权限</div>
+                              </div>
+                              <button disabled={accessCtrlBusy} onClick={() => saveAccessControl(accessCtrl)} className="px-4 py-1.5 rounded-xl bg-indigo-700 hover:bg-indigo-600 text-white text-xs font-extrabold shadow">
+                                {accessCtrlBusy ? "保存中..." : "💾 保存开关与权限"}
+                              </button>
+                            </div>
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                              {[["test", "📝 题库刷题模式 (test)"], ["knowledge", "📖 知识点精讲模式 (knowledge)"]].map(([mk, mLabel]) => {
+                                const mCfg = accessCtrl?.[mk] || { mode: "all", allowedUsers: [], maintenanceMsg: "" };
+                                const allowList = Array.isArray(mCfg.allowedUsers) ? mCfg.allowedUsers : [];
+                                return (
+                                  <div key={mk} className="p-3 rounded-xl bg-white border border-indigo-200 space-y-2">
+                                    <div className="font-extrabold text-xs text-slate-900">{mLabel}</div>
+                                    <div className="flex flex-wrap gap-1.5">
+                                      {[["all", "🟢 全部开放", "bg-emerald-600 text-white"], ["whitelist", "🎯 仅指定人", "bg-amber-500 text-slate-950"], ["closed", "🔴 关闭维护", "bg-rose-600 text-white"]].map(([modeVal, modeTxt, activeCls]) => (
+                                        <button
+                                          key={modeVal}
+                                          onClick={() => setAccessCtrl(p => ({ ...p, [mk]: { ...(p[mk] || {}), mode: modeVal } }))}
+                                          className={`px-2.5 py-1 rounded-lg text-[11px] font-extrabold border transition ${mCfg.mode === modeVal ? activeCls + " border-transparent shadow-sm" : "bg-slate-50 text-slate-600 border-slate-200"}`}
+                                        >
+                                          {modeTxt}
+                                        </button>
+                                      ))}
+                                    </div>
+                                    <input
+                                      type="text"
+                                      value={mCfg.maintenanceMsg || ""}
+                                      onChange={(e) => setAccessCtrl(p => ({ ...p, [mk]: { ...(p[mk] || {}), maintenanceMsg: e.target.value } }))}
+                                      placeholder="关闭或未开放时显示的维护提示语..."
+                                      className="w-full border rounded-lg px-2.5 py-1.5 text-[11px] bg-slate-50"
+                                    />
+                                    {mCfg.mode === "whitelist" && (
+                                      <div className="space-y-1">
+                                        <div className="text-[10px] font-bold text-amber-800">指定开放白名单（每行或逗号分隔，也可在下方学员卡片直接勾选）：{allowList.length} 人</div>
+                                        <textarea
+                                          rows={2}
+                                          value={allowList.join(", ")}
+                                          onChange={(e) => {
+                                            const arr = e.target.value.split(/[,，\n\s]+/).map(x => x.trim().toLowerCase()).filter(Boolean);
+                                            setAccessCtrl(p => ({ ...p, [mk]: { ...(p[mk] || {}), allowedUsers: Array.from(new Set(arr)) } }));
+                                          }}
+                                          placeholder="输入允许访问的账号邮箱，如 abc@qq.com, def@gmail.com"
+                                          className="w-full border rounded-lg px-2 py-1 text-[11px] font-mono bg-white"
+                                        />
+                                      </div>
+                                    )}
+                                  </div>
+                                );
+                              })}
+                            </div>
+                          </div>
                           <div className="p-4 rounded-xl bg-slate-50 border-2 border-slate-200 flex flex-wrap items-center justify-between gap-3">
                             <div>
                               <div className="font-extrabold text-slate-900 text-sm">👥 学员最近登录时间与每日学习状态监控</div>
@@ -5374,6 +5601,32 @@
                                         <span>累计刷题：<strong>{u.totalDoneQ} 题</strong></span>
                                       </div>
                                     </div>
+                                    {!isAdm && (
+                                      <div className="p-2.5 rounded-lg bg-amber-50/70 border border-amber-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+                                        <span className="font-bold text-amber-900">🎯 指定人白名单授权：</span>
+                                        <div className="flex flex-wrap items-center gap-3">
+                                          {[["test", "允许题库"], ["knowledge", "允许知识点"]].map(([mk, lbl]) => {
+                                            const emLow = u.email.toLowerCase();
+                                            const curArr = Array.isArray(accessCtrl?.[mk]?.allowedUsers) ? accessCtrl[mk].allowedUsers.map(x => String(x).toLowerCase()) : [];
+                                            const checked = curArr.includes(emLow);
+                                            return (
+                                              <label key={mk} className="inline-flex items-center gap-1.5 cursor-pointer font-bold text-slate-800">
+                                                <input
+                                                  type="checkbox"
+                                                  checked={checked}
+                                                  onChange={(e) => {
+                                                    const nextArr = e.target.checked ? Array.from(new Set([...curArr, emLow])) : curArr.filter(x => x !== emLow);
+                                                    const nextCtrl = { ...accessCtrl, [mk]: { ...(accessCtrl[mk] || {}), allowedUsers: nextArr } };
+                                                    saveAccessControl(nextCtrl);
+                                                  }}
+                                                />
+                                                <span>{lbl}</span>
+                                              </label>
+                                            );
+                                          })}
+                                        </div>
+                                      </div>
+                                    )}
                                     {!isAdm && (
                                       <div className="p-2.5 rounded-lg bg-blue-50/70 border border-blue-200 flex flex-wrap items-center justify-between gap-2 text-xs">
                                         <span className="font-bold text-blue-900">⏱️ 调整题库有效天数：</span>
