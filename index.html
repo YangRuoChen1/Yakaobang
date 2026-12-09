@@ -2941,7 +2941,7 @@
             manualLogoutRef.current = false;
             if (data.access_token) setUserToken(data.access_token); if (data.refresh_token) setRefreshToken(data.refresh_token);
             setCurrentUser(data.user?.email || email);
-            pullGlobalIncremental(false, true);
+            
             setShowAuthModal(false);
             if (!rememberPwd) setAuthPassword("");
             showToast(`登录成功！欢迎 ${email}`, "success");
@@ -4820,7 +4820,10 @@
                     <h3 className="font-extrabold text-base text-slate-900">{startupGate.status === "syncing" ? "正在强制同步最新状态" : "启动同步受阻"}</h3>
                     <p className="text-xs text-slate-600 leading-relaxed">{startupGate.text}{startupGate.errMsg ? `（${startupGate.errMsg}）` : ""}</p>
                     {startupGate.status === "syncing" ? (
+                      <div className="space-y-3">
                       <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden"><div className="h-full bg-blue-600 animate-pulse w-2/3 rounded-full" /></div>
+                      <button onClick={() => setStartupGate({ status: "ready", text: "", errMsg: "" })} className="text-[11px] text-slate-400 hover:text-slate-600 underline">网络较慢？先使用本地缓存进入</button>
+                    </div>
                     ) : (
                       <div className="flex gap-2 pt-1">
                         <button onClick={runStartupForcedSync} className="flex-1 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-600 text-white text-xs font-extrabold">↻ 重试同步</button>
