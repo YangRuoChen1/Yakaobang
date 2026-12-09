@@ -1,0 +1,6 @@
+{
+  "version": "1.1.0",
+  "updatedAt": "2026-12-09T17:04:05.221Z",
+  "notes": "1. 新增三段式版本戳与更新优先提醒；2. 题库/知识点差量增量同步与本地持久化；3. 启动/点X关闭强同步与模块权限控制",
+  "downloadUrl": "https://github.com/YangRuoChen1/Yakaobang/releases/tag/latest-build"
+}

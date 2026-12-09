@@ -116,71 +116,76 @@
       // =========================================================================
       // IN-APP AUTO UPDATE CHECK (GitHub Releases latest-build)
       // =========================================================================
-      window.__YAKAOBANG_BUILD_TIME__ = "2026-12-09T16:40:13.968Z";
+      window.__YAKAOBANG_APP_VERSION__ = "1.1.0";
+      window.__YAKAOBANG_BUILD_TIME__ = "2026-12-09T17:04:05.221Z";
       window.YAKAOBANG_AUTO_UPDATE_CHECK = async function (waitForChoice = false) {
         try {
-          if (!window.__YaKaoBangFS || !window.__YaKaoBangFS.isNative()) return "skip";
           if (typeof navigator !== "undefined" && navigator.onLine === false) return "offline";
           if (document.getElementById("ykb-update-modal")) return "shown";
 
-          const apiUrl = "https://api.github.com/repos/YangRuoChen1/Yakaobang/releases/tags/latest-build";
+          const isNative = !!(window.__YaKaoBangFS && window.__YaKaoBangFS.isNative());
+          const base = window.__YaKaoBangFS?.getStaticBase?.() || ".";
+          if (base === "." && window.location.protocol === "file:") return "skip";
+
           const ctrl = new AbortController();
           const timer = setTimeout(() => ctrl.abort(), 5000);
-          const res = await fetch(apiUrl, {
-            headers: { "Accept": "application/vnd.github+json" },
+          const res = await fetch(`${base}/version.json?t=${Date.now()}`, {
             cache: "no-store",
             signal: ctrl.signal
           }).finally(() => clearTimeout(timer));
           if (!res.ok) return "error";
-          const release = await res.json();
-          const remoteTimeStr = release.published_at || release.created_at;
-          if (!remoteTimeStr) return "none";
 
-          const remoteMs = Date.parse(remoteTimeStr);
-          const localTimeStr = localStorage.getItem("yakaobang_build_time") || window.__YAKAOBANG_BUILD_TIME__;
-          const localMs = Date.parse(localTimeStr);
-          if (!Number.isFinite(remoteMs) || !Number.isFinite(localMs)) return "none";
+          const remote = await res.json();
+          const remoteVer = String(remote?.version || "").trim();
+          const localVer = String(window.__YAKAOBANG_APP_VERSION__ || "1.0.0").trim();
+          if (!remoteVer || remoteVer === localVer) return "latest";
 
-          const dismissed = localStorage.getItem("yakaobang_dismissed_release_time");
-          if (dismissed === remoteTimeStr) return "dismissed";
+          const dismissedVer = localStorage.getItem("yakaobang_dismissed_version");
+          if (dismissedVer === remoteVer && !waitForChoice) return "dismissed";
 
-          if (remoteMs > localMs + 60000) {
-            const releaseUrl = release.html_url || "https://github.com/YangRuoChen1/Yakaobang/releases/tag/latest-build";
-            const localDateText = new Date(remoteMs).toLocaleString("zh-CN");
-            return await new Promise((resolve) => {
-              const overlay = document.createElement("div");
-              overlay.id = "ykb-update-modal";
-              overlay.style.cssText = "position:fixed;inset:0;z-index:99999;background:rgba(15,23,42,0.82);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px;";
-              overlay.innerHTML = `
-                <div style="width:100%;max-width:400px;background:#fff;border-radius:18px;padding:24px;box-shadow:0 25px 50px -12px rgba(0,0,0,0.4);text-align:center;font-family:system-ui,-apple-system,sans-serif;">
-                  <div style="font-size:36px;margin-bottom:8px;">🚀</div>
-                  <div style="font-size:18px;font-weight:800;color:#0f172a;margin-bottom:8px;">发现新版本安装包</div>
-                  <div style="font-size:13px;color:#475569;line-height:1.6;margin-bottom:18px;">
-                    云端最新版本发布于 <strong>${localDateText}</strong>。<br/>建议先更新安装包再同步，避免重复同步耗时。
-                  </div>
-                  <div style="display:flex;flex-direction:column;gap:8px;">
-                    <button id="ykb-upd-go" style="width:100%;padding:11px;border:none;border-radius:12px;background:#1d4ed8;color:#fff;font-size:13px;font-weight:800;cursor:pointer;">立即前往下载新版本</button>
-                    <button id="ykb-upd-later" style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:12px;background:#f8fafc;color:#334155;font-size:12px;font-weight:700;cursor:pointer;">暂不更新，继续同步并进入</button>
-                  </div>
+          const remoteTimeText = remote.updatedAt ? new Date(remote.updatedAt).toLocaleString("zh-CN", { hour12: false }) : "刚刚";
+          const downloadUrl = remote.downloadUrl || "https://github.com/YangRuoChen1/Yakaobang/releases/tag/latest-build";
+          const notes = remote.notes ? String(remote.notes) : "";
+
+          return await new Promise((resolve) => {
+            const overlay = document.createElement("div");
+            overlay.id = "ykb-update-modal";
+            overlay.style.cssText = "position:fixed;inset:0;z-index:99999;background:rgba(15,23,42,0.85);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px;";
+            overlay.innerHTML = `
+              <div style="width:100%;max-width:420px;background:#fff;border-radius:18px;padding:24px;box-shadow:0 25px 50px -12px rgba(0,0,0,0.45);text-align:center;font-family:system-ui,-apple-system,sans-serif;">
+                <div style="font-size:36px;margin-bottom:6px;">🚀</div>
+                <div style="font-size:18px;font-weight:800;color:#0f172a;margin-bottom:10px;">发现软件新版本</div>
+                <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;margin-bottom:14px;text-align:left;font-size:12px;color:#334155;line-height:1.7;">
+                  <div>当前版本戳：<strong style="color:#64748b;">v${localVer}</strong></div>
+                  <div>云端最新版本：<strong style="color:#1d4ed8;">v${remoteVer}</strong></div>
+                  <div>云端更新时间：<strong>${remoteTimeText}</strong></div>
+                  ${notes ? `<div style="margin-top:6px;padding-top:6px;border-top:1px dashed #cbd5e1;color:#475569;">更新内容：${notes}</div>` : ""}
                 </div>
-              `;
-              document.body.appendChild(overlay);
-              const finish = (choice) => {
-                try { overlay.remove(); } catch {}
-                resolve(choice);
-              };
-              overlay.querySelector("#ykb-upd-go").onclick = () => {
-                try { window.open(releaseUrl, "_blank", "noopener,noreferrer"); } catch { location.href = releaseUrl; }
-                if (!waitForChoice) finish("download");
-              };
-              overlay.querySelector("#ykb-upd-later").onclick = () => {
-                try { localStorage.setItem("yakaobang_dismissed_release_time", remoteTimeStr); } catch {}
-                finish("later");
-              };
-              if (!waitForChoice) resolve("shown");
-            });
-          }
-          return "latest";
+                <div style="display:flex;flex-direction:column;gap:8px;">
+                  <button id="ykb-upd-go" style="width:100%;padding:11px;border:none;border-radius:12px;background:#1d4ed8;color:#fff;font-size:13px;font-weight:800;cursor:pointer;">${isNative ? "⬇️ 立即前往下载最新版本" : "↻ 立即刷新加载最新版本"}</button>
+                  <button id="ykb-upd-later" style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:12px;background:#fff;color:#475569;font-size:12px;font-weight:700;cursor:pointer;">暂不更新，继续同步并进入</button>
+                </div>
+              </div>
+            `;
+            document.body.appendChild(overlay);
+            const finish = (choice) => {
+              try { overlay.remove(); } catch {}
+              resolve(choice);
+            };
+            overlay.querySelector("#ykb-upd-go").onclick = () => {
+              if (isNative) {
+                try { window.open(downloadUrl, "_blank", "noopener,noreferrer"); } catch { location.href = downloadUrl; }
+              } else {
+                location.reload(true);
+              }
+              if (!waitForChoice) finish("download");
+            };
+            overlay.querySelector("#ykb-upd-later").onclick = () => {
+              try { localStorage.setItem("yakaobang_dismissed_version", remoteVer); } catch {}
+              finish("later");
+            };
+            if (!waitForChoice) resolve("shown");
+          });
         } catch {
           return "error";
         }
@@ -1790,6 +1795,10 @@
             return false;
           }
           const manifest = await res.json();
+          const remoteTestVer = manifest?.version || 0;
+          const localTestVer = Number(safeGetLS("ykb_local_test_version", 0) || 0);
+          const cachedBundle = await window.__YaKaoBangFS?.readJSON?.("static_test_bundle.json", null);
+          const syncedFileSet = new Set(Array.isArray(cachedBundle?.syncedFiles) ? cachedBundle.syncedFiles : []);
           const entries = [];
           if (Array.isArray(manifest?.entries)) {
             manifest.entries.forEach(e => { if (e && e.file) entries.push(e); });
@@ -1817,14 +1826,31 @@
             if (!silent) { setSyncProgress(null); showToast("test/manifest.json 中暂无题库条目", "info"); }
             return false;
           }
+          if (remoteTestVer && remoteTestVer === localTestVer && cachedBundle && Array.isArray(cachedBundle.questions) && cachedBundle.questions.length > 0) {
+            applyTestBundle(cachedBundle);
+            if (!silent) {
+              setSyncProgress(null);
+              showToast("✅ 题库已是最新版本，无新增或变更内容", "success");
+            }
+            return "no_change";
+          }
+          const newOnlyEntries = (cachedBundle && syncedFileSet.size > 0) ? entries.filter(e => !syncedFileSet.has(e.file)) : entries;
+          const isIncrementalAdd = (cachedBundle && syncedFileSet.size > 0 && newOnlyEntries.length > 0 && newOnlyEntries.length < entries.length && entries.every(e => syncedFileSet.has(e.file) || newOnlyEntries.includes(e)));
+          const fetchList = isIncrementalAdd ? newOnlyEntries : entries;
+          if (fetchList.length === 0 && cachedBundle && Array.isArray(cachedBundle.questions) && cachedBundle.questions.length > 0) {
+            applyTestBundle(cachedBundle);
+            if (remoteTestVer) safeSetLS("ykb_local_test_version", remoteTestVer);
+            if (!silent) { setSyncProgress(null); showToast("✅ 题库已是最新版本，无新增或变更内容", "success"); }
+            return "no_change";
+          }
           const loadedQuestions = [];
           const coveredChIds = new Set();
           const newSemMap = new Map();
           const newSubMap = new Map();
           const newChMap = new Map();
 
-          for (let i = 0; i < entries.length; i++) {
-            const ent = entries[i];
+          for (let i = 0; i < fetchList.length; i++) {
+            const ent = fetchList[i];
             const semId = ent.semesterId || "sem_3b";
             const subId = ent.subjectId || `sub_t_${i}`;
             const chId = ent.chapterId || `ch_t_${i}`;
@@ -2477,8 +2503,8 @@
           setSyncProgress({ label: "1/3 同步模块开放权限与静态清单...", pct: 20, detail: "强制校验中" });
           const latestCtrl = await pullAccessControl();
           setSyncProgress({ label: "2/3 检查题库、知识点与考试动态...", pct: 50, detail: "版本比对中" });
-          await pullStaticTestManifest(true);
-          if (canAccessModule("knowledge", latestCtrl || accessCtrl)) await pullStaticKnowledgeManifest(true, false, latestCtrl);
+          const tRes = await pullStaticTestManifest(true);
+          const kRes = canAccessModule("knowledge", latestCtrl || accessCtrl) ? await pullStaticKnowledgeManifest(true, false, latestCtrl) : "skip";
           await pullExamsIncremental(true, !silent);
           if (currentUser !== "guest") {
             setSyncProgress({ label: "3/3 增量同步个人进度与笔记...", pct: 75, detail: "双向合并" });
@@ -2489,7 +2515,10 @@
           }
           setSyncProgress({ label: "全端同步完成", pct: 100, detail: "本地与云端已一致" });
           setTimeout(() => setSyncProgress(null), 1200);
-          if (!silent) showToast("全端同步完成，本地与云端已保持一致！", "success");
+          if (!silent) {
+            const noDataChange = (typeof tRes !== "undefined" && tRes === "no_change") && (typeof kRes !== "undefined" && (kRes === true || kRes === "skip"));
+            showToast(noDataChange ? "✅ 当前已是最新版本，题库与知识点均无更新！" : "🎉 同步完成，已获取云端最新内容！", "success");
+          }
         } catch {
           setSyncProgress(null);
           if (!silent) showToast("同步过程遇到网络异常", "error");
