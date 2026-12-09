@@ -4865,7 +4865,7 @@
                 <div className="fixed inset-0 z-[90] bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
                   <div className="w-full max-w-md bg-white rounded-2xl shadow-2xl p-6 text-center space-y-4">
                     <div className="text-3xl">{startupGate.status === "syncing" ? "🔄" : "📡"}</div>
-                    <h3 className="font-extrabold text-base text-slate-900">{startupGate.status === "syncing" ? "正在强制同步最新状态 · v{window.__YAKAOBANG_APP_VERSION__ || "1.1.0"}" : "启动同步受阻"}</h3>
+                    <h3 className="font-extrabold text-base text-slate-900">{startupGate.status === "syncing" ? `正在强制同步最新状态 · v${window.__YAKAOBANG_APP_VERSION__ || "1.1.0"}` : "启动同步受阻"}</h3>
                     <p className="text-xs text-slate-600 leading-relaxed">{startupGate.text}{startupGate.errMsg ? `（${startupGate.errMsg}）` : ""}</p>
                     {startupGate.status === "syncing" ? (
                       <div className="space-y-3">
