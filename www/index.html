@@ -2512,64 +2512,6 @@
         return () => window.removeEventListener("beforeunload", onBeforeUnload);
       }, [currentUser, syncUserProgress]);
 
-      const runStartupForcedSync = useCallback(async () => {
-        setStartupGate({ status: "syncing", text: "正在强制同步云端权限、题库与最新进度...", errMsg: "" });
-        try {
-          const latestCtrl = await pullAccessControl();
-          await pullStaticTestManifest(true);
-          if (canAccessModule("knowledge", latestCtrl || accessCtrl)) {
-            await pullStaticKnowledgeManifest(true, false, latestCtrl);
-          }
-          await pullExamsIncremental(true, true);
-          if (currentUser && currentUser !== "guest") {
-            await syncUserProgress("auto_pull", true);
-          }
-          setStartupGate({ status: "ready", text: "", errMsg: "" });
-        } catch (err) {
-          setStartupGate({ status: "error", text: "启动强制同步失败（请检查网络连接）", errMsg: String(err?.message || "网络异常") });
-        }
-      }, [currentUser, pullAccessControl, pullStaticTestManifest, pullStaticKnowledgeManifest, pullExamsIncremental, syncUserProgress, canAccessModule, accessCtrl]);
-
-      useEffect(() => {
-        if (!idbReady) return;
-        runStartupForcedSync();
-      }, [idbReady]);
-
-      // Tauri v2 EXE：点 X 关闭窗口前强制同步进度，完成后自动退出
-      useEffect(() => {
-        const winApi = window.__TAURI__?.window;
-        if (!winApi?.getCurrentWindow) return;
-        let unlisten = null;
-        let mounted = true;
-        (async () => {
-          try {
-            const appWin = winApi.getCurrentWindow();
-            unlisten = await appWin.onCloseRequested(async (event) => {
-              if (allowTauriCloseRef.current) return;
-              event.preventDefault();
-              setClosingSyncOverlay(true);
-              try {
-                await Promise.race([
-                  (async () => {
-                    if (currentUser && currentUser !== "guest") {
-                      await syncUserProgress("push", true);
-                    }
-                  })(),
-                  new Promise(r => setTimeout(r, 8000))
-                ]);
-              } catch {}
-              allowTauriCloseRef.current = true;
-              try { await appWin.destroy(); } catch { try { await appWin.close(); } catch {} }
-            });
-            if (!mounted && typeof unlisten === "function") unlisten();
-          } catch {}
-        })();
-        return () => {
-          mounted = false;
-          if (typeof unlisten === "function") unlisten();
-        };
-      }, [currentUser, syncUserProgress]);
-
       // Startup: hash callback, auto-login
       useEffect(() => {
         const hash = window.location.hash || "";
@@ -2768,6 +2710,68 @@
           touchUserLoginMeta(currentUser);
         }
       }, [idbReady, currentUser, touchUserLoginMeta]);
+
+      const runStartupForcedSync = useCallback(async () => {
+        setStartupGate({ status: "syncing", text: "1/4 正在同步模块权限与维护状态...", errMsg: "" });
+        const withTimeout = (p, ms = 8000) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error("请求超时")), ms))]);
+        try {
+          const latestCtrl = await withTimeout(pullAccessControl(), 6000).catch(() => null);
+          setStartupGate({ status: "syncing", text: "2/4 正在检查静态题库与知识点版本...", errMsg: "" });
+          await withTimeout(pullStaticTestManifest(true), 10000).catch(() => false);
+          if (canAccessModule("knowledge", latestCtrl || accessCtrl)) {
+            await withTimeout(pullStaticKnowledgeManifest(true, false, latestCtrl), 10000).catch(() => false);
+          }
+          setStartupGate({ status: "syncing", text: "3/4 正在同步考试日历...", errMsg: "" });
+          await withTimeout(pullExamsIncremental(true, true), 6000).catch(() => false);
+          if (currentUser && currentUser !== "guest") {
+            setStartupGate({ status: "syncing", text: "4/4 正在同步个人做题进度与笔记...", errMsg: "" });
+            await withTimeout(syncUserProgress("auto_pull", true), 8000).catch(() => false);
+          }
+          setStartupGate({ status: "ready", text: "", errMsg: "" });
+        } catch (err) {
+          setStartupGate({ status: "error", text: "启动强制同步失败（请检查网络连接）", errMsg: String(err?.message || "网络异常") });
+        }
+      }, [currentUser, pullAccessControl, pullStaticTestManifest, pullStaticKnowledgeManifest, pullExamsIncremental, syncUserProgress, canAccessModule, accessCtrl]);
+
+      useEffect(() => {
+        if (!idbReady) return;
+        runStartupForcedSync();
+      }, [idbReady]);
+
+      // Tauri v2 EXE：点 X 关闭窗口前强制同步进度，完成后自动退出
+      useEffect(() => {
+        const winApi = window.__TAURI__?.window;
+        if (!winApi?.getCurrentWindow) return;
+        let unlisten = null;
+        let mounted = true;
+        (async () => {
+          try {
+            const appWin = winApi.getCurrentWindow();
+            unlisten = await appWin.onCloseRequested(async (event) => {
+              if (allowTauriCloseRef.current) return;
+              event.preventDefault();
+              setClosingSyncOverlay(true);
+              try {
+                await Promise.race([
+                  (async () => {
+                    if (currentUser && currentUser !== "guest") {
+                      await syncUserProgress("push", true);
+                    }
+                  })(),
+                  new Promise(r => setTimeout(r, 8000))
+                ]);
+              } catch {}
+              allowTauriCloseRef.current = true;
+              try { await appWin.destroy(); } catch { try { await appWin.close(); } catch {} }
+            });
+            if (!mounted && typeof unlisten === "function") unlisten();
+          } catch {}
+        })();
+        return () => {
+          mounted = false;
+          if (typeof unlisten === "function") unlisten();
+        };
+      }, [currentUser, syncUserProgress]);
 
       const handleRedeemQuestionInvite = async () => {
         if (!currentUser || currentUser === "guest") {
