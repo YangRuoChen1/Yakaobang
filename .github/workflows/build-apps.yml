@@ -7,8 +7,10 @@ on:
       - master
     paths:
       - "index.html"
+      - "version.json"
       - "vendor/**"
       - "capacitor.config.json"
+      - "android/**"
       - "src-tauri/**"
       - "package.json"
   workflow_dispatch:
@@ -48,16 +50,28 @@ jobs:
       - name: Sync Capacitor Android
         run: npx cap sync android
 
-      - name: Build Debug APK
+      - name: Build Signed Release APK
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
         run: |
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "$ANDROID_KEYSTORE_BASE64" | tr -d '\r\n' | base64 --decode > android/app/yakaobang-release.p12
+            export ANDROID_KEYSTORE_PATH="yakaobang-release.p12"
+            DETECTED_ALIAS=$(keytool -list -keystore android/app/yakaobang-release.p12 -storetype PKCS12 -storepass "$ANDROID_KEYSTORE_PASSWORD" | grep -i PrivateKeyEntry | head -n 1 | cut -d',' -f1)
+            export ANDROID_KEY_ALIAS="${DETECTED_ALIAS:-yakaobang}"
+            echo "✅ Using permanent release keystore (alias: $ANDROID_KEY_ALIAS)"
+          else
+            echo "⚠️ ANDROID_KEYSTORE_BASE64 not set, falling back to debug signing"
+          fi
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleRelease
 
       - name: Collect APK artifact
         run: |
           mkdir -p dist-apk
-          cp android/app/build/outputs/apk/debug/app-debug.apk dist-apk/YaKaoBang-Android.apk
+          cp android/app/build/outputs/apk/release/app-release.apk dist-apk/YaKaoBang-Android.apk
 
       - name: Upload Android APK
         uses: actions/upload-artifact@v4
@@ -141,8 +155,8 @@ jobs:
           tag_name: latest-build
           name: "YaKaoBang Latest Build"
           body: |
-            Automated build of YaKaoBang (Android APK & Windows Portable/Installer EXE).
-            - `YaKaoBang-Android.apk`: Android Debug APK
+            Automated build of YaKaoBang (Android Signed Release APK & Windows Portable/Installer EXE).
+            - `YaKaoBang-Android.apk`: Android Signed Release APK (支持覆盖升级)
             - `YaKaoBang-Windows-Portable.exe`: Windows Portable Single EXE (data stored in `./YaKaoBangData`)
             - `*setup.exe`: Windows NSIS Installer
           prerelease: false

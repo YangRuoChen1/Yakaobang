@@ -1,5 +1,20 @@
 apply plugin: 'com.android.application'
 
+def versionJsonFile = rootProject.file('../version.json')
+def appVersionName = "1.1.2"
+def appVersionCode = 1001002
+if (versionJsonFile.exists()) {
+    def vJson = new groovy.json.JsonSlurper().parseText(versionJsonFile.text)
+    if (vJson?.version) {
+        appVersionName = vJson.version.toString().trim()
+        def parts = appVersionName.tokenize('.').collect { it.isInteger() ? it.toInteger() : 0 }
+        int maj = parts.size() > 0 ? parts[0] : 1
+        int min = parts.size() > 1 ? parts[1] : 0
+        int pat = parts.size() > 2 ? parts[2] : 0
+        appVersionCode = maj * 1000000 + min * 1000 + pat
+    }
+}
+
 android {
     namespace "com.yakaobang.app"
     compileSdk rootProject.ext.compileSdkVersion
@@ -7,17 +22,33 @@ android {
         applicationId "com.yakaobang.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "1.0"
+        versionCode appVersionCode
+        versionName appVersionName
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
-             // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
-             // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
             ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        }
+    }
+    signingConfigs {
+        release {
+            def ksPath = System.getenv("ANDROID_KEYSTORE_PATH")
+            if (ksPath && file(ksPath).exists()) {
+                storeFile file(ksPath)
+                storeType "PKCS12"
+                storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD") ?: ""
+                keyAlias System.getenv("ANDROID_KEY_ALIAS") ?: "yakaobang"
+                keyPassword System.getenv("ANDROID_KEYSTORE_PASSWORD") ?: ""
+            }
         }
     }
     buildTypes {
         release {
+            def ksPath = System.getenv("ANDROID_KEYSTORE_PATH")
+            if (ksPath && file(ksPath).exists()) {
+                signingConfig signingConfigs.release
+            } else {
+                signingConfig signingConfigs.debug
+            }
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }

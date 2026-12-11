@@ -1,6 +1,7 @@
 {
-  "version": "1.1.1",
+  "version": "1.1.2",
   "updatedAt": "2026-12-11",
-  "notes": "新增镜检切片(slides)模块总开关、维护提示与白名单权限控制",
-  "downloadUrl": "https://github.com/YangRuoChen1/Yakaobang/releases/tag/latest-build"
+  "notes": "支持安卓固定签名覆盖升级、应用内直下更新包及启动自动清理安装包",
+  "downloadUrl": "https://github.com/YangRuoChen1/Yakaobang/releases/tag/latest-build",
+  "apkUrl": "https://github.com/YangRuoChen1/Yakaobang/releases/download/latest-build/YaKaoBang-Android.apk"
 }

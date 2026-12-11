@@ -116,14 +116,23 @@
       // =========================================================================
       // IN-APP AUTO UPDATE CHECK (GitHub Releases latest-build)
       // =========================================================================
-      window.__YAKAOBANG_APP_VERSION__ = "1.1.1";
+      window.__YAKAOBANG_APP_VERSION__ = "1.1.2";
       window.__YAKAOBANG_BUILD_TIME__ = "2026-12-09T17:04:05.221Z";
+      try {
+        const _initUpdater = window.Capacitor?.Plugins?.AppUpdater;
+        if (_initUpdater && typeof _initUpdater.cleanupCachedApk === "function") {
+          _initUpdater.cleanupCachedApk().catch(() => {});
+        }
+      } catch {}
+
       window.YAKAOBANG_AUTO_UPDATE_CHECK = async function (waitForChoice = false) {
         try {
           if (typeof navigator !== "undefined" && navigator.onLine === false) return "offline";
           if (document.getElementById("ykb-update-modal")) return "shown";
 
           const isNative = !!(window.__YaKaoBangFS && window.__YaKaoBangFS.isNative());
+          const apkUpdater = window.Capacitor?.Plugins?.AppUpdater;
+          const canInAppApk = !!(apkUpdater && typeof apkUpdater.downloadAndInstall === "function");
           const base = window.__YaKaoBangFS?.getStaticBase?.() || ".";
           if (base === "." && window.location.protocol === "file:") return "skip";
 
@@ -145,6 +154,7 @@
 
           const remoteTimeText = remote.updatedAt ? new Date(remote.updatedAt).toLocaleString("zh-CN", { hour12: false }) : "刚刚";
           const downloadUrl = remote.downloadUrl || "https://github.com/YangRuoChen1/Yakaobang/releases/tag/latest-build";
+          const apkDirectUrl = remote.apkUrl || "https://github.com/YangRuoChen1/Yakaobang/releases/download/latest-build/YaKaoBang-Android.apk";
           const notes = remote.notes ? String(remote.notes) : "";
 
           return await new Promise((resolve) => {
@@ -161,18 +171,101 @@
                   <div>云端更新时间：<strong>${remoteTimeText}</strong></div>
                   ${notes ? `<div style="margin-top:6px;padding-top:6px;border-top:1px dashed #cbd5e1;color:#475569;">更新内容：${notes}</div>` : ""}
                 </div>
+                <div id="ykb-upd-prog" style="display:none;margin-bottom:12px;text-align:left;">
+                  <div id="ykb-upd-prog-txt" style="font-size:11px;font-weight:700;color:#1d4ed8;margin-bottom:5px;">准备下载更新包...</div>
+                  <div style="width:100%;height:8px;background:#e2e8f0;border-radius:999px;overflow:hidden;">
+                    <div id="ykb-upd-prog-bar" style="width:6%;height:100%;background:linear-gradient(90deg,#2563eb,#06b6d4);transition:width 0.15s;"></div>
+                  </div>
+                </div>
+                <div id="ykb-upd-hint" style="display:none;margin-bottom:12px;padding:8px 10px;border-radius:10px;font-size:11px;line-height:1.5;text-align:left;"></div>
                 <div style="display:flex;flex-direction:column;gap:8px;">
-                  <button id="ykb-upd-go" style="width:100%;padding:11px;border:none;border-radius:12px;background:#1d4ed8;color:#fff;font-size:13px;font-weight:800;cursor:pointer;">${isNative ? "⬇️ 立即前往下载最新版本" : "↻ 立即刷新加载最新版本"}</button>
+                  <button id="ykb-upd-go" style="width:100%;padding:11px;border:none;border-radius:12px;background:#1d4ed8;color:#fff;font-size:13px;font-weight:800;cursor:pointer;">${canInAppApk ? "⬇️ 应用内一键下载并覆盖安装" : (isNative ? "⬇️ 立即前往下载最新版本" : "↻ 立即刷新加载最新版本")}</button>
+                  <button id="ykb-upd-browser" style="display:none;width:100%;padding:10px;border:1px solid #93c5fd;border-radius:12px;background:#eff6ff;color:#1d4ed8;font-size:12px;font-weight:700;cursor:pointer;">🌐 改用浏览器打开下载页</button>
                   <button id="ykb-upd-later" style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:12px;background:#fff;color:#475569;font-size:12px;font-weight:700;cursor:pointer;">暂不更新，继续同步并进入</button>
                 </div>
               </div>
             `;
             document.body.appendChild(overlay);
+            let cachedReady = false;
+            let progHandle = null;
+            const cleanupListener = () => { try { progHandle?.remove?.(); } catch {} progHandle = null; };
             const finish = (choice) => {
+              cleanupListener();
               try { overlay.remove(); } catch {}
               resolve(choice);
             };
-            overlay.querySelector("#ykb-upd-go").onclick = () => {
+            const btnGo = overlay.querySelector("#ykb-upd-go");
+            const btnBrowser = overlay.querySelector("#ykb-upd-browser");
+            const progWrap = overlay.querySelector("#ykb-upd-prog");
+            const progTxt = overlay.querySelector("#ykb-upd-prog-txt");
+            const progBar = overlay.querySelector("#ykb-upd-prog-bar");
+            const hintBox = overlay.querySelector("#ykb-upd-hint");
+            const showHint = (msg, type) => {
+              hintBox.style.display = "block";
+              hintBox.style.background = type === "err" ? "#fef2f2" : (type === "ok" ? "#ecfdf5" : "#fffbeb");
+              hintBox.style.color = type === "err" ? "#b91c1c" : (type === "ok" ? "#047857" : "#92400e");
+              hintBox.style.border = "1px solid " + (type === "err" ? "#fecaca" : (type === "ok" ? "#a7f3d0" : "#fde68a"));
+              hintBox.textContent = msg;
+            };
+            btnBrowser.onclick = () => {
+              try { window.open(downloadUrl, "_blank", "noopener,noreferrer"); } catch { location.href = downloadUrl; }
+            };
+            btnGo.onclick = async () => {
+              if (canInAppApk) {
+                btnGo.disabled = true;
+                btnGo.style.opacity = "0.7";
+                try {
+                  if (cachedReady) {
+                    const r2 = await apkUpdater.installCachedApk();
+                    if (r2?.status === "need_permission") {
+                      showHint("请在系统设置中开启「允许来自此来源的应用」，返回后再次点击上方按钮即可安装", "warn");
+                    } else {
+                      showHint("✅ 已拉起系统安装！安装完成重新打开 App 时会自动清理安装包", "ok");
+                    }
+                    btnGo.disabled = false;
+                    btnGo.style.opacity = "1";
+                    return;
+                  }
+                  progWrap.style.display = "block";
+                  progTxt.textContent = "正在连接 GitHub 下载更新包...";
+                  progBar.style.width = "8%";
+                  btnGo.textContent = "⏳ 正在应用内下载...";
+                  if (typeof apkUpdater.addListener === "function") {
+                    progHandle = await apkUpdater.addListener("downloadProgress", (ev) => {
+                      const pct = typeof ev?.pct === "number" ? ev.pct : -1;
+                      const mbL = ((ev?.loaded || 0) / 1048576).toFixed(1);
+                      const mbT = ev?.total > 0 ? ((ev.total) / 1048576).toFixed(1) : "";
+                      if (pct >= 0) {
+                        progBar.style.width = Math.max(8, pct) + "%";
+                        progTxt.textContent = `正在下载更新包 ${pct}% (${mbL}${mbT ? " / " + mbT : ""} MB)`;
+                      } else {
+                        progTxt.textContent = `正在下载更新包 (${mbL} MB)...`;
+                      }
+                    });
+                  }
+                  const resInst = await apkUpdater.downloadAndInstall({ url: apkDirectUrl });
+                  cleanupListener();
+                  cachedReady = true;
+                  progBar.style.width = "100%";
+                  progTxt.textContent = "下载完成 100%";
+                  if (resInst?.status === "need_permission") {
+                    btnGo.textContent = "📦 已授权，点此立即安装";
+                    showHint("安装包已就绪！请在系统设置中开启「允许来自此来源的应用」，返回后点上方按钮即可直接安装（无需重新下载）", "warn");
+                  } else {
+                    btnGo.textContent = "📦 重新拉起安装界面";
+                    showHint("✅ 已拉起系统覆盖安装！安装完成后下次打开 App 将自动删除缓存安装包", "ok");
+                  }
+                } catch (err) {
+                  cleanupListener();
+                  btnGo.textContent = "🔄 重试应用内下载";
+                  btnBrowser.style.display = "block";
+                  showHint((err?.message || "下载受阻") + "（若当前网络访问 GitHub 较慢，可点下方改用浏览器下载）", "err");
+                } finally {
+                  btnGo.disabled = false;
+                  btnGo.style.opacity = "1";
+                }
+                return;
+              }
               if (isNative) {
                 try { window.open(downloadUrl, "_blank", "noopener,noreferrer"); } catch { location.href = downloadUrl; }
               } else {
