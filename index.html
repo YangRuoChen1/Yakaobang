@@ -116,7 +116,7 @@
       // =========================================================================
       // IN-APP AUTO UPDATE CHECK (GitHub Releases latest-build)
       // =========================================================================
-      window.__YAKAOBANG_APP_VERSION__ = "1.1.0";
+      window.__YAKAOBANG_APP_VERSION__ = "1.1.1";
       window.__YAKAOBANG_BUILD_TIME__ = "2026-12-09T17:04:05.221Z";
       window.YAKAOBANG_AUTO_UPDATE_CHECK = async function (waitForChoice = false) {
         try {
@@ -1090,7 +1090,8 @@
       const [accessCtrl, setAccessCtrl] = useState(() => safeGetLS("ykb_access_ctrl_cache_v1", {
         updatedAt: 0,
         test: { mode: "all", allowedUsers: [], maintenanceMsg: "题库系统正在维护更新中，请稍后再试" },
-        knowledge: { mode: "closed", allowedUsers: [], maintenanceMsg: "知识点模式正在维护/内测中，暂未对当前账号开放" }
+        knowledge: { mode: "closed", allowedUsers: [], maintenanceMsg: "知识点模式正在维护/内测中，暂未对当前账号开放" },
+        slides: { mode: "all", allowedUsers: [], maintenanceMsg: "镜检切片模式正在维护更新中，暂未对当前账号开放，请稍后再试" }
       }));
       const [accessCtrlBusy, setAccessCtrlBusy] = useState(false);
       const [maintenanceModal, setMaintenanceModal] = useState(null);
@@ -1935,7 +1936,7 @@
       const canAccessModule = useCallback((modKey, ctrlObj = accessCtrl, usr = currentUser) => {
         if (String(usr || "").toLowerCase() === "yangrch2@gmail.com") return true;
         const cfg = ctrlObj?.[modKey];
-        if (!cfg) return modKey === "test";
+        if (!cfg) return modKey === "test" || modKey === "slides";
         if (cfg.mode === "closed") return false;
         if (cfg.mode === "whitelist") {
           const em = String(usr || "").toLowerCase().trim();
@@ -2666,7 +2667,7 @@
           if (!res.ok) return null;
           const rows = await res.json();
           const d = rows?.[0]?.data;
-          if (d && (d.test || d.knowledge)) {
+          if (d && (d.test || d.knowledge || d.slides)) {
             setAccessCtrl(d);
             safeSetLS("ykb_access_ctrl_cache_v1", d);
             return d;
@@ -2695,6 +2696,27 @@
           setAccessCtrlBusy(false);
         }
       };
+
+      const openSlidesMode = useCallback(() => {
+        if (!canAccessModule("slides")) {
+          setMaintenanceModal({
+            title: "镜检切片模式维护中",
+            msg: accessCtrl?.slides?.maintenanceMsg || "镜检切片模式正在维护更新中，暂未对当前账号开放，请稍后再试"
+          });
+          return;
+        }
+        setView("SLIDES_HOME");
+      }, [canAccessModule, accessCtrl]);
+
+      useEffect(() => {
+        if ((view === "SLIDES_HOME" || view === "SLIDE_STUDY" || view === "SLIDES_STUDY") && !canAccessModule("slides")) {
+          setView("DASHBOARD");
+          setMaintenanceModal({
+            title: "镜检切片模式维护中",
+            msg: accessCtrl?.slides?.maintenanceMsg || "镜检切片模式正在维护更新中，暂未对当前账号开放，请稍后再试"
+          });
+        }
+      }, [view, accessCtrl, currentUser, canAccessModule]);
 
       const requireQuestionAccess = () => {
         if (isAdmin) return true;
@@ -3416,7 +3438,7 @@
                         </div>
                       </div>
                       <div className="flex flex-wrap items-center gap-2">
-                        <button onClick={() => setView("SLIDES_HOME")} className="px-3 py-1.5 rounded-lg bg-cyan-400 hover:bg-cyan-300 text-slate-950 text-xs font-extrabold shadow flex items-center gap-1">
+                        <button onClick={() => openSlidesMode()} className="px-3 py-1.5 rounded-lg bg-cyan-400 hover:bg-cyan-300 text-slate-950 text-xs font-extrabold shadow flex items-center gap-1">
                           🔬 镜检切片 ({slides.length})
                         </button>
                         <button onClick={() => {
@@ -4440,7 +4462,7 @@
                   <div className="flex-1 flex flex-col h-screen overflow-hidden bg-slate-900 text-white">
                     <header className="bg-slate-950 border-b border-slate-800 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 shrink-0">
                       <div className="flex items-center gap-3">
-                        <button onClick={() => setView("SLIDES_HOME")} className="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold">返回切片列表</button>
+                        <button onClick={() => openSlidesMode()} className="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold">返回切片列表</button>
                         <div className="text-xs sm:text-sm font-bold">
                           <span className="text-cyan-400">{slideMode === "random" ? "🎲 随机盲测" : "📖 正常精学"}</span>
                           <span className="mx-2 text-slate-500">·</span>
@@ -5237,7 +5259,7 @@
                                           {sec.desc && <div className="text-[11px] text-slate-500 mt-0.5">{sec.desc}</div>}
                                         </div>
                                         <div className="flex flex-wrap gap-1.5 text-xs">
-                                          <button onClick={() => { setActiveSlideSectionId(sec.id); setSlideCatFilter("ALL"); setShowAdminModal(false); setView("SLIDES_HOME"); }} className="px-2.5 py-1 rounded-lg bg-cyan-600 text-white font-bold">👁 预览板块</button>
+                                          <button onClick={() => { setActiveSlideSectionId(sec.id); setSlideCatFilter("ALL"); setShowAdminModal(false); openSlidesMode(); }} className="px-2.5 py-1 rounded-lg bg-cyan-600 text-white font-bold">👁 预览板块</button>
                                           <button onClick={() => { setEditingSecId(sec.id); setEditingSecName(sec.name); setEditingSecDesc(sec.desc || ""); }} className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold">✏️ 改名</button>
                                           <button onClick={() => {
                                             if (slideSections.length <= 1) { showToast("至少需要保留 1 个切片板块", "error"); return; }
@@ -5567,8 +5589,8 @@
                                 {accessCtrlBusy ? "保存中..." : "💾 保存开关与权限"}
                               </button>
                             </div>
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                              {[["test", "📝 题库刷题模式 (test)"], ["knowledge", "📖 知识点精讲模式 (knowledge)"]].map(([mk, mLabel]) => {
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                              {[["test", "📝 题库刷题模式 (test)"], ["knowledge", "📖 知识点精讲模式 (knowledge)"], ["slides", "🔬 镜检切片模式 (slides)"]].map(([mk, mLabel]) => {
                                 const mCfg = accessCtrl?.[mk] || { mode: "all", allowedUsers: [], maintenanceMsg: "" };
                                 const allowList = Array.isArray(mCfg.allowedUsers) ? mCfg.allowedUsers : [];
                                 return (
@@ -5657,7 +5679,7 @@
                                       <div className="p-2.5 rounded-lg bg-amber-50/70 border border-amber-200 flex flex-wrap items-center justify-between gap-2 text-xs">
                                         <span className="font-bold text-amber-900">🎯 指定人白名单授权：</span>
                                         <div className="flex flex-wrap items-center gap-3">
-                                          {[["test", "允许题库"], ["knowledge", "允许知识点"]].map(([mk, lbl]) => {
+                                          {[["test", "允许题库"], ["knowledge", "允许知识点"], ["slides", "允许切片"]].map(([mk, lbl]) => {
                                             const emLow = u.email.toLowerCase();
                                             const curArr = Array.isArray(accessCtrl?.[mk]?.allowedUsers) ? accessCtrl[mk].allowedUsers.map(x => String(x).toLowerCase()) : [];
                                             const checked = curArr.includes(emLow);
