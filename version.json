@@ -1,7 +1,7 @@
 {
-  "version": "1.1.2",
+  "version": "1.1.3",
   "updatedAt": "2026-12-11",
-  "notes": "支持安卓固定签名覆盖升级、应用内直下更新包及启动自动清理安装包",
+  "notes": "修复 Windows EXE 更新按钮无法调起浏览器的问题，支持安卓固定签名覆盖升级与自动删包",
   "downloadUrl": "https://github.com/YangRuoChen1/Yakaobang/releases/tag/latest-build",
   "apkUrl": "https://github.com/YangRuoChen1/Yakaobang/releases/download/latest-build/YaKaoBang-Android.apk"
 }

@@ -116,7 +116,7 @@
       // =========================================================================
       // IN-APP AUTO UPDATE CHECK (GitHub Releases latest-build)
       // =========================================================================
-      window.__YAKAOBANG_APP_VERSION__ = "1.1.2";
+      window.__YAKAOBANG_APP_VERSION__ = "1.1.3";
       window.__YAKAOBANG_BUILD_TIME__ = "2026-12-09T17:04:05.221Z";
       try {
         const _initUpdater = window.Capacitor?.Plugins?.AppUpdater;
@@ -207,9 +207,29 @@
               hintBox.style.border = "1px solid " + (type === "err" ? "#fecaca" : (type === "ok" ? "#a7f3d0" : "#fde68a"));
               hintBox.textContent = msg;
             };
-            btnBrowser.onclick = () => {
-              try { window.open(downloadUrl, "_blank", "noopener,noreferrer"); } catch { location.href = downloadUrl; }
+            const openExternal = async (targetUrl) => {
+              try {
+                const tauriInvoke = window.__TAURI__?.core?.invoke || window.__TAURI_INTERNALS__?.invoke;
+                if (typeof tauriInvoke === "function") {
+                  await tauriInvoke("open_external_url", { url: targetUrl });
+                  showHint("✅ 已调起系统浏览器打开下载页！", "ok");
+                  return;
+                }
+              } catch {}
+              try {
+                const w = window.open(targetUrl, "_blank", "noopener,noreferrer");
+                if (w) return;
+              } catch {}
+              try {
+                if (navigator.clipboard?.writeText) {
+                  await navigator.clipboard.writeText(targetUrl);
+                  showHint("📋 已自动复制下载链接到剪贴板，请直接粘贴到浏览器打开：" + targetUrl, "warn");
+                  return;
+                }
+              } catch {}
+              location.href = targetUrl;
             };
+            btnBrowser.onclick = () => { openExternal(downloadUrl); };
             btnGo.onclick = async () => {
               if (canInAppApk) {
                 btnGo.disabled = true;
@@ -267,7 +287,7 @@
                 return;
               }
               if (isNative) {
-                try { window.open(downloadUrl, "_blank", "noopener,noreferrer"); } catch { location.href = downloadUrl; }
+                await openExternal(downloadUrl);
               } else {
                 location.reload(true);
               }
