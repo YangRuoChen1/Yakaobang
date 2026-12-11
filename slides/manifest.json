@@ -1,20 +1,83 @@
 {
-  "version": 1796143999000,
-  "generatedAt": "2026-12-01T16:53:19.000Z",
+  "version": 1796978965405,
+  "generatedAt": "2026-12-11T08:49:25.405Z",
   "sections": [
-    {
-      "id": "sec_diag",
-      "name": "诊断切片",
-      "desc": "诊断学实验课 · 血液/骨髓/尿沉渣图谱",
-      "order": 1,
-      "file": "slides_data.js"
-    },
     {
       "id": "sec_parasit",
       "name": "寄生虫切片",
       "desc": "人体寄生虫学 · 虫卵/成虫/媒介标本图谱",
+      "order": 1,
+      "file": "寄生虫学/parasitology.json"
+    },
+    {
+      "id": "sec_rohen_ch01",
+      "name": "rohen_ch01",
+      "desc": "",
       "order": 2,
-      "file": "parasitology.json"
+      "file": "解剖学/rohen_ch01.json"
+    },
+    {
+      "id": "sec_rohen_ch02",
+      "name": "rohen_ch02",
+      "desc": "",
+      "order": 3,
+      "file": "解剖学/rohen_ch02.json"
+    },
+    {
+      "id": "sec_rohen_ch03",
+      "name": "rohen_ch03",
+      "desc": "",
+      "order": 4,
+      "file": "解剖学/rohen_ch03.json"
+    },
+    {
+      "id": "sec_rohen_ch04",
+      "name": "rohen_ch04",
+      "desc": "",
+      "order": 5,
+      "file": "解剖学/rohen_ch04.json"
+    },
+    {
+      "id": "sec_rohen_ch05",
+      "name": "rohen_ch05",
+      "desc": "",
+      "order": 6,
+      "file": "解剖学/rohen_ch05.json"
+    },
+    {
+      "id": "sec_rohen_ch06",
+      "name": "rohen_ch06",
+      "desc": "",
+      "order": 7,
+      "file": "解剖学/rohen_ch06.json"
+    },
+    {
+      "id": "sec_rohen_ch07",
+      "name": "rohen_ch07",
+      "desc": "",
+      "order": 8,
+      "file": "解剖学/rohen_ch07.json"
+    },
+    {
+      "id": "sec_rohen_ch08",
+      "name": "rohen_ch08",
+      "desc": "",
+      "order": 9,
+      "file": "解剖学/rohen_ch08.json"
+    },
+    {
+      "id": "sec_rohen_ch09",
+      "name": "rohen_ch09",
+      "desc": "",
+      "order": 10,
+      "file": "解剖学/rohen_ch09.json"
+    },
+    {
+      "id": "sec_diag",
+      "name": "诊断切片",
+      "desc": "诊断学实验课 · 血液/骨髓/尿沉渣图谱",
+      "order": 11,
+      "file": "诊断学/slides_data.js"
     }
   ]
 }
