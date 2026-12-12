@@ -116,7 +116,7 @@
       // =========================================================================
       // IN-APP AUTO UPDATE CHECK (GitHub Releases latest-build)
       // =========================================================================
-      window.__YAKAOBANG_APP_VERSION__ = "1.1.3";
+      window.__YAKAOBANG_APP_VERSION__ = "1.1.4";
       window.__YAKAOBANG_BUILD_TIME__ = "2026-12-09T17:04:05.221Z";
       try {
         const _initUpdater = window.Capacitor?.Plugins?.AppUpdater;
@@ -433,6 +433,7 @@
     function scheduleNativeFSWrite(key, value) {
       try {
         if (!window.__YaKaoBangFS || !window.__YaKaoBangFS.isNative()) return;
+        if (key === "ykb_global_slides_v1" && window.Capacitor?.isNativePlatform?.()) return;
         const prev = __ykbNativeWriteTimers.get(key);
         if (prev) clearTimeout(prev);
         __ykbNativeWriteTimers.set(key, setTimeout(() => {
@@ -456,7 +457,7 @@
           return;
         }
       } catch {}
-      try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
+      if (key !== "ykb_global_slides_v1") { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} }
     }
 
     // =========================================================================
@@ -1656,6 +1657,7 @@
                 arr.forEach((x, idx) => {
                   if (x && x.name) loadedSlides.push(normalizeSlide(x, idx, secId));
                 });
+                await new Promise(r => setTimeout(r, 30));
               } catch {}
             }
           }
@@ -1672,7 +1674,8 @@
             const seenIds = new Set();
             const dedupLoaded = [];
             loadedSlides.forEach(sl => {
-              const imgKey = sl.image ? `${sl.sectionId || "sec_diag"}::${sl.image}` : `${sl.sectionId || "sec_diag"}::id::${sl.id}`;
+              const imgStr = typeof sl.image === "string" ? sl.image : "";
+              const imgKey = imgStr ? `${sl.sectionId || "sec_diag"}::${imgStr.length}::${imgStr.slice(0, 48)}::${imgStr.slice(-32)}` : `${sl.sectionId || "sec_diag"}::id::${sl.id}`;
               if (!seenImgKeys.has(imgKey)) {
                 seenImgKeys.add(imgKey);
                 seenIds.add(sl.id);
@@ -1687,7 +1690,7 @@
             });
             setSlidesEnabled(true);
             if (manifest.version) safeSetLS("ykb_local_manifest_version", manifest.version);
-            window.__YaKaoBangFS?.writeJSON?.("static_slides_bundle.json", { sections: loadedSections, slides: dedupLoaded, version: manifest.version || "" }).catch(() => {});
+            (window.Capacitor?.isNativePlatform?.() ? null : window.__YaKaoBangFS)?.writeJSON?.("static_slides_bundle.json", { sections: loadedSections, slides: dedupLoaded, version: manifest.version || "" }).catch(() => {});
           }
           if (!silent) {
             setSyncProgress({ label: "本地切片载入完成", pct: 100, detail: `${loadedSections.length} 个板块 · ${finalLoadedCount} 张` });
