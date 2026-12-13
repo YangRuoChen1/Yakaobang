@@ -1,7 +1,7 @@
 {
-  "version": "1.1.4",
-  "updatedAt": "2026-12-12",
-  "notes": "修复安卓端载入高清切片至 90% 时内存溢出闪退的问题",
+  "version": "1.1.5",
+  "updatedAt": "2026-12-13",
+  "notes": "全站图片支持点击全屏查看、双指/滚轮自由缩放、拖拽平移与90°旋转",
   "downloadUrl": "https://github.com/YangRuoChen1/Yakaobang/releases/tag/latest-build",
   "apkUrl": "https://github.com/YangRuoChen1/Yakaobang/releases/download/latest-build/YaKaoBang-Android.apk"
 }
