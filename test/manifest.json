@@ -1,7 +1,109 @@
 {
-  "version": 1796956433331,
-  "generatedAt": "2026-12-11T02:33:53.331Z",
+  "version": 1797170884571,
+  "generatedAt": "2026-12-13T14:08:04.571Z",
   "entries": [
+    {
+      "file": "大三上/中医学/tcm_ch02_zangxiang_test.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_中医学",
+      "subjectName": "中医学",
+      "chapterId": "ch_tcm_02",
+      "chapterName": "第二章 藏象学说",
+      "order": 2,
+      "questionTypes": [
+        "单选题",
+        "名词解释",
+        "填空题",
+        "简答题",
+        "论述题",
+        "病例分析"
+      ]
+    },
+    {
+      "file": "大三上/中医学/tcm_ch05_bianzheng_test.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_中医学",
+      "subjectName": "中医学",
+      "chapterId": "ch_tcm_05",
+      "chapterName": "第五章 辨证",
+      "order": 5,
+      "questionTypes": [
+        "单选题",
+        "多选题",
+        "填空题",
+        "病例分析"
+      ]
+    },
+    {
+      "file": "大三上/中医学/tcm_ch04_sizhen_test.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_中医学",
+      "subjectName": "中医学",
+      "chapterId": "ch_tcm_04",
+      "chapterName": "第四章 四诊",
+      "order": 4,
+      "questionTypes": [
+        "单选题",
+        "名词解释",
+        "填空题",
+        "简答题"
+      ]
+    },
+    {
+      "file": "大三上/中医学/tcm_ch01_daolun_test.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_中医学",
+      "subjectName": "中医学",
+      "chapterId": "ch_tcm_01",
+      "chapterName": "第一章 导论",
+      "order": 1,
+      "questionTypes": [
+        "单选题",
+        "名词解释",
+        "填空题",
+        "简答题"
+      ]
+    },
+    {
+      "file": "大三上/中医学/tcm_ch03_bingyinbingji_test.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_中医学",
+      "subjectName": "中医学",
+      "chapterId": "ch_tcm_03",
+      "chapterName": "第三章 病因病机",
+      "order": 3,
+      "questionTypes": [
+        "单选题",
+        "名词解释",
+        "填空题",
+        "简答题",
+        "论述题"
+      ]
+    },
+    {
+      "file": "大三上/寄生虫学/test_par_ch13_trematodes.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_寄生虫学",
+      "subjectName": "寄生虫学",
+      "chapterId": "ch_parasit_13",
+      "chapterName": "第三篇 第十三章 吸虫",
+      "order": 2,
+      "questionTypes": [
+        "单选题",
+        "多选题",
+        "填空题",
+        "名词解释",
+        "论述题",
+        "简答题",
+        "病例分析"
+      ]
+    },
     {
       "file": "大三上/寄生虫学/test_par_ch01_07_general.json",
       "semesterId": "sem_大三上",
@@ -35,25 +137,6 @@
         "多选题",
         "名词解释",
         "填空题",
-        "论述题",
-        "简答题",
-        "病例分析"
-      ]
-    },
-    {
-      "file": "大三上/寄生虫学/test_par_ch13_trematodes.json",
-      "semesterId": "sem_大三上",
-      "semesterName": "大三上",
-      "subjectId": "sub_大三上_寄生虫学",
-      "subjectName": "寄生虫学",
-      "chapterId": "ch_parasit_13",
-      "chapterName": "第三篇 第十三章 吸虫",
-      "order": 2,
-      "questionTypes": [
-        "单选题",
-        "多选题",
-        "填空题",
-        "名词解释",
         "论述题",
         "简答题",
         "病例分析"
@@ -198,24 +281,6 @@
       ]
     },
     {
-      "file": "大三上/病理生理学/pp_ch01_02_intro_disease_test.json",
-      "semesterId": "sem_大三上",
-      "semesterName": "大三上",
-      "subjectId": "sub_大三上_病理生理学",
-      "subjectName": "病理生理学",
-      "chapterId": "ch_pathophys_01_02",
-      "chapterName": "第1-2章 绪论与疾病概论",
-      "order": 1,
-      "questionTypes": [
-        "单选题",
-        "名词解释",
-        "填空题",
-        "简答题",
-        "病例分析",
-        "多选题"
-      ]
-    },
-    {
       "file": "大三上/病理生理学/pp_ch03_05_pathogenesis_test.json",
       "semesterId": "sem_大三上",
       "semesterName": "大三上",
@@ -241,6 +306,24 @@
       "chapterId": "ch_pathophys_06",
       "chapterName": "第六章 应激",
       "order": 3,
+      "questionTypes": [
+        "单选题",
+        "名词解释",
+        "填空题",
+        "简答题",
+        "病例分析",
+        "多选题"
+      ]
+    },
+    {
+      "file": "大三上/病理生理学/pp_ch01_02_intro_disease_test.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_病理生理学",
+      "subjectName": "病理生理学",
+      "chapterId": "ch_pathophys_01_02",
+      "chapterName": "第1-2章 绪论与疾病概论",
+      "order": 1,
       "questionTypes": [
         "单选题",
         "名词解释",
@@ -321,42 +404,6 @@
       ]
     },
     {
-      "file": "大三上/病理生理学/pp_ch11_fever_test.json",
-      "semesterId": "sem_大三上",
-      "semesterName": "大三上",
-      "subjectId": "sub_大三上_病理生理学",
-      "subjectName": "病理生理学",
-      "chapterId": "ch_pathophys_11",
-      "chapterName": "第11章 发热",
-      "order": 8,
-      "questionTypes": [
-        "单选题",
-        "名词解释",
-        "填空题",
-        "简答题",
-        "病例分析",
-        "多选题"
-      ]
-    },
-    {
-      "file": "大三上/病理生理学/pp_ch12_iri_test.json",
-      "semesterId": "sem_大三上",
-      "semesterName": "大三上",
-      "subjectId": "sub_大三上_病理生理学",
-      "subjectName": "病理生理学",
-      "chapterId": "ch_pathophys_12",
-      "chapterName": "第12章 缺血-再灌注损伤",
-      "order": 9,
-      "questionTypes": [
-        "单选题",
-        "名词解释",
-        "填空题",
-        "简答题",
-        "病例分析",
-        "多选题"
-      ]
-    },
-    {
       "file": "大三上/病理生理学/pp_ch13_shock_test.json",
       "semesterId": "sem_大三上",
       "semesterName": "大三上",
@@ -375,6 +422,24 @@
       ]
     },
     {
+      "file": "大三上/病理生理学/pp_ch11_fever_test.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_病理生理学",
+      "subjectName": "病理生理学",
+      "chapterId": "ch_pathophys_11",
+      "chapterName": "第11章 发热",
+      "order": 8,
+      "questionTypes": [
+        "单选题",
+        "名词解释",
+        "填空题",
+        "简答题",
+        "病例分析",
+        "多选题"
+      ]
+    },
+    {
       "file": "大三上/病理生理学/pp_ch14_coagulation_dic_test.json",
       "semesterId": "sem_大三上",
       "semesterName": "大三上",
@@ -390,6 +455,24 @@
         "填空题",
         "简答题",
         "病例分析"
+      ]
+    },
+    {
+      "file": "大三上/病理生理学/pp_ch12_iri_test.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_病理生理学",
+      "subjectName": "病理生理学",
+      "chapterId": "ch_pathophys_12",
+      "chapterName": "第12章 缺血-再灌注损伤",
+      "order": 9,
+      "questionTypes": [
+        "单选题",
+        "名词解释",
+        "填空题",
+        "简答题",
+        "病例分析",
+        "多选题"
       ]
     },
     {
@@ -429,55 +512,6 @@
       ]
     },
     {
-      "file": "大三上/药理学/ph_ch01_introduction_test.json",
-      "semesterId": "sem_大三上",
-      "semesterName": "大三上",
-      "subjectId": "sub_大三上_药理学",
-      "subjectName": "药理学",
-      "chapterId": "ch_pharm_01",
-      "chapterName": "第1章 绪论",
-      "order": 1,
-      "questionTypes": [
-        "单选题",
-        "填空题",
-        "简答题",
-        "病例分析",
-        "论述题"
-      ]
-    },
-    {
-      "file": "大三上/药理学/ph_ch02_pharmacodynamics_test.json",
-      "semesterId": "sem_大三上",
-      "semesterName": "大三上",
-      "subjectId": "sub_大三上_药理学",
-      "subjectName": "药理学",
-      "chapterId": "ch_pharm_02",
-      "chapterName": "第2章 药物效应动力学（药效学）",
-      "order": 2,
-      "questionTypes": [
-        "单选题",
-        "填空题",
-        "简答题",
-        "病例分析"
-      ]
-    },
-    {
-      "file": "大三上/药理学/ph_ch03_pharmacokinetics_test.json",
-      "semesterId": "sem_大三上",
-      "semesterName": "大三上",
-      "subjectId": "sub_大三上_药理学",
-      "subjectName": "药理学",
-      "chapterId": "ch_pharm_03",
-      "chapterName": "第3章 药物代谢动力学（药动学）",
-      "order": 3,
-      "questionTypes": [
-        "单选题",
-        "填空题",
-        "简答题",
-        "病例分析"
-      ]
-    },
-    {
       "file": "大三上/药理学/ph_ch04_05_factors_rational_use_new_drugs_test.json",
       "semesterId": "sem_大三上",
       "semesterName": "大三上",
@@ -510,6 +544,23 @@
       ]
     },
     {
+      "file": "大三上/药理学/ph_ch01_introduction_test.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_药理学",
+      "subjectName": "药理学",
+      "chapterId": "ch_pharm_01",
+      "chapterName": "第1章 绪论",
+      "order": 1,
+      "questionTypes": [
+        "单选题",
+        "填空题",
+        "简答题",
+        "病例分析",
+        "论述题"
+      ]
+    },
+    {
       "file": "大三上/药理学/ph_ch08_ache_inhibitors_test.json",
       "semesterId": "sem_大三上",
       "semesterName": "大三上",
@@ -518,6 +569,38 @@
       "chapterId": "ch_pharm_08",
       "chapterName": "第8章 乙酰胆碱酯酶抑制药（抗胆碱酯酶药）",
       "order": 8,
+      "questionTypes": [
+        "单选题",
+        "填空题",
+        "简答题",
+        "病例分析"
+      ]
+    },
+    {
+      "file": "大三上/药理学/ph_ch02_pharmacodynamics_test.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_药理学",
+      "subjectName": "药理学",
+      "chapterId": "ch_pharm_02",
+      "chapterName": "第2章 药物效应动力学（药效学）",
+      "order": 2,
+      "questionTypes": [
+        "单选题",
+        "填空题",
+        "简答题",
+        "病例分析"
+      ]
+    },
+    {
+      "file": "大三上/药理学/ph_ch03_pharmacokinetics_test.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_药理学",
+      "subjectName": "药理学",
+      "chapterId": "ch_pharm_03",
+      "chapterName": "第3章 药物代谢动力学（药动学）",
+      "order": 3,
       "questionTypes": [
         "单选题",
         "填空题",
@@ -557,6 +640,22 @@
       ]
     },
     {
+      "file": "大三上/药理学/ph_ch12_local_anesthetics_test.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_药理学",
+      "subjectName": "药理学",
+      "chapterId": "ch_pharm_12",
+      "chapterName": "第12章 局部麻醉药",
+      "order": 12,
+      "questionTypes": [
+        "单选题",
+        "填空题",
+        "简答题",
+        "病例分析"
+      ]
+    },
+    {
       "file": "大三上/药理学/ph_ch11_adrenergic_blockers_test.json",
       "semesterId": "sem_大三上",
       "semesterName": "大三上",
@@ -573,14 +672,14 @@
       ]
     },
     {
-      "file": "大三上/药理学/ph_ch12_local_anesthetics_test.json",
+      "file": "大三上/药理学/ph_ch15_sedative_hypnotics_test.json",
       "semesterId": "sem_大三上",
       "semesterName": "大三上",
       "subjectId": "sub_大三上_药理学",
       "subjectName": "药理学",
-      "chapterId": "ch_pharm_12",
-      "chapterName": "第12章 局部麻醉药",
-      "order": 12,
+      "chapterId": "ch_pharm_15",
+      "chapterName": "第15章 镇静催眠药",
+      "order": 15,
       "questionTypes": [
         "单选题",
         "填空题",
@@ -606,19 +705,19 @@
       ]
     },
     {
-      "file": "大三上/药理学/ph_ch15_sedative_hypnotics_test.json",
+      "file": "大三上/药理学/ph_ch17_neurodegenerative_test.json",
       "semesterId": "sem_大三上",
       "semesterName": "大三上",
       "subjectId": "sub_大三上_药理学",
       "subjectName": "药理学",
-      "chapterId": "ch_pharm_15",
-      "chapterName": "第15章 镇静催眠药",
-      "order": 15,
+      "chapterId": "ch_pharm_17",
+      "chapterName": "第17章 治疗中枢神经系统退行性疾病药",
+      "order": 17,
       "questionTypes": [
         "单选题",
         "填空题",
-        "简答题",
-        "病例分析"
+        "病例分析",
+        "简答题"
       ]
     },
     {
@@ -635,22 +734,6 @@
         "填空题",
         "简答题",
         "病例分析"
-      ]
-    },
-    {
-      "file": "大三上/药理学/ph_ch17_neurodegenerative_test.json",
-      "semesterId": "sem_大三上",
-      "semesterName": "大三上",
-      "subjectId": "sub_大三上_药理学",
-      "subjectName": "药理学",
-      "chapterId": "ch_pharm_17",
-      "chapterName": "第17章 治疗中枢神经系统退行性疾病药",
-      "order": 17,
-      "questionTypes": [
-        "单选题",
-        "填空题",
-        "病例分析",
-        "简答题"
       ]
     },
     {
@@ -767,6 +850,22 @@
       ]
     },
     {
+      "file": "大三上/药理学/ph_ch26_chf_test.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_药理学",
+      "subjectName": "药理学",
+      "chapterId": "ch_pharm_26",
+      "chapterName": "第26章 治疗充血性心力衰竭的药物",
+      "order": 26,
+      "questionTypes": [
+        "单选题",
+        "填空题",
+        "简答题",
+        "病例分析"
+      ]
+    },
+    {
       "file": "大三上/药理学/ph_ch25_antiarrhythmics_test.json",
       "semesterId": "sem_大三上",
       "semesterName": "大三上",
@@ -781,22 +880,6 @@
         "简答题",
         "病例分析",
         "论述题"
-      ]
-    },
-    {
-      "file": "大三上/药理学/ph_ch26_chf_test.json",
-      "semesterId": "sem_大三上",
-      "semesterName": "大三上",
-      "subjectId": "sub_大三上_药理学",
-      "subjectName": "药理学",
-      "chapterId": "ch_pharm_26",
-      "chapterName": "第26章 治疗充血性心力衰竭的药物",
-      "order": 26,
-      "questionTypes": [
-        "单选题",
-        "填空题",
-        "简答题",
-        "病例分析"
       ]
     },
     {
@@ -912,22 +995,6 @@
       ]
     },
     {
-      "file": "大三上/药理学/ph_ch34_antihistamines_test.json",
-      "semesterId": "sem_大三上",
-      "semesterName": "大三上",
-      "subjectId": "sub_大三上_药理学",
-      "subjectName": "药理学",
-      "chapterId": "ch_pharm_34",
-      "chapterName": "第34章 组胺及抗组胺药（影响自体活性物质的药物）",
-      "order": 34,
-      "questionTypes": [
-        "单选题",
-        "填空题",
-        "简答题",
-        "病例分析"
-      ]
-    },
-    {
       "file": "大三上/药理学/ph_ch36_bph_ed_test.json",
       "semesterId": "sem_大三上",
       "semesterName": "大三上",
@@ -944,14 +1011,14 @@
       ]
     },
     {
-      "file": "大三上/药理学/ph_ch37_corticosteroids_test.json",
+      "file": "大三上/药理学/ph_ch34_antihistamines_test.json",
       "semesterId": "sem_大三上",
       "semesterName": "大三上",
       "subjectId": "sub_大三上_药理学",
       "subjectName": "药理学",
-      "chapterId": "ch_pharm_37",
-      "chapterName": "第37章 肾上腺皮质激素类药物",
-      "order": 37,
+      "chapterId": "ch_pharm_34",
+      "chapterName": "第34章 组胺及抗组胺药（影响自体活性物质的药物）",
+      "order": 34,
       "questionTypes": [
         "单选题",
         "填空题",
@@ -976,6 +1043,22 @@
       ]
     },
     {
+      "file": "大三上/药理学/ph_ch37_corticosteroids_test.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_药理学",
+      "subjectName": "药理学",
+      "chapterId": "ch_pharm_37",
+      "chapterName": "第37章 肾上腺皮质激素类药物",
+      "order": 37,
+      "questionTypes": [
+        "单选题",
+        "填空题",
+        "简答题",
+        "病例分析"
+      ]
+    },
+    {
       "file": "大三上/药理学/ph_ch39_antidiabetics_test.json",
       "semesterId": "sem_大三上",
       "semesterName": "大三上",
@@ -984,6 +1067,22 @@
       "chapterId": "ch_pharm_39",
       "chapterName": "第39章 胰岛素及口服降血糖药",
       "order": 39,
+      "questionTypes": [
+        "单选题",
+        "填空题",
+        "病例分析",
+        "简答题"
+      ]
+    },
+    {
+      "file": "大三上/药理学/ph_ch41_antibacterial_general_test.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_药理学",
+      "subjectName": "药理学",
+      "chapterId": "ch_pharm_41",
+      "chapterName": "第41章 抗菌药物概论",
+      "order": 41,
       "questionTypes": [
         "单选题",
         "填空题",
@@ -1009,22 +1108,6 @@
       ]
     },
     {
-      "file": "大三上/药理学/ph_ch41_antibacterial_general_test.json",
-      "semesterId": "sem_大三上",
-      "semesterName": "大三上",
-      "subjectId": "sub_大三上_药理学",
-      "subjectName": "药理学",
-      "chapterId": "ch_pharm_41",
-      "chapterName": "第41章 抗菌药物概论",
-      "order": 41,
-      "questionTypes": [
-        "单选题",
-        "填空题",
-        "病例分析",
-        "简答题"
-      ]
-    },
-    {
       "file": "大三上/药理学/ph_ch42_beta_lactams_test.json",
       "semesterId": "sem_大三上",
       "semesterName": "大三上",
@@ -1041,19 +1124,6 @@
       ]
     },
     {
-      "file": "大三上/诊断学/test_dg_ecg01_basics.json",
-      "semesterId": "sem_大三上",
-      "semesterName": "大三上",
-      "subjectId": "sub_大三上_诊断学",
-      "subjectName": "诊断学",
-      "chapterId": "ch_diag_ecg01",
-      "chapterName": "心电图专题①：基础原理、导联体系、正常心电图测量与小儿变异",
-      "order": 1,
-      "questionTypes": [
-        "填空题"
-      ]
-    },
-    {
       "file": "大三上/诊断学/test_dg_ecg02_hypertrophy.json",
       "semesterId": "sem_大三上",
       "semesterName": "大三上",
@@ -1067,14 +1137,14 @@
       ]
     },
     {
-      "file": "大三上/诊断学/test_dg_ecg03_ischemia_mi.json",
+      "file": "大三上/诊断学/test_dg_ecg01_basics.json",
       "semesterId": "sem_大三上",
       "semesterName": "大三上",
       "subjectId": "sub_大三上_诊断学",
       "subjectName": "诊断学",
-      "chapterId": "ch_diag_ecg03",
-      "chapterName": "心电图专题③：心肌缺血与急性/陈旧性心肌梗死",
-      "order": 3,
+      "chapterId": "ch_diag_ecg01",
+      "chapterName": "心电图专题①：基础原理、导联体系、正常心电图测量与小儿变异",
+      "order": 1,
       "questionTypes": [
         "填空题"
       ]
@@ -1088,6 +1158,19 @@
       "chapterId": "ch_diag_ecg04",
       "chapterName": "心电图（四）：快速型心律失常与预激综合征",
       "order": 4,
+      "questionTypes": [
+        "填空题"
+      ]
+    },
+    {
+      "file": "大三上/诊断学/test_dg_ecg03_ischemia_mi.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_诊断学",
+      "subjectName": "诊断学",
+      "chapterId": "ch_diag_ecg03",
+      "chapterName": "心电图专题③：心肌缺血与急性/陈旧性心肌梗死",
+      "order": 3,
       "questionTypes": [
         "填空题"
       ]
