@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#1e3a8a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -116,7 +116,7 @@
       // =========================================================================
       // IN-APP AUTO UPDATE CHECK (GitHub Releases latest-build)
       // =========================================================================
-      window.__YAKAOBANG_APP_VERSION__ = "1.1.5";
+      window.__YAKAOBANG_APP_VERSION__ = "1.1.6";
       window.__YAKAOBANG_BUILD_TIME__ = "2026-12-09T17:04:05.221Z";
       try {
         const _initUpdater = window.Capacitor?.Plugins?.AppUpdater;
@@ -309,6 +309,9 @@
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
       -webkit-tap-highlight-color: transparent;
+    }
+    #root header {
+      padding-top: calc(0.75rem + env(safe-area-inset-top));
     }
     mark.ykb-hl { background-color: #fef08a; color: #0f172a; padding: 0 2px; border-radius: 2px; }
     .md-body h1, .md-body h2, .md-body h3 { font-weight: 800; margin: 0.6em 0 0.3em; }
@@ -1220,6 +1223,10 @@
       const allowTauriCloseRef = useRef(false);
       const knowledgeChaptersRef = useRef([]);
       useEffect(() => { knowledgeChaptersRef.current = knowledgeChapters; }, [knowledgeChapters]);
+      const questionsRef = useRef([]);
+      useEffect(() => { questionsRef.current = questions; }, [questions]);
+      const slidesRef = useRef([]);
+      useEffect(() => { slidesRef.current = slides; }, [slides]);
       const [testManifestEntries, setTestManifestEntries] = useState([]);
       const [testManifestBusy, setTestManifestBusy] = useState(false);
       const [knowledgeManifestEntries, setKnowledgeManifestEntries] = useState([]);
@@ -1594,6 +1601,29 @@
       };
       const parseSlideFileContent = (rawText) => parseSlideFilePayload(rawText).slides;
 
+      const fetchWithRetry = async (url, { timeoutMs = 25000, retries = 2, responseType = "json", retryDelayMs = 1000 } = {}) => {
+        let lastErr = null;
+        for (let attempt = 0; attempt <= retries; attempt++) {
+          const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+          const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
+          try {
+            const res = await fetch(url, ctrl ? { signal: ctrl.signal } : undefined);
+            if (timer) clearTimeout(timer);
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            if (responseType === "text") return await res.text();
+            if (responseType === "json") return await res.json();
+            return res;
+          } catch (err) {
+            if (timer) clearTimeout(timer);
+            lastErr = err;
+            if (attempt < retries) {
+              await new Promise(r => setTimeout(r, retryDelayMs));
+            }
+          }
+        }
+        throw lastErr || new Error("网络请求失败");
+      };
+
       const pullStaticManifestSlides = useCallback(async (silent = true) => {
         const staticBase = window.__YaKaoBangFS?.getStaticBase?.() || ".";
         if (staticBase === "." && window.location.protocol === "file:") {
@@ -1626,47 +1656,43 @@
         };
         try {
           if (!silent) setSyncProgress({ label: "正在读取 slides/manifest.json...", pct: 15, detail: "拉取切片清单" });
-          const res = await fetch(`${staticBase}/slides/manifest.json?t=${Date.now()}`);
-          if (!res.ok) {
+          let manifest = null;
+          try {
+            manifest = await fetchWithRetry(`${staticBase}/slides/manifest.json?t=${Date.now()}`, { timeoutMs: 25000, retries: 2, responseType: "json" });
+          } catch (manifestErr) {
             const cached = await window.__YaKaoBangFS?.readJSON?.("static_slides_bundle.json", null);
             if (applySlidesBundle(cached)) {
               if (!silent) { setSyncProgress(null); showToast("网络请求失败，已从本地缓存恢复切片数据", "info"); }
               return true;
             }
-            if (!silent) { setSyncProgress(null); showToast("未检测到 slides/manifest.json（HTTP " + res.status + "）", "info"); }
+            if (!silent) { setSyncProgress(null); showToast("未检测到 slides/manifest.json（" + (manifestErr?.message || "网络异常") + "）", "error"); }
             return false;
           }
-          const manifest = await res.json();
           const mSecs = Array.isArray(manifest?.sections) ? manifest.sections : [];
           if (mSecs.length === 0) {
             if (!silent) { setSyncProgress(null); showToast("manifest.json 中暂无 sections 配置", "info"); }
             return false;
           }
+          const remoteVer = manifest?.version || 0;
+          const syncedMap = safeGetLS("ykb_synced_slides_files_v1", {});
+          const nextSyncedMap = (syncedMap && typeof syncedMap === "object") ? { ...syncedMap } : {};
+          const curSlides = Array.isArray(slidesRef.current) ? slidesRef.current : [];
+          const localFileSet = new Set(curSlides.filter(sl => sl && sl._sourceFile).map(sl => sl._sourceFile));
+          const localSecIds = new Set(curSlides.filter(sl => sl && sl.id !== "slide_demo_1").map(sl => sl.sectionId || "sec_diag"));
+
           const loadedSections = [];
-          const loadedSlides = [];
-          const coveredSecIds = new Set();
-          for (let i = 0; i < mSecs.length; i++) {
-            const sec = mSecs[i];
+          const allTasks = [];
+          mSecs.forEach((sec, i) => {
             const secId = sec.id || `sec_m_${i}`;
-            coveredSecIds.add(secId);
             loadedSections.push({ id: secId, name: sec.name || secId, desc: sec.desc || "", order: sec.order || (i + 1) });
             const fileList = Array.isArray(sec.files) ? sec.files : (sec.file ? [sec.file] : []);
-            if (!silent) setSyncProgress({ label: `正在载入切片板块：${sec.name || secId}`, pct: Math.min(90, 20 + Math.round(((i + 1) / mSecs.length) * 70)), detail: `${i + 1}/${mSecs.length}` });
-            for (const fname of fileList) {
-              if (!fname) continue;
-              const url = fname.startsWith("http") ? fname : `${staticBase}/slides/${fname.replace(/^\.?\/?slides\//, "")}`;
-              try {
-                const fRes = await fetch(`${url}?t=${Date.now()}`);
-                if (!fRes.ok) continue;
-                const raw = await fRes.text();
-                const arr = parseSlideFileContent(raw);
-                arr.forEach((x, idx) => {
-                  if (x && x.name) loadedSlides.push(normalizeSlide(x, idx, secId));
-                });
-                await new Promise(r => setTimeout(r, 30));
-              } catch {}
-            }
-          }
+            fileList.forEach(fname => {
+              if (!fname) return;
+              const tag = String(sec.hash || sec.mtime || sec.updatedAt || remoteVer || "v1");
+              allTasks.push({ sec, secId, fname, tag });
+            });
+          });
+
           if (loadedSections.length > 0) {
             setSlideSections(prev => {
               const map = new Map(prev.map(s => [s.id, s]));
@@ -1674,7 +1700,59 @@
               return Array.from(map.values()).sort((a, b) => (a.order || 99) - (b.order || 99));
             });
           }
-          let finalLoadedCount = loadedSlides.length;
+
+          const fetchTasks = [];
+          let alreadySyncedCount = 0;
+          allTasks.forEach(t => {
+            const hasLocal = localFileSet.has(t.fname) || localSecIds.has(t.secId);
+            if (nextSyncedMap[t.fname] === t.tag && hasLocal) {
+              alreadySyncedCount++;
+            } else {
+              fetchTasks.push(t);
+            }
+          });
+
+          if (fetchTasks.length === 0) {
+            if (remoteVer) safeSetLS("ykb_local_manifest_version", remoteVer);
+            if (!silent) {
+              setSyncProgress(null);
+              showToast(`✅ 本地切片已是最新（共 ${curSlides.filter(sl => sl && sl.id !== "slide_demo_1").length} 张，无缺失）`, "success");
+            }
+            return "no_change";
+          }
+
+          const loadedSlides = [];
+          const coveredSecIds = new Set();
+          const coveredFiles = new Set();
+          let succeededCount = 0;
+          let failedCount = 0;
+
+          for (let i = 0; i < fetchTasks.length; i++) {
+            const { sec, secId, fname, tag } = fetchTasks[i];
+            if (!silent) setSyncProgress({ label: `正在载入切片板块：${sec.name || secId}`, pct: Math.min(90, 20 + Math.round(((i + 1) / fetchTasks.length) * 70)), detail: `${alreadySyncedCount + i + 1}/${allTasks.length}` });
+            const url = fname.startsWith("http") ? fname : `${staticBase}/slides/${encodePathSegments(fname.replace(/^\.?\/?slides\//, ""))}`;
+            try {
+              const raw = await fetchWithRetry(`${url}?t=${Date.now()}`, { timeoutMs: 60000, retries: 2, responseType: "text" });
+              const arr = parseSlideFileContent(raw);
+              arr.forEach((x, idx) => {
+                if (x && x.name) {
+                  const norm = normalizeSlide(x, idx, secId);
+                  norm._sourceFile = fname;
+                  loadedSlides.push(norm);
+                }
+              });
+              coveredSecIds.add(secId);
+              coveredFiles.add(fname);
+              nextSyncedMap[fname] = tag;
+              safeSetLS("ykb_synced_slides_files_v1", nextSyncedMap);
+              succeededCount++;
+              await new Promise(r => setTimeout(r, 30));
+            } catch {
+              failedCount++;
+            }
+          }
+
+          let finalTotalSlides = curSlides.filter(sl => sl && sl.id !== "slide_demo_1").length;
           if (loadedSlides.length > 0) {
             const seenImgKeys = new Set();
             const seenIds = new Set();
@@ -1689,19 +1767,27 @@
               }
               coveredSecIds.add(sl.sectionId || "sec_diag");
             });
-            finalLoadedCount = dedupLoaded.length;
-            setSlides(prev => {
-              const keepOther = prev.filter(sl => !coveredSecIds.has(sl.sectionId || "sec_diag") && !seenIds.has(sl.id) && sl.id !== "slide_demo_1");
-              return [...dedupLoaded, ...keepOther];
-            });
+            const keepOther = curSlides.filter(sl => sl && sl.id !== "slide_demo_1" && !coveredFiles.has(sl._sourceFile) && !coveredSecIds.has(sl.sectionId || "sec_diag") && !seenIds.has(sl.id));
+            const mergedSlides = [...dedupLoaded, ...keepOther];
+            finalTotalSlides = mergedSlides.length;
+            setSlides(mergedSlides);
             setSlidesEnabled(true);
-            if (manifest.version) safeSetLS("ykb_local_manifest_version", manifest.version);
-            (window.Capacitor?.isNativePlatform?.() ? null : window.__YaKaoBangFS)?.writeJSON?.("static_slides_bundle.json", { sections: loadedSections, slides: dedupLoaded, version: manifest.version || "" }).catch(() => {});
+            (window.Capacitor?.isNativePlatform?.() ? null : window.__YaKaoBangFS)?.writeJSON?.("static_slides_bundle.json", { sections: loadedSections, slides: mergedSlides, version: failedCount === 0 ? (remoteVer || "") : "" }).catch(() => {});
           }
+
+          const totalSynced = alreadySyncedCount + succeededCount;
+          if (failedCount > 0) {
+            safeSetLS("ykb_local_manifest_version", "");
+            setSyncProgress(null);
+            showToast(`切片已同步 ${totalSynced}/${allTasks.length}，有 ${failedCount} 个文件网络超时失败，再点一次刷新可自动补齐`, "error");
+            return "partial";
+          }
+
+          if (remoteVer) safeSetLS("ykb_local_manifest_version", remoteVer);
           if (!silent) {
-            setSyncProgress({ label: "本地切片载入完成", pct: 100, detail: `${loadedSections.length} 个板块 · ${finalLoadedCount} 张` });
+            setSyncProgress({ label: "本地切片载入完成", pct: 100, detail: `${loadedSections.length} 个板块 · ${finalTotalSlides} 张` });
             setTimeout(() => setSyncProgress(null), 1500);
-            showToast(`已从 slides/manifest.json 载入 ${loadedSections.length} 个板块、${finalLoadedCount} 张切片！`, "success");
+            showToast(`已从 slides/manifest.json 载入 ${loadedSections.length} 个板块、共 ${finalTotalSlides} 张切片！`, "success");
           }
           return true;
         } catch {
@@ -1908,21 +1994,23 @@
         };
         try {
           if (!silent) setSyncProgress({ label: "正在读取 test/manifest.json...", pct: 15, detail: "拉取静态题库清单" });
-          const res = await fetch(`${staticBase}/test/manifest.json?t=${Date.now()}`);
-          if (!res.ok) {
+          let manifest = null;
+          try {
+            manifest = await fetchWithRetry(`${staticBase}/test/manifest.json?t=${Date.now()}`, { timeoutMs: 25000, retries: 2, responseType: "json" });
+          } catch (manifestErr) {
             const cached = await window.__YaKaoBangFS?.readJSON?.("static_test_bundle.json", null);
             if (applyTestBundle(cached)) {
               if (!silent) { setSyncProgress(null); showToast("网络请求失败，已从本地缓存恢复题库", "info"); }
               return true;
             }
-            if (!silent) { setSyncProgress(null); showToast("未检测到 test/manifest.json（HTTP " + res.status + "）", "info"); }
+            if (!silent) { setSyncProgress(null); showToast("未检测到 test/manifest.json（" + (manifestErr?.message || "网络异常") + "）", "error"); }
             return false;
           }
-          const manifest = await res.json();
           const remoteTestVer = manifest?.version || 0;
-          const localTestVer = Number(safeGetLS("ykb_local_test_version", 0) || 0);
           const cachedBundle = await window.__YaKaoBangFS?.readJSON?.("static_test_bundle.json", null);
-          const syncedFileSet = new Set(Array.isArray(cachedBundle?.syncedFiles) ? cachedBundle.syncedFiles : []);
+          const syncedMap = safeGetLS("ykb_synced_test_files_v1", {});
+          const nextSyncedMap = (syncedMap && typeof syncedMap === "object") ? { ...syncedMap } : {};
+
           const entries = [];
           if (Array.isArray(manifest?.entries)) {
             manifest.entries.forEach(e => { if (e && e.file) entries.push(e); });
@@ -1950,45 +2038,55 @@
             if (!silent) { setSyncProgress(null); showToast("test/manifest.json 中暂无题库条目", "info"); }
             return false;
           }
-          if (remoteTestVer && remoteTestVer === localTestVer && cachedBundle && Array.isArray(cachedBundle.questions) && cachedBundle.questions.length > 0) {
-            applyTestBundle(cachedBundle);
+
+          const localChWithQs = new Set();
+          (questionsRef.current || []).forEach(q => { if (q && q.chapterId) localChWithQs.add(q.chapterId); });
+          if (Array.isArray(cachedBundle?.questions)) {
+            cachedBundle.questions.forEach(q => { if (q && q.chapterId) localChWithQs.add(q.chapterId); });
+          }
+
+          const getTag = (ent) => String(ent?.hash || ent?.mtime || ent?.updatedAt || remoteTestVer || "v1");
+          const fetchList = [];
+          let alreadySyncedCount = 0;
+          entries.forEach((ent, i) => {
+            const chId = ent.chapterId || `ch_t_${i}`;
+            const tag = getTag(ent);
+            if (nextSyncedMap[ent.file] === tag && localChWithQs.has(chId)) {
+              alreadySyncedCount++;
+            } else {
+              fetchList.push({ ent, chId, i, tag });
+            }
+          });
+
+          if (fetchList.length === 0) {
+            if ((questionsRef.current || []).length === 0 && cachedBundle) {
+              applyTestBundle(cachedBundle);
+            }
+            if (remoteTestVer) safeSetLS("ykb_local_test_version", remoteTestVer);
             if (!silent) {
               setSyncProgress(null);
               showToast("✅ 题库已是最新版本，无新增或变更内容", "success");
             }
             return "no_change";
           }
-          const newOnlyEntries = (cachedBundle && syncedFileSet.size > 0) ? entries.filter(e => !syncedFileSet.has(e.file)) : entries;
-          const isIncrementalAdd = (cachedBundle && syncedFileSet.size > 0 && newOnlyEntries.length > 0 && newOnlyEntries.length < entries.length && entries.every(e => syncedFileSet.has(e.file) || newOnlyEntries.includes(e)));
-          const fetchList = isIncrementalAdd ? newOnlyEntries : entries;
-          if (fetchList.length === 0 && cachedBundle && Array.isArray(cachedBundle.questions) && cachedBundle.questions.length > 0) {
-            applyTestBundle(cachedBundle);
-            if (remoteTestVer) safeSetLS("ykb_local_test_version", remoteTestVer);
-            if (!silent) { setSyncProgress(null); showToast("✅ 题库已是最新版本，无新增或变更内容", "success"); }
-            return "no_change";
-          }
+
           const loadedQuestions = [];
           const coveredChIds = new Set();
           const newSemMap = new Map();
           const newSubMap = new Map();
           const newChMap = new Map();
+          let succeededFiles = 0;
+          let failedCount = 0;
 
           for (let i = 0; i < fetchList.length; i++) {
-            const ent = fetchList[i];
+            const { ent, chId, i: origIdx, tag } = fetchList[i];
             const semId = ent.semesterId || "sem_3b";
-            const subId = ent.subjectId || `sub_t_${i}`;
-            const chId = ent.chapterId || `ch_t_${i}`;
-            coveredChIds.add(chId);
-            if (!newSemMap.has(semId)) newSemMap.set(semId, { id: semId, name: ent.semesterName || "期末总复习", order: ent.semesterOrder || 2 });
-            if (!newSubMap.has(subId)) newSubMap.set(subId, { id: subId, semesterId: semId, name: ent.subjectName || subId, desc: ent.subjectDesc || "", order: ent.subjectOrder || (newSubMap.size + 1) });
-            if (!newChMap.has(chId)) newChMap.set(chId, { id: chId, subjectId: subId, name: ent.chapterName || chId, order: ent.order || (i + 1) });
+            const subId = ent.subjectId || `sub_t_${origIdx}`;
 
-            if (!silent) setSyncProgress({ label: `载入静态题库：${ent.subjectName || ""} · ${ent.chapterName || ent.file}`, pct: Math.min(90, 20 + Math.round(((i + 1) / entries.length) * 70)), detail: `${i + 1}/${entries.length}` });
+            if (!silent) setSyncProgress({ label: `载入静态题库：${ent.subjectName || ""} · ${ent.chapterName || ent.file}`, pct: Math.min(90, 20 + Math.round(((i + 1) / fetchList.length) * 70)), detail: `${alreadySyncedCount + i + 1}/${entries.length}` });
             const url = ent.file.startsWith("http") ? ent.file : `${staticBase}/test/${encodePathSegments(ent.file.replace(/^\.?\/?test\//, ""))}`;
             try {
-              const fRes = await fetch(`${url}?t=${Date.now()}`);
-              if (!fRes.ok) continue;
-              const parsed = await fRes.json();
+              const parsed = await fetchWithRetry(`${url}?t=${Date.now()}`, { timeoutMs: 25000, retries: 2, responseType: "json" });
               const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.questions) ? parsed.questions : []);
               arr.forEach((q, qIdx) => {
                 if (!q || !q.stem) return;
@@ -1998,23 +2096,35 @@
                   chapterId: q.chapterId || chId
                 });
               });
-            } catch {}
+              coveredChIds.add(chId);
+              if (!newSemMap.has(semId)) newSemMap.set(semId, { id: semId, name: ent.semesterName || "期末总复习", order: ent.semesterOrder || 2 });
+              if (!newSubMap.has(subId)) newSubMap.set(subId, { id: subId, semesterId: semId, name: ent.subjectName || subId, desc: ent.subjectDesc || "", order: ent.subjectOrder || (newSubMap.size + 1) });
+              if (!newChMap.has(chId)) newChMap.set(chId, { id: chId, subjectId: subId, name: ent.chapterName || chId, order: ent.order || (origIdx + 1) });
+              nextSyncedMap[ent.file] = tag;
+              safeSetLS("ykb_synced_test_files_v1", nextSyncedMap);
+              succeededFiles++;
+              await new Promise(r => setTimeout(r, 30));
+            } catch {
+              failedCount++;
+            }
           }
 
-          setCurriculum(prev => {
-            const semMap = new Map((prev.semesters || []).map(s => [s.id, s]));
-            newSemMap.forEach((v, k) => { if (!semMap.has(k)) semMap.set(k, v); });
-            const subMap = new Map((prev.subjects || []).map(s => [s.id, s]));
-            newSubMap.forEach((v, k) => subMap.set(k, { ...(subMap.get(k) || {}), ...v }));
-            const chMap = new Map((prev.chapters || []).map(c => [c.id, c]));
-            newChMap.forEach((v, k) => chMap.set(k, { ...(chMap.get(k) || {}), ...v }));
-            return {
-              ...prev,
-              semesters: Array.from(semMap.values()).sort((a, b) => (a.order || 99) - (b.order || 99)),
-              subjects: Array.from(subMap.values()).sort((a, b) => (a.order || 99) - (b.order || 99)),
-              chapters: Array.from(chMap.values()).sort((a, b) => (a.order || 99) - (b.order || 99))
-            };
-          });
+          if (newChMap.size > 0) {
+            setCurriculum(prev => {
+              const semMap = new Map((prev.semesters || []).map(s => [s.id, s]));
+              newSemMap.forEach((v, k) => { if (!semMap.has(k)) semMap.set(k, v); });
+              const subMap = new Map((prev.subjects || []).map(s => [s.id, s]));
+              newSubMap.forEach((v, k) => subMap.set(k, { ...(subMap.get(k) || {}), ...v }));
+              const chMap = new Map((prev.chapters || []).map(c => [c.id, c]));
+              newChMap.forEach((v, k) => chMap.set(k, { ...(chMap.get(k) || {}), ...v }));
+              return {
+                ...prev,
+                semesters: Array.from(semMap.values()).sort((a, b) => (a.order || 99) - (b.order || 99)),
+                subjects: Array.from(subMap.values()).sort((a, b) => (a.order || 99) - (b.order || 99)),
+                chapters: Array.from(chMap.values()).sort((a, b) => (a.order || 99) - (b.order || 99))
+              };
+            });
+          }
 
           if (loadedQuestions.length > 0) {
             const seenQIds = new Set();
@@ -2030,14 +2140,32 @@
               const keepOther = prev.filter(q => !coveredChIds.has(q.chapterId) && !seenQIds.has(q.id));
               return [...dedupQs, ...keepOther];
             });
+            const prevCachedQs = Array.isArray(cachedBundle?.questions) ? cachedBundle.questions : [];
+            const keepCachedQs = prevCachedQs.filter(q => q && !coveredChIds.has(q.chapterId) && !seenQIds.has(q.id));
+            const mergedBundleQs = [...dedupQs, ...keepCachedQs];
+            const semMerge = new Map((cachedBundle?.semesters || []).map(s => [s.id, s]));
+            newSemMap.forEach((v, k) => { if (!semMerge.has(k)) semMerge.set(k, v); });
+            const subMerge = new Map((cachedBundle?.subjects || []).map(s => [s.id, s]));
+            newSubMap.forEach((v, k) => subMerge.set(k, { ...(subMerge.get(k) || {}), ...v }));
+            const chMerge = new Map((cachedBundle?.chapters || []).map(c => [c.id, c]));
+            newChMap.forEach((v, k) => chMerge.set(k, { ...(chMerge.get(k) || {}), ...v }));
             window.__YaKaoBangFS?.writeJSON?.("static_test_bundle.json", {
-              semesters: Array.from(newSemMap.values()),
-              subjects: Array.from(newSubMap.values()),
-              chapters: Array.from(newChMap.values()),
-              questions: dedupQs
+              semesters: Array.from(semMerge.values()),
+              subjects: Array.from(subMerge.values()),
+              chapters: Array.from(chMerge.values()),
+              questions: mergedBundleQs
             }).catch(() => {});
           }
 
+          const totalSynced = alreadySyncedCount + succeededFiles;
+          if (failedCount > 0) {
+            safeSetLS("ykb_local_test_version", 0);
+            setSyncProgress(null);
+            showToast(`题库已同步 ${totalSynced}/${entries.length}，有 ${failedCount} 个文件网络超时失败，再点一次刷新可自动补齐`, "error");
+            return "partial";
+          }
+
+          if (remoteTestVer) safeSetLS("ykb_local_test_version", remoteTestVer);
           if (!silent) {
             setSyncProgress({ label: "静态题库载入完成", pct: 100, detail: `${newChMap.size} 章节 · ${loadedQuestions.length} 题` });
             setTimeout(() => setSyncProgress(null), 1500);
@@ -2077,72 +2205,130 @@
         }
         try {
           if (!silent) setSyncProgress({ label: "正在读取 knowledge/manifest.json...", pct: 15, detail: "内测知识点库" });
-          const res = await fetch(`${staticBase}/knowledge/manifest.json?t=${Date.now()}`);
-          if (!res.ok) {
+          let manifest = null;
+          try {
+            manifest = await fetchWithRetry(`${staticBase}/knowledge/manifest.json?t=${Date.now()}`, { timeoutMs: 25000, retries: 2, responseType: "json" });
+          } catch (manifestErr) {
             const cached = await window.__YaKaoBangFS?.readJSON?.("static_knowledge_bundle.json", null);
             if (Array.isArray(cached) && cached.length > 0) {
               setKnowledgeChapters(cached);
               if (!silent) { setSyncProgress(null); showToast("网络请求失败，已从本地缓存恢复知识点", "info"); }
               return true;
             }
-            if (!silent) { setSyncProgress(null); showToast("未检测到 knowledge/manifest.json（HTTP " + res.status + "）", "info"); }
+            if (!silent) { setSyncProgress(null); showToast("未检测到 knowledge/manifest.json（" + (manifestErr?.message || "网络异常") + "）", "error"); }
             return false;
           }
-          const manifest = await res.json();
           const entries = Array.isArray(manifest?.chapters) ? manifest.chapters : (Array.isArray(manifest?.entries) ? manifest.entries : []);
           const remoteVer = manifest?.version || 0;
-          const localVer = Number(safeGetLS("ykb_local_knowledge_version", 0) || 0);
-          if (!force && remoteVer && remoteVer === localVer && (knowledgeChaptersRef.current || []).length > 0) {
-            if (!silent) showToast("本地知识点已是最新版本", "success");
-            return true;
-          }
           if (entries.length === 0) {
             if (!silent) { setSyncProgress(null); showToast("knowledge/manifest.json 中暂无章节配置", "info"); }
             return false;
           }
+
+          const syncedMap = safeGetLS("ykb_synced_knowledge_files_v1", {});
+          const nextSyncedMap = (syncedMap && typeof syncedMap === "object") ? { ...syncedMap } : {};
+          const curChapters = Array.isArray(knowledgeChaptersRef.current) && knowledgeChaptersRef.current.length > 0
+            ? knowledgeChaptersRef.current
+            : (await window.__YaKaoBangFS?.readJSON?.("static_knowledge_bundle.json", [])) || [];
+
+          const hasLocalChapter = (ent) => curChapters.some(c => {
+            if (!c) return false;
+            if (c._sourceFile && c._sourceFile === ent.file) return true;
+            if (ent.id && c.id === ent.id) return true;
+            const entCh = toPlainText(ent.chapterName || "");
+            const entSub = toPlainText(ent.subjectName || "");
+            return entCh && c.chapterName === entCh && (!entSub || c.subjectName === entSub);
+          });
+
+          const getTag = (ent) => String(ent?.hash || ent?.mtime || ent?.updatedAt || remoteVer || "v1");
+          const fetchList = [];
+          let alreadySyncedCount = 0;
+          entries.forEach((ent, i) => {
+            if (!ent?.file) return;
+            const tag = getTag(ent);
+            if (!force && nextSyncedMap[ent.file] === tag && hasLocalChapter(ent)) {
+              alreadySyncedCount++;
+            } else {
+              fetchList.push({ ent, i, tag });
+            }
+          });
+
+          if (fetchList.length === 0) {
+            if (knowledgeChaptersRef.current.length === 0 && curChapters.length > 0) {
+              setKnowledgeChapters(curChapters);
+            }
+            if (remoteVer) safeSetLS("ykb_local_knowledge_version", remoteVer);
+            if (!silent) {
+              setSyncProgress(null);
+              showToast(`✅ 本地知识点已是最新（共 ${curChapters.length} 章，无缺失）`, "success");
+            }
+            return "no_change";
+          }
+
           const loaded = [];
+          const coveredFiles = new Set();
           const usedKnIds = new Set();
-          for (let i = 0; i < entries.length; i++) {
-            const ent = entries[i];
-            if (!ent?.file) continue;
-            if (!silent) setSyncProgress({ label: `载入知识点：${ent.subjectName || ""} · ${ent.chapterName || ent.file}`, pct: Math.min(90, 20 + Math.round(((i + 1) / entries.length) * 70)), detail: `${i + 1}/${entries.length}` });
+          let succeededFiles = 0;
+          let failedCount = 0;
+
+          for (let i = 0; i < fetchList.length; i++) {
+            const { ent, i: origIdx, tag } = fetchList[i];
+            if (!silent) setSyncProgress({ label: `载入知识点：${ent.subjectName || ""} · ${ent.chapterName || ent.file}`, pct: Math.min(90, 20 + Math.round(((i + 1) / fetchList.length) * 70)), detail: `${alreadySyncedCount + i + 1}/${entries.length}` });
             const url = ent.file.startsWith("http") ? ent.file : `${staticBase}/knowledge/${encodePathSegments(ent.file.replace(/^\.?\/?knowledge\//, ""))}`;
             try {
-              const fRes = await fetch(`${url}?t=${Date.now()}`);
-              if (!fRes.ok) continue;
-              const data = await fRes.json();
+              const data = await fetchWithRetry(`${url}?t=${Date.now()}`, { timeoutMs: 25000, retries: 2, responseType: "json" });
               const chList = Array.isArray(data) ? data : [data];
               chList.forEach((ch, cIdx) => {
                 if (!ch || typeof ch !== "object") return;
-                let baseId = String(ch.id || ent.id || `kn_${i}_${cIdx}`);
+                let baseId = String(ch.id || ent.id || `kn_${origIdx}_${cIdx}`);
                 let uniqId = baseId;
                 let dupN = 2;
                 while (usedKnIds.has(uniqId)) { uniqId = `${baseId}_${dupN++}`; }
                 usedKnIds.add(uniqId);
                 loaded.push({
                   id: uniqId,
+                  _sourceFile: ent.file,
                   subjectId: toPlainText(ch.subjectId || ent.subjectId || "sub_kn"),
                   subjectName: toPlainText(ch.subjectName || ent.subjectName || "未分类科目"),
                   chapterId: toPlainText(ch.chapterId || ent.chapterId || ""),
-                  chapterName: toPlainText(ch.chapterName || ch.title || ent.chapterName || `第 ${i + 1} 章`),
-                  order: Number(ch.order || ent.order || (i + 1)) || (i + 1),
+                  chapterName: toPlainText(ch.chapterName || ch.title || ent.chapterName || `第 ${origIdx + 1} 章`),
+                  order: Number(ch.order || ent.order || (origIdx + 1)) || (origIdx + 1),
                   overview: ch.overview || "",
                   testChapterId: toPlainText(ch.testChapterId || ent.testChapterId || ""),
                   testSubjectName: toPlainText(ch.testSubjectName || ent.testSubjectName || ""),
                   sections: Array.isArray(ch.sections) ? ch.sections : (Array.isArray(ch.modules) ? ch.modules : [])
                 });
               });
-            } catch {}
+              coveredFiles.add(ent.file);
+              nextSyncedMap[ent.file] = tag;
+              safeSetLS("ykb_synced_knowledge_files_v1", nextSyncedMap);
+              succeededFiles++;
+              await new Promise(r => setTimeout(r, 30));
+            } catch {
+              failedCount++;
+            }
           }
-          const sortedKn = loaded.sort((a, b) => (a.order || 99) - (b.order || 99));
+
+          const keepExisting = curChapters.filter(c => c && !coveredFiles.has(c._sourceFile) && !usedKnIds.has(c.id));
+          const sortedKn = [...loaded, ...keepExisting].sort((a, b) => (a.order || 99) - (b.order || 99));
           setKnowledgeChapters(sortedKn);
           if (sortedKn.length > 0) {
             window.__YaKaoBangFS?.writeJSON?.("static_knowledge_bundle.json", sortedKn).catch(() => {});
           }
+
+          const totalSynced = alreadySyncedCount + succeededFiles;
+          if (failedCount > 0) {
+            safeSetLS("ykb_local_knowledge_version", 0);
+            setSyncProgress(null);
+            showToast(`知识点已同步 ${totalSynced}/${entries.length}，有 ${failedCount} 个文件网络超时失败，再点一次刷新可自动补齐`, "error");
+            return "partial";
+          }
+
+          if (remoteVer) safeSetLS("ykb_local_knowledge_version", remoteVer);
           if (!silent) {
             setSyncProgress({ label: "知识点教材载入完成", pct: 100, detail: `共 ${sortedKn.length} 章` });
             setTimeout(() => setSyncProgress(null), 1500);
-            showToast(`已从 knowledge/manifest.json 载入 ${sortedKn.length} 章知识点教材！`, "success");
+            showToast(`已从 knowledge/manifest.json 载入共 ${sortedKn.length} 章知识点教材！`, "success");
           }
           return true;
         } catch {
@@ -2155,7 +2341,7 @@
           if (!silent) { setSyncProgress(null); showToast("读取 knowledge/manifest.json 失败", "error"); }
           return false;
         }
-      }, [isAdmin]);
+      }, [isAdmin, canAccessModule, accessCtrl]);
 
       const handleDetectTestFilesForManifest = async (fileList) => {
         const files = Array.from(fileList || []).filter(f => /\.json$/i.test(f.name) && f.name.toLowerCase() !== "manifest.json");
@@ -2640,8 +2826,11 @@
           setSyncProgress({ label: "全端同步完成", pct: 100, detail: "本地与云端已一致" });
           setTimeout(() => setSyncProgress(null), 1200);
           if (!silent) {
-            const noDataChange = (typeof tRes !== "undefined" && tRes === "no_change") && (typeof kRes !== "undefined" && (kRes === true || kRes === "skip"));
-            showToast(noDataChange ? "✅ 当前已是最新版本，题库与知识点均无更新！" : "🎉 同步完成，已获取云端最新内容！", "success");
+            const hasPartial = tRes === "partial" || tRes === false || kRes === "partial" || kRes === false;
+            if (!hasPartial) {
+              const noDataChange = tRes === "no_change" && (kRes === "no_change" || kRes === true || kRes === "skip");
+              showToast(noDataChange ? "✅ 当前已是最新版本，题库与知识点均无更新！" : "🎉 同步完成，已获取云端最新内容！", "success");
+            }
           }
         } catch {
           setSyncProgress(null);
@@ -2906,9 +3095,9 @@
         try {
           const latestCtrl = await withTimeout(pullAccessControl(), 6000).catch(() => null);
           setStartupGate({ status: "syncing", text: "2/4 正在检查静态题库与知识点版本...", errMsg: "" });
-          await withTimeout(pullStaticTestManifest(true), 10000).catch(() => false);
+          await pullStaticTestManifest(true).catch(() => false);
           if (canAccessModule("knowledge", latestCtrl || accessCtrl)) {
-            await withTimeout(pullStaticKnowledgeManifest(true, false, latestCtrl), 10000).catch(() => false);
+            await pullStaticKnowledgeManifest(true, false, latestCtrl).catch(() => false);
           }
           setStartupGate({ status: "syncing", text: "3/4 正在同步考试日历...", errMsg: "" });
           await withTimeout(pullExamsIncremental(true, true), 6000).catch(() => false);
