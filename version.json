@@ -1,7 +1,7 @@
 {
-  "version": "1.1.6",
-  "updatedAt": "2026-12-15",
-  "notes": "修复安卓端弱网同步断点续传（文件级成功记录与超时重试）及 Android 15 顶部状态栏安全区遮挡问题",
+  "version": "1.1.7",
+  "updatedAt": "2026-12-16",
+  "notes": "全屏看图器新增专业级心电图电子标尺（ECG Caliper），支持水平时间/心率与垂直电压/ST双模式、1/5大格快速校准、缩放联动与等距倍频虚线",
   "downloadUrl": "https://github.com/YangRuoChen1/Yakaobang/releases/tag/latest-build",
   "apkUrl": "https://github.com/YangRuoChen1/Yakaobang/releases/download/latest-build/YaKaoBang-Android.apk"
 }

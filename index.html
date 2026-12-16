@@ -116,7 +116,7 @@
       // =========================================================================
       // IN-APP AUTO UPDATE CHECK (GitHub Releases latest-build)
       // =========================================================================
-      window.__YAKAOBANG_APP_VERSION__ = "1.1.6";
+      window.__YAKAOBANG_APP_VERSION__ = "1.1.7";
       window.__YAKAOBANG_BUILD_TIME__ = "2026-12-09T17:04:05.221Z";
       try {
         const _initUpdater = window.Capacitor?.Plugins?.AppUpdater;
@@ -6227,10 +6227,11 @@
     #ykb-img-lightbox.open { display: flex; }
     #ykb-lb-bar {
       position: fixed; top: max(12px, env(safe-area-inset-top)); left: 50%;
-      transform: translateX(-50%); z-index: 100000;
+      transform: translateX(-50%); z-index: 100002;
+      max-width: 96vw; overflow-x: auto;
       display: flex; align-items: center; gap: 6px;
       padding: 6px 10px; border-radius: 999px;
-      background: rgba(15, 23, 42, 0.85);
+      background: rgba(15, 23, 42, 0.88);
       border: 1px solid rgba(148, 163, 184, 0.35);
       box-shadow: 0 10px 30px rgba(0,0,0,0.45);
       color: #f8fafc; font-size: 13px; white-space: nowrap;
@@ -6240,6 +6241,11 @@
       height: 30px; min-width: 30px; padding: 0 9px; border-radius: 999px;
       font-size: 13px; font-weight: 700; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    #ykb-lb-bar button.active {
+      background: #06b6d4; color: #082f49;
+      box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.45);
     }
     #ykb-lb-bar button:active { transform: scale(0.94); }
     #ykb-lb-bar button.close-btn { background: rgba(239, 68, 68, 0.85); }
@@ -6249,6 +6255,7 @@
       overflow: hidden; cursor: grab;
     }
     #ykb-lb-stage.dragging { cursor: grabbing; }
+    #ykb-lb-stage.locked { cursor: default; }
     #ykb-lb-img {
       max-width: 94vw; max-height: 84vh;
       object-fit: contain; border-radius: 6px;
@@ -6258,49 +6265,307 @@
       box-shadow: 0 18px 50px rgba(0,0,0,0.55);
     }
     #ykb-lb-foot {
-      position: fixed; bottom: max(12px, env(safe-area-inset-bottom)); left: 50%;
+      position: fixed; bottom: max(10px, env(safe-area-inset-bottom)); left: 50%;
       transform: translateX(-50%); z-index: 100000;
       max-width: 92vw; padding: 5px 14px; border-radius: 999px;
       background: rgba(15, 23, 42, 0.78); color: #cbd5e1;
       font-size: 11px; text-align: center; pointer-events: none;
       overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     }
+    /* ECG Caliper */
+    #ykb-caliper-layer {
+      position: fixed; inset: 0; z-index: 99999;
+      pointer-events: none; display: none;
+    }
+    #ykb-caliper-layer.active { display: block; }
+    .ykb-cal-leg {
+      position: fixed; pointer-events: auto; touch-action: none;
+      display: flex; align-items: center; justify-content: center;
+      z-index: 3;
+    }
+    .ykb-cal-leg.h {
+      top: 0; bottom: 0; width: 40px; margin-left: -20px; cursor: ew-resize;
+    }
+    .ykb-cal-leg.v {
+      left: 0; right: 0; height: 40px; margin-top: -20px; cursor: ns-resize;
+    }
+    .ykb-cal-leg-line {
+      pointer-events: none;
+      filter: drop-shadow(0 0 2px rgba(0,0,0,0.95));
+    }
+    .ykb-cal-leg.h .ykb-cal-leg-line { width: 2px; height: 100%; }
+    .ykb-cal-leg.v .ykb-cal-leg-line { height: 2px; width: 100%; }
+    .ykb-cal-leg.leg-a .ykb-cal-leg-line { background: #22d3ee; }
+    .ykb-cal-leg.leg-b .ykb-cal-leg-line { background: #facc15; }
+    .ykb-cal-badge {
+      position: absolute; pointer-events: none;
+      padding: 1px 6px; border-radius: 999px;
+      font-size: 11px; font-weight: 800; line-height: 16px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.65);
+    }
+    .ykb-cal-leg.leg-a .ykb-cal-badge { background: #06b6d4; color: #082f49; }
+    .ykb-cal-leg.leg-b .ykb-cal-badge { background: #facc15; color: #422006; }
+    .ykb-cal-bar {
+      position: fixed; pointer-events: auto; touch-action: none;
+      display: flex; align-items: center; justify-content: center;
+      z-index: 2;
+    }
+    .ykb-cal-bar.h {
+      height: 40px; margin-top: -20px; cursor: move;
+    }
+    .ykb-cal-bar.v {
+      width: 40px; margin-left: -20px; cursor: move;
+    }
+    .ykb-cal-bar-line {
+      pointer-events: none; background: rgba(248, 250, 252, 0.9);
+      box-shadow: 0 0 4px rgba(0,0,0,0.9);
+    }
+    .ykb-cal-bar.h .ykb-cal-bar-line { width: 100%; height: 2px; }
+    .ykb-cal-bar.v .ykb-cal-bar-line { height: 100%; width: 2px; }
+    .ykb-cal-bar-grip {
+      position: absolute; pointer-events: none;
+      padding: 2px 8px; border-radius: 999px;
+      background: rgba(15, 23, 42, 0.88); color: #e2e8f0;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      font-size: 11px; font-weight: 700; white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.6);
+    }
+    .ykb-cal-dash {
+      position: fixed; top: 0; bottom: 0; width: 0;
+      border-left: 1.5px dashed rgba(34, 211, 238, 0.72);
+      filter: drop-shadow(0 0 1px rgba(0,0,0,0.9));
+      pointer-events: none; z-index: 1;
+    }
+    .ykb-cal-dash-lbl {
+      position: absolute; top: 62px; left: 3px;
+      padding: 1px 4px; border-radius: 4px;
+      background: rgba(15, 23, 42, 0.78); color: #67e8f9;
+      font-size: 10px; font-weight: 700; white-space: nowrap;
+    }
+    #ykb-caliper-panel {
+      position: fixed;
+      bottom: calc(max(10px, env(safe-area-inset-bottom)) + 34px);
+      left: 50%; transform: translateX(-50%);
+      z-index: 100002; pointer-events: auto; touch-action: manipulation;
+      max-width: 95vw; width: max-content;
+      padding: 8px 12px; border-radius: 14px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.55);
+      color: #f8fafc; font-size: 12px;
+      display: none; flex-direction: column; gap: 6px; align-items: center;
+    }
+    #ykb-caliper-panel.active { display: flex; }
+    #ykb-cal-readout {
+      font-size: 12px; color: #e2e8f0; text-align: center; line-height: 1.4;
+    }
+    #ykb-cal-readout strong { color: #38bdf8; font-weight: 800; }
+    #ykb-cal-readout .ykb-cal-bpm { color: #facc15; font-weight: 800; }
+    .ykb-cal-btns {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 5px;
+    }
+    .ykb-cal-btns button {
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(255, 255, 255, 0.09); color: #f1f5f9;
+      padding: 4px 9px; border-radius: 8px;
+      font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .ykb-cal-btns button:active { transform: scale(0.95); }
+    .ykb-cal-btns button.on {
+      background: #06b6d4; color: #082f49; border-color: #22d3ee;
+    }
+    .ykb-cal-btns button.warn {
+      background: rgba(245, 158, 11, 0.22); color: #fde68a; border-color: rgba(251, 191, 36, 0.45);
+    }
   </style>
   <script id="ykb-global-lightbox">
     (function () {
       if (window.YKB_OPEN_LIGHTBOX) return;
       let lb, stage, imgEl, pctEl, footEl;
+      let calBtnEl, calLayerEl, calPanelEl, calReadoutEl, calModeBtn, calGridBtn, calLockBtn;
+      let calLegAEl, calLegBEl, calBarEl, calDashWrapEl;
       let scale = 1, tx = 0, ty = 0, rot = 0;
       let isOpen = false, currentSrc = "";
       let dragging = false, dragMoved = false, startX = 0, startY = 0, origTx = 0, origTy = 0;
       let pinching = false, pinchStartDist = 0, pinchStartScale = 1, pinchStartTx = 0, pinchStartTy = 0, pinchMidX = 0, pinchMidY = 0;
       let lastTapTime = 0;
 
+      // ECG Caliper state
+      let calActive = false;
+      let calMode = "h"; // "h" | "v"
+      let calGrid = false;
+      let calPxPerBigBox = null;
+      let imgLocked = false;
+      let calPosA = 0, calPosB = 0, calBarCross = 0;
+      let calDragTarget = null; // "A" | "B" | "BAR"
+      let calDragStartClient = 0, calDragStartCross = 0, calOrigA = 0, calOrigB = 0, calOrigCross = 0;
+
       const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+
+      function setScaleWithCal(nextScale) {
+        const prev = scale;
+        scale = nextScale;
+        if (calPxPerBigBox && prev > 0 && scale !== prev) {
+          calPxPerBigBox *= (scale / prev);
+        }
+      }
+
+      function initCaliperPositions(mode) {
+        const w = window.innerWidth || 800;
+        const h = window.innerHeight || 600;
+        const mainDim = mode === "h" ? w : h;
+        const crossDim = mode === "h" ? h : w;
+        const span = Math.min(180, Math.max(80, Math.round(mainDim * 0.25)));
+        calPosA = Math.round(mainDim / 2 - span / 2);
+        calPosB = Math.round(mainDim / 2 + span / 2);
+        calBarCross = Math.round(crossDim * 0.5);
+      }
+
+      function renderCaliper() {
+        if (!calLayerEl || !calPanelEl) return;
+        calLayerEl.classList.toggle("active", calActive);
+        calPanelEl.classList.toggle("active", calActive);
+        if (calBtnEl) calBtnEl.classList.toggle("active", calActive);
+        if (!calActive) return;
+
+        const isH = calMode === "h";
+        calLegAEl.className = "ykb-cal-leg leg-a " + (isH ? "h" : "v");
+        calLegBEl.className = "ykb-cal-leg leg-b " + (isH ? "h" : "v");
+        calBarEl.className = "ykb-cal-bar " + (isH ? "h" : "v");
+
+        const badgeA = calLegAEl.querySelector(".ykb-cal-badge");
+        const badgeB = calLegBEl.querySelector(".ykb-cal-badge");
+        const gripEl = calBarEl.querySelector(".ykb-cal-bar-grip");
+
+        const minP = Math.min(calPosA, calPosB);
+        const maxP = Math.max(calPosA, calPosB);
+        const spanPx = Math.abs(calPosB - calPosA);
+
+        if (isH) {
+          calLegAEl.style.left = calPosA + "px";
+          calLegAEl.style.top = "0";
+          calLegBEl.style.left = calPosB + "px";
+          calLegBEl.style.top = "0";
+          badgeA.style.top = clamp(calBarCross - 32, 54, (window.innerHeight || 600) - 90) + "px";
+          badgeA.style.left = "11px";
+          badgeB.style.top = badgeA.style.top;
+          badgeB.style.left = "11px";
+
+          calBarEl.style.top = calBarCross + "px";
+          calBarEl.style.left = minP + "px";
+          calBarEl.style.width = Math.max(spanPx, 1) + "px";
+          calBarEl.style.height = "40px";
+          gripEl.textContent = "↔";
+        } else {
+          calLegAEl.style.top = calPosA + "px";
+          calLegAEl.style.left = "0";
+          calLegBEl.style.top = calPosB + "px";
+          calLegBEl.style.left = "0";
+          badgeA.style.left = clamp(calBarCross - 32, 16, (window.innerWidth || 800) - 48) + "px";
+          badgeA.style.top = "11px";
+          badgeB.style.left = badgeA.style.left;
+          badgeB.style.top = "11px";
+
+          calBarEl.style.left = calBarCross + "px";
+          calBarEl.style.top = minP + "px";
+          calBarEl.style.height = Math.max(spanPx, 1) + "px";
+          calBarEl.style.width = "40px";
+          gripEl.textContent = "↕";
+        }
+
+        // 步进倍频虚线（仅水平模式）
+        if (isH && calGrid && spanPx >= 4) {
+          let html = "";
+          const w = window.innerWidth || 1200;
+          for (let k = 1; k <= 3; k++) {
+            const lx = minP - k * spanPx;
+            const rx = maxP + k * spanPx;
+            if (lx >= -20 && lx <= w + 20) {
+              html += '<div class="ykb-cal-dash" style="left:' + lx.toFixed(1) + 'px"><span class="ykb-cal-dash-lbl">-' + k + '×</span></div>';
+            }
+            if (rx >= -20 && rx <= w + 20) {
+              html += '<div class="ykb-cal-dash" style="left:' + rx.toFixed(1) + 'px"><span class="ykb-cal-dash-lbl">+' + k + '×</span></div>';
+            }
+          }
+          calDashWrapEl.innerHTML = html;
+        } else {
+          calDashWrapEl.innerHTML = "";
+        }
+
+        // 读数面板更新
+        if (!calPxPerBigBox || calPxPerBigBox <= 0) {
+          calReadoutEl.innerHTML = '当前间距 <strong>' + spanPx.toFixed(1) + ' px</strong> · 对准 1 大格或 5 大格后点击校准';
+        } else {
+          const bigBoxes = spanPx / calPxPerBigBox;
+          if (isH) {
+            const smallBoxes = bigBoxes * 5;
+            const ms = bigBoxes * 200;
+            const sec = ms / 1000;
+            const bpm = ms > 1 ? Math.round(60000 / ms) : 0;
+            calReadoutEl.innerHTML =
+              '<strong>' + bigBoxes.toFixed(2) + ' 大格</strong> (' + smallBoxes.toFixed(1) + ' 小格) · ' +
+              '<strong>' + Math.round(ms) + ' ms</strong> (' + sec.toFixed(2) + ' s) · ' +
+              '<span class="ykb-cal-bpm">心率 ' + bpm + ' bpm</span>';
+          } else {
+            const mm = bigBoxes * 5;
+            const mV = bigBoxes * 0.5;
+            calReadoutEl.innerHTML =
+              '<strong>' + bigBoxes.toFixed(2) + ' 大格</strong> · ' +
+              '<strong>' + mm.toFixed(1) + ' mm</strong> · ' +
+              '<strong>' + mV.toFixed(2) + ' mV</strong>';
+          }
+        }
+
+        if (calModeBtn) calModeBtn.textContent = isH ? "↔️ 时间/心率" : "↕️ 电压/ST";
+        if (calGridBtn) {
+          calGridBtn.classList.toggle("on", calGrid && isH);
+          calGridBtn.style.display = isH ? "inline-flex" : "none";
+        }
+        if (calLockBtn) {
+          calLockBtn.classList.toggle("on", imgLocked);
+          calLockBtn.textContent = imgLocked ? "🔒 已锁图" : "🔓 锁图";
+        }
+        if (stage) stage.classList.toggle("locked", imgLocked);
+      }
+
+      function setCaliperActive(next) {
+        calActive = !!next;
+        if (calActive && calPosA === 0 && calPosB === 0) {
+          initCaliperPositions(calMode);
+        }
+        if (!calActive) {
+          imgLocked = false;
+        }
+        renderCaliper();
+      }
 
       function applyTransform(smooth) {
         if (!imgEl) return;
         imgEl.style.transition = smooth ? "transform 0.18s ease-out" : "none";
         imgEl.style.transform = "translate3d(" + tx.toFixed(1) + "px," + ty.toFixed(1) + "px,0) scale(" + scale.toFixed(3) + ") rotate(" + rot + "deg)";
         if (pctEl) pctEl.textContent = Math.round(scale * 100) + "%";
+        if (calActive) renderCaliper();
       }
 
       function resetView(smooth) {
-        scale = 1; tx = 0; ty = 0; rot = 0;
+        setScaleWithCal(1);
+        tx = 0; ty = 0; rot = 0;
         applyTransform(!!smooth);
       }
 
       function zoomBy(factor, smooth) {
-        scale = clamp(scale * factor, 0.5, 8);
+        setScaleWithCal(clamp(scale * factor, 0.5, 8));
         if (scale <= 1.01) { tx = 0; ty = 0; }
         applyTransform(!!smooth);
       }
 
       function toggleDoubleZoom() {
         if (scale > 1.35) {
-          scale = 1; tx = 0; ty = 0;
+          setScaleWithCal(1);
+          tx = 0; ty = 0;
         } else {
-          scale = 2.5; tx = 0; ty = 0;
+          setScaleWithCal(2.5);
+          tx = 0; ty = 0;
         }
         applyTransform(true);
       }
@@ -6309,6 +6574,9 @@
         if (!lb) return;
         isOpen = false;
         currentSrc = "";
+        setCaliperActive(false);
+        calPxPerBigBox = null;
+        calPosA = 0; calPosB = 0;
         lb.classList.remove("open");
         imgEl.src = "";
       }
@@ -6324,22 +6592,129 @@
             '<button type="button" id="ykb-lb-in" title="放大">＋</button>' +
             '<button type="button" id="ykb-lb-rot" title="旋转 90°">↻ 旋转</button>' +
             '<button type="button" id="ykb-lb-rst" title="一键还原">↺ 还原</button>' +
+            '<button type="button" id="ykb-lb-caliper" title="心电图电子标尺">📏 标尺</button>' +
             '<button type="button" id="ykb-lb-close" class="close-btn" title="关闭">✕</button>' +
           '</div>' +
           '<div id="ykb-lb-stage"><img id="ykb-lb-img" alt="" draggable="false" /></div>' +
+          '<div id="ykb-caliper-layer">' +
+            '<div id="ykb-cal-dash-wrap"></div>' +
+            '<div id="ykb-cal-bar" class="ykb-cal-bar h"><div class="ykb-cal-bar-line"></div><span class="ykb-cal-bar-grip">↔</span></div>' +
+            '<div id="ykb-cal-leg-a" class="ykb-cal-leg leg-a h"><div class="ykb-cal-leg-line"></div><span class="ykb-cal-badge">A</span></div>' +
+            '<div id="ykb-cal-leg-b" class="ykb-cal-leg leg-b h"><div class="ykb-cal-leg-line"></div><span class="ykb-cal-badge">B</span></div>' +
+          '</div>' +
+          '<div id="ykb-caliper-panel">' +
+            '<div id="ykb-cal-readout"></div>' +
+            '<div class="ykb-cal-btns">' +
+              '<button type="button" id="ykb-cal-mode">↔️ 时间/心率</button>' +
+              '<button type="button" id="ykb-cal-grid">⚡ 等距虚线</button>' +
+              '<button type="button" id="ykb-cal-c1" class="warn">🎯 设为1大格</button>' +
+              '<button type="button" id="ykb-cal-c5" class="warn">🎯 设为5大格</button>' +
+              '<button type="button" id="ykb-cal-clr">清除校准</button>' +
+              '<button type="button" id="ykb-cal-lock">🔓 锁图</button>' +
+            '</div>' +
+          '</div>' +
           '<div id="ykb-lb-foot">双指/滚轮自由缩放 · 拖拽平移 · 双击放大/还原 · 点空白关闭</div>';
         document.body.appendChild(lb);
         stage = lb.querySelector("#ykb-lb-stage");
         imgEl = lb.querySelector("#ykb-lb-img");
         pctEl = lb.querySelector("#ykb-lb-pct");
         footEl = lb.querySelector("#ykb-lb-foot");
+        calBtnEl = lb.querySelector("#ykb-lb-caliper");
+        calLayerEl = lb.querySelector("#ykb-caliper-layer");
+        calPanelEl = lb.querySelector("#ykb-caliper-panel");
+        calReadoutEl = lb.querySelector("#ykb-cal-readout");
+        calModeBtn = lb.querySelector("#ykb-cal-mode");
+        calGridBtn = lb.querySelector("#ykb-cal-grid");
+        calLockBtn = lb.querySelector("#ykb-cal-lock");
+        calLegAEl = lb.querySelector("#ykb-cal-leg-a");
+        calLegBEl = lb.querySelector("#ykb-cal-leg-b");
+        calBarEl = lb.querySelector("#ykb-cal-bar");
+        calDashWrapEl = lb.querySelector("#ykb-cal-dash-wrap");
 
         lb.querySelector("#ykb-lb-out").onclick = () => zoomBy(0.8, true);
         lb.querySelector("#ykb-lb-in").onclick = () => zoomBy(1.25, true);
         lb.querySelector("#ykb-lb-pct").onclick = () => resetView(true);
         lb.querySelector("#ykb-lb-rst").onclick = () => resetView(true);
         lb.querySelector("#ykb-lb-rot").onclick = () => { rot = (rot + 90) % 360; applyTransform(true); };
+        calBtnEl.onclick = () => setCaliperActive(!calActive);
         lb.querySelector("#ykb-lb-close").onclick = closeLightbox;
+
+        // 阻止标尺面板点击穿透到底层舞台
+        ["mousedown", "touchstart", "dblclick", "click"].forEach((ev) => {
+          calPanelEl.addEventListener(ev, (e) => { e.stopPropagation(); });
+        });
+
+        calModeBtn.onclick = () => {
+          calMode = calMode === "h" ? "v" : "h";
+          initCaliperPositions(calMode);
+          renderCaliper();
+        };
+        calGridBtn.onclick = () => { calGrid = !calGrid; renderCaliper(); };
+        lb.querySelector("#ykb-cal-c1").onclick = () => {
+          const spanPx = Math.abs(calPosB - calPosA);
+          if (spanPx >= 2) { calPxPerBigBox = spanPx; renderCaliper(); }
+        };
+        lb.querySelector("#ykb-cal-c5").onclick = () => {
+          const spanPx = Math.abs(calPosB - calPosA);
+          if (spanPx >= 2) { calPxPerBigBox = spanPx / 5; renderCaliper(); }
+        };
+        lb.querySelector("#ykb-cal-clr").onclick = () => { calPxPerBigBox = null; renderCaliper(); };
+        calLockBtn.onclick = () => { imgLocked = !imgLocked; renderCaliper(); };
+
+        // 标尺手柄拖拽（鼠标 + 触控）
+        const startCalDrag = (target, clientX, clientY, e) => {
+          e.stopPropagation();
+          e.preventDefault();
+          calDragTarget = target;
+          calDragStartClient = calMode === "h" ? clientX : clientY;
+          calDragStartCross = calMode === "h" ? clientY : clientX;
+          calOrigA = calPosA;
+          calOrigB = calPosB;
+          calOrigCross = calBarCross;
+        };
+        const moveCalDrag = (clientX, clientY) => {
+          if (!calDragTarget) return;
+          const isH = calMode === "h";
+          const mainMax = (isH ? window.innerWidth : window.innerHeight) || 800;
+          const crossMax = (isH ? window.innerHeight : window.innerWidth) || 600;
+          const curMain = isH ? clientX : clientY;
+          const curCross = isH ? clientY : clientX;
+          const dMain = curMain - calDragStartClient;
+          const dCross = curCross - calDragStartCross;
+          if (calDragTarget === "A") {
+            calPosA = clamp(calOrigA + dMain, 8, mainMax - 8);
+          } else if (calDragTarget === "B") {
+            calPosB = clamp(calOrigB + dMain, 8, mainMax - 8);
+          } else if (calDragTarget === "BAR") {
+            const minOrig = Math.min(calOrigA, calOrigB);
+            const maxOrig = Math.max(calOrigA, calOrigB);
+            const clampedDelta = clamp(dMain, 8 - minOrig, (mainMax - 8) - maxOrig);
+            calPosA = calOrigA + clampedDelta;
+            calPosB = calOrigB + clampedDelta;
+            calBarCross = clamp(calOrigCross + dCross, 56, crossMax - 90);
+          }
+          renderCaliper();
+        };
+        const endCalDrag = () => { calDragTarget = null; };
+
+        [[calLegAEl, "A"], [calLegBEl, "B"], [calBarEl, "BAR"]].forEach(([el, key]) => {
+          el.addEventListener("mousedown", (e) => { if (e.button === 0) startCalDrag(key, e.clientX, e.clientY, e); });
+          el.addEventListener("touchstart", (e) => {
+            if (e.touches.length === 1) startCalDrag(key, e.touches[0].clientX, e.touches[0].clientY, e);
+          }, { passive: false });
+          el.addEventListener("dblclick", (e) => { e.stopPropagation(); e.preventDefault(); });
+          el.addEventListener("click", (e) => { e.stopPropagation(); e.preventDefault(); });
+        });
+        window.addEventListener("mousemove", (e) => { if (calDragTarget) moveCalDrag(e.clientX, e.clientY); });
+        window.addEventListener("mouseup", endCalDrag);
+        window.addEventListener("touchmove", (e) => {
+          if (calDragTarget && e.touches.length === 1) {
+            e.preventDefault();
+            moveCalDrag(e.touches[0].clientX, e.touches[0].clientY);
+          }
+        }, { passive: false });
+        window.addEventListener("touchend", endCalDrag);
+        window.addEventListener("resize", () => { if (calActive) renderCaliper(); });
 
         // 鼠标滚轮缩放
         stage.addEventListener("wheel", (e) => {
@@ -6352,14 +6727,14 @@
           const ratio = next / scale;
           tx = cx - (cx - tx) * ratio;
           ty = cy - (cy - ty) * ratio;
-          scale = next;
+          setScaleWithCal(next);
           if (scale <= 1.01) { tx = 0; ty = 0; }
           applyTransform(false);
         }, { passive: false });
 
         // 鼠标拖拽
         stage.addEventListener("mousedown", (e) => {
-          if (e.button !== 0) return;
+          if (e.button !== 0 || imgLocked) return;
           dragging = true; dragMoved = false;
           startX = e.clientX; startY = e.clientY;
           origTx = tx; origTy = ty;
@@ -6381,14 +6756,17 @@
         });
         stage.addEventListener("dblclick", (e) => {
           e.preventDefault();
+          if (imgLocked) return;
           toggleDoubleZoom();
         });
         stage.addEventListener("click", () => {
+          if (imgLocked || calActive) return;
           if (!dragMoved && scale <= 1.02) closeLightbox();
         });
 
         // 移动端触控：单指拖拽 + 双指捏合缩放 + 双击
         stage.addEventListener("touchstart", (e) => {
+          if (imgLocked) return;
           if (e.touches.length === 2) {
             e.preventDefault();
             pinching = true; dragging = false;
@@ -6406,6 +6784,7 @@
         }, { passive: false });
 
         stage.addEventListener("touchmove", (e) => {
+          if (imgLocked) return;
           if (pinching && e.touches.length === 2) {
             e.preventDefault();
             const [t1, t2] = [e.touches[0], e.touches[1]];
@@ -6419,7 +6798,7 @@
             const ratio = next / pinchStartScale;
             tx = cx - (cx - pinchStartTx) * ratio + (midX - pinchMidX);
             ty = cy - (cy - pinchStartTy) * ratio + (midY - pinchMidY);
-            scale = next;
+            setScaleWithCal(next);
             applyTransform(false);
           } else if (dragging && e.touches.length === 1) {
             e.preventDefault();
@@ -6437,8 +6816,8 @@
           if (e.touches.length === 0) {
             const wasTap = dragging && !dragMoved;
             dragging = false;
-            if (scale < 1) { scale = 1; tx = 0; ty = 0; applyTransform(true); }
-            if (wasTap) {
+            if (scale < 1) { setScaleWithCal(1); tx = 0; ty = 0; applyTransform(true); }
+            if (wasTap && !imgLocked) {
               const now = Date.now();
               if (now - lastTapTime < 280) {
                 lastTapTime = 0;
@@ -6466,6 +6845,9 @@
         if (isOpen && currentSrc === src) return;
         currentSrc = src;
         isOpen = true;
+        setCaliperActive(false);
+        calPxPerBigBox = null;
+        calPosA = 0; calPosB = 0;
         imgEl.src = src;
         footEl.textContent = (altText && String(altText).trim())
           ? String(altText).trim() + "  ·  双指/滚轮缩放 · 拖拽移动"
