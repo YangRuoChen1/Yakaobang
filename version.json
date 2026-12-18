@@ -1,7 +1,7 @@
 {
-  "version": "1.1.7",
-  "updatedAt": "2026-12-16",
-  "notes": "全屏看图器新增专业级心电图电子标尺（ECG Caliper），支持水平时间/心率与垂直电压/ST双模式、1/5大格快速校准、缩放联动与等距倍频虚线",
+  "version": "1.1.8",
+  "updatedAt": "2026-12-18",
+  "notes": "新增国内多镜像 CDN 自动兜底（解决无 VPN 初次同步切片失败），并重构基于设备维度的 dailyLogs 多端合并与实时后台同步机制",
   "downloadUrl": "https://github.com/YangRuoChen1/Yakaobang/releases/tag/latest-build",
   "apkUrl": "https://github.com/YangRuoChen1/Yakaobang/releases/download/latest-build/YaKaoBang-Android.apk"
 }

@@ -116,7 +116,7 @@
       // =========================================================================
       // IN-APP AUTO UPDATE CHECK (GitHub Releases latest-build)
       // =========================================================================
-      window.__YAKAOBANG_APP_VERSION__ = "1.1.7";
+      window.__YAKAOBANG_APP_VERSION__ = "1.1.8";
       window.__YAKAOBANG_BUILD_TIME__ = "2026-12-09T17:04:05.221Z";
       try {
         const _initUpdater = window.Capacitor?.Plugins?.AppUpdater;
@@ -586,6 +586,116 @@
     // =========================================================================
     // 4. HELPERS: STUDY DAY, CHUNKING, MARKDOWN+KATEX, IMAGE COMPRESSION, FSRS
     // =========================================================================
+    function getOrCreateDeviceId() {
+      try {
+        let id = localStorage.getItem("ykb_device_id");
+        if (!id || !id.startsWith("dev_")) {
+          id = "dev_" + Math.random().toString(36).slice(2, 10) + "_" + Date.now().toString(36).slice(-4);
+          localStorage.setItem("ykb_device_id", id);
+        }
+        return id;
+      } catch {
+        return "dev_fallback";
+      }
+    }
+    const YKB_DEVICE_ID = getOrCreateDeviceId();
+
+    function applyDeviceLogDelta(dayLog, dSec = 0, dCount = 0, dCorrect = 0, taskLabel = null) {
+      const cur = dayLog && typeof dayLog === "object" ? dayLog : { studySec: 0, qCount: 0, qCorrect: 0, tasks: {} };
+      const byDevice = (cur.byDevice && typeof cur.byDevice === "object") ? { ...cur.byDevice } : {};
+      const prevDev = byDevice[YKB_DEVICE_ID] || { seconds: 0, count: 0, correct: 0 };
+      byDevice[YKB_DEVICE_ID] = {
+        seconds: Number(prevDev.seconds || 0) + dSec,
+        count: Number(prevDev.count || 0) + dCount,
+        correct: Number(prevDev.correct || 0) + dCorrect
+      };
+      let sumSec = 0, sumCount = 0, sumCorrect = 0;
+      Object.values(byDevice).forEach(d => {
+        if (!d || typeof d !== "object") return;
+        sumSec += Number(d.seconds || 0);
+        sumCount += Number(d.count || 0);
+        sumCorrect += Number(d.correct || 0);
+      });
+      const tasks = { ...(cur.tasks || {}) };
+      if (taskLabel) tasks[taskLabel] = (tasks[taskLabel] || 0) + 1;
+      return {
+        ...cur,
+        byDevice,
+        tasks,
+        studySec: Math.max(sumSec, Number(cur.studySec || 0) + dSec),
+        qCount: Math.max(sumCount, Number(cur.qCount || 0) + dCount),
+        qCorrect: Math.max(sumCorrect, Number(cur.qCorrect || 0) + dCorrect)
+      };
+    }
+
+    function mergeDailyLogs(localLogs, cloudLogs) {
+      const merged = {};
+      const allDates = new Set([...Object.keys(localLogs || {}), ...Object.keys(cloudLogs || {})]);
+      allDates.forEach(dk => {
+        const l = localLogs?.[dk] || {};
+        const r = cloudLogs?.[dk] || {};
+        const lDev = (l.byDevice && typeof l.byDevice === "object") ? l.byDevice : {};
+        const rDev = (r.byDevice && typeof r.byDevice === "object") ? r.byDevice : {};
+        const byDevice = {};
+        const devIds = new Set([...Object.keys(lDev), ...Object.keys(rDev)]);
+        let sumSec = 0, sumCount = 0, sumCorrect = 0;
+        devIds.forEach(id => {
+          const ld = lDev[id] || {};
+          const rd = rDev[id] || {};
+          const sec = Math.max(Number(ld.seconds || 0), Number(rd.seconds || 0));
+          const cnt = Math.max(Number(ld.count || 0), Number(rd.count || 0));
+          const cor = Math.max(Number(ld.correct || 0), Number(rd.correct || 0));
+          byDevice[id] = { seconds: sec, count: cnt, correct: cor };
+          sumSec += sec;
+          sumCount += cnt;
+          sumCorrect += cor;
+        });
+        const tasks = { ...(r.tasks || {}) };
+        Object.entries(l.tasks || {}).forEach(([tKey, tVal]) => {
+          tasks[tKey] = Math.max(Number(tasks[tKey] || 0), Number(tVal || 0));
+        });
+        merged[dk] = {
+          ...r,
+          ...l,
+          byDevice,
+          tasks,
+          studySec: Math.max(sumSec, Number(l.studySec || 0), Number(r.studySec || 0)),
+          qCount: Math.max(sumCount, Number(l.qCount || 0), Number(r.qCount || 0)),
+          qCorrect: Math.max(sumCorrect, Number(l.qCorrect || 0), Number(r.qCorrect || 0))
+        };
+      });
+      return merged;
+    }
+
+    function mergeAttemptedMaps(localMap, cloudMap) {
+      const merged = { ...(cloudMap || {}) };
+      Object.entries(localMap || {}).forEach(([qid, lv]) => {
+        if (!lv || typeof lv !== "object") return;
+        const rv = merged[qid];
+        if (!rv || typeof rv !== "object") {
+          merged[qid] = lv;
+          return;
+        }
+        const lCnt = Number(lv.count || 0), rCnt = Number(rv.count || 0);
+        const lAt = Number(lv.lastAt || 0), rAt = Number(rv.lastAt || 0);
+        merged[qid] = (lCnt > rCnt || (lCnt === rCnt && lAt >= rAt)) ? lv : rv;
+      });
+      return merged;
+    }
+
+    function mergeMistakesList(localList, cloudList) {
+      const map = new Map();
+      [...(cloudList || []), ...(localList || [])].forEach(m => {
+        if (!m || !m.id) return;
+        const old = map.get(m.id);
+        if (!old) { map.set(m.id, m); return; }
+        const mWrong = Number(m.wrongCount || 0), oWrong = Number(old.wrongCount || 0);
+        const mAt = Number(m.lastWrongAt || 0), oAt = Number(old.lastWrongAt || 0);
+        if (mWrong > oWrong || (mWrong === oWrong && mAt >= oAt)) map.set(m.id, m);
+      });
+      return Array.from(map.values()).sort((a, b) => (b.lastWrongAt || 0) - (a.lastWrongAt || 0));
+    }
+
     function getStudyDateKey(nowMs = Date.now()) {
       const shifted = new Date(nowMs - 3 * 3600 * 1000);
       return `${shifted.getFullYear()}-${String(shifted.getMonth() + 1).padStart(2, "0")}-${String(shifted.getDate()).padStart(2, "0")}`;
@@ -1011,9 +1121,27 @@
       const dirtyProgRef = useRef(false);
       const dirtyNotesRef = useRef(false);
       const [hasUnsynced, setHasUnsynced] = useState(false);
+      const [lastSyncAtState, setLastSyncAtState] = useState(() => Number(safeGetLS(getUserKey(currentUser, "lastSyncAt"), 0) || 0));
       const [isSyncing, setIsSyncing] = useState(false);
       const isSyncingRef = useRef(false);
       const [syncProgress, setSyncProgress] = useState(null); // { label, pct, detail }
+
+      const attemptedMapRef = useRef(attemptedMap);
+      useEffect(() => { attemptedMapRef.current = attemptedMap; }, [attemptedMap]);
+      const mistakesRef = useRef(mistakes);
+      useEffect(() => { mistakesRef.current = mistakes; }, [mistakes]);
+      const markedIdsRef = useRef(markedIds);
+      useEffect(() => { markedIdsRef.current = markedIds; }, [markedIds]);
+      const notesMapRef = useRef(notesMap);
+      useEffect(() => { notesMapRef.current = notesMap; }, [notesMap]);
+      const highlightsMapRef = useRef(highlightsMap);
+      useEffect(() => { highlightsMapRef.current = highlightsMap; }, [highlightsMap]);
+      const dailyLogsRef = useRef(dailyLogs);
+      useEffect(() => { dailyLogsRef.current = dailyLogs; }, [dailyLogs]);
+      const lastPosMapRef = useRef(lastPosMap);
+      useEffect(() => { lastPosMapRef.current = lastPosMap; }, [lastPosMap]);
+      const examRoomsMapRef = useRef(examRoomsMap);
+      useEffect(() => { examRoomsMapRef.current = examRoomsMap; }, [examRoomsMap]);
 
       // Load Global & User Data from IndexedDB on startup / user switch
       const loadUserFromIDB = useCallback(async (uname) => {
@@ -1079,6 +1207,7 @@
         dirtyProgRef.current = false;
         dirtyNotesRef.current = false;
         setHasUnsynced(false);
+        setLastSyncAtState(Number(safeGetLS(getUserKey(uname, "lastSyncAt"), 0) || 0));
         setIdbReady(true);
       }, []);
 
@@ -1367,10 +1496,10 @@
           }
           setIsIdlePaused(false);
           const dk = getStudyDateKey();
-          setDailyLogs(prev => {
-            const cur = prev[dk] || { studySec: 0, qCount: 0, qCorrect: 0, tasks: {} };
-            return { ...prev, [dk]: { ...cur, studySec: (cur.studySec || 0) + 5 } };
-          });
+          setDailyLogs(prev => ({
+            ...prev,
+            [dk]: applyDeviceLogDelta(prev[dk], 5, 0, 0)
+          }));
           markProgDirty();
           setSession(prev => prev ? { ...prev, elapsedSec: (prev.elapsedSec || 0) + 5 } : prev);
         }, 5000);
@@ -1602,22 +1731,49 @@
       const parseSlideFileContent = (rawText) => parseSlideFilePayload(rawText).slides;
 
       const fetchWithRetry = async (url, { timeoutMs = 25000, retries = 2, responseType = "json", retryDelayMs = 1000 } = {}) => {
+        const GH_PAGES_PREFIX = "https://yangruochen1.github.io/Yakaobang/";
+        const CDN_MIRRORS = [
+          "https://cdn.jsdelivr.net/gh/YangRuoChen1/Yakaobang@main/",
+          "https://fastly.jsdelivr.net/gh/YangRuoChen1/Yakaobang@main/",
+          "https://raw.githubusercontent.com/YangRuoChen1/Yakaobang/main/"
+        ];
+        const buildUrls = (rawUrl) => {
+          if (typeof rawUrl !== "string" || !rawUrl.startsWith(GH_PAGES_PREFIX)) {
+            return [rawUrl];
+          }
+          const rest = rawUrl.slice(GH_PAGES_PREFIX.length);
+          const qIdx = rest.indexOf("?");
+          const relPath = qIdx >= 0 ? rest.slice(0, qIdx) : rest;
+          const query = qIdx >= 0 ? rest.slice(qIdx) : "";
+          const isMeta = /(?:^|\/)(?:manifest|version)\.json$/i.test(relPath);
+          const primary = GH_PAGES_PREFIX + relPath + (isMeta ? query : "");
+          const list = [primary];
+          CDN_MIRRORS.forEach(prefix => {
+            list.push(prefix + relPath + (isMeta ? query : ""));
+          });
+          return list;
+        };
+        const urls = buildUrls(url);
         let lastErr = null;
-        for (let attempt = 0; attempt <= retries; attempt++) {
-          const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
-          const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
-          try {
-            const res = await fetch(url, ctrl ? { signal: ctrl.signal } : undefined);
-            if (timer) clearTimeout(timer);
-            if (!res.ok) throw new Error(`HTTP ${res.status}`);
-            if (responseType === "text") return await res.text();
-            if (responseType === "json") return await res.json();
-            return res;
-          } catch (err) {
-            if (timer) clearTimeout(timer);
-            lastErr = err;
-            if (attempt < retries) {
-              await new Promise(r => setTimeout(r, retryDelayMs));
+        for (let uIdx = 0; uIdx < urls.length; uIdx++) {
+          const targetUrl = urls[uIdx];
+          const maxAttempts = uIdx === 0 ? (retries + 1) : 1;
+          for (let attempt = 0; attempt < maxAttempts; attempt++) {
+            const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+            const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
+            try {
+              const res = await fetch(targetUrl, ctrl ? { signal: ctrl.signal } : undefined);
+              if (timer) clearTimeout(timer);
+              if (!res.ok) throw new Error(`HTTP ${res.status}`);
+              if (responseType === "text") return await res.text();
+              if (responseType === "json") return await res.json();
+              return res;
+            } catch (err) {
+              if (timer) clearTimeout(timer);
+              lastErr = err;
+              if (attempt + 1 < maxAttempts) {
+                await new Promise(r => setTimeout(r, retryDelayMs));
+              }
             }
           }
         }
@@ -1732,7 +1888,7 @@
             if (!silent) setSyncProgress({ label: `正在载入切片板块：${sec.name || secId}`, pct: Math.min(90, 20 + Math.round(((i + 1) / fetchTasks.length) * 70)), detail: `${alreadySyncedCount + i + 1}/${allTasks.length}` });
             const url = fname.startsWith("http") ? fname : `${staticBase}/slides/${encodePathSegments(fname.replace(/^\.?\/?slides\//, ""))}`;
             try {
-              const raw = await fetchWithRetry(`${url}?t=${Date.now()}`, { timeoutMs: 60000, retries: 2, responseType: "text" });
+              const raw = await fetchWithRetry(url, { timeoutMs: 60000, retries: 1, responseType: "text" });
               const arr = parseSlideFileContent(raw);
               arr.forEach((x, idx) => {
                 if (x && x.name) {
@@ -1779,7 +1935,7 @@
           if (failedCount > 0) {
             safeSetLS("ykb_local_manifest_version", "");
             setSyncProgress(null);
-            showToast(`切片已同步 ${totalSynced}/${allTasks.length}，有 ${failedCount} 个文件网络超时失败，再点一次刷新可自动补齐`, "error");
+            showToast(`部分切片文件因网络受限拉取失败（已同步 ${totalSynced}/${allTasks.length}），请切换 Wi-Fi/流量后再次点击刷新补齐`, "error");
             return "partial";
           }
 
@@ -2086,7 +2242,7 @@
             if (!silent) setSyncProgress({ label: `载入静态题库：${ent.subjectName || ""} · ${ent.chapterName || ent.file}`, pct: Math.min(90, 20 + Math.round(((i + 1) / fetchList.length) * 70)), detail: `${alreadySyncedCount + i + 1}/${entries.length}` });
             const url = ent.file.startsWith("http") ? ent.file : `${staticBase}/test/${encodePathSegments(ent.file.replace(/^\.?\/?test\//, ""))}`;
             try {
-              const parsed = await fetchWithRetry(`${url}?t=${Date.now()}`, { timeoutMs: 25000, retries: 2, responseType: "json" });
+              const parsed = await fetchWithRetry(url, { timeoutMs: 25000, retries: 1, responseType: "json" });
               const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.questions) ? parsed.questions : []);
               arr.forEach((q, qIdx) => {
                 if (!q || !q.stem) return;
@@ -2276,7 +2432,7 @@
             if (!silent) setSyncProgress({ label: `载入知识点：${ent.subjectName || ""} · ${ent.chapterName || ent.file}`, pct: Math.min(90, 20 + Math.round(((i + 1) / fetchList.length) * 70)), detail: `${alreadySyncedCount + i + 1}/${entries.length}` });
             const url = ent.file.startsWith("http") ? ent.file : `${staticBase}/knowledge/${encodePathSegments(ent.file.replace(/^\.?\/?knowledge\//, ""))}`;
             try {
-              const data = await fetchWithRetry(`${url}?t=${Date.now()}`, { timeoutMs: 25000, retries: 2, responseType: "json" });
+              const data = await fetchWithRetry(url, { timeoutMs: 25000, retries: 1, responseType: "json" });
               const chList = Array.isArray(data) ? data : [data];
               chList.forEach((ch, cIdx) => {
                 if (!ch || typeof ch !== "object") return;
@@ -2696,51 +2852,73 @@
               return; // Nothing changed on cloud! Skip download
             }
 
-            // Pull prog if newer
+            // Pull prog if newer (or forced pull)
             if (mode === "pull" || (rMeta.progUpdatedAt || 0) > localSyncAt) {
               const pRes = await fetch(`${baseUrl}/rest/v1/${TABLE_NAME}?username=eq.${encodeURIComponent(uProgKey)}&select=data`, { headers: getAuthHeaders(false) });
               if (pRes.ok) {
                 const pRows = await pRes.json();
                 const pd = pRows?.[0]?.data;
                 if (pd) {
-                  if (pd.attemptedMap) setAttemptedMap(prev => ({ ...pd.attemptedMap, ...prev }));
-                  if (Array.isArray(pd.mistakes)) setMistakes(prev => prev.length >= pd.mistakes.length ? prev : pd.mistakes);
-                  if (Array.isArray(pd.markedIds)) setMarkedIds(prev => Array.from(new Set([...prev, ...pd.markedIds])));
-                  if (pd.highlightsMap) setHighlightsMap(prev => ({ ...pd.highlightsMap, ...prev }));
-                  if (pd.dailyLogs) setDailyLogs(prev => {
-                    const merged = { ...pd.dailyLogs };
-                    Object.entries(prev).forEach(([k, v]) => {
-                      const rv = merged[k];
-                      merged[k] = !rv || (v.qCount || 0) >= (rv.qCount || 0) ? v : rv;
-                    });
-                    return merged;
-                  });
-                  if (pd.lastPosMap) setLastPosMap(prev => ({ ...pd.lastPosMap, ...prev }));
-                  if (pd.examRoomsMap) setExamRoomsMap(prev => ({ ...pd.examRoomsMap, ...prev }));
+                  if (pd.attemptedMap) {
+                    const nextAtt = mergeAttemptedMaps(attemptedMapRef.current, pd.attemptedMap);
+                    attemptedMapRef.current = nextAtt;
+                    setAttemptedMap(nextAtt);
+                  }
+                  if (Array.isArray(pd.mistakes)) {
+                    const nextMis = mergeMistakesList(mistakesRef.current, pd.mistakes);
+                    mistakesRef.current = nextMis;
+                    setMistakes(nextMis);
+                  }
+                  if (Array.isArray(pd.markedIds)) {
+                    const nextMrk = Array.from(new Set([...(markedIdsRef.current || []), ...pd.markedIds]));
+                    markedIdsRef.current = nextMrk;
+                    setMarkedIds(nextMrk);
+                  }
+                  if (pd.highlightsMap) {
+                    const nextHl = { ...pd.highlightsMap, ...(highlightsMapRef.current || {}) };
+                    highlightsMapRef.current = nextHl;
+                    setHighlightsMap(nextHl);
+                  }
+                  if (pd.dailyLogs) {
+                    const nextLogs = mergeDailyLogs(dailyLogsRef.current, pd.dailyLogs);
+                    dailyLogsRef.current = nextLogs;
+                    setDailyLogs(nextLogs);
+                  }
+                  if (pd.lastPosMap) {
+                    const nextPos = { ...pd.lastPosMap, ...(lastPosMapRef.current || {}) };
+                    lastPosMapRef.current = nextPos;
+                    setLastPosMap(nextPos);
+                  }
+                  if (pd.examRoomsMap) {
+                    const nextRooms = { ...pd.examRoomsMap, ...(examRoomsMapRef.current || {}) };
+                    examRoomsMapRef.current = nextRooms;
+                    setExamRoomsMap(nextRooms);
+                  }
                 }
               }
             }
 
-            // Pull notes ONLY if notesUpdatedAt changed
+            // Pull notes ONLY if notesUpdatedAt changed (or forced pull)
             if (mode === "pull" || (rMeta.notesUpdatedAt || 0) > localSyncAt) {
               const nRes = await fetch(`${baseUrl}/rest/v1/${TABLE_NAME}?username=eq.${encodeURIComponent(uNotesKey)}&select=data`, { headers: getAuthHeaders(false) });
               if (nRes.ok) {
                 const nRows = await nRes.json();
                 const nd = nRows?.[0]?.data?.notesMap;
                 if (nd) {
-                  setNotesMap(prev => {
-                    const merged = { ...prev };
-                    Object.entries(nd).forEach(([qid, rVal]) => {
-                      const rn = normalizeNote(rVal);
-                      const ln = normalizeNote(merged[qid]);
-                      if (!merged[qid] || rn.updatedAt > ln.updatedAt) merged[qid] = rn;
-                    });
-                    return merged;
+                  const merged = { ...(notesMapRef.current || {}) };
+                  Object.entries(nd).forEach(([qid, rVal]) => {
+                    const rn = normalizeNote(rVal);
+                    const ln = normalizeNote(merged[qid]);
+                    if (!merged[qid] || rn.updatedAt > ln.updatedAt) merged[qid] = rn;
                   });
+                  notesMapRef.current = merged;
+                  setNotesMap(merged);
                 }
               }
             }
-            safeSetLS(getUserKey(currentUser, "lastSyncAt"), Date.now());
+            const syncDoneAt = Date.now();
+            safeSetLS(getUserKey(currentUser, "lastSyncAt"), syncDoneAt);
+            setLastSyncAtState(syncDoneAt);
             if (!silent) {
               setSyncProgress({ label: "个人进度与笔记同步完成", pct: 100, detail: "已合并最新数据" });
               setTimeout(() => setSyncProgress(null), 1500);
@@ -2755,10 +2933,19 @@
             setIsSyncing(true);
             if (!useKeepalive) setSyncProgress({ label: "正在上传个人做题进度...", pct: 30, detail: "增量上传中" });
 
+            const curAtt = attemptedMapRef.current || attemptedMap;
+            const curMis = mistakesRef.current || mistakes;
+            const curMrk = markedIdsRef.current || markedIds;
+            const curHl = highlightsMapRef.current || highlightsMap;
+            const curLogs = dailyLogsRef.current || dailyLogs;
+            const curPos = lastPosMapRef.current || lastPosMap;
+            const curRooms = examRoomsMapRef.current || examRoomsMap;
+            const curNotes = notesMapRef.current || notesMap;
+
             if (dirtyProgRef.current || !useKeepalive) {
               const pr = await fetch(`${baseUrl}/rest/v1/${TABLE_NAME}`, {
                 method: "POST", headers: hdrs, keepalive: useKeepalive,
-                body: JSON.stringify({ username: uProgKey, data: { attemptedMap, mistakes, markedIds, highlightsMap, dailyLogs, lastPosMap, examRoomsMap } })
+                body: JSON.stringify({ username: uProgKey, data: { attemptedMap: curAtt, mistakes: curMis, markedIds: curMrk, highlightsMap: curHl, dailyLogs: curLogs, lastPosMap: curPos, examRoomsMap: curRooms } })
               });
               if (pr.ok) dirtyProgRef.current = false;
             }
@@ -2766,7 +2953,7 @@
             if (dirtyNotesRef.current || !useKeepalive) {
               const nr = await fetch(`${baseUrl}/rest/v1/${TABLE_NAME}`, {
                 method: "POST", headers: hdrs, keepalive: useKeepalive,
-                body: JSON.stringify({ username: uNotesKey, data: { notesMap } })
+                body: JSON.stringify({ username: uNotesKey, data: { notesMap: curNotes } })
               });
               if (nr.ok) dirtyNotesRef.current = false;
             }
@@ -2782,13 +2969,14 @@
                   notesUpdatedAt: nowMs,
                   lastLoginAt: Number(safeGetLS(getUserKey(currentUser, "lastLoginAt"), nowMs) || nowMs),
                   questionAccessUntil: Number(safeGetLS(getUserKey(currentUser, "qAccessUntil"), 0) || 0),
-                  totalDoneQ: Object.keys(attemptedMap || {}).length,
-                  recentLogs: Object.fromEntries(Object.entries(dailyLogs || {}).sort((a, b) => b[0].localeCompare(a[0])).slice(0, 14))
+                  totalDoneQ: Object.keys(curAtt || {}).length,
+                  recentLogs: Object.fromEntries(Object.entries(curLogs || {}).sort((a, b) => b[0].localeCompare(a[0])).slice(0, 14))
                 }
               })
             });
             if (!mr.ok && !useKeepalive) throw new Error(await readErrMsg(mr));
             safeSetLS(getUserKey(currentUser, "lastSyncAt"), nowMs);
+            setLastSyncAtState(nowMs);
             setHasUnsynced(dirtyProgRef.current || dirtyNotesRef.current);
             if (!useKeepalive) {
               setSyncProgress({ label: "同步完成", pct: 100, detail: "已同步" });
@@ -2817,11 +3005,9 @@
           const kRes = canAccessModule("knowledge", latestCtrl || accessCtrl) ? await pullStaticKnowledgeManifest(true, false, latestCtrl) : "skip";
           await pullExamsIncremental(true, !silent);
           if (currentUser !== "guest") {
-            setSyncProgress({ label: "3/3 增量同步个人进度与笔记...", pct: 75, detail: "双向合并" });
-            await syncUserProgress("auto_pull", true);
-            if (dirtyProgRef.current || dirtyNotesRef.current) {
-              await syncUserProgress("push", true);
-            }
+            setSyncProgress({ label: "3/3 双向拉取合并并推送个人进度...", pct: 75, detail: "Pull → Merge → Push" });
+            await syncUserProgress("pull", true);
+            await syncUserProgress("push", true);
           }
           setSyncProgress({ label: "全端同步完成", pct: 100, detail: "本地与云端已一致" });
           setTimeout(() => setSyncProgress(null), 1200);
@@ -2829,7 +3015,7 @@
             const hasPartial = tRes === "partial" || tRes === false || kRes === "partial" || kRes === false;
             if (!hasPartial) {
               const noDataChange = tRes === "no_change" && (kRes === "no_change" || kRes === true || kRes === "skip");
-              showToast(noDataChange ? "✅ 当前已是最新版本，题库与知识点均无更新！" : "🎉 同步完成，已获取云端最新内容！", "success");
+              showToast(noDataChange ? "✅ 当前已是最新版本，多端进度已双向同步！" : "🎉 同步完成，已获取云端最新内容与多端进度！", "success");
             }
           }
         } catch {
@@ -2841,19 +3027,30 @@
         }
       }, [currentUser, pullGlobalIncremental, pullStaticManifestSlides, pullExamsIncremental, syncUserProgress]);
 
-      // Background auto-sync every 30s when there are unsynced changes
+      // Background auto-sync every 60s when there are unsynced changes
       useEffect(() => {
         if (currentUser === "guest") return;
         const iv = setInterval(() => {
           if ((dirtyProgRef.current || dirtyNotesRef.current) && !isSyncingRef.current) {
             syncUserProgress("push", true);
           }
-        }, 30000);
+        }, 60000);
         return () => clearInterval(iv);
       }, [currentUser, syncUserProgress]);
 
-      // Exit confirmation + automatic keepalive push when closing tab if unsynced or syncing
+      // Exit confirmation + visibilitychange / pagehide automatic keepalive push
       useEffect(() => {
+        const pushKeepaliveIfDirty = () => {
+          if (currentUser !== "guest" && (dirtyProgRef.current || dirtyNotesRef.current)) {
+            syncUserProgress("push", true, true);
+          }
+        };
+        const onVisibilityChange = () => {
+          if (document.visibilityState === "hidden") pushKeepaliveIfDirty();
+        };
+        const onPageHide = () => {
+          pushKeepaliveIfDirty();
+        };
         const onBeforeUnload = (e) => {
           if (currentUser !== "guest" && (dirtyProgRef.current || dirtyNotesRef.current || isSyncingRef.current)) {
             syncUserProgress("push", true, true);
@@ -2861,8 +3058,14 @@
             e.returnValue = "";
           }
         };
+        document.addEventListener("visibilitychange", onVisibilityChange);
+        window.addEventListener("pagehide", onPageHide);
         window.addEventListener("beforeunload", onBeforeUnload);
-        return () => window.removeEventListener("beforeunload", onBeforeUnload);
+        return () => {
+          document.removeEventListener("visibilitychange", onVisibilityChange);
+          window.removeEventListener("pagehide", onPageHide);
+          window.removeEventListener("beforeunload", onBeforeUnload);
+        };
       }, [currentUser, syncUserProgress]);
 
       // Startup: hash callback, auto-login
@@ -3521,12 +3724,10 @@
         setLastPosMap(prev => ({ ...prev, [q.chapterId]: q.id }));
         const dk = getStudyDateKey();
         const chLabel = getChapterLabel(q.chapterId);
-        setDailyLogs(prev => {
-          const cur = prev[dk] || { studySec: 0, qCount: 0, qCorrect: 0, tasks: {} };
-          const tasks = { ...(cur.tasks || {}) };
-          tasks[chLabel] = (tasks[chLabel] || 0) + 1;
-          return { ...prev, [dk]: { ...cur, qCount: (cur.qCount || 0) + 1, qCorrect: (cur.qCorrect || 0) + (isCorrect ? 1 : 0), tasks } };
-        });
+        setDailyLogs(prev => ({
+          ...prev,
+          [dk]: applyDeviceLogDelta(prev[dk], 0, 1, isCorrect ? 1 : 0, chLabel)
+        }));
         if (!isCorrect) {
           const nowMs = Date.now();
           setMistakes(prev => {
@@ -3770,7 +3971,7 @@
                         </button>
                         <button onClick={() => runFullSync(false)} className={`px-3 py-1.5 rounded-lg border text-xs font-bold flex items-center gap-1.5 transition ${isSyncing ? "bg-sky-500 text-slate-950 border-sky-300" : hasUnsynced ? "bg-amber-400 text-slate-950 border-amber-300 animate-pulse" : "bg-emerald-600/90 hover:bg-emerald-500 text-white border-emerald-400"}`}>
                           <Icon name="refresh" className={`w-3.5 h-3.5 ${isSyncing ? "animate-spin" : ""}`} />
-                          <span>{isSyncing ? `同步中 ${syncProgress?.pct || 0}%` : hasUnsynced ? "🟡 未同步 (点击同步)" : "🟢 已同步"}</span>
+                          <span>{isSyncing ? `同步中 ${syncProgress?.pct || 0}%` : hasUnsynced ? "🟡 未同步 (点击同步)" : (lastSyncAtState > 0 ? `🟢 已同步 · ${new Date(lastSyncAtState).toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit", hour12: false })}` : "🟢 已同步")}</span>
                         </button>
                         {isAdmin && (
                           <button onClick={() => setShowAdminModal(true)} className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow flex items-center gap-1">
