@@ -1,0 +1,451 @@
+{
+  "semesterId": "sem_3a",
+  "semesterName": "大三上",
+  "subjectId": "sub_diag",
+  "subjectName": "临床诊断学",
+  "chapterId": "ch_diag_06",
+  "chapterName": "第三篇 第九章 神经系统检查",
+  "order": 6,
+  "questions": [
+    {
+      "id": "dg_ch06_q001",
+      "chapterId": "ch_diag_06",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "角膜反射的传入神经、传出神经及反射中枢分别是：",
+      "options": {
+        "A": "视神经、动眼神经、中脑",
+        "B": "三叉神经、面神经、脑桥",
+        "C": "面神经、三叉神经、脑桥",
+        "D": "三叉神经、动眼神经、延髓",
+        "E": "面神经、舌咽神经、延髓"
+      },
+      "answer": "B",
+      "explanation": "角膜反射由三叉神经（V1）传入、面神经（VII）传出，反射中枢位于脑桥。",
+      "keyPoint": "角膜反射弧三要素"
+    },
+    {
+      "id": "dg_ch06_q002",
+      "chapterId": "ch_diag_06",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "刺激患者右侧角膜时，右侧直接角膜反射消失，但左侧间接角膜反射存在，提示病变位于：",
+      "options": {
+        "A": "右侧三叉神经",
+        "B": "左侧三叉神经",
+        "C": "右侧面神经",
+        "D": "左侧面神经",
+        "E": "深昏迷"
+      },
+      "answer": "C",
+      "explanation": "左侧间接反射存在说明传入（右侧三叉）与中枢均正常；右侧直接不眨眼说明传出（右侧面神经）受损。",
+      "keyPoint": "直接消失间接存在=患侧面神经"
+    },
+    {
+      "id": "dg_ch06_q003",
+      "chapterId": "ch_diag_06",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "刺激患者左侧角膜时，直接与间接角膜反射均消失，提示病变位于：",
+      "options": {
+        "A": "左侧三叉神经",
+        "B": "左侧面神经",
+        "C": "右侧面神经",
+        "D": "右侧动眼神经",
+        "E": "左侧舌下神经"
+      },
+      "answer": "A",
+      "explanation": "直接与间接反射皆消失提示传入通路受损，即刺激侧（左侧）三叉神经病变。",
+      "keyPoint": "皆消失=患侧三叉神经"
+    },
+    {
+      "id": "dg_ch06_q004",
+      "chapterId": "ch_diag_06",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "以下哪项最有助于鉴别“中枢性面瘫”与“周围性面瘫”？",
+      "options": {
+        "A": "口角歪向健侧",
+        "B": "鼻唇沟变浅",
+        "C": "鼓腮漏气",
+        "D": "患侧皱额与闭眼功能是否保留",
+        "E": "口角歪向患侧"
+      },
+      "answer": "D",
+      "explanation": "额肌受双侧皮质核束支配，中枢性面瘫保留皱额闭眼功能；周围性面瘫则同侧上下表情肌均瘫。",
+      "keyPoint": "中枢 vs 周围性面瘫"
+    },
+    {
+      "id": "dg_ch06_q005",
+      "chapterId": "ch_diag_06",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "患者左下肢能在床面上左右水平移动，但不能抬离床面，其肌力应评定为：",
+      "options": {
+        "A": "1 级",
+        "B": "2 级",
+        "C": "3 级",
+        "D": "4 级",
+        "E": "5 级"
+      },
+      "answer": "B",
+      "explanation": "肌力 2 级=能水平移动但不能抗地心引力抬离床面；3 级=能抬离床面但不能抗阻力。",
+      "keyPoint": "肌力 2 级定义"
+    },
+    {
+      "id": "dg_ch06_q006",
+      "chapterId": "ch_diag_06",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "帕金森病患者被动屈伸肘关节时，肌张力呈均匀一致的“铅管样”或伴震颤的“齿轮样”增高，提示受损部位在：",
+      "options": {
+        "A": "锥体束",
+        "B": "锥体外系",
+        "C": "脊髓前角细胞",
+        "D": "周围神经",
+        "E": "小脑半球"
+      },
+      "answer": "B",
+      "explanation": "铅管样/齿轮样强直属锥体外系病变；折刀样痉挛属锥体束病变。",
+      "keyPoint": "铅管/齿轮样=锥体外系"
+    },
+    {
+      "id": "dg_ch06_q007",
+      "chapterId": "ch_diag_06",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "闭目难立征（Romberg 征）检查时，患者睁眼站立稳、闭眼后明显摇晃倾倒，提示：",
+      "options": {
+        "A": "小脑性共济失调",
+        "B": "感觉性共济失调（深感觉障碍）",
+        "C": "锥体束受损",
+        "D": "帕金森病",
+        "E": "面神经麻痹"
+      },
+      "answer": "B",
+      "explanation": "视觉能代偿深感觉缺失（睁眼稳、闭眼倒）；小脑性共济失调则睁眼闭眼均不稳。",
+      "keyPoint": "Romberg 征鉴别深感觉 vs 小脑"
+    },
+    {
+      "id": "dg_ch06_q008",
+      "chapterId": "ch_diag_06",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "依据第 10 版《诊断学》教材，**肱三头肌反射**与**膝反射**的脊髓反射中枢分别是（注意修正旧版《填空知识点》#170 写反之误）：",
+      "options": {
+        "A": "L2～4、C7～8",
+        "B": "C6～7、L2～4",
+        "C": "C5～6、S1～2",
+        "D": "C5～8、L5～S1",
+        "E": "T7～8、L2～4"
+      },
+      "answer": "B",
+      "explanation": "第 10 版教材原文：肱二头肌 C5～6、**肱三头肌 C6～7**、桡骨膜 C5～8、**膝反射 L2～4**、跟腱反射 S1～2。",
+      "keyPoint": "深反射准确脊髓节段"
+    },
+    {
+      "id": "dg_ch06_q009",
+      "chapterId": "ch_diag_06",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "跟腱反射（踝反射）的反射中枢位于：",
+      "options": {
+        "A": "L2～L4",
+        "B": "L4～L5",
+        "C": "S1～S2",
+        "D": "C6～C7",
+        "E": "T11～T12"
+      },
+      "answer": "C",
+      "explanation": "跟腱反射（踝反射）反应为足向跖面屈曲，反射中枢在骶髓 1～2 节（S1～S2）。",
+      "keyPoint": "跟腱反射中枢 S1–S2"
+    },
+    {
+      "id": "dg_ch06_q010",
+      "chapterId": "ch_diag_06",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "上、中、下腹壁反射对应的胸髓中枢节段依次是：",
+      "options": {
+        "A": "T5–6、T7–8、T9–10",
+        "B": "T7–8、T9–10、T11–12",
+        "C": "T6–7、T8–9、T10–11",
+        "D": "T8–9、T10–11、T12–L1",
+        "E": "C5–6、C6–7、C7–8"
+      },
+      "answer": "B",
+      "explanation": "上腹壁（肋缘下）T7～8；中腹壁（脐平）T9～10；下腹壁（腹股沟上）T11～12。",
+      "keyPoint": "腹壁反射三节段"
+    },
+    {
+      "id": "dg_ch06_q011",
+      "chapterId": "ch_diag_06",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "一侧上、中、下腹壁反射全部消失，最常见于：",
+      "options": {
+        "A": "急性腹膜炎",
+        "B": "深昏迷",
+        "C": "同侧锥体束病变",
+        "D": "对侧锥体外系病变",
+        "E": "帕金森病"
+      },
+      "answer": "C",
+      "explanation": "双侧腹壁反射全消失见于昏迷、急腹症或肥胖/经产妇腹壁松弛；**一侧全消失见于同侧锥体束受损**。",
+      "keyPoint": "一侧腹壁反射消失=同侧锥体束"
+    },
+    {
+      "id": "dg_ch06_q012",
+      "chapterId": "ch_diag_06",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "深反射记录符号中，肯定属于病理性亢进并伴有阵挛的是：",
+      "options": {
+        "A": "+",
+        "B": "++",
+        "C": "+++",
+        "D": "++++",
+        "E": "-"
+      },
+      "answer": "D",
+      "explanation": "深反射记录：++ 正常；+++ 增强（可为生理性）；**++++ 亢进并伴阵挛（肯定为病理状况）**。",
+      "keyPoint": "深反射记录分级"
+    },
+    {
+      "id": "dg_ch06_q013",
+      "chapterId": "ch_diag_06",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "正常人手指的两点辨别觉最小正常间距约为：",
+      "options": {
+        "A": "1 mm",
+        "B": "2 mm",
+        "C": "3～8 mm",
+        "D": "8～12 mm",
+        "E": "40～60 mm"
+      },
+      "answer": "B",
+      "explanation": "第 10 版《诊断学》原文：舌 1 mm、**手指 2 mm**、脚趾 3～8 mm、手掌 8～12 mm、后背 40～60 mm。",
+      "keyPoint": "两点辨别觉正常值"
+    },
+    {
+      "id": "dg_ch06_q014",
+      "chapterId": "ch_diag_06",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "以下哪项属于典型的 Babinski 征阳性反应？",
+      "options": {
+        "A": "五趾同时跖屈",
+        "B": "拇趾背伸，其余四趾呈扇形展开",
+        "C": "小腿骤然伸展",
+        "D": "髋膝关节屈曲",
+        "E": "无任何反应"
+      },
+      "answer": "B",
+      "explanation": "Babinski 征阳性标志锥体束受损（<1 岁半婴幼儿可为生理性）。",
+      "keyPoint": "Babinski 征阳性反应"
+    },
+    {
+      "id": "dg_ch06_q015",
+      "chapterId": "ch_diag_06",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "检查时用力挤压患者腓肠肌，引出拇趾背伸、余趾扇形展开，称为：",
+      "options": {
+        "A": "Oppenheim 征",
+        "B": "Gordon 征",
+        "C": "Chaddock 征",
+        "D": "Hoffmann 征",
+        "E": "Kernig 征"
+      },
+      "answer": "B",
+      "explanation": "Babinski 等位征：Oppenheim（推移胫骨前缘）、**Gordon（挤压腓肠肌）**、Chaddock（划外踝下方足背外侧）。",
+      "keyPoint": "Gordon 征检查法"
+    },
+    {
+      "id": "dg_ch06_q016",
+      "chapterId": "ch_diag_06",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列哪项属于上肢常用的病理反射？",
+      "options": {
+        "A": "Babinski 征",
+        "B": "Gordon 征",
+        "C": "Hoffmann 征",
+        "D": "Kernig 征",
+        "E": "Brudzinski 征"
+      },
+      "answer": "C",
+      "explanation": "Hoffmann 征弹刮中指指甲引出拇指内收屈曲及余指屈曲，属上肢锥体束受损征象。",
+      "keyPoint": "上肢病理反射 Hoffmann 征"
+    },
+    {
+      "id": "dg_ch06_q017",
+      "chapterId": "ch_diag_06",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "多大年龄以下的婴幼儿出现 Babinski 征阳性仍可能属于正常生理现象？",
+      "options": {
+        "A": "3 个月",
+        "B": "6 个月",
+        "C": "1 岁半（18 个月）",
+        "D": "3 岁",
+        "E": "6 岁"
+      },
+      "answer": "C",
+      "explanation": "1 岁半以下婴幼儿因锥体束髓鞘尚未完全发育成熟，出现 Babinski 征阳性可为生理性。",
+      "keyPoint": "Babinski 生理阳性年龄"
+    },
+    {
+      "id": "dg_ch06_q018",
+      "chapterId": "ch_diag_06",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "仰卧屈髋屈膝各 90° 后被动伸直小腿，在 135° 以内即感阻力与疼痛，称为：",
+      "options": {
+        "A": "颈项强直",
+        "B": "Kernig 征阳性",
+        "C": "Brudzinski 征阳性",
+        "D": "Babinski 征阳性",
+        "E": "Romberg 征阳性"
+      },
+      "answer": "B",
+      "explanation": "Kernig 征（克氏征）与颈项强直、Brudzinski 征共同构成脑膜刺激征三联，见于脑膜炎、蛛网膜下腔出血、颅压增高。",
+      "keyPoint": "Kernig 征阳性标准"
+    },
+    {
+      "id": "dg_ch06_q019",
+      "chapterId": "ch_diag_06",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "脑膜刺激征三联不包括：",
+      "options": {
+        "A": "颈项强直",
+        "B": "Kernig 征",
+        "C": "Brudzinski 征",
+        "D": "Babinski 征",
+        "E": "均见于脑膜炎/蛛网膜下腔出血"
+      },
+      "answer": "D",
+      "explanation": "Babinski 征属病理反射（锥体束受损），不是脑膜刺激征。",
+      "keyPoint": "脑膜刺激征三联"
+    },
+    {
+      "id": "dg_ch06_q020",
+      "chapterId": "ch_diag_06",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "符合“上运动神经元瘫痪（硬瘫/中枢性瘫）”的一组体征是：",
+      "options": {
+        "A": "肌张力减低、腱反射消失、Babinski 征阴性、早期明显肌萎缩",
+        "B": "肌张力折刀样增高、腱反射亢进、腹壁反射消失、Babinski 征阳性",
+        "C": "肌张力齿轮样增高、静止性震颤、无病理反射",
+        "D": "闭目难立征阳性、睁眼站立稳",
+        "E": "单一神经支配区肌萎缩"
+      },
+      "answer": "B",
+      "explanation": "锥体束受损表现为：硬瘫（折刀样增高）、深反射亢进（可伴阵挛）、浅反射消失、病理反射阳性、无早期明显肌萎缩。",
+      "keyPoint": "上运动神经元瘫痪体征组合"
+    },
+    {
+      "id": "dg_ch06_q021",
+      "chapterId": "ch_diag_06",
+      "type": "blank",
+      "stem": "【正常值速测】五大深反射中枢脊髓节段（第 10 版教材核对版）：肱二头肌 ______；肱三头肌 ______；桡骨膜 ______；膝反射 ______；跟腱反射 ______。",
+      "answer": "C5～6；C6～7；C5～8；L2～4；S1～2",
+      "explanation": "修正旧版《填空知识点》#170 将肱三头肌与膝反射写反的错误。",
+      "keyPoint": "五大深反射中枢节段"
+    },
+    {
+      "id": "dg_ch06_q022",
+      "chapterId": "ch_diag_06",
+      "type": "blank",
+      "stem": "【正常值速测】上、中、下腹壁反射中枢节段依次为：______、______、______。",
+      "answer": "T7～8；T9～10；T11～12",
+      "explanation": "一侧全部消失见于同侧锥体束病变。",
+      "keyPoint": "腹壁反射中枢节段"
+    },
+    {
+      "id": "dg_ch06_q023",
+      "chapterId": "ch_diag_06",
+      "type": "blank",
+      "stem": "【正常值速测】两点辨别觉正常最小间距：舌 ______ mm，手指 ______ mm，脚趾 ______ mm，手掌 ______ mm，后背 ______ mm。",
+      "answer": "1；2；3～8；8～12；40～60",
+      "explanation": "第 10 版《诊断学》原文数据。",
+      "keyPoint": "两点辨别觉正常间距"
+    },
+    {
+      "id": "dg_ch06_q024",
+      "chapterId": "ch_diag_06",
+      "type": "blank",
+      "stem": "【分级/分度表】肌力 2 级与 3 级的分水岭是：能否 ______；3 级与 4 级的分水岭是：能否 ______。",
+      "answer": "抬离床面（抗地心引力）；对抗外力阻力",
+      "explanation": "0 无收缩，1 仅微缩无动，2 水平移动，3 抗重力，4 部分抗阻，5 正常。",
+      "keyPoint": "肌力 2/3/4 级分水岭"
+    },
+    {
+      "id": "dg_ch06_q025",
+      "chapterId": "ch_diag_06",
+      "type": "blank",
+      "stem": "【名解与英译中】脑膜刺激征三联包括：______、______、______。",
+      "answer": "颈项强直；Kernig 征；Brudzinski 征",
+      "explanation": "见于各种脑膜炎、蛛网膜下腔出血、颅内压增高。",
+      "keyPoint": "脑膜刺激征三联"
+    },
+    {
+      "id": "dg_ch06_q026",
+      "chapterId": "ch_diag_06",
+      "type": "blank",
+      "stem": "【名解与英译中】Babinski 征三大常用等位征分别是：______（推胫骨前缘）、______（挤腓肠肌）、______（划外踝下足背外侧）。",
+      "answer": "Oppenheim 征；Gordon 征；Chaddock 征",
+      "explanation": "机制与临床意义同 Babinski 征（锥体束受损）。",
+      "keyPoint": "Babinski 三大等位征"
+    },
+    {
+      "id": "dg_ch06_q027",
+      "chapterId": "ch_diag_06",
+      "type": "blank",
+      "stem": "【名解与英译中】角膜反射传入神经为 ______，传出神经为 ______，中枢位于 ______。",
+      "answer": "三叉神经；面神经；脑桥",
+      "explanation": "直接与间接皆消失提示患侧三叉神经病变；直接消失间接存在提示患侧面神经病变。",
+      "keyPoint": "角膜反射通路"
+    },
+    {
+      "id": "dg_ch06_q028",
+      "chapterId": "ch_diag_06",
+      "type": "case",
+      "stem": "【表格简答】请从病变部位、肌张力、深反射、浅反射、病理反射及肌萎缩 6 个方面列表鉴别上运动神经元瘫痪（中枢性/硬瘫）与下运动神经元瘫痪（周围性/软瘫）。",
+      "subQuestions": [
+        "完成 6 项核心鉴别维度的对比。",
+        "说明为什么 1 岁半以下婴幼儿 Babinski 征阳性不能直接判定为上运动神经元瘫痪。"
+      ],
+      "explanation": "【标准采分表】\n- **上运动神经元（硬瘫）**：病变=皮质运动区/锥体束；肌张力=增高（折刀样）；深反射=亢进（可伴阵挛）；浅反射=减弱/消失；病理反射=**阳性**；肌萎缩=无或轻度废用性。\n- **下运动神经元（软瘫）**：病变=脊髓前角细胞/脑神经核/周围神经；肌张力=降低（弛缓性）；深反射=减弱/消失；浅反射=减弱/消失；病理反射=**阴性**；肌萎缩=**明显且出现早**。\n- **婴儿特例**：1 岁半以下婴幼儿锥体束髓鞘尚未发育完善，Babinski 征阳性可属生理性。",
+      "keyPoint": "上/下运动神经元瘫痪六维鉴别"
+    },
+    {
+      "id": "dg_ch06_q029",
+      "chapterId": "ch_diag_06",
+      "type": "case",
+      "stem": "【综合病例分析】男性，62 岁，高血压病史 15 年，突发左侧肢体无力伴口角歪斜 2 小时。查体：BP 190/110 mmHg；左侧鼻唇沟变浅，伸舌左偏，左侧额纹存在、闭眼正常；左上肢肌力 2 级、左下肢肌力 3 级，左侧肌张力折刀样增高，左侧肱二/三头肌反射及膝反射亢进（++++），左侧腹壁反射消失，左侧 Babinski 征阳性、Hoffmann 征阳性。",
+      "subQuestions": [
+        "判断患者面瘫属于中枢性还是周围性，并说明依据。",
+        "解释左侧肢体肌力 2 级与 3 级的临床含义。",
+        "综合全部神经体征判断病变属于上运动神经元还是下运动神经元受损，并定位病灶大脑半球侧别。"
+      ],
+      "explanation": "【评分解析】\n1. **中枢性面瘫**：左侧额纹存在、闭眼正常，仅下部表情肌受累（鼻唇沟浅）。\n2. **肌力含义**：左上肢 2 级=床面水平移动、不能抬离床面（不能抗重力）；左下肢 3 级=能抬离床面抗重力、不能抗阻力。\n3. **定位与定性**：折刀样增高 + 深反射 ++++（伴阵挛）+ 腹壁反射消失 + Babinski/Hoffmann 阳性 = 典型**右侧大脑半球（内囊区）锥体束（上运动神经元）受损**（左侧肢体体征交叉对应右侧脑病灶，如急性脑出血或脑梗死）。",
+      "keyPoint": "急性脑血管病神经查体定位分析"
+    },
+    {
+      "id": "dg_ch06_q030",
+      "chapterId": "ch_diag_06",
+      "type": "case",
+      "stem": "【综合病例分析】女性，26 岁，剧烈头痛、喷射性呕吐伴发热 1 天，突发意识模糊。查体：T 39.2℃，被动屈颈阻力显著增高，仰卧屈髋屈膝各 90° 被动伸直小腿在 110° 处明显受阻疼痛，前屈颈部时双侧髋膝不自主屈曲。",
+      "subQuestions": [
+        "逐一命名患者呈现的三项阳性体征及其共同综合征名称。",
+        "列举最常见的 3 类病因。"
+      ],
+      "explanation": "【评分解析】\n1. **体征命名**：**颈项强直** + **Kernig 征阳性**（<135° 受阻疼痛）+ **Brudzinski 征阳性**（屈颈诱发双髋膝屈曲） → 合称 **脑膜刺激征三联**。\n2. **常见病因**：各种**脑膜炎**（化脓性、病毒性、结核性）、**蛛网膜下腔出血**、**颅内压增高**。",
+      "keyPoint": "脑膜刺激征三联综合分析"
+    }
+  ]
+}

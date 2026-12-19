@@ -1,0 +1,521 @@
+{
+  "semesterId": "sem_3a",
+  "semesterName": "大三上",
+  "subjectId": "sub_diag",
+  "subjectName": "临床诊断学",
+  "chapterId": "ch_diag_10",
+  "chapterName": "第四篇 第二章 临床血液学检测（二）骨髓细胞学检测",
+  "order": 10,
+  "questions": [
+    {
+      "id": "dg_ch10_q001",
+      "chapterId": "ch_diag_10",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列哪项属于骨髓穿刺术的绝对禁忌证？",
+      "options": {
+        "A": "严重贫血",
+        "B": "不明原因高热",
+        "C": "严重凝血因子缺乏（如血友病）",
+        "D": "疑似特发性血小板减少性紫癜（ITP）",
+        "E": "全血细胞减少"
+      },
+      "answer": "C",
+      "explanation": "严重凝血因子缺乏（如血友病）因深部穿刺难以止血、易发生致命血肿，是骨髓穿刺的绝对禁忌证。怀疑 ITP 时血小板虽低但仍需骨髓象确诊，属相对禁忌（需做好止血准备后谨慎进行）。",
+      "keyPoint": "骨穿绝对禁忌证（血友病）"
+    },
+    {
+      "id": "dg_ch10_q002",
+      "chapterId": "ch_diag_10",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "临床上成人进行骨髓穿刺术时，安全性最高且最常首选的部位是：",
+      "options": {
+        "A": "胸骨",
+        "B": "髂后上棘",
+        "C": "胫骨粗隆",
+        "D": "棘突",
+        "E": "股骨粗隆"
+      },
+      "answer": "B",
+      "explanation": "髂后上棘骨皮质薄、骨髓腔大、远离重要脏器且患者看不到操作，为成人首选。胸骨骨板薄、后邻心脏大血管，风险大。",
+      "keyPoint": "成人骨穿首选髂后上棘"
+    },
+    {
+      "id": "dg_ch10_q003",
+      "chapterId": "ch_diag_10",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "对于小于 2 岁的婴幼儿进行骨髓穿刺，首选部位为：",
+      "options": {
+        "A": "髂后上棘",
+        "B": "胸骨",
+        "C": "胫骨粗隆",
+        "D": "腰椎棘突",
+        "E": "肱骨上端"
+      },
+      "answer": "C",
+      "explanation": "2 岁以下婴幼儿髂骨骨髓腔尚未发育充分，故首选胫骨粗隆。",
+      "keyPoint": "<2 岁婴幼儿骨穿选胫骨粗隆"
+    },
+    {
+      "id": "dg_ch10_q004",
+      "chapterId": "ch_diag_10",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "骨髓低倍镜下估算成熟红细胞与有核细胞之比约为 10:1，则骨髓有核细胞增生程度应判定为：",
+      "options": {
+        "A": "增生极度活跃",
+        "B": "增生明显活跃",
+        "C": "增生活跃",
+        "D": "增生减低",
+        "E": "增生重度减低"
+      },
+      "answer": "B",
+      "explanation": "骨髓有核细胞增生程度 5 级：极度活跃 1:1；明显活跃 10:1；活跃 20:1（正常）；减低 50:1；重度减低 300:1。",
+      "keyPoint": "增生明显活跃 = 10:1"
+    },
+    {
+      "id": "dg_ch10_q005",
+      "chapterId": "ch_diag_10",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "急性（重型）再生障碍性贫血典型的骨髓有核细胞增生程度及红细胞与有核细胞之比为：",
+      "options": {
+        "A": "增生活跃（20:1）",
+        "B": "增生减低（50:1）",
+        "C": "增生重度减低（300:1）",
+        "D": "增生明显活跃（10:1）",
+        "E": "增生极度活跃（1:1）"
+      },
+      "answer": "C",
+      "explanation": "急性再障骨髓造血重度衰竭，表现为增生重度减低（成熟红细胞:有核细胞约 300:1）；慢性再障多表现为增生减低（约 50:1）。",
+      "keyPoint": "急再障增生重度减低（300:1）"
+    },
+    {
+      "id": "dg_ch10_q006",
+      "chapterId": "ch_diag_10",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "正常成人骨髓象的粒红比（M:E / G:E）正常参考范围为：",
+      "options": {
+        "A": "0.5～1:1",
+        "B": "1～2:1",
+        "C": "2～4:1",
+        "D": "5～8:1",
+        "E": "10:1"
+      },
+      "answer": "C",
+      "explanation": "正常骨髓象粒系占 40%～60%，红系占约 20%，粒红比（M:E）正常为 2～4:1。",
+      "keyPoint": "正常粒红比 2～4:1"
+    },
+    {
+      "id": "dg_ch10_q007",
+      "chapterId": "ch_diag_10",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "骨髓涂片示粒红比明显升高（>5:1），下列哪种疾病最不可能？",
+      "options": {
+        "A": "慢性粒细胞白血病",
+        "B": "急性化脓性感染",
+        "C": "类白血病反应",
+        "D": "纯红细胞再生障碍性贫血",
+        "E": "溶血性贫血"
+      },
+      "answer": "E",
+      "explanation": "粒红比 >5:1 见于粒系明显增多（急/慢粒、化脓感染、类白）或红系受抑（纯红再障）。溶血性贫血时骨髓红系代偿性旺盛增生，粒红比反而**减低甚至倒置（<2:1）**。",
+      "keyPoint": "溶贫粒红比减低，而非升高"
+    },
+    {
+      "id": "dg_ch10_q008",
+      "chapterId": "ch_diag_10",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "正常成人骨髓涂片（1.5 cm × 3.0 cm 片膜）中，巨核细胞的正常参考数量范围为：",
+      "options": {
+        "A": "0～5 个",
+        "B": "7～35 个",
+        "C": "50～100 个",
+        "D": "100～200 个",
+        "E": ">300 个"
+      },
+      "answer": "B",
+      "explanation": "正常骨髓象“2,4,6,7”口诀中的“7”指巨核细胞 7～35 个 / 1.5 cm × 3 cm 片膜。",
+      "keyPoint": "正常巨核细胞数量（7～35 个/片膜）"
+    },
+    {
+      "id": "dg_ch10_q009",
+      "chapterId": "ch_diag_10",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于血细胞发育演变的一般规律，下列哪项是错误的？",
+      "options": {
+        "A": "多数血细胞胞体由大变小",
+        "B": "巨核细胞系胞体由小变大",
+        "C": "核染色质由细致疏松变粗糙致密",
+        "D": "核仁由清晰可见到逐渐消失",
+        "E": "核浆比由小变大"
+      },
+      "answer": "E",
+      "explanation": "随着细胞发育成熟，胞核相对缩小、胞质增多，因此**核浆比由大变小**（E 错）。其余各项均正确。",
+      "keyPoint": "血细胞发育核浆比由大变小"
+    },
+    {
+      "id": "dg_ch10_q010",
+      "chapterId": "ch_diag_10",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "中性粒细胞发育阶段中，胞核凹陷深度大于假设核直径的 1/2，且核最窄处宽度大于最宽处的 1/3，属于：",
+      "options": {
+        "A": "中幼粒细胞",
+        "B": "晚幼粒细胞",
+        "C": "杆状核粒细胞",
+        "D": "分叶核粒细胞",
+        "E": "早幼粒细胞"
+      },
+      "answer": "C",
+      "explanation": "晚幼粒凹陷 <1/2 假设核直径；杆状核凹陷 >1/2 但最窄处 >1/3 最宽处；分叶核最窄处 <1/3 最宽处（或以细丝相连）。",
+      "keyPoint": "晚幼粒 vs 杆状核 vs 分叶核量化标准"
+    },
+    {
+      "id": "dg_ch10_q011",
+      "chapterId": "ch_diag_10",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "鉴别急性髓系白血病（AML）与急性淋巴细胞白血病（ALL）时，最常用且最有价值的细胞化学染色首选：",
+      "options": {
+        "A": "MPO（髓过氧化物酶）染色",
+        "B": "NAP（碱性磷酸酶）染色",
+        "C": "铁染色（普鲁士蓝）",
+        "D": "PAS（糖原）染色",
+        "E": "苏丹黑以外的网织染色"
+      },
+      "answer": "A",
+      "explanation": "MPO 主要存在于粒细胞嗜天青颗粒中，AML 阳性（尤以 APL/M3 强阳性 +++），而 ALL 阴性，是鉴别急髓 vs 急淋的首选细胞化学染色。",
+      "keyPoint": "MPO 鉴别 AML(+) 与 ALL(-)"
+    },
+    {
+      "id": "dg_ch10_q012",
+      "chapterId": "ch_diag_10",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列哪种白血病的 α-醋酸萘酚酯酶（α-NAE）染色呈强阳性，且阳性反应**可被氟化钠（NaF）明显抑制**？",
+      "options": {
+        "A": "急性粒细胞白血病（AML-M1）",
+        "B": "急性早幼粒细胞白血病（AML-M3）",
+        "C": "急性单核细胞白血病（AML-M5）",
+        "D": "急性淋巴细胞白血病（ALL）",
+        "E": "红白血病（AML-M6）"
+      },
+      "answer": "C",
+      "explanation": "α-NAE 染色阳性且被 NaF 抑制是急性单核细胞白血病（M5）的经典细胞化学标志，可用于同急粒（不被 NaF 抑制）鉴别。",
+      "keyPoint": "急单 M5：α-NAE+++ 且被 NaF 抑制"
+    },
+    {
+      "id": "dg_ch10_q013",
+      "chapterId": "ch_diag_10",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "红白血病（AML-M6）患者骨髓中病理性幼红细胞常呈强阳性（+++）的细胞化学染色是：",
+      "options": {
+        "A": "MPO",
+        "B": "NAP",
+        "C": "PAS（过碘酸-希夫反应）",
+        "D": "AS-D NCE",
+        "E": "α-NAE"
+      },
+      "answer": "C",
+      "explanation": "正常幼红细胞 PAS 染色阴性，而红白血病（M6）的病理性幼红细胞 PAS 呈强阳性（+++），具有重要诊断价值。",
+      "keyPoint": "M6 病理性幼红细胞 PAS 强阳性"
+    },
+    {
+      "id": "dg_ch10_q014",
+      "chapterId": "ch_diag_10",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "骨髓铁染色（普鲁士蓝反应）示“细胞外铁消失、细胞内铁明显减低或消失”，最支持诊断：",
+      "options": {
+        "A": "缺铁性贫血（IDA）",
+        "B": "铁粒幼细胞性贫血",
+        "C": "慢性病性贫血",
+        "D": "再生障碍性贫血",
+        "E": "溶血性贫血"
+      },
+      "answer": "A",
+      "explanation": "正常骨髓外铁 +～++，内铁 20%～90%（部分教材 12%～44%）。IDA 因体内储存铁与可利用铁均耗竭，呈内外铁均减低甚至消失，为确诊金标准。",
+      "keyPoint": "IDA 骨髓内外铁消失"
+    },
+    {
+      "id": "dg_ch10_q015",
+      "chapterId": "ch_diag_10",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "骨髓铁染色见到大量环形铁粒幼细胞（>15%，或伴 SF3B1 突变 >5%），主要见于：",
+      "options": {
+        "A": "缺铁性贫血",
+        "B": "铁粒幼细胞性贫血或 MDS",
+        "C": "急性淋巴细胞白血病",
+        "D": "慢性粒细胞白血病",
+        "E": "急性失血性贫血"
+      },
+      "answer": "B",
+      "explanation": "环形铁粒幼细胞因铁在幼红细胞核周线粒体异常沉积所致，是铁粒幼细胞性贫血及伴环形铁粒幼的 MDS 的特征性表现。",
+      "keyPoint": "环形铁粒幼细胞诊断阈值"
+    },
+    {
+      "id": "dg_ch10_q016",
+      "chapterId": "ch_diag_10",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于中性粒细胞碱性磷酸酶（NAP）积分的临床意义，下列哪项正确？",
+      "options": {
+        "A": "病毒感染时常显著升高",
+        "B": "慢性粒细胞白血病（CML）慢性期显著升高",
+        "C": "再生障碍性贫血常显著降低",
+        "D": "中性粒细胞型类白血病反应显著升高",
+        "E": "PNH 常显著升高"
+      },
+      "answer": "D",
+      "explanation": "NAP 正常积分 35～70。细菌感染↑ vs 病毒感染无变；类白血病反应↑↑ vs CML↓或 0；再障↑ vs PNH↓。",
+      "keyPoint": "NAP 积分在感染、白血病、再障/PNH 的变化"
+    },
+    {
+      "id": "dg_ch10_q017",
+      "chapterId": "ch_diag_10",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "流式细胞术免疫表型检测中，下列哪组 CD 标志物特异性标记“巨核细胞与血小板系”？",
+      "options": {
+        "A": "CD19 / CD20",
+        "B": "CD7 / TdT",
+        "C": "CD41 / CD42 / CD61",
+        "D": "CD235a",
+        "E": "CD13 / CD33"
+      },
+      "answer": "C",
+      "explanation": "CD41/CD42/CD61 为巨核系/血小板标志；CD235a（血型糖蛋白 A）为红系；CD13/CD33 为髓系；CD19 为 B 淋；CD7/TdT 为 T 淋。",
+      "keyPoint": "巨核系免疫标志 CD41/42/61"
+    },
+    {
+      "id": "dg_ch10_q018",
+      "chapterId": "ch_diag_10",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "在急性髓系白血病（AML）免疫表型检测中，哪一亚型典型表现为 `CD13+/CD33+/MPO+` 而 **`HLA-DR` 阴性**？",
+      "options": {
+        "A": "AML-M0",
+        "B": "AML-M1",
+        "C": "AML-M3（APL）",
+        "D": "AML-M5",
+        "E": "AML-M6"
+      },
+      "answer": "C",
+      "explanation": "急性早幼粒细胞白血病（APL，AML-M3）的经典免疫表型陷阱即 `HLA-DR(-)`（常亦 `CD34(-)`），同时高表达髓系标志 CD13/CD33/cMPO。",
+      "keyPoint": "APL（M3）典型 HLA-DR 阴性"
+    },
+    {
+      "id": "dg_ch10_q019",
+      "chapterId": "ch_diag_10",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "急性早幼粒细胞白血病（APL）的特征性染色体易位与融合基因分别是：",
+      "options": {
+        "A": "t(9;22) 与 BCR-ABL",
+        "B": "t(15;17) 与 PML-RARA",
+        "C": "t(8;21) 与 AML1-ETO",
+        "D": "inv(16) 与 CBFβ-MYH11",
+        "E": "t(11;14) 与 CCND1-IGH"
+      },
+      "answer": "B",
+      "explanation": "APL 特征性易位为 t(15;17)(q24;q21)（早期写法 q22;q11-22），产生 PML-RARA 融合基因，对全反式维 A 酸（ATRA）+ 亚砷酸高度敏感。",
+      "keyPoint": "APL：t(15;17) / PML-RARA"
+    },
+    {
+      "id": "dg_ch10_q020",
+      "chapterId": "ch_diag_10",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "慢性粒细胞白血病（CML）的特征性染色体易位与对应靶向药物是：",
+      "options": {
+        "A": "t(9;22) / 伊马替尼（TKI）",
+        "B": "t(15;17) / 全反式维 A 酸（ATRA）",
+        "C": "t(8;21) / 利妥昔单抗",
+        "D": "t(14;18) / 铁剂",
+        "E": "inv(16) / 糖皮质激素"
+      },
+      "answer": "A",
+      "explanation": "CML 标志为 Ph 染色体 t(9;22)(q34;q11) 产生 BCR-ABL 融合基因（持续激活酪氨酸激酶），首选酪氨酸激酶抑制剂（TKI，如伊马替尼）。",
+      "keyPoint": "CML：t(9;22) / BCR-ABL / 伊马替尼"
+    },
+    {
+      "id": "dg_ch10_q021",
+      "chapterId": "ch_diag_10",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列哪种变异型 RARA 融合基因阳性 APL 患者对全反式维 A 酸（ATRA）治疗**不敏感**？",
+      "options": {
+        "A": "PML-RARα",
+        "B": "PLZF-RARα 或 STAT5b-RARα",
+        "C": "BCR-ABL",
+        "D": "CD235a 阳性",
+        "E": "Gomori 网状纤维染色 0 级"
+      },
+      "answer": "B",
+      "explanation": "典型 PML-RARα 对 ATRA 极敏感；少数变异型如 PLZF-RARα、STAT5b-RARα 对 ATRA 诱导分化不敏感。",
+      "keyPoint": "变异型 APL 对 ATRA 耐药"
+    },
+    {
+      "id": "dg_ch10_q022",
+      "chapterId": "ch_diag_10",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "常规染色体核型分析中，为确保能可靠检出克隆性异常，通常至少需要分析多少个中期分裂相？",
+      "options": {
+        "A": "3～5 个",
+        "B": "5～10 个",
+        "C": "20～25 个",
+        "D": "100 个",
+        "E": "500 个"
+      },
+      "answer": "C",
+      "explanation": "常规骨髓染色体核型分析一般至少分析 20～25 个分裂相，以防止漏诊低比例克隆异常。",
+      "keyPoint": "核型分析分裂相数量要求"
+    },
+    {
+      "id": "dg_ch10_q023",
+      "chapterId": "ch_diag_10",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列哪种技术最适合用于高灵敏度监测白血病治疗后的微小残留病（MRD）？",
+      "options": {
+        "A": "常规骨髓涂片瑞氏染色",
+        "B": "常规染色体核型分析",
+        "C": "PCR / NGS 分子生物学检测",
+        "D": "Gomori 网状纤维染色",
+        "E": "血沉测定"
+      },
+      "answer": "C",
+      "explanation": "PCR/NGS（及多参数流式细胞术）在灵敏度上远超形态学与常规核型，是 MRD 监测的核心手段。",
+      "keyPoint": "MRD 监测首选 PCR/NGS"
+    },
+    {
+      "id": "dg_ch10_q024",
+      "chapterId": "ch_diag_10",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "当骨髓穿刺反复出现“干抽”、疑似骨髓纤维化时，最重要的补充检查及其特异性病理染色是：",
+      "options": {
+        "A": "重复穿刺胸骨 + MPO 染色",
+        "B": "骨髓活检 + Gomori 网状纤维染色",
+        "C": "骨髓铁染色",
+        "D": "外周血 Ret 计数",
+        "E": "血沉检测"
+      },
+      "answer": "B",
+      "explanation": "骨髓干抽、骨髓纤维化、淋巴瘤浸润等需行骨髓活检评估骨髓结构与纤维增生程度，Gomori 网状纤维染色（0～++++）为经典评估方法。",
+      "keyPoint": "骨髓活检适应证与 Gomori 染色"
+    },
+    {
+      "id": "dg_ch10_q025",
+      "chapterId": "ch_diag_10",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "正常成人骨髓象中，浆细胞占比通常应为：",
+      "options": {
+        "A": "< 2%",
+        "B": "10%～20%",
+        "C": "20%～40%",
+        "D": "40%～60%",
+        "E": "5%～10%"
+      },
+      "answer": "A",
+      "explanation": "正常骨髓象单核细胞 <4%，浆细胞 <2%。若浆细胞显著增多（尤其异常浆细胞）需警惕多发性骨髓瘤。",
+      "keyPoint": "正常骨髓浆细胞 <2%"
+    },
+    {
+      "id": "dg_ch10_q026",
+      "chapterId": "ch_diag_10",
+      "type": "blank",
+      "stem": "【分级/分度表】骨髓有核细胞增生程度 5 级对应“成熟红细胞:有核细胞”比值：极度活跃______，明显活跃______，活跃______，减低______，重度减低______。",
+      "answer": "1:1；10:1；20:1；50:1；300:1",
+      "explanation": "口诀：一极十明二十活，五十减低三百重。",
+      "keyPoint": "骨髓增生程度 5 级比值"
+    },
+    {
+      "id": "dg_ch10_q027",
+      "chapterId": "ch_diag_10",
+      "type": "blank",
+      "stem": "【正常值速测】正常成人骨髓象“2,4,6,7”核心参考值：粒红比（M:E）为______；粒系占______%；红系占约______%；淋巴占约______%；巨核细胞为______个 / 1.5 cm × 3 cm 片膜。",
+      "answer": "2～4:1；40～60；20；20；7～35",
+      "explanation": "另需记住单核细胞 <4%、浆细胞 <2%。",
+      "keyPoint": "正常骨髓象比例参考值"
+    },
+    {
+      "id": "dg_ch10_q028",
+      "chapterId": "ch_diag_10",
+      "type": "blank",
+      "stem": "【正常值速测】正常成人中性粒细胞碱性磷酸酶（NAP）积分为______；骨髓铁染色正常外铁为______。",
+      "answer": "35～70；+～++",
+      "explanation": "内铁（铁粒幼红细胞）正常参考 20%～90%（部分教材 12%～44%）。",
+      "keyPoint": "NAP 积分与骨髓外铁正常值"
+    },
+    {
+      "id": "dg_ch10_q029",
+      "chapterId": "ch_diag_10",
+      "type": "blank",
+      "stem": "【名解与英译中】现代白血病 **MICM 分型**四个字母分别代表：M ______，I ______，C ______，M ______。",
+      "answer": "形态学（Morphology）；免疫学（Immunology）；细胞遗传学（Cytogenetics）；分子生物学（Molecular biology）",
+      "explanation": "MICM 整合形态、细胞化学、免疫表型、核型/FISH 及 PCR/NGS 实现精准分型与靶向治疗。",
+      "keyPoint": "MICM 分型四维组成"
+    },
+    {
+      "id": "dg_ch10_q030",
+      "chapterId": "ch_diag_10",
+      "type": "blank",
+      "stem": "【名解与英译中】写出以下细胞遗传学特征：CML 典型易位______与融合基因______；APL 典型易位______与融合基因______。",
+      "answer": "t(9;22)(q34;q11)；BCR-ABL；t(15;17)(q24;q21)（或 q22;q11-22）；PML-RARA",
+      "explanation": "两大必背白血病易位及其对应靶向治疗：CML 用伊马替尼，APL 用 ATRA+亚砷酸。",
+      "keyPoint": "CML 与 APL 易位及融合基因"
+    },
+    {
+      "id": "dg_ch10_q031",
+      "chapterId": "ch_diag_10",
+      "type": "case",
+      "stem": "【表格简答】请完整列出骨髓有核细胞增生程度的 5 个等级、对应红细胞与有核细胞比值及代表疾病，并简述粒红比升高与减低的原因。",
+      "subQuestions": [
+        "（1）列出 5 级增生程度的比值及代表疾病。",
+        "（2）简述粒红比 >5:1 与 <2:1 各自的常见病因。"
+      ],
+      "answer": "见解析",
+      "explanation": "（1）5 级增生程度：\n- 极度活跃（1:1）：急、慢性白血病。\n- 明显活跃（10:1）：白血病、增生性贫血（溶贫/IDA/巨幼贫）、ITP。\n- 活跃（20:1）：正常骨髓象、部分贫血。\n- 减低（50:1）：慢性再障、粒细胞缺乏症。\n- 重度减低（300:1）：急性（重型）再障。\n（2）粒红比异常（正常 2～4:1）：\n- >5:1（升高）：粒系增多（急/慢粒、化脓性感染、类白血病反应）或红系受抑（纯红细胞再障）。\n- <2:1（减低）：红系显著增生（溶贫、IDA、巨幼贫、真性红细胞增多症）或粒系受抑（粒缺）。",
+      "keyPoint": "骨髓增生程度 5 级表与粒红比异常"
+    },
+    {
+      "id": "dg_ch10_q032",
+      "chapterId": "ch_diag_10",
+      "type": "case",
+      "stem": "【表格简答】简述血液病诊断常用的 5+1 细胞化学染色（MPO、NAP、AS-D NCE、α-NAE+NaF、PAS、铁染色）的核心阳性疾病及临床鉴别意义。",
+      "subQuestions": [
+        "（1）逐项说明 MPO、NAP、AS-D NCE、α-NAE+NaF、PAS 的核心鉴别价值。",
+        "（2）简述骨髓铁染色在缺铁性贫血与铁粒幼细胞性贫血中的特征表现。"
+      ],
+      "answer": "见解析",
+      "explanation": "（1）5 项染色：\n- MPO：标记粒系，AML 阳性（M3/APL+++），ALL 阴性 → 鉴别急髓 vs 急淋首选。\n- NAP（正常积分 35～70）：细菌感染↑/病毒无变；类白↑↑/CML↓甚至 0；再障↑/PNH↓。\n- AS-D NCE：粒细胞特异性酯酶（粒系++～+++，单/淋阴性）。\n- α-NAE + NaF：急单 M5 强阳性且**可被 NaF 抑制**，急粒不被抑制。\n- PAS：正常幼红阴性，**M6 红白血病病理性幼红细胞强阳性+++**。\n（2）铁染色（普鲁士蓝）：IDA 时内外铁均减低或消失（确诊金标准）；铁粒幼细胞性贫血/MDS 时外铁增多，出现环形铁粒幼细胞（>15%，伴 SF3B1 突变时 >5%）。",
+      "keyPoint": "5+1 细胞化学染色核心鉴别表"
+    },
+    {
+      "id": "dg_ch10_q033",
+      "chapterId": "ch_diag_10",
+      "type": "case",
+      "stem": "【综合病例分析】32 岁男性，因高热、口腔溃疡、皮肤广泛瘀斑 1 周就诊。外周血常规：WBC 2.1×10⁹/L，Hb 84 g/L，PLT 18×10⁹/L。骨髓穿刺示：有核细胞增生极度活跃，异常早幼粒细胞占 82%，胞质充满粗大紫红色嗜天青颗粒，易见成束 Auer 小体；MPO 染色强阳性（+++）；免疫表型 CD13+、CD33+、MPO+、HLA-DR(-)。",
+      "subQuestions": [
+        "（1）最可能的临床诊断是什么？属于 FAB 分型的哪一型？",
+        "（2）指出该病特征性的染色体易位、融合基因及首选诱导分化靶向治疗。",
+        "（3）为何本例患者初期极易并发致命出血？"
+      ],
+      "answer": "见解析",
+      "explanation": "（1）诊断：**急性早幼粒细胞白血病（APL）**，即 **AML-M3**。依据：骨髓异常早幼粒细胞 82%、成束 Auer 小体、MPO 强阳性、免疫表型 CD13+/CD33+/HLA-DR(-)。\n（2）遗传学与治疗：特征性易位 **`t(15;17)(q24;q21)`**（早期文献亦记 q22;q11-22），形成 **`PML-RARA`** 融合基因。首选 **全反式维 A 酸（ATRA）联合亚砷酸** 诱导分化治疗。\n（3）出血机制：除了 PLT 重度减少（18×10⁹/L < 30×10⁹/L），异常早幼粒细胞释放大量促凝及纤溶物质，极易诱发 **弥散性血管内凝血（DIC）** 与继发性纤溶亢进，导致重度及颅内出血风险极高。",
+      "keyPoint": "APL（AML-M3）MICM 整合病例分析"
+    }
+  ]
+}

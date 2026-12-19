@@ -1,0 +1,1215 @@
+{
+  "semesterId": "sem_3a",
+  "semesterName": "大三上",
+  "subjectId": "sub_genetics",
+  "subjectName": "医学遗传学",
+  "chapterId": "ch_gen_17_diagnosis",
+  "chapterName": "遗传病的诊断（第17章）",
+  "order": 17,
+  "questions": [
+    {
+      "id": "gen_ch17_dx_q001",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列关于“先天性”与“遗传性”关系的表述，正确的是",
+      "options": {
+        "A": "先天性疾病都是遗传病",
+        "B": "遗传病在出生时一定已出现症状",
+        "C": "先天性风疹属于先天性但非遗传性疾病",
+        "D": "亨廷顿病属于先天性但非遗传性疾病",
+        "E": "二者是完全重合的同义词"
+      },
+      "answer": "C",
+      "explanation": "先天性≠遗传性（如先天性梅毒、先天性风疹）；遗传性≠先天性（如成年起病的亨廷顿病）。",
+      "keyPoint": "先天性与遗传性的区别"
+    },
+    {
+      "id": "gen_ch17_dx_q002",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "同一基因的不同突变可以表现为完全不同的疾病，这种现象称为",
+      "options": {
+        "A": "临床异质性",
+        "B": "遗传异质性",
+        "C": "遗传早现",
+        "D": "外显不全",
+        "E": "表型模拟"
+      },
+      "answer": "B",
+      "explanation": "课件指出：同一基因的不同突变可表现成完全不同的病（遗传异质性）；不同基因的突变又可表现成同一种病（临床异质性）。",
+      "keyPoint": "遗传异质性 vs 临床异质性"
+    },
+    {
+      "id": "gen_ch17_dx_q003",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "按诊断时间分类，对“已携带明确致病突变但尚无症状的高危个体”实施的诊断是",
+      "options": {
+        "A": "临症诊断",
+        "B": "症状前诊断",
+        "C": "产前诊断",
+        "D": "胚胎植入前诊断",
+        "E": "新生儿筛查"
+      },
+      "answer": "B",
+      "explanation": "症状前诊断针对有较高遗传病发病风险、尚未出现症状的高危个体，目的是在器质性病变前预防与干预。",
+      "keyPoint": "四类诊断窗口区分"
+    },
+    {
+      "id": "gen_ch17_dx_q004",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "开展“症状前诊断”必须同时满足的两个前提是",
+      "options": {
+        "A": "患者已出现早期症状、费用自付",
+        "B": "家系致病性突变明确、经知情同意",
+        "C": "年龄小于 18 岁、父母代为决定",
+        "D": "属于可根治疾病、采用 NGS 平台",
+        "E": "有近亲婚配史、已婚已育"
+      },
+      "answer": "B",
+      "explanation": "症状前诊断两个前提：① 必须已有明确的家系致病性突变；② 必须经知情同意（对不可干预疾病如亨廷顿病尤需谨慎）。",
+      "keyPoint": "症状前诊断的两个前提"
+    },
+    {
+      "id": "gen_ch17_dx_q005",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "角膜周边出现棕绿色 K-F 环、双下肢“鹤腿”样萎缩、腐臭鼠尿味分别最典型提示的遗传病是",
+      "options": {
+        "A": "Wilson 病、CMT、PKU",
+        "B": "DMD、PKU、MSUD",
+        "C": "Wilson 病、DMD、MSUD",
+        "D": "PKU、CMT、Wilson 病",
+        "E": "MSUD、Wilson 病、DMD"
+      },
+      "answer": "A",
+      "explanation": "一望：角膜 K-F 环=肝豆状核变性（Wilson 病），“鹤腿”/倒立酒瓶样下肢=腓骨肌萎缩症（CMT）；一闻：鼠尿味=苯丙酮尿症（PKU）。",
+      "keyPoint": "遗传病特异性体征"
+    },
+    {
+      "id": "gen_ch17_dx_q006",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "杜氏肌营养不良（DMD）患儿常出现“鸭步”、Gowers 征阳性，其最有提示意义的常规生化指标变化是",
+      "options": {
+        "A": "血苯丙氨酸显著升高",
+        "B": "血清肌酸激酶（CK）升高数倍乃至上百倍",
+        "C": "血清铜蓝蛋白明显升高",
+        "D": "尿有机酸特征性增高",
+        "E": "平均红细胞体积（MCV）降低"
+      },
+      "answer": "B",
+      "explanation": "DMD 患儿血清 CK 可达正常上限（<200 U/L）的数倍乃至上百倍（例中达 33,400 U/L）。",
+      "keyPoint": "DMD 血清 CK 显著升高"
+    },
+    {
+      "id": "gen_ch17_dx_q007",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列哪项最提示单基因病分析中出现了“遗传早现”现象",
+      "options": {
+        "A": "父母正常而患儿为新发突变",
+        "B": "携带致病基因者终生不发病",
+        "C": "强直性肌营养不良在连续世代中发病更早、症状更重",
+        "D": "同一缺失在父源与母源传递时表现完全不同",
+        "E": "不同组织中 mtDNA 突变比例不同"
+      },
+      "answer": "C",
+      "explanation": "遗传早现常见于动态突变病（如强直性肌营养不良、SCA），表现为世代传递中发病更早、更重。",
+      "keyPoint": "七种易误判遗传现象"
+    },
+    {
+      "id": "gen_ch17_dx_q008",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "新生儿遗传代谢病“代谢危象”最常急性恶化的时间窗和典型实验室特征是",
+      "options": {
+        "A": "生后 1 小时内；高钙血症",
+        "B": "生后第 2–5 日喂养后；高氨血症、高阴离子间隙代酸、低血糖、高乳酸",
+        "C": "生后 3–6 个月；贫血伴网织红细胞升高",
+        "D": "学龄期；血清 CK 轻度升高",
+        "E": "青春期；生长激素缺乏"
+      },
+      "answer": "B",
+      "explanation": "代谢危象常出生时正常、喂养后尤其生后第 2–5 日迅速恶化，伴高氨血症、高阴离子间隙代谢性酸中毒、低血糖、高乳酸血症、酮症等。",
+      "keyPoint": "新生儿代谢危象识别"
+    },
+    {
+      "id": "gen_ch17_dx_q009",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于完整家系系谱绘制的“三个性”，正确的是",
+      "options": {
+        "A": "随机性、完整性、匿名性",
+        "B": "系统性、完整性、可靠性",
+        "C": "简洁性、保密性、前瞻性",
+        "D": "针对性、连续性、经济性",
+        "E": "统一性、广泛性、开放性"
+      },
+      "answer": "B",
+      "explanation": "系谱须保证系统性（不漏同胞/流产/早逝者）、完整性（三代以上且含表型细节）、可靠性（关键成员亲自核实）。",
+      "keyPoint": "家系系谱绘制三原则"
+    },
+    {
+      "id": "gen_ch17_dx_q010",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列有关新生儿遗传代谢病代谢危象的判定，错误的是",
+      "options": {
+        "A": "需结合急性临床恶化、代谢异常证据与进展紧迫性",
+        "B": "须在病因未完全明确前立即启动代谢支持和急救",
+        "C": "单独、轻度且无临床恶化的血氨轻度升高即可诊断代谢危象",
+        "D": "易被误诊为新生儿窒息、严重感染或肺透明膜病",
+        "E": "同胞不明原因新生儿死亡是重要家族史危险信号"
+      },
+      "answer": "C",
+      "explanation": "课件强调：代谢危象不是某一指标异常的同义词，单独、轻度且无临床恶化的血氨、乳酸或血糖异常不能直接等同于代谢危象。",
+      "keyPoint": "代谢危象判定误区"
+    },
+    {
+      "id": "gen_ch17_dx_q011",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "目前新生儿遗传代谢病筛查的主力平台，可一次进样同时测定数十种氨基酸和酰基肉碱的是",
+      "options": {
+        "A": "串联质谱（MS/MS）",
+        "B": "气相色谱-质谱（GC-MS）",
+        "C": "液相色谱-质谱（LC-MS）",
+        "D": "荧光原位杂交（FISH）",
+        "E": "反向斑点杂交（RDB）"
+      },
+      "answer": "A",
+      "explanation": "MS/MS（串联质谱）一次进样测数十种氨基酸、酰基肉碱，是新生儿遗传代谢病筛查主力；GC-MS 主攻尿有机酸；LC-MS 主攻极性化合物。",
+      "keyPoint": "三大质谱平台分工"
+    },
+    {
+      "id": "gen_ch17_dx_q012",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "在有机酸血症的经典诊断中，检测“尿有机酸”最常选用的平台是",
+      "options": {
+        "A": "MS/MS",
+        "B": "GC-MS",
+        "C": "LC-MS",
+        "D": "Sanger 测序",
+        "E": "MLPA"
+      },
+      "answer": "B",
+      "explanation": "气相色谱-质谱（GC-MS）是尿有机酸分析及有机酸血症诊断的经典方法。",
+      "keyPoint": "GC-MS 用于尿有机酸分析"
+    },
+    {
+      "id": "gen_ch17_dx_q013",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "根据课件中我国 7,819,662 例新生儿筛查确诊数据，检出例数排在前两位的病种是",
+      "options": {
+        "A": "苯丙酮尿症和枫糖尿症",
+        "B": "高苯丙氨酸血症和甲基丙二酸血症",
+        "C": "原发性肉碱缺乏症和异戊酸血症",
+        "D": "丙酸血症和瓜氨酸血症",
+        "E": "酪氨酸血症和生物素酶缺乏症"
+      },
+      "answer": "B",
+      "explanation": "前 3 位依次为：① 高苯丙氨酸血症（730 例，1/10,712）；② 甲基丙二酸血症（514 例，1/15,213）；③ 原发性肉碱缺乏症（319 例，1/24,513）。",
+      "keyPoint": "我国新生儿筛查常见病顺位"
+    },
+    {
+      "id": "gen_ch17_dx_q014",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "常规 G 显带染色体核型分析的分辨率约为",
+      "options": {
+        "A": "单碱基级",
+        "B": "10–100 kb 级",
+        "C": "100 kb–1 Mb 级",
+        "D": "5–10 Mb",
+        "E": "50–100 Mb"
+      },
+      "answer": "D",
+      "explanation": "分辨率阶梯：G 显带核型 5–10 Mb → FISH 100 kb–1 Mb → CMA/CNV-seq 10–100 kb 级 → 基因测序单碱基。",
+      "keyPoint": "细胞与分子技术分辨率阶梯"
+    },
+    {
+      "id": "gen_ch17_dx_q015",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "教材原文列出“染色体核型分析 11 条指征”，其中“智力低下伴大耳、大睾丸和多动症”主要提示",
+      "options": {
+        "A": "唐氏综合征",
+        "B": "Turner 综合征",
+        "C": "脆性 X 综合征",
+        "D": "猫叫综合征",
+        "E": "Edwards 综合征"
+      },
+      "answer": "C",
+      "explanation": "核型分析第⑩条“智力低下伴大耳、大睾丸和多动症”典型提示脆性 X 综合征。",
+      "keyPoint": "核型分析第⑩条指征"
+    },
+    {
+      "id": "gen_ch17_dx_q016",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "某夫妇有反复流产史，怀疑一方携带染色体“平衡易位”，首选的检测技术是",
+      "options": {
+        "A": "aCGH 芯片",
+        "B": "SNP array",
+        "C": "CNV-seq",
+        "D": "G 显带核型分析",
+        "E": "MLPA"
+      },
+      "answer": "D",
+      "explanation": "平衡易位与倒位没有基因拷贝数增减，CMA（aCGH/SNP array）和 CNV-seq 均无法检出，须采用 G 显带核型分析。",
+      "keyPoint": "平衡易位检测须用核型分析"
+    },
+    {
+      "id": "gen_ch17_dx_q017",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "与 aCGH 相比，SNP array（单核苷酸多态性微阵列）的独特检测优势是可以检出",
+      "options": {
+        "A": "点突变和移码突变",
+        "B": "平衡易位和倒位",
+        "C": "大多数单亲二体（UPD）和多倍体",
+        "D": "mRNA 表达量改变",
+        "E": "动态突变精确重复数"
+      },
+      "answer": "C",
+      "explanation": "SNP array 可同时读取拷贝数与 SNP 基因型，因此能检出 CNV + 大多数 UPD + 多倍体 + 一定水平嵌合体；aCGH 与 CNV-seq 均不能查 UPD 与三倍体。",
+      "keyPoint": "SNP array 独特优势"
+    },
+    {
+      "id": "gen_ch17_dx_q018",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "对于“不明原因智力障碍/发育迟缓、多发先天畸形、孤独症谱系”患儿，目前已被共识推荐替代核型作为一线检测的是",
+      "options": {
+        "A": "G 显带核型分析",
+        "B": "FISH",
+        "C": "染色体微阵列分析（CMA）",
+        "D": "Southern 印迹",
+        "E": "焦磷酸测序"
+      },
+      "answer": "C",
+      "explanation": "ACMG 2010 共识及教材指出：CMA 在不明原因智力障碍/发育迟缓、多发先天畸形、孤独症谱系中已取代核型成为一线检测。",
+      "keyPoint": "CMA 成为一线检测的指征"
+    },
+    {
+      "id": "gen_ch17_dx_q019",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于荧光原位杂交（FISH）的临床应用边界，下列说法正确的是",
+      "options": {
+        "A": "无需预设靶点即可扫描全基因组微缺失",
+        "B": "适合 22q11.2 微缺失、Williams 综合征等已知靶点快检",
+        "C": "分辨率高于所有高通量测序技术",
+        "D": "可直接诊断所有单基因点突变",
+        "E": "在表型完全不明时是首选扫描工具"
+      },
+      "answer": "B",
+      "explanation": "FISH 是“已知靶点”的定点检测，分辨率 100 kb–1 Mb，可用于 22q11.2、Williams 综合征、产前快速 13/18/21/X/Y 探针，但不能替代 CMA/CNV-seq。",
+      "keyPoint": "FISH 定点检测定位"
+    },
+    {
+      "id": "gen_ch17_dx_q020",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列关于 CNV-seq（低深度全基因组测序）的叙述，正确的是",
+      "options": {
+        "A": "不能检测拷贝数变异（CNV）",
+        "B": "成本高于传统 CMA",
+        "C": "可同时准确检出 UPD 与三倍体",
+        "D": "与 CMA 互补，但不能检出 UPD 与三倍体",
+        "E": "需要长期细胞培养"
+      },
+      "answer": "D",
+      "explanation": "CNV-seq 成本低于 CMA，广泛用于产前与产后 CNV 检测，但其缺陷是不能检测 UPD 与三倍体。",
+      "keyPoint": "CNV-seq 优点与局限"
+    },
+    {
+      "id": "gen_ch17_dx_q021",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "1978 年首次采用 DNA 重组技术对血红蛋白病进行产前诊断、开创“基因诊断”先河的华裔科学家是",
+      "options": {
+        "A": "卢煜明",
+        "B": "简悦威",
+        "C": "谈家桢",
+        "D": "吴旻",
+        "E": "Waddington"
+      },
+      "answer": "B",
+      "explanation": "1978 年简悦威（Yuet-Wai Kan）首次采用 DNA 重组技术完成血红蛋白病产前诊断，开创基因诊断先河。",
+      "keyPoint": "简悦威 1978 开创基因诊断"
+    },
+    {
+      "id": "gen_ch17_dx_q022",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列哪项不是基因诊断（分子诊断）的典型特点",
+      "options": {
+        "A": "特异性强",
+        "B": "灵敏度高（微量乃至单细胞）",
+        "C": "应用广泛（症状前、产前、筛查）",
+        "D": "受基因表达组织特异性和发育阶段严格限制",
+        "E": "任何有核细胞均携带相同基因组，取样便利"
+      },
+      "answer": "D",
+      "explanation": "基因检测直接针对 DNA，不受个体发育阶段性和基因表达组织特异性的限制。",
+      "keyPoint": "基因诊断四大特点"
+    },
+    {
+      "id": "gen_ch17_dx_q023",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "检测基因突变导致的 mRNA 表达量变化，经典选用的核酸分子杂交技术是",
+      "options": {
+        "A": "Southern 印迹（SB）",
+        "B": "Northern 印迹（NB）",
+        "C": "反向斑点杂交（RDB）",
+        "D": "RFLP",
+        "E": "STR"
+      },
+      "answer": "B",
+      "explanation": "Southern 印迹检测 DNA（大片段缺失/酶切位点变化）；Northern 印迹检测 RNA（mRNA 表达量变化）。",
+      "keyPoint": "Southern vs Northern"
+    },
+    {
+      "id": "gen_ch17_dx_q024",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "国内最常用于中国人 β 地中海贫血与常见耳聋基因（如 GJB2、SLC26A4）“常见突变套餐”检测的杂交技术是",
+      "options": {
+        "A": "Southern 印迹",
+        "B": "Northern 印迹",
+        "C": "反向斑点杂交（RDB）",
+        "D": "RNA-seq",
+        "E": "胎儿镜"
+      },
+      "answer": "C",
+      "explanation": "RDB 将探针固定在膜上与扩增样本反向杂交，性价比高，国内常用于 β 地贫与耳聋常见突变检测。",
+      "keyPoint": "RDB 临床常见用途"
+    },
+    {
+      "id": "gen_ch17_dx_q025",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "在 PCR 衍生技术中，临床最常作为“外显子剂量计”用于检测 DMD 大片段缺失、SMN1 外显子 7 纯合缺失、BRCA1 重排的是",
+      "options": {
+        "A": "qPCR",
+        "B": "dPCR",
+        "C": "MLPA",
+        "D": "RFLP",
+        "E": "DHPLC"
+      },
+      "answer": "C",
+      "explanation": "MLPA（多重连接探针扩增）可在一次反应中同时检测几十个外显子的拷贝数剂量，是 DMD、SMA、BRCA1 及 PWS/AS 重排的一线工具。",
+      "keyPoint": "MLPA 临床定位与典型病种"
+    },
+    {
+      "id": "gen_ch17_dx_q026",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列 PCR 衍生技术中，能够实现绝对定量而不依赖标准曲线的是",
+      "options": {
+        "A": "常规 PCR",
+        "B": "qPCR（荧光定量 PCR）",
+        "C": "dPCR（数字 PCR）",
+        "D": "RFLP",
+        "E": "STR"
+      },
+      "answer": "C",
+      "explanation": "数字 PCR（dPCR）通过对微滴/微腔进行终点计数实现绝对定量，不依赖标准曲线。",
+      "keyPoint": "dPCR 绝对定量特点"
+    },
+    {
+      "id": "gen_ch17_dx_q027",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "在基础资料中，针对可能的未知单核苷酸多态性和点突变进行快速筛查的色谱技术是",
+      "options": {
+        "A": "MS/MS",
+        "B": "GC-MS",
+        "C": "DHPLC（变性高效液相色谱）",
+        "D": "Southern 印迹",
+        "E": "FISH"
+      },
+      "answer": "C",
+      "explanation": "变性高效液相色谱（DHPLC）是经典的未知 SNP 及突变筛查技术。",
+      "keyPoint": "DHPLC 突变筛查定位"
+    },
+    {
+      "id": "gen_ch17_dx_q028",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "在二代测序（NGS）广泛应用的今天，Sanger 测序（双脱氧链终止法）的核心临床角色是",
+      "options": {
+        "A": "完全被淘汰",
+        "B": "用于大规模人群新生儿筛查",
+        "C": "作为 NGS 报出可疑变异的“验证者”（含家系共分离复核）",
+        "D": "替代核型检测平衡易位",
+        "E": "替代 MS/MS 检测尿有机酸"
+      },
+      "answer": "C",
+      "explanation": "NGS 存在假阳性可能，报出的每个可疑变异均常用 Sanger 在患者及父母身上复核验证（杂合突变呈双峰）。",
+      "keyPoint": "Sanger 测序的验证角色"
+    },
+    {
+      "id": "gen_ch17_dx_q029",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列哪项属于焦磷酸测序（pyrosequencing）的教材典型用途",
+      "options": {
+        "A": "CpG 甲基化分析与 SNP 分型",
+        "B": "检测大片段染色体倒位",
+        "C": "全基因组从头组装",
+        "D": "测定长读长全长转录本",
+        "E": "替代羊膜穿刺"
+      },
+      "answer": "A",
+      "explanation": "焦磷酸测序读长较短（数十 bp），教材列出四类用途：SNP 位点分析、等位基因频率测定、微生物分型鉴定、CpG 甲基化分析。",
+      "keyPoint": "焦磷酸测序四类用途"
+    },
+    {
+      "id": "gen_ch17_dx_q030",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "二代测序（NGS）五种分类中，最适合发现“剪接异常”和“融合基因”的是",
+      "options": {
+        "A": "靶向捕获测序（Panel）",
+        "B": "全外显子组测序（WES）",
+        "C": "全基因组测序（WGS）",
+        "D": "转录组测序（RNA-seq）",
+        "E": "表观组测序"
+      },
+      "answer": "D",
+      "explanation": "RNA-seq 直接检测细胞或组织的 RNA 表达水平，可发现剪接异常与融合基因；但需合适靶组织且表达具时空特异性。",
+      "keyPoint": "RNA-seq 独特价值"
+    },
+    {
+      "id": "gen_ch17_dx_q031",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "三代测序（单分子、长读长测序）相比二代短读长测序最突出的优势是",
+      "options": {
+        "A": "费用最低、通量最高",
+        "B": "只能测 50 bp 以内短片段",
+        "C": "无需 PCR 扩增，可跨越重复序列区、结构变异断点并读出全长转录本",
+        "D": "无需生物信息学分析",
+        "E": "可替代临床所有生化检查"
+      },
+      "answer": "C",
+      "explanation": "三代测序单分子长读长、无需 PCR 扩增（无 GC 偏好），能跨越动态突变串联重复与结构变异断点，并直接读出全长 isoform。",
+      "keyPoint": "三代测序核心优势"
+    },
+    {
+      "id": "gen_ch17_dx_q032",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列关于 WES/WGS 报出“阴性”结果的理解，正确的是",
+      "options": {
+        "A": "可以 100% 排除所有遗传病",
+        "B": "可能漏检深度不足区域、GC 富集区、深部内含子变异、结构变异或甲基化异常",
+        "C": "说明患者一定属于多基因病",
+        "D": "不需要再做任何随访或表型评估",
+        "E": "应立刻重复做同一项 Panel 检测"
+      },
+      "answer": "B",
+      "explanation": "WES/WGS 阴性不等于无遗传病；需警惕测序覆盖/GC 偏好、内含子/结构/重复扩增/表观遗传异常，必要时升级技术或补 RNA-seq/三代测序。",
+      "keyPoint": "WES/WGS 阴性盲区"
+    },
+    {
+      "id": "gen_ch17_dx_q033",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "用测序技术分别检测遗传病、肿瘤和感染性疾病时，其关注的目标序列来源依次为",
+      "options": {
+        "A": "体细胞突变、胚系变异、外来序列",
+        "B": "胚系变异、体细胞突变、外来序列",
+        "C": "外来序列、胚系变异、体细胞突变",
+        "D": "均为体细胞突变",
+        "E": "均为胚系变异"
+      },
+      "answer": "B",
+      "explanation": "临床思维训练：查遗传病看胚系变异（全身一致）；查肿瘤看体细胞突变（需与正常组织比对）；查感染看外来病原序列（mNGS）。",
+      "keyPoint": "三类测序场景目标区分"
+    },
+    {
+      "id": "gen_ch17_dx_q034",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列哪种情况属于产前诊断的“禁忌症”",
+      "options": {
+        "A": "孕妇年龄 38 岁",
+        "B": "夫妇之一为平衡易位携带者",
+        "C": "有习惯性流产史",
+        "D": "已出现先兆流产、妊娠时间过长或有出血倾向",
+        "E": "羊水过多"
+      },
+      "answer": "D",
+      "explanation": "课件明确列出产前诊断禁忌症：已出现先兆流产、妊娠时间过长、有出血倾向的孕妇不宜做产前诊断。",
+      "keyPoint": "产前诊断禁忌症"
+    },
+    {
+      "id": "gen_ch17_dx_q035",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "1997 年首次从孕妇外周血浆总游离 DNA 中用实时定量 PCR 扩增出男胎 SRY 序列的学者是",
+      "options": {
+        "A": "简悦威",
+        "B": "卢煜明（Dennis Lo）",
+        "C": "Fuchs",
+        "D": "Edwards",
+        "E": "Yamanaka"
+      },
+      "answer": "B",
+      "explanation": "1997 年卢煜明（Yuk Ming Dennis Lo）在母血浆中发现男胎游离 DNA（SRY 序列），奠定了 NIPT 的科学基础。",
+      "keyPoint": "卢煜明 1997 发现 cffDNA"
+    },
+    {
+      "id": "gen_ch17_dx_q036",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "孕妇外周血浆中的胎儿游离 DNA（cffDNA）主要来源于",
+      "options": {
+        "A": "胎儿有核红细胞破裂",
+        "B": "胎盘滋养层细胞的凋亡",
+        "C": "母体白细胞重排",
+        "D": "羊膜上皮细胞脱落",
+        "E": "前次妊娠存留细胞"
+      },
+      "answer": "B",
+      "explanation": "cffDNA 主要来自胎盘滋养层细胞的凋亡（而非胎儿本身），占母血浆游离 DNA 的百分之几到十几，分娩后很快被清除。",
+      "keyPoint": "cffDNA 来源于胎盘滋养层"
+    },
+    {
+      "id": "gen_ch17_dx_q037",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "在我国《孕妇外周血胎儿游离 DNA 产前筛查与诊断技术规范》中，NIPT 的适宜检测孕周是",
+      "options": {
+        "A": "6–9 周",
+        "B": "10–11 周",
+        "C": "12⁺⁰–22⁺⁶ 周",
+        "D": "24–28 周",
+        "E": "32–36 周"
+      },
+      "answer": "C",
+      "explanation": "NIPT 适宜孕周为 12⁺⁰–22⁺⁶ 周。",
+      "keyPoint": "NIPT 适宜孕周"
+    },
+    {
+      "id": "gen_ch17_dx_q038",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列哪项不是母血胎儿有核红细胞用于无创产前诊断难以临床普及的瓶颈",
+      "options": {
+        "A": "母血中数量极其稀少（约 1 个细胞/mL）",
+        "B": "分离富集昂贵且繁琐复杂",
+        "C": "分娩后可存留母血若干年影响后续妊娠",
+        "D": "细胞内不含任何胎儿核 DNA",
+        "E": "综合技术门槛高于 cffDNA"
+      },
+      "answer": "D",
+      "explanation": "胎儿有核红细胞含有完整胎儿核 DNA（原理成立），但因量太少、分离太难、会“留底”三大瓶颈被 cffDNA 路线超越。",
+      "keyPoint": "胎儿有核红细胞三大瓶颈"
+    },
+    {
+      "id": "gen_ch17_dx_q039",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列四种有创产前诊断方法中，妊娠早期（10–11 周）即可实施、但流产风险约为羊膜穿刺 2 倍的是",
+      "options": {
+        "A": "羊膜穿刺术",
+        "B": "绒毛取样（CVS）",
+        "C": "脐带穿刺术",
+        "D": "胎儿镜检查",
+        "E": "NIPT"
+      },
+      "answer": "B",
+      "explanation": "绒毛取样（CVS）最佳孕周 10–11 周，可早期获得结果，但标本易污染、流产风险为羊膜穿刺的 2 倍，且须警惕胎盘特异性嵌合（CPM）。",
+      "keyPoint": "CVS 孕周与风险"
+    },
+    {
+      "id": "gen_ch17_dx_q040",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "羊膜穿刺术（羊水穿刺）的最佳妊娠时间和最主要优势分别是",
+      "options": {
+        "A": "10–11 周；最早完成",
+        "B": "16–20 周；最常用、细胞量足、相对安全",
+        "C": "18–20 周；可直视观察并进行宫内治疗",
+        "D": "约 28 周；用于胎儿血液病补救",
+        "E": "全孕期；完全无创"
+      },
+      "answer": "B",
+      "explanation": "羊膜穿刺（1956 Fuchs 首建）最佳孕周 16–20 周，最常用、培养成功率高、风险相对小，并可同时测羊水 AFP。",
+      "keyPoint": "羊膜穿刺最佳孕周"
+    },
+    {
+      "id": "gen_ch17_dx_q041",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "孕妇错过绒毛取样与羊膜穿刺最佳时机，或怀疑胎儿血液系统疾病、先天性免疫缺陷时，最适宜的“补救性”有创取样方法是",
+      "options": {
+        "A": "重复 NIPT",
+        "B": "脐带穿刺术",
+        "C": "再次行绒毛取样",
+        "D": "胎儿 X 线",
+        "E": "PGT-M"
+      },
+      "answer": "B",
+      "explanation": "脐带穿刺（一般约 18 周后）用于错过早中期时机或羊水培养失败时的补救，独特价值是直接评估胎儿血液病与先天性免疫缺陷。",
+      "keyPoint": "脐带穿刺定位与价值"
+    },
+    {
+      "id": "gen_ch17_dx_q042",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "四种有创产前诊断方法中，唯一可以直视观察胎儿畸形并同时开展宫内治疗的是",
+      "options": {
+        "A": "绒毛取样（CVS）",
+        "B": "羊膜穿刺术",
+        "C": "脐带穿刺术",
+        "D": "胎儿镜检查",
+        "E": "B 超引导穿刺"
+      },
+      "answer": "D",
+      "explanation": "胎儿镜检查（18–20 周）可直视观察畸形并实施宫内治疗，但操作难、并发症多，尚难广泛开展。",
+      "keyPoint": "胎儿镜的独特能力"
+    },
+    {
+      "id": "gen_ch17_dx_q043",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "CVS（绒毛取样）报出异常或嵌合结果时仍需羊膜穿刺复核，主要原因是",
+      "options": {
+        "A": "绒毛 DNA 只能检测线粒体病",
+        "B": "绒毛属胎盘组织，存在胎盘特异性嵌合（CPM）",
+        "C": "绒毛无法提取出完整基因组",
+        "D": "羊水穿刺完全没有流产风险",
+        "E": "绒毛检测不能区分男女"
+      },
+      "answer": "B",
+      "explanation": "绒毛是胎盘组织，与胎儿同源但不完全等同，存在胎盘特异性嵌合（CPM），故异常/嵌合须经羊膜穿刺复核。",
+      "keyPoint": "CVS 警惕胎盘特异性嵌合"
+    },
+    {
+      "id": "gen_ch17_dx_q044",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于 PGT 现行三大分支 PGT-A、PGT-SR、PGT-M 的对应关系，正确的是",
+      "options": {
+        "A": "A 管单基因、SR 管数目、M 管结构",
+        "B": "A 管数目（非整倍体）、SR 管结构重排、M 管单基因病",
+        "C": "A 管代谢病、SR 管肿瘤、M 管感染",
+        "D": "PGT-A 等同于旧称 PGD",
+        "E": "PGT-M 不需要任何家系信息"
+      },
+      "answer": "B",
+      "explanation": "PGT-A（相当于旧称 PGS）管非整倍体筛查；PGT-SR 管相互易位/罗氏易位/倒位等结构重排；PGT-M 管单基因病、HLA 配型及肿瘤易感基因剔除。",
+      "keyPoint": "PGT-A / SR / M 分支"
+    },
+    {
+      "id": "gen_ch17_dx_q045",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "在 PGT 流程中，优先采用卵胞质内单精子注射（ICSI）而非普通 IVF 的最主要原因是",
+      "options": {
+        "A": "提高胚胎嵌合率",
+        "B": "避免受精时精子（及颗粒细胞）DNA 混入造成污染性假阳性",
+        "C": "免去后续单细胞全基因组扩增",
+        "D": "可直接诊断胎儿畸形",
+        "E": "缩短取卵时间"
+      },
+      "answer": "B",
+      "explanation": "ICSI 只注入单个精子，可最大程度避免外源性精子/颗粒细胞 DNA 污染单细胞检测。",
+      "keyPoint": "PGT 中 ICSI 的作用"
+    },
+    {
+      "id": "gen_ch17_dx_q046",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "PGT 活检取出单个卵裂球后必须先做全基因组扩增（WGA），因为单个细胞中的 DNA 总量仅约为",
+      "options": {
+        "A": "0.06 pg",
+        "B": "6 pg",
+        "C": "600 pg",
+        "D": "6 ng",
+        "E": "6 μg"
+      },
+      "answer": "B",
+      "explanation": "单个二倍体人细胞 DNA 含量仅约 6 pg，无法直接满足测序或芯片需求，故须先做全基因组扩增（WGA，如 MDA）。",
+      "keyPoint": "单细胞 DNA 约 6 pg"
+    },
+    {
+      "id": "gen_ch17_dx_q047",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "目前临床最常用的主流 PGT 活检方式是",
+      "options": {
+        "A": "受精前极体活检",
+        "B": "受精后第 3 天卵裂球活检",
+        "C": "受精后第 5–6 天囊胚滋养层活检",
+        "D": "羊膜腔穿刺活检",
+        "E": "绒毛吸取活检"
+      },
+      "answer": "C",
+      "explanation": "囊胚滋养层活检（受精后第 5–6 天）可获取 5–8 个细胞、对胚胎发育影响小，是目前主流；极体只能测女方来源且极少用。",
+      "keyPoint": "囊胚滋养层活检为当前主流"
+    },
+    {
+      "id": "gen_ch17_dx_q048",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "在 PGT 检测导致“假阴性（误移植了异常胚胎）”的原因中，最具代表性的扩增技术问题是",
+      "options": {
+        "A": "胚胎自我修复",
+        "B": "等位基因脱扣（ADO）",
+        "C": "母体年龄偏小",
+        "D": "囊胚冷冻保存",
+        "E": "家系连锁分析"
+      },
+      "answer": "B",
+      "explanation": "假阴性三大来源：外源性 DNA 污染、等位基因脱扣（ADO，目标基因某一等位基因未扩增）、扩增不全或失败。",
+      "keyPoint": "PGT 假阴性与 ADO"
+    },
+    {
+      "id": "gen_ch17_dx_q049",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "ACMG/AMP 变异致病性五级分类中，报告为“意义未明变异（VUS）”时，下列处置最规范的是",
+      "options": {
+        "A": "按致病突变启动特异性药物治疗",
+        "B": "按阴性结果向家属保证完全正常",
+        "C": "说明其既非致病也非排除，结合表型、家系验证与随访解读",
+        "D": "直接作为终止妊娠的唯一依据",
+        "E": "隐瞒结果不告知患者"
+      },
+      "answer": "C",
+      "explanation": "VUS 是证据不足以判定致病或良性的变异，不能确诊也不能排除，需通过家系验证、表型匹配、随访及升级检测进一步厘清。",
+      "keyPoint": "VUS 临床规范解读"
+    },
+    {
+      "id": "gen_ch17_dx_q050",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "国际人群级新生儿基因组筛查（gNBS）主流项目筛查阳性率集中在 1.3%–3.7%，其最核心的病种纳入标准是",
+      "options": {
+        "A": "所有成年期发病疾病",
+        "B": "可治疗、早发、高外显",
+        "C": "仅纳入不可治疗的罕见病",
+        "D": "只看外貌体征基因",
+        "E": "仅覆盖染色体三体"
+      },
+      "answer": "B",
+      "explanation": "GUARDIAN、BabyDetect、BabyScreen+、Early Check 等主流 gNBS 项目均以“可治疗、早发、高外显”为核心纳入标准。",
+      "keyPoint": "gNBS 核心纳入标准"
+    },
+    {
+      "id": "gen_ch17_dx_q051",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "blank",
+      "stem": "【总论速背】按诊断时间可将遗传病诊断分为四类：针对已出现症状患者的 ______、针对尚无症状高危个体的 ______、出生前的 ______，以及妊娠发生以前的 ______。",
+      "blanks": [
+        "临症诊断",
+        "症状前诊断",
+        "产前诊断",
+        "胚胎植入前诊断"
+      ],
+      "explanation": "四类窗口构成遗传病诊断总骨架，底层由生化、细胞、分子三条技术线共同支撑。",
+      "keyPoint": "遗传病四类诊断窗口"
+    },
+    {
+      "id": "gen_ch17_dx_q052",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "blank",
+      "stem": "【高频名解】基因诊断是利用分子生物学技术，检测 ______ 或 ______ 变化，从而对疾病作出诊断的方法；1978 年华裔科学家 ______ 首次采用 DNA 重组技术完成了血红蛋白病产前诊断。",
+      "blanks": [
+        "DNA 碱基序列",
+        "基因表达水平",
+        "简悦威"
+      ],
+      "explanation": "简悦威开创了基因诊断先河，使诊断对象从看细胞/蛋白转为直接读 DNA。",
+      "keyPoint": "基因诊断定义与历史"
+    },
+    {
+      "id": "gen_ch17_dx_q053",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "blank",
+      "stem": "【特异体征】一望便知：角膜 K-F 环提示 ______，“鹤腿”样下肢提示 ______；一闻便知：鼠尿味提示 ______，枫糖浆气味提示 ______。",
+      "blanks": [
+        "Wilson 病（肝豆状核变性）",
+        "腓骨肌萎缩症（CMT）",
+        "苯丙酮尿症（PKU）",
+        "枫糖尿症（MSUD）"
+      ],
+      "explanation": "特异性体征与特殊气味是临症诊断中低成本的“一眼一闻”重要线索。",
+      "keyPoint": "遗传病特异性体征与气味"
+    },
+    {
+      "id": "gen_ch17_dx_q054",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "blank",
+      "stem": "【系谱与现象】完整系谱绘制须保证三个“性”：______、______ 和 ______。",
+      "blanks": [
+        "系统性",
+        "完整性",
+        "可靠性"
+      ],
+      "explanation": "系谱分析不仅用于判断遗传方式与再发风险，在 NGS 时代更是判定新生突变和家系共分离验证的基础。",
+      "keyPoint": "系谱绘制三原则"
+    },
+    {
+      "id": "gen_ch17_dx_q055",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "blank",
+      "stem": "【生化平台】串联质谱（MS/MS）一次进样测数十种氨基酸和 ______；气相色谱-质谱（GC-MS）主要用于 ______ 分析；液相色谱-质谱（LC-MS）覆盖 GC-MS 难以分析的极性化合物。",
+      "blanks": [
+        "酰基肉碱",
+        "尿有机酸"
+      ],
+      "explanation": "MS/MS 为新生儿遗传代谢病筛查主力，GC-MS 是有机酸血症诊断的经典方法。",
+      "keyPoint": "生化质谱平台分工"
+    },
+    {
+      "id": "gen_ch17_dx_q056",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "blank",
+      "stem": "【分辨率阶梯】检测技术分辨率由粗到细：G 显带核型为 ______，FISH 为 ______，CMA/CNV-seq 为 ______，基因测序达单碱基级。",
+      "blanks": [
+        "5–10 Mb",
+        "100 kb–1 Mb 级",
+        "10–100 kb 级"
+      ],
+      "explanation": "分辨率越高检出变异越多，但意义未明变异（VUS）也相应增多。",
+      "keyPoint": "细胞与分子技术分辨率"
+    },
+    {
+      "id": "gen_ch17_dx_q057",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "blank",
+      "stem": "【CMA 局限】SNP array 相比 aCGH 和 CNV-seq 的独特优势是可检出大多数 ______ 和 ______；但三者共同的盲区是均不能检出 ______、倒位及点突变。",
+      "blanks": [
+        "单亲二体（UPD）",
+        "多倍体",
+        "平衡易位"
+      ],
+      "explanation": "怀疑平衡易位或倒位时仍须采用 G 显带染色体核型分析。",
+      "keyPoint": "CMA / SNP array / CNV-seq 边界"
+    },
+    {
+      "id": "gen_ch17_dx_q058",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "blank",
+      "stem": "【杂交技术】Southern 印迹（SB）检测 ______ 大片段缺失及酶切位点变化，Northern 印迹（NB）检测 ______ 表达量变化，国内常用 ______（缩写）做 β 地贫和耳聋常见突变套餐。",
+      "blanks": [
+        "DNA",
+        "mRNA",
+        "RDB"
+      ],
+      "explanation": "S=Southern=DNA，N=Northern=RNA；RDB 性价比高适合突变集中的人群筛查。",
+      "keyPoint": "核酸分子杂交技术"
+    },
+    {
+      "id": "gen_ch17_dx_q059",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "blank",
+      "stem": "【PCR 衍生】______ 是临床最常用的“外显子剂量计”，常用于 DMD 大片段缺失、SMA 的 ______ 外显子 7 纯合缺失及 BRCA1 大片段重排检测。",
+      "blanks": [
+        "MLPA",
+        "SMN1"
+      ],
+      "explanation": "MLPA 一次反应可同时检测几十个外显子拷贝数剂量。",
+      "keyPoint": "MLPA 典型临床应用"
+    },
+    {
+      "id": "gen_ch17_dx_q060",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "blank",
+      "stem": "【NGS 分类】二代测序（NGS）分为五类：靶向捕获测序（Panel）、______、______、______ 和表观组测序。",
+      "blanks": [
+        "全外显子组测序（WES）",
+        "全基因组测序（WGS）",
+        "转录组测序（RNA-seq）"
+      ],
+      "explanation": "此外在 RNA-seq 基础上发展出单细胞测序（scSeq）。",
+      "keyPoint": "NGS 五种类型"
+    },
+    {
+      "id": "gen_ch17_dx_q061",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "blank",
+      "stem": "【高频名解】无创产前检测（NIPT）通过检测母体外周血浆中来源于 ______ 凋亡的胎儿游离 DNA（cffDNA），于孕 ______ 周筛查 21/18/13 三体等异常；该现象由 ______ 于 1997 年首次报道。",
+      "blanks": [
+        "胎盘滋养层细胞",
+        "12⁺⁰–22⁺⁶",
+        "卢煜明"
+      ],
+      "explanation": "cffDNA 占比低、分娩后迅速清除，不受前次妊娠影响；但 NIPT 定位为筛查而非诊断。",
+      "keyPoint": "NIPT 原理与发现"
+    },
+    {
+      "id": "gen_ch17_dx_q062",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "blank",
+      "stem": "【有创瓶颈】母血胎儿有核红细胞未能临床普及的三大瓶颈是：数量太少（约 ______）、分离富集昂贵繁琐，以及前次妊娠细胞会在母血中 ______ 干扰后续检测。",
+      "blanks": [
+        "1 个细胞/mL 孕妇血",
+        "存留若干年（留底）"
+      ],
+      "explanation": "相比之下 cffDNA 绕开了上述全部三个瓶颈。",
+      "keyPoint": "胎儿有核红细胞三大瓶颈"
+    },
+    {
+      "id": "gen_ch17_dx_q063",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "blank",
+      "stem": "【产前孕周】四种有创产前诊断的最佳孕周：绒毛取样（CVS）______ 周，羊膜穿刺 ______ 周，脐带穿刺约 ______ 周，胎儿镜 18–20 周。",
+      "blanks": [
+        "10–11",
+        "16–20",
+        "18"
+      ],
+      "explanation": "CVS 流产风险约为羊膜穿刺的 2 倍，且须警惕胎盘特异性嵌合（CPM）。",
+      "keyPoint": "四种有创产前诊断孕周"
+    },
+    {
+      "id": "gen_ch17_dx_q064",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "blank",
+      "stem": "【产前禁忌】产前诊断的三大禁忌症是：已出现 ______、______ 以及有 ______ 的孕妇。",
+      "blanks": [
+        "先兆流产",
+        "妊娠时间过长",
+        "出血倾向"
+      ],
+      "explanation": "适应证回答“该不该做”，禁忌症回答“能不能做”。",
+      "keyPoint": "产前诊断禁忌症"
+    },
+    {
+      "id": "gen_ch17_dx_q065",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "blank",
+      "stem": "【高频名解】胚胎植入前遗传学检测（PGT）现行分为三类：______ 用于非整倍体筛查，______ 用于染色体结构重排，______ 用于单基因病、HLA 配型及肿瘤易感基因剔除。",
+      "blanks": [
+        "PGT-A",
+        "PGT-SR",
+        "PGT-M"
+      ],
+      "explanation": "PGT-A 相当于旧称 PGS；临床上平衡易位携带者做 PGT-SR 时常联合 PGT-A。",
+      "keyPoint": "PGT 三大分支"
+    },
+    {
+      "id": "gen_ch17_dx_q066",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "blank",
+      "stem": "【PGT 细节】PGT 流程中，单细胞 DNA 仅约 ______，故活检后必须先做 ______；受精优先采用 ______ 以防精子 DNA 污染。",
+      "blanks": [
+        "6 pg",
+        "全基因组扩增（WGA）",
+        "卵胞质内单精子注射（ICSI）"
+      ],
+      "explanation": "目前主流活检为受精后第 5–6 天囊胚滋养层活检（取 5–8 个细胞）。",
+      "keyPoint": "PGT 单细胞扩增与 ICSI"
+    },
+    {
+      "id": "gen_ch17_dx_q067",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "blank",
+      "stem": "【必背理由】PGT 妊娠后仍必须做产前诊断的三大理由是：______ 因素（滋养层≠内细胞团及嵌合）、______ 因素（如 ADO/局限）和 ______。",
+      "blanks": [
+        "生物学",
+        "技术",
+        "人为错误"
+      ],
+      "explanation": "PGT 降低风险但不消除风险，切忌将 PGT 当作免做产前诊断的理由。",
+      "keyPoint": "PGT 后仍须产前诊断"
+    },
+    {
+      "id": "gen_ch17_dx_q068",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "blank",
+      "stem": "【变异分级】ACMG/AMP 变异致病性五级分类依次为：致病、可能致病、______、可能良性和良性；文献报道 WES/WGS 的罕见病诊断率约 ______。",
+      "blanks": [
+        "意义未明（VUS）",
+        "25%–40%"
+      ],
+      "explanation": "CMA 已取代核型成为不明原因发育迟缓/智力障碍/多发畸形的一线检测。",
+      "keyPoint": "ACMG 五级分类与 WES/WGS 诊断率"
+    },
+    {
+      "id": "gen_ch17_dx_q069",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "case",
+      "stem": "【高频简答/论述｜教材思考题 1】遗传病的诊断有哪些常见方法？请按“常规诊断 / 遗传学诊断”两条线说明它们如何分工。",
+      "subQuestions": [
+        "（1）简述常规诊断的 5 类检查及其在“疑诊”阶段的作用",
+        "（2）简述遗传学诊断的 4 大支柱及其各自“看的层次”与代表技术"
+      ],
+      "explanation": "（1）**常规诊断（入口与基础，回答“是什么病”/产生疑诊）**：① 病史采集（追问家族史、婚育史、发病年龄）；② 体格检查（特殊面容、体征、气味、生长曲线）；③ 实验室检查（血/尿/便、CK、血氨、乳酸）；④ 电生理检查（ECG/EMG/EEG）；⑤ 影像学检查（B 超/X 线/CT/MRI）。\n（2）**遗传学诊断（确诊关键，回答“为什么”）**：\n- **家系分析**：绘制完整三代系谱（系统/完整/可靠），判断遗传方式与再发风险。\n- **生化遗传学检查（看产物）**：测代谢物、酶、蛋白含量与活性（MS/MS、GC-MS、LC-MS），诊断遗传代谢病。\n- **细胞遗传学检查（看染色体）**：核型分析（5–10 Mb）、FISH（100 kb–1 Mb）、CMA/CNV-seq（10–100 kb 级），诊断染色体病与 CNV。\n- **分子遗传学检查/基因诊断（看基因）**：核酸杂交、PCR 衍生、Sanger/焦磷酸、NGS 五类、三代测序，确诊单基因病并明确致病位点。",
+      "keyPoint": "遗传病诊断方法全景分工"
+    },
+    {
+      "id": "gen_ch17_dx_q070",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "case",
+      "stem": "【高频简答/论述｜教材思考题 2】简述常用的基因诊断技术（包含 NGS 五类），并说明各自的主要用途。",
+      "subQuestions": [
+        "（1）分类列出核酸分子杂交、PCR 衍生技术与 DHPLC",
+        "（2）对比 Sanger、焦磷酸测序、二代测序五类与三代测序的核心用途"
+      ],
+      "explanation": "（1）**核酸杂交**：SB（DNA 大片段缺失/酶切改变）、NB（mRNA 表达量）、RDB（国内 β 地贫与耳聋常见突变套餐）、DNA 微阵列（多基因多位点）。\n**PCR 衍生**：qPCR（定量，感染/肿瘤）、dPCR（绝对定量，CNV/表达）、MLPA（外显子剂量：DMD、SMN1、BRCA1）、RFLP（酶切位点多态性）、STR（亲缘/嵌合/PGT 连锁）。另有 **DHPLC**（筛查未知 SNP/突变）。\n（2）**测序技术**：\n- **Sanger 测序**：金标准，单基因/区域点突变与小片段缺失重复（杂合双峰），NGS 时代负责验证与家系共分离。\n- **焦磷酸测序**：SNP、等位基因频率、微生物分型、CpG 甲基化分析。\n- **NGS 五类**：① **Panel**（预设基因，临床主力）；② **WES**（全部外显子，罕见病/肿瘤）；③ **WGS**（全部碱基，含非编码区/结构变异）；④ **RNA-seq**（剪接异常、融合基因）；⑤ **表观组测序**（甲基化/组蛋白/染色质/ncRNA）。衍生 scSeq。\n- **三代测序**：单分子长读长、无需 PCR，跨串联重复与结构变异断点，直读全长转录本。",
+      "keyPoint": "基因诊断主要技术与 NGS 五类"
+    },
+    {
+      "id": "gen_ch17_dx_q071",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "case",
+      "stem": "【高频简答/论述｜教材思考题 3】无创产前检测（NIPT）包括哪两条路径？简述母血 cffDNA 的临床应用与四条边界。",
+      "subQuestions": [
+        "（1）对比母血胎儿游离 DNA/RNA 与母血胎儿有核红细胞两条路径（含后者 3 大瓶颈）",
+        "（2）列出 cffDNA 的五大临床应用",
+        "（3）写明 NIPT 的四条临床边界"
+      ],
+      "explanation": "（1）**两条路径**：\n- **母血胎儿有核红细胞**：含完整核 DNA，但存在三大瓶颈——① 数量极少（~1 个细胞/mL 孕妇血）；② 分离富集昂贵繁琐；③ 分娩后存留母血若干年“留底”干扰后续妊娠，故未普及。\n- **母血胎儿游离 DNA/RNA（cffDNA）**：1997 年卢煜明扩增男胎 SRY 序列；主要来自**胎盘滋养层细胞凋亡**，孕早期可检出且分娩后很快清除，不受前次妊娠影响。\n（2）**五大应用**：① 胎儿性别鉴定（排除性连锁病）；② 父系遗传单基因病；③ **非整倍体染色体病（21/18/13 三体为主战场）**；④ 胎儿 RhD 血型抗原判断；⑤ 异常妊娠早期预警（如先兆子痫）。\n（3）**四条边界**：① **是筛查不是诊断**，阳性须经羊膜穿刺/CVS 确诊；② 胎儿分数过低、双胎、母体肿瘤/染色体异常可致假阳/假阴；③ 常规 NIPT 不能解决微缺失/微重复与单基因病；④ 阴性不能排除所有染色体异常及其他出生缺陷。",
+      "keyPoint": "NIPT 两条路径、五大应用与四条边界"
+    },
+    {
+      "id": "gen_ch17_dx_q072",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "case",
+      "stem": "【高频简答/论述】列出染色体核型分析的 11 条临床指征，并归纳产前诊断的 9 类适用孕妇与 3 项禁忌症。",
+      "subQuestions": [
+        "（1）写出核型分析的核心指征（至少涵盖生殖/发育/高龄/家族/脆性 X 线索）",
+        "（2）列出产前诊断 9 类对象及 3 项禁忌症"
+      ],
+      "explanation": "（1）**核型分析 11 条指征**：① 明显智力障碍；② 生长迟缓或伴先天畸形；③ 夫妇之一有染色体异常（平衡重排、嵌合体）；④ 家族有染色体异常/畸形个体；⑤ 多发性流产夫妇；⑥ 原发性闭经与女性不育；⑦ 无精子症与男性不育；⑧ 两性生殖器畸形；⑨ 疑唐氏综合征患儿及其父母；⑩ 智力低下伴大耳、大睾丸、多动症（脆性 X）；⑪ 35 岁以上高龄孕妇。\n（2）**产前诊断 9 类对象**：① 夫妇之一有染色体畸变（尤平衡易位）或曾育染色体病儿；② >35 岁高龄孕妇；③ 夫妇之一有开放性 NTD 或曾育患儿；④ 夫妇之一有先天性代谢缺陷或曾育患儿；⑤ X 连锁遗传病携带者孕妇；⑥ 习惯性流产史；⑦ 羊水过多；⑧ 致畸因素接触史；⑨ 有遗传病家族史且近亲结婚。\n**禁忌症**：已出现先兆流产、妊娠时间过长、有出血倾向。",
+      "keyPoint": "核型分析指征与产前诊断对象"
+    },
+    {
+      "id": "gen_ch17_dx_q073",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "case",
+      "stem": "【高频简答/论述】比较 PGT 的三种分支（PGT-A/SR/M）与三种活检方式，并论述为什么 PGT 妊娠后仍必须做产前诊断。",
+      "subQuestions": [
+        "（1）区分 PGT-A、PGT-SR、PGT-M 的目标对象与特点",
+        "（2）比较极体、卵裂球、囊胚滋养层活检的时机、细胞数与优缺点",
+        "（3）分 3 点论述 PGT 妊娠后仍须产前诊断的理由"
+      ],
+      "explanation": "（1）**三大分支**：PGT-A（非整倍体筛查，高龄/反复流产/种植失败，相当于旧称 PGS）；PGT-SR（相互易位/罗氏易位/倒位等结构重排，常联合 PGT-A）；PGT-M（单基因病、HLA 配型、肿瘤易感基因剔除，需先做家系 SNP 单体型连锁分析）。\n（2）**三种活检**：\n- 极体活检（受精前，MⅠ/MⅡ）：仅测女方来源，极少用；\n- 卵裂球活检（第 3 天 4–8 细胞，取 1–2 个）：可测双方、可鲜胚移植，但细胞少、影响发育；\n- 囊胚滋养层活检（第 5–6 天，取 5–8 个，**目前主流**）：影响小，但需冷冻且滋养层发育为胎盘。\n（3）**PGT 妊娠后仍须产前诊断三大理由**：① **生物学因素**（滋养层≠内细胞团，约 50% 胚胎存在嵌合）；② **技术因素**（如 ADO、检测范围局限与误诊可能）；③ **人为错误**（样本标注、编号、移植差错无法完全消除）。",
+      "keyPoint": "PGT 分支、活检方式与后续产前诊断"
+    },
+    {
+      "id": "gen_ch17_dx_q074",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "case",
+      "stem": "【临床讨论｜课件 Q4】一名 36 岁孕妇孕 15 周 NIPT 提示“21-三体高风险”，她情绪激动并要求“直接引产”。请制定规范的沟通要点与下一步临床路径。",
+      "subQuestions": [
+        "（1）阐明为什么不能凭 NIPT 高风险直接引产",
+        "（2）给出适合当前孕周的确诊检查方案与人文支持要点"
+      ],
+      "explanation": "（1）**定位澄清**：明确告知 NIPT 本质上是**无创筛查而非诊断**，其 cffDNA 来源于胎盘滋养层凋亡而非胎儿本身，存在胎盘限制性嵌合、母体染色体异常/肿瘤等导致**假阳性**的可能，因此**绝不能仅凭 NIPT 高风险直接终止妊娠**。\n（2）**时间窗与确诊路径**：当前孕 15 周，即将进入**羊膜穿刺最佳孕周（16–20 周）**，建议于孕 16–20 周在 B 超引导下行**羊膜穿刺术**取羊水细胞行染色体核型分析（及必要时 CMA/FISH 快速诊断），确诊后方可决定继续妊娠或终止妊娠；同时给予充分的**心理支持、遗传咨询与知情选择**。",
+      "keyPoint": "NIPT 高风险沟通与处置"
+    },
+    {
+      "id": "gen_ch17_dx_q075",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "case",
+      "stem": "【临床讨论｜课件 Q5】某发育迟缓患儿全外显子组测序（WES）报告了一个“意义未明（VUS）的杂合变异”，父母要求医生“立刻按报告启动特异性治疗”。你如何向父母解释？",
+      "subQuestions": [
+        "（1）界定 ACMG/AMP 分类中 VUS 的临床含义",
+        "（2）提出后续验证、随访与升级检测的完整建议"
+      ],
+      "explanation": "（1）**界定 VUS**：按照 ACMG/AMP 五级分类，意义未明变异（VUS）既**不能认定为致病突变**（不能用于确诊），也**不能视为良性正常**（不能用于排除），现阶段**不建议据此启动特异性治疗或作出不可逆临床决策**。\n（2）**后续路径**：① **家系验证**：对父母行 Sanger 测序确认该变异是新发（*de novo*）还是遗传自健康亲代（共分离分析）；② **表型再匹配**：精细补充患儿表型与随访演变；③ **文献与数据库定期重分析**（随证据积累部分 VUS 会重新分级为可能致病或可能良性）；④ 若临床高度疑诊遗传病，考虑升级为 **WGS、RNA-seq 或三代测序**，同时补查 CNV。",
+      "keyPoint": "VUS 报告沟通与后续处理"
+    },
+    {
+      "id": "gen_ch17_dx_q076",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "case",
+      "stem": "【临床病例分析】一名 5 岁男童，3 岁起走路摇摆呈“鸭步”，上楼困难，双小腿腓肠肌假性肥大，Gowers 征阳性，血清 CK 33,400 U/L，母系有一舅舅 12 岁坐轮椅。",
+      "subQuestions": [
+        "（1）判断最可能的疾病与遗传方式，指出“舅舅坐轮椅”这一病史的关键价值",
+        "（2）选择最合适的基因检测方法，并计算若母亲为携带者时下一胎男胎的患病风险与预防方案"
+      ],
+      "explanation": "（1）**诊断与遗传方式**：最可能为**杜氏肌营养不良（DMD）**，属 **X 连锁隐性遗传（XR）**。“舅舅 12 岁坐轮椅”提示致病基因很可能来自**母系传递**，避免医师只查患儿本人而漏查携带者母亲。\n（2）**首选检测与遗传咨询**：因约大部分 DMD 由大片段外显子缺失/重复所致，首选 **MLPA** 检测 *DMD* 基因外显子剂量（例中外显子 51 缺失）并对母亲行验证。若母亲证实为杂合携带者，再生育**男胎患病风险为 1/2**，女胎携带风险 1/2；可通过孕期**产前诊断（CVS/羊膜穿刺）**或孕前 **PGT-M**（结合家系单体型连锁分析）阻断传递。",
+      "keyPoint": "DMD 完整诊断闭环与风险评估"
+    },
+    {
+      "id": "gen_ch17_dx_q077",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "case",
+      "stem": "【临床病例分析】一名新生儿出生时正常，生后第 3 天开始拒食、频繁呕吐、嗜睡并出现深大呼吸及顽固性惊厥。查血氨明显升高、高阴离子间隙代谢性酸中毒、高乳酸血症。",
+      "subQuestions": [
+        "（1）判断患儿所处临床急危状态，并说明必须追问哪些关键家族史",
+        "（2）列出进一步生化遗传学确诊/分型检测平台及后续分子检测策略"
+      ],
+      "explanation": "（1）**状态判定**：符合**新生儿遗传代谢病“代谢危象”**（同时具备生后第 2–5 日喂养后急性临床恶化、典型代谢异常证据与进展紧迫性），须在病因未完全明确前立即启动阻断分解代谢与针对性急救。\n（2）**必追问家族史**：同胞新生儿期不明原因死亡、家族中已知遗传代谢病、父母**近亲婚配**或反复不明原因新生儿夭折。\n（3）**检测路径**：生化遗传学一线取干血滤纸片/血浆行 **MS/MS**（查氨基酸与酰基肉碱谱），同步留取尿液行 **GC-MS**（查尿有机酸，排查有机酸血症），必要时用 **LC-MS** 检测极性代谢物；生化提示明确方向后，结合表型选择靶向 **Panel / WES / Sanger** 确认致病基因位点并指导家系产前诊断。",
+      "keyPoint": "新生儿代谢危象急救与检测路径"
+    },
+    {
+      "id": "gen_ch17_dx_q078",
+      "chapterId": "ch_gen_17_diagnosis",
+      "type": "case",
+      "stem": "【临床技术选择决策】以下 4 位患者分别应首选哪种细胞或分子遗传学检测技术？请简要说明理由。",
+      "subQuestions": [
+        "（1）反复自然流产夫妇（疑一方平衡易位）；（2）不明原因智力障碍伴多发畸形患儿",
+        "（3）典型 22q11.2 微缺失综合征疑诊患儿；（4）高度疑诊脆性 X 综合征或动态突变病患者"
+      ],
+      "explanation": "（1）反复流产疑平衡易位 → 首选 **G 显带核型分析**（平衡易位无拷贝数改变，CMA/CNV-seq 均漏检）。\n（2）不明原因智力障碍/发育迟缓伴多发畸形 → 首选 **CMA**（一线推荐，尤其 **SNP array** 可同时查 CNV、UPD 及多倍体；亦可考虑低成本 CNV-seq，但不能查 UPD/三倍体）。\n（3）典型 22q11.2 微缺失疑诊 → 首选 **FISH**（已知靶点微缺失定点检测，灵敏度高、快）或 CMA 验证。\n（4）高度疑诊脆性 X/动态突变病 → 首选 **TP-PCR** 或 **三代长读长测序**（常规短读长 NGS 难以跨越长串联重复区）。",
+      "keyPoint": "遗传学技术选择临床决策树"
+    }
+  ]
+}

@@ -1,0 +1,521 @@
+{
+  "semesterId": "sem_3a",
+  "semesterName": "大三上",
+  "subjectId": "sub_diag",
+  "subjectName": "临床诊断学",
+  "chapterId": "ch_diag_12",
+  "chapterName": "第四篇 第三章 血栓与止血检测",
+  "order": 12,
+  "questions": [
+    {
+      "id": "dg_ch12_q001",
+      "chapterId": "ch_diag_12",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "临床上筛查“一期止血缺陷”（血管壁与血小板缺陷）最常用的试验组合是：",
+      "options": {
+        "A": "PT + APTT",
+        "B": "BT + PLT",
+        "C": "TT + Fg",
+        "D": "FDPs + D-二聚体",
+        "E": "ELT + PAP"
+      },
+      "answer": "B",
+      "explanation": "一期止血缺陷筛检首选出血时间（BT）与血小板计数（PLT）（可辅以束臂试验 CFT）；二期止血选 PT + APTT；纤溶系统选 FDPs + D-D。",
+      "keyPoint": "一期止血筛检组合 BT + PLT"
+    },
+    {
+      "id": "dg_ch12_q002",
+      "chapterId": "ch_diag_12",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "患者出现皮肤紫癜，实验室检查示 BT 延长、PLT 计数正常。下列哪项疾病最符合该组合？",
+      "options": {
+        "A": "过敏性紫癜",
+        "B": "原发免疫性血小板减少症（ITP）",
+        "C": "血小板无力症（GT）或血管性血友病（vWD）",
+        "D": "血友病 A",
+        "E": "FⅦ 缺乏症"
+      },
+      "answer": "C",
+      "explanation": "BT↑ + PLT 正常主要提示血小板功能异常（GT/BSS）、vWD 或低（无）纤维蛋白原血症。过敏性紫癜 BT 和 PLT 均正常；ITP 为 BT↑ + PLT↓；血友病 A 与 FⅦ 缺乏属二期止血缺陷。",
+      "keyPoint": "BT↑ + PLT 正常提示 GT/BSS/vWD"
+    },
+    {
+      "id": "dg_ch12_q003",
+      "chapterId": "ch_diag_12",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "典型过敏性紫癜患者的实验室筛检结果通常是：",
+      "options": {
+        "A": "BT 延长、PLT 减少",
+        "B": "BT 正常、PLT 正常、PT/APTT 正常，束臂试验可呈阳性或±",
+        "C": "APTT 单独显著延长",
+        "D": "PT 单独显著延长",
+        "E": "Fg 显著降低、D-二聚体显著升高"
+      },
+      "answer": "B",
+      "explanation": "过敏性紫癜属单纯血管壁通透性/脆性增加，一期与二期止血及纤溶指标（BT/PLT/CT/PT/APTT/TT/Fg/FDP/D-D）均正常，仅束臂试验可呈 ±/阳性。",
+      "keyPoint": "过敏性紫癜实验室筛选均正常"
+    },
+    {
+      "id": "dg_ch12_q004",
+      "chapterId": "ch_diag_12",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于出血时间测定器法（BT）的参考区间与异常判据，下列说法正确的是：",
+      "options": {
+        "A": "超过 3 min 为异常",
+        "B": "超过 5 min 为异常",
+        "C": "超过 9 min 为异常",
+        "D": "超过 15 min 为异常",
+        "E": "缩短提示血友病"
+      },
+      "answer": "C",
+      "explanation": "第10版《诊断学》出血时间测定器法参考区间为 (6.9 ± 2.1) 分钟，超过 9 分钟为异常。",
+      "keyPoint": "BT >9 min 为异常"
+    },
+    {
+      "id": "dg_ch12_q005",
+      "chapterId": "ch_diag_12",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "反映外源性凝血系统最为灵敏且最常用的筛选试验是：",
+      "options": {
+        "A": "APTT",
+        "B": "PT",
+        "C": "TT",
+        "D": "CT",
+        "E": "BT"
+      },
+      "answer": "B",
+      "explanation": "血浆凝血酶原时间（PT）检测从加入组织因子（TF）到纤维蛋白形成的时间，是外源性凝血系统最常用的筛选试验；APTT 为内源性。",
+      "keyPoint": "PT 筛查外源性凝血途径"
+    },
+    {
+      "id": "dg_ch12_q006",
+      "chapterId": "ch_diag_12",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "临床上使用口服抗凝剂**华法林**进行抗凝治疗时，WHO 推荐作为首选监测指标及其国人目标范围分别是：",
+      "options": {
+        "A": "APTT；30～42 s",
+        "B": "INR；2.0～2.5（一般不超过 3.0）",
+        "C": "TT；16～18 s",
+        "D": "BT；6.9 min",
+        "E": "D-二聚体；<0.256 mg/L"
+      },
+      "answer": "B",
+      "explanation": "华法林拮抗维生素 K，最早影响半衰期最短的 FⅦ，首选 PT 的国际标准化比值（INR = PTR^ISI）监测，国人宜控制在 2.0～2.5，一般不要 >3.0。",
+      "keyPoint": "华法林首选 INR（2.0～2.5）监测"
+    },
+    {
+      "id": "dg_ch12_q007",
+      "chapterId": "ch_diag_12",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于 PT 测定中的国际灵敏度指数（ISI），下列说法正确的是：",
+      "options": {
+        "A": "ISI 越大，组织凝血活酶灵敏度越高",
+        "B": "ISI 越小，组织凝血活酶灵敏度越高",
+        "C": "INR 与 ISI 无关",
+        "D": "检测 PT 不必标注试剂 ISI 值",
+        "E": "ISI 仅用于 APTT 校正"
+      },
+      "answer": "B",
+      "explanation": "INR = PTR^ISI。ISI 越小，说明所用组织凝血活酶试剂的灵敏度越高。",
+      "keyPoint": "ISI 越小，组织凝血活酶灵敏度越高"
+    },
+    {
+      "id": "dg_ch12_q008",
+      "chapterId": "ch_diag_12",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "临床静脉使用**普通肝素**抗凝治疗时，最常用于监测抗凝效果的筛选试验是：",
+      "options": {
+        "A": "PT/INR",
+        "B": "APTT",
+        "C": "BT",
+        "D": "Fg",
+        "E": "CFT"
+      },
+      "answer": "B",
+      "explanation": "普通肝素增强 AT-Ⅲ 对 Ⅱ、Ⅹ 等因子灭活，显著延长内源性筛选试验 APTT（常维持在正常对照 1.5～2.5 倍）；华法林才用 PT/INR。",
+      "keyPoint": "普通肝素首选 APTT 监测"
+    },
+    {
+      "id": "dg_ch12_q009",
+      "chapterId": "ch_diag_12",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "PT 与 APTT 与正常对照值比较时，判定为“显著延长/异常”的差值阈值分别是：",
+      "options": {
+        "A": "PT >3 s；APTT >10 s",
+        "B": "PT >10 s；APTT >3 s",
+        "C": "两者均 >3 s",
+        "D": "两者均 >10 s",
+        "E": "PT >5 s；APTT >5 s"
+      },
+      "answer": "A",
+      "explanation": "第10版《诊断学》标准：PT（11～14 s）较正常对照延长 >3 s 为异常；TT（16～18 s）较对照延长 >3 s 为异常；APTT（30～42 s）较对照延长 >10 s 为异常。",
+      "keyPoint": "PT >3 s、APTT >10 s 判异常"
+    },
+    {
+      "id": "dg_ch12_q010",
+      "chapterId": "ch_diag_12",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "二期止血筛检中，若出现“PT 正常、APTT 延长”，最常见于下列哪种疾病？",
+      "options": {
+        "A": "血友病 A（FⅧ 缺乏）或血友病 B（FⅨ 缺乏）",
+        "B": "FⅦ 缺乏症",
+        "C": "FⅩⅢ 缺乏症",
+        "D": "过敏性紫癜",
+        "E": "原发性血小板减少症（ITP）"
+      },
+      "answer": "A",
+      "explanation": "PT 正常 + APTT 延长指向内源性凝血途径缺陷（Ⅷ、Ⅸ、Ⅺ、Ⅻ缺乏或抑制物、普通肝素、狼疮抗凝物 LA）。FⅦ 缺乏为 PT↑、APTT 正常。",
+      "keyPoint": "PT 正常 + APTT 延长见于血友病"
+    },
+    {
+      "id": "dg_ch12_q011",
+      "chapterId": "ch_diag_12",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "二期止血筛检中，若出现“PT 延长、APTT 正常”，主要提示：",
+      "options": {
+        "A": "血友病 A",
+        "B": "FⅦ 缺乏症",
+        "C": "FⅩⅢ 缺乏症",
+        "D": "低纤维蛋白原血症",
+        "E": "血友病 B"
+      },
+      "answer": "B",
+      "explanation": "PT 延长而 APTT 正常提示单纯外源性凝血途径缺陷，如遗传性或获得性凝血因子Ⅶ缺乏症（亦可见于早期维 K 缺乏/早期华法林）。",
+      "keyPoint": "PT 延长 + APTT 正常见于 FⅦ 缺乏"
+    },
+    {
+      "id": "dg_ch12_q012",
+      "chapterId": "ch_diag_12",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "患者有自发性深部出血史，但筛选试验 PT 与 APTT **均正常**（已排除血管与血小板缺陷），最应高度怀疑：",
+      "options": {
+        "A": "血友病 A",
+        "B": "血友病 B",
+        "C": "凝血因子ⅩⅢ（FⅩⅢ）缺乏症",
+        "D": "FⅦ 缺乏症",
+        "E": "狼疮抗凝物（LA）"
+      },
+      "answer": "C",
+      "explanation": "FⅩⅢ 负责交联稳定纤维蛋白凝块，不参与 PT 和 APTT 检测的初期凝固过程，故 FⅩⅢ 缺乏时 PT、APTT 均正常；筛查见 24 小时内纤维蛋白凝块完全溶解。",
+      "keyPoint": "FⅩⅢ 缺乏症 PT 与 APTT 均正常"
+    },
+    {
+      "id": "dg_ch12_q013",
+      "chapterId": "ch_diag_12",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "某年轻男性反复关节腔出血，APTT 显著延长、PT 正常，行 1:1 正常混合血浆纠正试验后 APTT 恢复至正常范围。最可能提示：",
+      "options": {
+        "A": "存在狼疮抗凝物（LA）",
+        "B": "存在高滴度凝血因子Ⅷ自身抗体",
+        "C": "内源性凝血因子缺乏（如血友病 A/B）",
+        "D": "误服华法林",
+        "E": "肝素过量"
+      },
+      "answer": "C",
+      "explanation": "凝血因子活性 ≥50% 即可维持 APTT 正常。PP 与 NPP 1:1 混合后能纠正，说明是**因子缺乏**；若不能纠正，则提示存在抑制物/抗体/LA/抗凝药物。",
+      "keyPoint": "APTT 混浆能纠正 = 因子缺乏"
+    },
+    {
+      "id": "dg_ch12_q014",
+      "chapterId": "ch_diag_12",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "某系统性红斑狼疮（SLE）女性伴反复自发性流产，APTT 延长且 1:1 混合血浆**不能纠正**，最可能的原因是：",
+      "options": {
+        "A": "血友病 A",
+        "B": "FⅦ 缺乏",
+        "C": "存在狼疮抗凝物（LA）",
+        "D": "单纯维生素 K 缺乏",
+        "E": "FⅩⅢ 缺乏"
+      },
+      "answer": "C",
+      "explanation": "狼疮抗凝物（LA）属病理性抗凝物，体外干扰磷脂使 APTT 延长且混浆不能纠正；但在体内与 SLE、自发性流产、血栓形成（抗磷脂抗体综合征）高度相关。",
+      "keyPoint": "狼疮抗凝物致 APTT 延长且不纠正"
+    },
+    {
+      "id": "dg_ch12_q015",
+      "chapterId": "ch_diag_12",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "某患者 TT 显著延长，加入甲苯胺蓝后 TT 较前缩短 8 秒。这提示受检血浆中存在：",
+      "options": {
+        "A": "低纤维蛋白原血症",
+        "B": "异常纤维蛋白原血症",
+        "C": "肝素或类肝素物质增多",
+        "D": "FDPs 单独升高",
+        "E": "FⅩⅢ 缺乏"
+      },
+      "answer": "C",
+      "explanation": "甲苯胺蓝可中和肝素/类肝素物质；加入后 TT 缩短 5 秒以上提示存在肝素或类肝素物质（肝素治疗、严重肝病、DIC 等）。",
+      "keyPoint": "TT 延长加甲苯胺蓝缩短 >5 s"
+    },
+    {
+      "id": "dg_ch12_q016",
+      "chapterId": "ch_diag_12",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于血浆纤维蛋白原（Fg，Clauss 法）的参考值及减低意义，下列说法正确的是：",
+      "options": {
+        "A": "参考值 2～4 g/L，DIC 及原发性纤溶亢进时减低",
+        "B": "参考值 10～20 g/L，DIC 时增高",
+        "C": "参考值 0.5～1 g/L，肝硬化时增高",
+        "D": "急性心肌梗死时显著减低",
+        "E": "恶性肿瘤时必然降至 0"
+      },
+      "answer": "A",
+      "explanation": "第10版 Fg（Clauss 法）参考区间为 2～4 g/L；增高见于心梗、感染、糖尿病、恶性肿瘤、血栓前状态；减低见于 DIC、原发性纤溶、重症肝病、低/无 Fg 血症。",
+      "keyPoint": "Fg 参考值与 DIC 时减低"
+    },
+    {
+      "id": "dg_ch12_q017",
+      "chapterId": "ch_diag_12",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列哪项检验结果正常时，临床上可用于**排除**急性深静脉血栓形成（DVT）和肺血栓栓塞（PE）？",
+      "options": {
+        "A": "PT",
+        "B": "APTT",
+        "C": "D-二聚体（D-D）",
+        "D": "Fg",
+        "E": "BT"
+      },
+      "answer": "C",
+      "explanation": "D-二聚体是交联纤维蛋白降解特异性产物，灵敏度极高（阴性预测值高），正常（ELISA 法 0～0.256 mg/L）可排除急性 DVT 和 PE。",
+      "keyPoint": "D-二聚体正常可排除急性 DVT/PE"
+    },
+    {
+      "id": "dg_ch12_q018",
+      "chapterId": "ch_diag_12",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "理论分析纤溶亢进筛检时，“FDPs 升高、D-二聚体正常”指向下列哪种状态？",
+      "options": {
+        "A": "继发性纤溶（如典型 DIC）",
+        "B": "原发性纤溶（仅降解纤维蛋白原）",
+        "C": "纤溶活性完全正常",
+        "D": "血栓前状态",
+        "E": "血友病 A"
+      },
+      "answer": "B",
+      "explanation": "原发性纤溶只降解纤维蛋白原（尚未形成交联纤维蛋白），故理论上 FDPs↑ 而 D-D 正常；实际临床中须排除肝病、手术等引起的 FDPs 假阳性。",
+      "keyPoint": "FDPs↑ + D-D 正常 = 原发性纤溶"
+    },
+    {
+      "id": "dg_ch12_q019",
+      "chapterId": "ch_diag_12",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "临床最为常见的“继发性纤溶亢进”（如显性 DIC 或溶栓治疗后），其 FDPs 与 D-二聚体通常表现为：",
+      "options": {
+        "A": "均正常",
+        "B": "FDPs↑、D-D 正常",
+        "C": "FDPs 正常、D-D↑",
+        "D": "FDPs↑ 且 D-D↑",
+        "E": "均降低"
+      },
+      "answer": "D",
+      "explanation": "继发性纤溶同时降解纤维蛋白原与交联纤维蛋白，表现为 FDPs 与 D-D 同步升高，同时优球蛋白溶解时间（ELT）显著缩短（<70 min）。",
+      "keyPoint": "继发性纤溶：FDPs↑ + D-D↑"
+    },
+    {
+      "id": "dg_ch12_q020",
+      "chapterId": "ch_diag_12",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "优球蛋白溶解时间（ELT）在下列哪一时间界值内完全溶解，提示纤溶活性亢进？",
+      "options": {
+        "A": "< 70 分钟",
+        "B": "90～120 分钟",
+        "C": "> 120 分钟",
+        "D": "> 24 小时",
+        "E": "< 3 分钟"
+      },
+      "answer": "A",
+      "explanation": "ELT 加钙法 (129.8 ± 41.1) min、加酶法 (157.0 ± 59.1) min。纤维蛋白凝块在 70 min 内完全溶解表明纤溶活性增强；超过 120 min 仍不溶解提示纤溶减低。",
+      "keyPoint": "ELT <70 min 提示纤溶亢进"
+    },
+    {
+      "id": "dg_ch12_q021",
+      "chapterId": "ch_diag_12",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "某患者自幼轻微外伤后皮肤黏膜出血不止，检验示 **BT 延长、APTT 延长、PLT 正常、PT 正常**。最可能诊断：",
+      "options": {
+        "A": "血友病 A",
+        "B": "血管性血友病（vWD）",
+        "C": "ITP",
+        "D": "过敏性紫癜",
+        "E": "FⅦ 缺乏症"
+      },
+      "answer": "B",
+      "explanation": "vWF 同时参与一期止血（血小板黏附）并作为 FⅧ 的稳定载体，因此 vWD 典型同时出现 BT 延长（一期）与 APTT 延长（内源性二期），而 PLT 与 PT 正常。",
+      "keyPoint": "vWD 典型 BT↑ + APTT↑"
+    },
+    {
+      "id": "dg_ch12_q022",
+      "chapterId": "ch_diag_12",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列哪项是反映凝血酶生成敏感且特异的分子标志物，在 DIC 时显著增高？",
+      "options": {
+        "A": "可溶性纤维蛋白单体复合物（SFMC）",
+        "B": "出血时间（BT）",
+        "C": "束臂试验（CFT）",
+        "D": "血沉（ESR）",
+        "E": "网织红细胞计数"
+      },
+      "answer": "A",
+      "explanation": "SFMC（ELISA 法 48.5 ± 15.6 mg/L）是凝血酶作用于 Fg 后生成纤维蛋白单体形成的复合物，是凝血酶生成敏感特异的分子标志物，DIC 时显著↑。",
+      "keyPoint": "SFMC 为凝血酶生成标志物"
+    },
+    {
+      "id": "dg_ch12_q023",
+      "chapterId": "ch_diag_12",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列哪项疾病在出现出血倾向时，血浆抗凝血酶（AT-Ⅲ）活性通常呈**减低**？",
+      "options": {
+        "A": "DIC",
+        "B": "血友病急性出血期",
+        "C": "口服华法林治疗",
+        "D": "再生障碍性贫血急性出血期",
+        "E": "白血病急性出血期"
+      },
+      "answer": "A",
+      "explanation": "AT 活性正常 108.5% ± 5.3%。DIC 因凝血系统广泛激活大量消耗 AT 而明显↓；血友病、白血病、再障急性出血期及口服抗凝药时可升高。",
+      "keyPoint": "DIC 时 AT 活性消耗性减低"
+    },
+    {
+      "id": "dg_ch12_q024",
+      "chapterId": "ch_diag_12",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "以下各项关于共同途径凝血因子缺陷（如 FⅩ、FⅤ、FⅡ 或 Fg 缺乏）的筛检表现，正确的是：",
+      "options": {
+        "A": "PT 正常、APTT 正常",
+        "B": "PT 延长、APTT 正常",
+        "C": "PT 正常、APTT 延长",
+        "D": "PT 延长、APTT 延长",
+        "E": "仅 BT 延长"
+      },
+      "answer": "D",
+      "explanation": "共同途径是内外源凝血的汇合点，故 FⅩ、Ⅴ、Ⅱ、Ⅰ缺乏时 PT 与 APTT 同步延长。",
+      "keyPoint": "共同途径缺陷：PT 与 APTT 双延长"
+    },
+    {
+      "id": "dg_ch12_q025",
+      "chapterId": "ch_diag_12",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "以下关于束臂试验（毛细血管脆性试验 CFT）参考区间的描述，正确的是：",
+      "options": {
+        "A": "成年男性 <5 个，儿童及成年女性 <10 个",
+        "B": "成年男性 <10 个，成年女性 <5 个",
+        "C": "男女均 <20 个",
+        "D": "新出血点 >0 个即为阳性",
+        "E": "须加压 200 mmHg 维持 30 分钟"
+      },
+      "answer": "A",
+      "explanation": "上臂袖带加压 80～120 mmHg 维持 8 min，前臂屈侧 5 cm 直径圆圈内新出血点：成年男性 <5 个，儿童及成年女性 <10 个。",
+      "keyPoint": "束臂试验男女正常出血点数"
+    },
+    {
+      "id": "dg_ch12_q026",
+      "chapterId": "ch_diag_12",
+      "type": "blank",
+      "stem": "【正常值速测】第10版《诊断学》核心凝血筛选参考值：PT 为______s（较对照延长______s 异常）；APTT 为______s（较对照延长______s 异常）；TT 为______s；Fg（Clauss 法）为______g/L。",
+      "answer": "11～14；>3；30～42；>10；16～18；2～4",
+      "explanation": "全部为期末闭卷高频必背参考区间。",
+      "keyPoint": "PT/APTT/TT/Fg 参考值"
+    },
+    {
+      "id": "dg_ch12_q027",
+      "chapterId": "ch_diag_12",
+      "type": "blank",
+      "stem": "【正常值速测】口服华法林监测首选指标 INR（计算公式 PTR^ISI）的国人推荐目标范围为______，一般不超过______。",
+      "answer": "2.0～2.5；3.0",
+      "explanation": "ISI 越小，组织凝血活酶试剂灵敏度越高。",
+      "keyPoint": "华法林 INR 目标范围"
+    },
+    {
+      "id": "dg_ch12_q028",
+      "chapterId": "ch_diag_12",
+      "type": "blank",
+      "stem": "【正常值速测】纤溶指标参考区间：血浆 FDPs 为______mg/L；ELISA 法 D-二聚体为______mg/L；ELT 小于______min 提示纤溶亢进。",
+      "answer": "<5；0～0.256；70",
+      "explanation": "ELT 超过 120 min 仍不溶解提示纤溶活性减低。",
+      "keyPoint": "FDPs/D-D/ELT 参考值"
+    },
+    {
+      "id": "dg_ch12_q029",
+      "chapterId": "ch_diag_12",
+      "type": "blank",
+      "stem": "【正常值速测】出血时间测定器法（BT）参考区间为______min，超过______min 为异常；AT 活性参考区间为______。",
+      "answer": "6.9 ± 2.1；9；108.5% ± 5.3%",
+      "explanation": "另记束臂试验男 <5 个、女及儿童 <10 个。",
+      "keyPoint": "BT 与 AT 参考值"
+    },
+    {
+      "id": "dg_ch12_q030",
+      "chapterId": "ch_diag_12",
+      "type": "blank",
+      "stem": "【名解与英译中】写出英文缩写对应的中文全称：PT ______；APTT ______；INR ______；LA ______；vWD ______。",
+      "answer": "血浆凝血酶原时间；活化部分凝血活酶时间；国际标准化比值；狼疮抗凝物；血管性血友病",
+      "explanation": "止血与血栓检测最高频英文缩写。",
+      "keyPoint": "血栓与止血高频英文缩写"
+    },
+    {
+      "id": "dg_ch12_q031",
+      "chapterId": "ch_diag_12",
+      "type": "case",
+      "stem": "【表格简答】请系统回答二期止血筛检试验（PT 与 APTT）的 4 种组合结果、对应凝血缺陷环节及典型疾病，并简述口服华法林与静脉普通肝素的首选监测指标。",
+      "subQuestions": [
+        "（1）列出 PT 与 APTT 的 4 种组合及对应缺陷环节/疾病。",
+        "（2）说明华法林与普通肝素各自的首选监测指标、机制与目标范围。"
+      ],
+      "answer": "见解析",
+      "explanation": "（1）PT + APTT 四种组合：\n- PT 正常、APTT 正常：健康人；排除血管/血小板缺陷后仅见于 **FⅩⅢ 缺乏症**。\n- PT 正常、APTT 延长：内源性凝血途径缺陷（FⅧ 血友病 A、FⅨ 血友病 B、FⅪ/Ⅻ 缺乏、vWD）、普通肝素、狼疮抗凝物（LA）。\n- PT 延长、APTT 正常：外源性凝血途径缺陷（FⅦ 缺乏）、早期维生素 K 缺乏/早期华法林。\n- PT 延长、APTT 延长：共同途径缺陷（FⅩ/Ⅴ/Ⅱ/Ⅰ 缺乏）、DIC、严重肝病、纤溶亢进、联合用肝素+华法林、抗磷脂抗体综合征。\n（2）抗凝监测：\n- **华法林**：拮抗维生素 K 减少 Ⅱ、Ⅶ、Ⅸ、Ⅹ 合成（Ⅶ 半衰期最短），首选 **PT/INR**（国人目标 `2.0～2.5`，一般 `≤3.0`）。\n- **普通肝素**：增强 AT-Ⅲ 灭活 Ⅱ、Ⅹ 因子，首选 **APTT**。",
+      "keyPoint": "PT+APTT 四种组合及肝素/华法林监测"
+    },
+    {
+      "id": "dg_ch12_q032",
+      "chapterId": "ch_diag_12",
+      "type": "case",
+      "stem": "【表格简答】对比 APTT 延长 1:1 混合血浆纠正试验与 TT 延长甲苯胺蓝纠正试验的原理、阳性判据与临床鉴别价值。",
+      "subQuestions": [
+        "（1）APTT 1:1 混合血浆纠正试验：能纠正 vs 不能纠正分别提示什么？",
+        "（2）TT 甲苯胺蓝纠正试验：缩短 >5 s vs 不缩短分别提示什么？"
+      ],
+      "answer": "见解析",
+      "explanation": "（1）APTT 1:1 混浆纠正试验：各凝血因子活性 ≥50% 即可维持 APTT 正常。PP 与 NPP 1:1 混合后：\n- **能纠正至正常**：提示**凝血因子缺乏**（如血友病 A/B）。\n- **不能纠正**：提示存在**凝血抑制物/病理性抗凝物质**（如 FⅧ 抗体、狼疮抗凝物 LA、肝素）。\n（2）TT 甲苯胺蓝纠正试验：\n- **TT 缩短 >5 s**：提示血中存在**肝素或类肝素物质增多**（肝素治疗、严重肝病、DIC、过敏性休克、肝移植术后）。\n- **不缩短**：提示非肝素因素所致（低/无或异常纤维蛋白原血症、FDPs 显著增高）。",
+      "keyPoint": "APTT 混浆与 TT 甲苯胺蓝纠正试验"
+    },
+    {
+      "id": "dg_ch12_q033",
+      "chapterId": "ch_diag_12",
+      "type": "case",
+      "stem": "【综合病例分析】30 岁产妇，羊水栓塞抢救中突发穿刺点渗血不止、阴道大量不凝血流出、皮肤广泛瘀斑。急查实验室：PLT 38×10⁹/L，PT 26 s（对照 12 s），APTT 74 s（对照 35 s），TT 28 s（对照 17 s），Fg 0.7 g/L，FDPs 48 mg/L，D-二聚体 8.6 mg/L，ELT 42 min。",
+      "subQuestions": [
+        "（1）逐项提取并判读本例一期止血、二期止血与纤溶系统的异常检验指标。",
+        "（2）最可能的诊断是什么？阐明其主要病理生理机制。",
+        "（3）指出本例属于原发性纤溶还是继发性纤溶，依据何在？"
+      ],
+      "answer": "见解析",
+      "explanation": "（1）异常指标判读：\n- 一期止血：PLT 38×10⁹/L（<125，重度倾向皮肤黏膜出血）；\n- 二期止血：PT 26 s（较对照 12 s 延长 14 s >3 s）、APTT 74 s（较对照 35 s 延长 39 s >10 s）、TT 28 s（较对照 17 s 延长 11 s >3 s）、Fg 0.7 g/L（<2 g/L 显著耗竭）；\n- 纤溶系统：FDPs 48 mg/L（≥5 显著↑）、D-二聚体 8.6 mg/L（>0.256 显著↑）、ELT 42 min（<70 min 显著缩短）。\n（2）诊断：**弥散性血管内凝血（DIC，消耗性低凝期伴继发纤溶亢进）**。机制：羊水栓塞释放大量组织因子入血 → 广泛微血管内凝血 → 大量消耗 PLT 与凝血因子/Fg → 继发纤溶激活形成广泛出血倾向与微循环衰竭。\n（3）属**继发性纤溶亢进**：依据为 **FDPs 与 D-二聚体同步显著升高**（提示体内先有交联纤维蛋白微血栓形成，后被纤溶酶降解）且 **ELT 显著缩短（42 min < 70 min）**。",
+      "keyPoint": "羊水栓塞诱发 DIC 综合病例分析"
+    }
+  ]
+}

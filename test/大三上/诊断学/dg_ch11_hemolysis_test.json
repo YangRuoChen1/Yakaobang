@@ -1,0 +1,423 @@
+{
+  "semesterId": "sem_3a",
+  "semesterName": "大三上",
+  "subjectId": "sub_diag",
+  "subjectName": "临床诊断学",
+  "chapterId": "ch_diag_11",
+  "chapterName": "第四篇 第二章 临床血液学检测（三）溶血性贫血的实验室检测",
+  "order": 11,
+  "questions": [
+    {
+      "id": "dg_ch11_q001",
+      "chapterId": "ch_diag_11",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "红细胞破坏增多但骨髓造血代偿能力良好（可达正常 6～8 倍），患者外周血 Hb 保持正常而不发生贫血，称为：",
+      "options": {
+        "A": "溶血性贫血",
+        "B": "溶血状态",
+        "C": "纯红细胞再障",
+        "D": "相对性红细胞增多",
+        "E": "血管内溶血"
+      },
+      "answer": "B",
+      "explanation": "红细胞破坏加速但骨髓代偿（6～8 倍）足以维持正常 Hb 时称溶血状态（无贫血）；超过代偿极限才发展为溶血性贫血。",
+      "keyPoint": "溶血状态 vs 溶血性贫血"
+    },
+    {
+      "id": "dg_ch11_q002",
+      "chapterId": "ch_diag_11",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列哪组实验室结果最能支持“血管内溶血”而非“血管外溶血”？",
+      "options": {
+        "A": "明显脾大、游离 Hb 正常、尿含铁血黄素阴性",
+        "B": "血浆游离 Hb 显著↑、结合珠蛋白（HP）显著↓、血红蛋白尿阳性",
+        "C": "单纯 CB 升高、CB/STB > 50%",
+        "D": "网织红细胞显著减低、骨髓粒红比升高",
+        "E": "骨髓内外铁消失"
+      },
+      "answer": "B",
+      "explanation": "血管内溶血直接释放游离 Hb 入血，耗竭 HP（正常 0.7～1.5 g/L），游离 Hb >50 mg/L 后经肾排出形成血红蛋白尿（酱油色尿），慢性期尿含铁血黄素（Rous 试验）阳性。",
+      "keyPoint": "血管内溶血核心证据"
+    },
+    {
+      "id": "dg_ch11_q003",
+      "chapterId": "ch_diag_11",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "临床上主要用于诊断“慢性血管内溶血”（如 PNH）的特异性尿液检查是：",
+      "options": {
+        "A": "尿胆红素定性",
+        "B": "尿含铁血黄素试验（Rous 试验）",
+        "C": "尿淀粉酶",
+        "D": "尿蛋白定量",
+        "E": "尿比重测定"
+      },
+      "answer": "B",
+      "explanation": "慢性血管内溶血时肾小管上皮细胞将重吸收的血红蛋白分解为含铁血黄素随脱落细胞排出，Rous 试验呈阳性。",
+      "keyPoint": "Rous 试验提示慢性血管内溶血"
+    },
+    {
+      "id": "dg_ch11_q004",
+      "chapterId": "ch_diag_11",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "溶血性黄疸患者血清胆红素及尿液检查的典型特点是：",
+      "options": {
+        "A": "CB 显著升高，CB/STB > 50%，尿胆红素强阳性",
+        "B": "UCB 显著升高，CB/STB < 20%，尿胆原↑，尿胆红素阴性",
+        "C": "CB 与 UCB 均升高，CB/STB 20%～50%",
+        "D": "尿胆原消失，陶土样便",
+        "E": "TB 正常，仅尿胆红素阳性"
+      },
+      "answer": "B",
+      "explanation": "溶血性黄疸以非结合胆红素（UCB）生成过多为主，CB/STB < 20%；因 UCB 不溶于水不能通过肾小球，故尿胆红素阴性，而尿胆原增多。",
+      "keyPoint": "溶血性黄疸胆红素与尿二胆特征"
+    },
+    {
+      "id": "dg_ch11_q005",
+      "chapterId": "ch_diag_11",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于“血清结合珠蛋白（HP）”在溶血诊断中的意义，下列说法正确的是：",
+      "options": {
+        "A": "血管内溶血时显著升高",
+        "B": "血管内溶血时显著降低甚至消失",
+        "C": "正常人血清中不存在",
+        "D": "仅见于遗传性球形红细胞增多症升高",
+        "E": "急性感染时必然降至 0"
+      },
+      "answer": "B",
+      "explanation": "正常 HP 为 0.7～1.5 g/L，专门结合游离 Hb 防止肾损伤；溶血时被大量消耗而显著↓。但它是急性期反应蛋白，合并急性感染/炎症时可代偿正常或升高。",
+      "keyPoint": "HP 在血管内溶血时消耗性下降"
+    },
+    {
+      "id": "dg_ch11_q006",
+      "chapterId": "ch_diag_11",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "患者行红细胞渗透脆性试验（OFT），结果示在 0.56% NaCl 溶液即开始溶血、0.40% NaCl 完全溶血。这提示渗透脆性______，最常见于：",
+      "options": {
+        "A": "减低；地中海贫血",
+        "B": "减低；缺铁性贫血",
+        "C": "增高；遗传性球形红细胞增多症（HS）",
+        "D": "增高；阻塞性黄疸",
+        "E": "正常；正常健康成人"
+      },
+      "answer": "C",
+      "explanation": "正常渗透脆性：开始溶血 0.42%～0.46% NaCl，完全溶血 0.28%～0.34% NaCl。本例在更高浓度 NaCl 即破裂，说明**渗透脆性增高**，经典见于 HS 和温抗体 AIHA。",
+      "keyPoint": "渗透脆性增高见于 HS"
+    },
+    {
+      "id": "dg_ch11_q007",
+      "chapterId": "ch_diag_11",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "红细胞渗透脆性**减低**最常见于下列哪类疾病？",
+      "options": {
+        "A": "遗传性球形红细胞增多症",
+        "B": "温抗体型 AIHA",
+        "C": "地中海贫血、缺铁性贫血与阻塞性黄疸",
+        "D": "PNH",
+        "E": "行军性血红蛋白尿"
+      },
+      "answer": "C",
+      "explanation": "靶形或薄红细胞表面积/容积比增大，耐低渗能力强，故渗透脆性减低，典型见于地中海贫血、IDA 和阻塞性黄疸。",
+      "keyPoint": "渗透脆性减低见于地贫/IDA/阻黄"
+    },
+    {
+      "id": "dg_ch11_q008",
+      "chapterId": "ch_diag_11",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "一位男性进食新鲜蚕豆后突发寒战、高热、酱油色尿。高铁血红蛋白还原试验还原率为 22%，变性珠蛋白小体（Heinz 小体）显著增多。最可能的诊断是：",
+      "options": {
+        "A": "遗传性球形红细胞增多症",
+        "B": "葡萄糖-6-磷酸脱氢酶（G-6-PD）缺乏症",
+        "C": "丙酮酸激酶（PK）缺乏症",
+        "D": "阵发性睡眠性血红蛋白尿（PNH）",
+        "E": "β 地中海贫血"
+      },
+      "answer": "B",
+      "explanation": "蚕豆/氧化药物诱发急性血管内溶血（酱油色尿），伴高铁血红蛋白还原率明显低于 75% 且 Heinz 小体增多，典型为 G-6-PD 缺乏症（蚕豆病）。注意全称是“葡萄糖-6-磷酸**脱氢酶**”。",
+      "keyPoint": "G-6-PD 缺乏症实验室诊断"
+    },
+    {
+      "id": "dg_ch11_q009",
+      "chapterId": "ch_diag_11",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于 G-6-PD 荧光斑点试验与 PK 荧光筛选试验的正常判读标准，下列配对正确的是：",
+      "options": {
+        "A": "G-6-PD：10 min 内出现荧光；PK：20 min 内荧光消失",
+        "B": "G-6-PD：10 min 内荧光消失；PK：20 min 内出现荧光",
+        "C": "两者均为 10 min 内荧光消失",
+        "D": "两者均为 30 min 内出现荧光",
+        "E": "G-6-PD：60 min 后出现荧光；PK：>30 min 消失"
+      },
+      "answer": "A",
+      "explanation": "G-6-PD 反应产生荧光物质 NADPH，故正常 10 min 内**出现**荧光；PK 反应消耗荧光物质 NADH，故正常 20 min 内荧光**消失**（>30 min 异常）。",
+      "keyPoint": "G-6-PD 与 PK 荧光试验方向区分"
+    },
+    {
+      "id": "dg_ch11_q010",
+      "chapterId": "ch_diag_11",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "血红蛋白电泳示 `HbA₂` 为 5.2%、`HbF` 为 4.0%，最支持下列哪种疾病？",
+      "options": {
+        "A": "α 地中海贫血",
+        "B": "β 地中海贫血",
+        "C": "缺铁性贫血",
+        "D": "G-6-PD 缺乏症",
+        "E": "遗传性球形红细胞增多症"
+      },
+      "answer": "B",
+      "explanation": "正常成人电泳参考值：HbA 94.5%～98.5%、HbA₂ 2.5%～3.5%、HbF <1%。β 地中海贫血因 β 链合成减少致 δ/γ 链代偿结合，典型表现为 **HbA₂ 升高（>3.5%）和（或）HbF 升高**。",
+      "keyPoint": "β 地贫 HbA₂↑ / HbF↑"
+    },
+    {
+      "id": "dg_ch11_q011",
+      "chapterId": "ch_diag_11",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列哪种贫血的血红蛋白电泳常表现为 `HbA₂` 减低？",
+      "options": {
+        "A": "α 地中海贫血与缺铁性贫血（IDA）",
+        "B": "β 地中海贫血",
+        "C": "巨幼细胞贫血",
+        "D": "AIHA",
+        "E": "PNH"
+      },
+      "answer": "A",
+      "explanation": "α 地中海贫血（缺失导致 α 链不足，使 α₂δ₂ 即 HbA₂ 减少）及缺铁性贫血（IDA）均可出现 HbA₂ 减低，临床须结合铁代谢及基因检测鉴别。",
+      "keyPoint": "α 地贫与 IDA 均可使 HbA₂↓"
+    },
+    {
+      "id": "dg_ch11_q012",
+      "chapterId": "ch_diag_11",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于自身免疫性溶血性贫血（AIHA）的 Coombs 试验，直接抗人球蛋白试验（DAT）用于检测：",
+      "options": {
+        "A": "血清中游离的不完全抗体",
+        "B": "已经结合在红细胞膜表面的不完全抗体或补体",
+        "C": "红细胞内 G-6-PD 活性",
+        "D": "红细胞表面 CD55/CD59 缺失",
+        "E": "血浆结合珠蛋白"
+      },
+      "answer": "B",
+      "explanation": "DAT（直接 Coombs）检测已致敏结合于红细胞膜表面的不完全抗体或补体；IAT（间接 Coombs）检测血清中游离的不完全抗体。",
+      "keyPoint": "DAT vs IAT 原理区分"
+    },
+    {
+      "id": "dg_ch11_q013",
+      "chapterId": "ch_diag_11",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "某患者受冷后发作酱油色尿，血清冷凝集素试验示 4℃ 红细胞明显凝集、置 37℃ 水浴后完全散开。最可能的诊断是：",
+      "options": {
+        "A": "温抗体型 AIHA",
+        "B": "冷凝集素综合征（CAS）",
+        "C": "阵发性睡眠性血红蛋白尿（PNH）",
+        "D": "G-6-PD 缺乏症",
+        "E": "β 地中海贫血"
+      },
+      "answer": "B",
+      "explanation": "冷凝集素（多为 IgM）最适温度 0～5℃，经典特征为 4℃ 凝集、37℃ 可逆性散开。",
+      "keyPoint": "冷凝集素综合征（4℃凝、37℃散）"
+    },
+    {
+      "id": "dg_ch11_q014",
+      "chapterId": "ch_diag_11",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "阵发性冷性血红蛋白尿（PCH）的特征性抗体及确诊试验分别是：",
+      "options": {
+        "A": "IgM 抗体；冷凝集素试验",
+        "B": "D-L（Donath-Landsteiner）抗体；冷热双相溶血试验",
+        "C": "抗 CD55 抗体；蔗糖溶血试验",
+        "D": "抗血小板抗体；Ham 试验",
+        "E": "抗核抗体；DAT"
+      },
+      "answer": "B",
+      "explanation": "PCH 由 IgG 型 D-L 抗体介导，冷热双相溶血试验阳性（效价 >1:40）。",
+      "keyPoint": "PCH：D-L 抗体与冷热双相溶血试验"
+    },
+    {
+      "id": "dg_ch11_q015",
+      "chapterId": "ch_diag_11",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "阵发性睡眠性血红蛋白尿（PNH）发病的分子机制是造血干细胞 `PIGA` 基因突变导致红细胞/粒细胞膜缺失：",
+      "options": {
+        "A": "CD19 和 CD20",
+        "B": "CD55 和 CD59",
+        "C": "CD34 和 HLA-DR",
+        "D": "CD41 和 CD61",
+        "E": "MPO 和 NAP"
+      },
+      "answer": "B",
+      "explanation": "Xp22.1 上 PIGA 基因突变致 GPI 锚连蛋白合成障碍，缺失补体调节蛋白 CD55（DAF）和 CD59（MIRL），红细胞易受补体攻击发生慢性血管内溶血。",
+      "keyPoint": "PNH 分子机制（PIGA 突变 → CD55/CD59 缺失）"
+    },
+    {
+      "id": "dg_ch11_q016",
+      "chapterId": "ch_diag_11",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "目前确诊阵发性睡眠性血红蛋白尿（PNH）敏感性与特异性最高的“金标准”检查是：",
+      "options": {
+        "A": "蔗糖溶血试验",
+        "B": "酸化溶血试验（Ham 试验）",
+        "C": "尿含铁血黄素试验（Rous 试验）",
+        "D": "流式细胞术检测红细胞/粒细胞 CD55、CD59 表达",
+        "E": "红细胞渗透脆性试验"
+      },
+      "answer": "D",
+      "explanation": "蔗糖溶血试验敏感高但特异低（筛查）；Ham 试验可能受 CDA-II 假阳性干扰；流式细胞术直接定量检测 CD55/CD59 缺失细胞克隆是 PNH 诊断金标准。",
+      "keyPoint": "PNH 金标准：流式 CD55/CD59"
+    },
+    {
+      "id": "dg_ch11_q017",
+      "chapterId": "ch_diag_11",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于 PNH 的蔗糖溶血试验判读，提示阳性的溶血率标准通常为：",
+      "options": {
+        "A": "< 1%",
+        "B": "< 5%",
+        "C": "> 10%",
+        "D": "仅在 4℃ 阳性",
+        "E": "必须 > 90%"
+      },
+      "answer": "C",
+      "explanation": "蔗糖溶血试验正常为阴性（或溶血率 <5%），PNH 阳性时常 >10%。",
+      "keyPoint": "蔗糖溶血试验阳性标准 >10%"
+    },
+    {
+      "id": "dg_ch11_q018",
+      "chapterId": "ch_diag_11",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "α 地中海贫血重型胎儿水肿综合征对应的特征性异常血红蛋白是：",
+      "options": {
+        "A": "Hb Bart's（γ₄）",
+        "B": "HbH（β₄）",
+        "C": "HbA₂（α₂δ₂）",
+        "D": "HbA（α₂β₂）",
+        "E": "HbS"
+      },
+      "answer": "A",
+      "explanation": "α 地贫重型因 α 链完全缺失，多余 γ 链聚集成 Hb Bart's（γ₄）导致水肿胎；中间型则为 HbH 病（β₄）。",
+      "keyPoint": "α 地贫 Hb Bart's 与 HbH 对应"
+    },
+    {
+      "id": "dg_ch11_q019",
+      "chapterId": "ch_diag_11",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "正常新生儿血红蛋白电泳中，占比最高的血红蛋白成分是：",
+      "options": {
+        "A": "HbA",
+        "B": "HbA₂",
+        "C": "HbF",
+        "D": "HbH",
+        "E": "Hb Bart's"
+      },
+      "answer": "C",
+      "explanation": "正常新生儿 HbF 占 60%～93%、HbA 12%～40%、HbA₂ 0.1%～1%，出生后逐步转化为以 HbA（94.5%～98.5%）为主的成人型。",
+      "keyPoint": "新生儿血红蛋白电泳以 HbF 为主"
+    },
+    {
+      "id": "dg_ch11_q020",
+      "chapterId": "ch_diag_11",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列哪种外部因素引起的溶血属于“机械性/微血管病性溶血性贫血”？",
+      "options": {
+        "A": "TTP/HUS/DIC 或人工心脏瓣膜",
+        "B": "遗传性球形红细胞增多症",
+        "C": "G-6-PD 缺乏症",
+        "D": "β 地中海贫血",
+        "E": "温抗体型 AIHA"
+      },
+      "answer": "A",
+      "explanation": "TTP、HUS、DIC、人工心脏瓣膜及行军性血红蛋白尿均通过机械切割红细胞引起血管内溶血，外周血可见破碎红细胞（裂片细胞）。",
+      "keyPoint": "微血管病性/机械性溶血病因"
+    },
+    {
+      "id": "dg_ch11_q021",
+      "chapterId": "ch_diag_11",
+      "type": "blank",
+      "stem": "【正常值速测】血清结合珠蛋白（HP）正常参考范围为______g/L；血浆游离血红蛋白正常参考范围为______mg/L；⁵¹Cr 标记红细胞寿命参考范围为______天。",
+      "answer": "0.7～1.5；10～50；70～140",
+      "explanation": "血管内溶血时 HP 耗竭下降、游离 Hb 显著升高、红细胞寿命明显缩短。",
+      "keyPoint": "溶血筛查三大定量正常值"
+    },
+    {
+      "id": "dg_ch11_q022",
+      "chapterId": "ch_diag_11",
+      "type": "blank",
+      "stem": "【正常值速测】红细胞渗透脆性试验正常参考值：开始溶血为______% NaCl，完全溶血为______% NaCl。",
+      "answer": "0.42～0.46；0.28～0.34",
+      "explanation": "口诀：四二四六开，二八三四全。",
+      "keyPoint": "红细胞渗透脆性正常值"
+    },
+    {
+      "id": "dg_ch11_q023",
+      "chapterId": "ch_diag_11",
+      "type": "blank",
+      "stem": "【正常值速测】成人血红蛋白电泳正常占比：HbA 为______%，HbA₂ 为______%，HbF 为______%。",
+      "answer": "94.5～98.5；2.5～3.5；<1",
+      "explanation": "β 地贫 HbA₂↑(>3.5%)、HbF↑；α 地贫及缺铁性贫血可 HbA₂↓。",
+      "keyPoint": "成人血红蛋白电泳正常值"
+    },
+    {
+      "id": "dg_ch11_q024",
+      "chapterId": "ch_diag_11",
+      "type": "blank",
+      "stem": "【正常值速测】G-6-PD 高铁血红蛋白还原试验正常还原率为______；G-6-PD 荧光斑点试验正常在______min 内出现荧光；PK 荧光筛选试验正常在______min 内荧光消失。",
+      "answer": ">75%；10；20",
+      "explanation": "PK 荧光筛选 >30 min 不消失提示 PK 缺乏。",
+      "keyPoint": "G-6-PD 与 PK 正常判读数值"
+    },
+    {
+      "id": "dg_ch11_q025",
+      "chapterId": "ch_diag_11",
+      "type": "blank",
+      "stem": "【名解与英译中】写出英文缩写中文全称：AIHA 为______；DAT 为______；PNH 为______；Rous 试验检测的是尿中的______。",
+      "answer": "自身免疫性溶血性贫血；直接抗人球蛋白试验（直接 Coombs 试验）；阵发性睡眠性血红蛋白尿；含铁血黄素",
+      "explanation": "核心英文缩写与试验对应关系。",
+      "keyPoint": "溶血性贫血核心术语"
+    },
+    {
+      "id": "dg_ch11_q026",
+      "chapterId": "ch_diag_11",
+      "type": "case",
+      "stem": "【表格简答】请系统对比“血管内溶血”与“血管外溶血”在临床与实验室检查中的主要鉴别点。",
+      "subQuestions": [
+        "（1）从起病、破坏场所、脾肿大、血浆游离 Hb、结合珠蛋白（HP）、血红蛋白尿、Rous 试验 7 个维度逐项对比。",
+        "（2）各举出 2 个典型代表疾病。"
+      ],
+      "answer": "见解析",
+      "explanation": "（1）核心对比：\n- 起病：血管内多急性发作（或慢性如 PNH）；血管外多慢性。\n- 破坏场所：血管内为循环血管内；血管外为脾/肝单核-巨噬细胞系统。\n- 脾肿大：血管内多不明显；血管外常见明显脾大。\n- 血浆游离 Hb：血管内显著↑（>50 mg/L）；血管外正常或轻度↑。\n- 结合珠蛋白（HP）：血管内显著↓甚至消失；血管外正常或轻度↓。\n- 血红蛋白尿（酱油色尿）：血管内常见；血管外通常无。\n- Rous 试验（尿含铁血黄素）：血管内慢性期阳性；血管外阴性。\n（2）代表疾病：血管内如 **PNH、G-6-PD 缺乏症急性发作、错型输血、TTP/HUS**；血管外如 **遗传性球形红细胞增多症（HS）、温抗体型 AIHA**。",
+      "keyPoint": "血管内 vs 血管外溶血必背鉴别表"
+    },
+    {
+      "id": "dg_ch11_q027",
+      "chapterId": "ch_diag_11",
+      "type": "case",
+      "stem": "【综合病例分析】28 岁女性，反复晨起排酱油色尿半年，伴乏力、头晕、轻度黄疸。查体：贫血貌，巩膜轻度黄染，脾未触及。实验室：Hb 68 g/L，WBC 3.1×10⁹/L，PLT 86×10⁹/L，Ret 8.5%；TB 48 μmol/L，CB 6 μmol/L；HP <0.1 g/L，血浆游离 Hb 210 mg/L；尿含铁血黄素（Rous）试验（+）；蔗糖溶血试验溶血率 34%；NAP 积分 12 分。",
+      "subQuestions": [
+        "（1）提取支持“慢性血管内溶血”与“黄疸类型”的实验室依据。",
+        "（2）最可能的诊断是什么？说明其分子发病机制。",
+        "（3）下一步首选哪一项“金标准”确诊检查？"
+      ],
+      "answer": "见解析",
+      "explanation": "（1）依据：\n- 贫血（Hb 68 g/L 为中度贫血）伴骨髓红系代偿增生旺盛（Ret 8.5% >1.5%）；\n- 慢性血管内溶血：反复晨起酱油色尿（血红蛋白尿）、游离 Hb 210 mg/L（>50）、HP <0.1 g/L（<0.7）、Rous 试验（+）；\n- 溶血性黄疸：TB 48 μmol/L、CB 6 μmol/L（UCB 42 μmol/L 显著升高，CB/STB = 6/48 = 12.5% < 20%）。\n（2）最可能诊断：**阵发性睡眠性血红蛋白尿（PNH）**（合并全血细胞减少及 NAP 积分显著↓ 12 <35）。机制：造血干细胞 X 染色体 **Xp22.1 上 `PIGA` 基因突变**，导致 GPI 锚连蛋白（**CD55、CD59**）合成缺失，红细胞对补体极其敏感而发生慢性血管内溶血。\n（3）金标准确诊检查：**流式细胞术检测外周血红细胞与粒细胞表面 CD55、CD59 表达缺失**。",
+      "keyPoint": "PNH 慢性血管内溶血综合病例分析"
+    }
+  ]
+}

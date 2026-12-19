@@ -1,0 +1,399 @@
+{
+  "semesterId": "sem_3a",
+  "semesterName": "大三上",
+  "subjectId": "sub_diag",
+  "subjectName": "临床诊断学",
+  "chapterId": "ch_diag_18",
+  "chapterName": "第四篇 第七章（二）心肌损伤标志物、血清铁与内分泌激素检测",
+  "order": 18,
+  "questions": [
+    {
+      "id": "dg_ch18_q001",
+      "chapterId": "ch_diag_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列哪项心肌损伤标志物在急性心肌梗死（AMI）发病后出现最早，最适合用于早期阴性排除 AMI？",
+      "options": {
+        "A": "LDH（乳酸脱氢酶）",
+        "B": "cTnT（心肌肌钙蛋白 T）",
+        "C": "CK-MB（肌酸激酶同工酶 MB）",
+        "D": "Mb（肌红蛋白）",
+        "E": "AST（天冬氨酸氨基转移酶）"
+      },
+      "answer": "D",
+      "explanation": "D 正确：Mb（参考区间 50～85 μg/L，＞75 μg/L 临界）相对分子质量极小，AMI 后 **0.5～2 小时**即升高，5～12h 达峰，18～30h 恢复，是最早出现的心肌损伤标志物之一（同属最早的还有 H-FABP），阴性排除价值高，但缺乏心肌特异性。",
+      "keyPoint": "Mb 与 H-FABP 最早出现（0.5～3h），适合早期排除"
+    },
+    {
+      "id": "dg_ch18_q002",
+      "chapterId": "ch_diag_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "兼具 CK-MB 升高时间早和 LDH 诊断窗口期长双重优点，目前被公认为诊断急性心肌梗死（AMI）“确定性标志物”的是：",
+      "options": {
+        "A": "Mb",
+        "B": "H-FABP",
+        "C": "总 CK",
+        "D": "cTnT / cTnI",
+        "E": "LDH1"
+      },
+      "answer": "D",
+      "explanation": "D 正确：cTnT 与 cTnI 由心肌特有基因编码，特异性极高；AMI 后 3～6 小时升高，cTnT 持续 10～15 天、cTnI 持续 5～7 天，兼具“升早”与“窗长”优势，是诊断 AMI 的确定性标志物（cTnT 参考 0.02～0.13 μg/L，＞0.5 诊断 AMI；cTnI ＜0.2 μg/L）。",
+      "keyPoint": "cTnT/cTnI 是 AMI 诊断的确定性标志物"
+    },
+    {
+      "id": "dg_ch18_q003",
+      "chapterId": "ch_diag_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "一名患者 AMI 发病第 5 天突然再次出现持续性胸骨后压榨性疼痛，怀疑发生“再发心肌梗死（再梗死）”。此时最适合协助确认再梗死的血清标志物是：",
+      "options": {
+        "A": "cTnT",
+        "B": "LDH",
+        "C": "LDH1/LDH2 比值",
+        "D": "CK-MB",
+        "E": "总胆固醇"
+      },
+      "answer": "D",
+      "explanation": "D 正确：第 5 天时 cTnT（持续 10～15 天）和 LDH（持续 6～10 天）仍处于第一次梗死后的平台或高位下降期，难以识别新发梗死；而 **CK-MB 48～72h 即恢复正常**（Mb 18～30h 恢复），再次升高能灵敏提示再梗死。",
+      "keyPoint": "再梗死首选恢复快的 CK-MB（48～72h）或 Mb（18～30h）"
+    },
+    {
+      "id": "dg_ch18_q004",
+      "chapterId": "ch_diag_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "剧烈长跑比赛后某男性青年急查心肌酶：总 CK 1850 U/L，CK-MB 42 U/L，cTnI 正常。其 CK-MB/CK 比值提示：",
+      "options": {
+        "A": "急性广泛前壁心肌梗死",
+        "B": "急性心内膜下心肌梗死",
+        "C": "主要源于骨骼肌损伤（CK-MB/CK ＜6%）",
+        "D": "重型病毒性心肌炎",
+        "E": "急性肺栓塞"
+      },
+      "answer": "C",
+      "explanation": "C 正确：CK-MB/CK = 42 / 1850 ≈ 2.27%（**＜6%**），且 cTnI 正常，高度提示 CK 增高源自骨骼肌（剧烈运动致骨骼肌一过性损伤），而非心肌坏死。总 CK 正常参考：男 50～310 U/L，女 40～200 U/L。",
+      "keyPoint": "骨骼肌损伤 CK-MB/CK ＜6%"
+    },
+    {
+      "id": "dg_ch18_q005",
+      "chapterId": "ch_diag_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于乳酸脱氢酶（LDH）及其同工酶的叙述，正确的是：",
+      "options": {
+        "A": "AMI 发病 1～2 小时内 LDH 即明显升高",
+        "B": "正常人血清中 LDH1 大于 LDH2，比值 ＞1.0",
+        "C": "AMI 发病 12～48 小时常见 LDH1/LDH2 ＞1.0（翻转现象）",
+        "D": "LDH5 主要存在于心肌和红细胞中",
+        "E": "LDH 对诊断 AMI 的特异性明显高于 cTnI"
+      },
+      "answer": "C",
+      "explanation": "C 正确：正常血清 LDH1/LDH2 **＜0.7**；AMI 后 LDH1 升幅超过 LDH2，48h 约 80% 患者出现 **LDH1/LDH2 ＞1.0**。A 错误，LDH 8～18h 才升；D 错误，LDH5 主要来自肝脏与骨骼肌；E 错误，LDH 组织分布广、特异性差。LDH 正常参考 120～250 U/L。",
+      "keyPoint": "AMI 特征性同工酶变化：LDH1/LDH2 ＞1.0"
+    },
+    {
+      "id": "dg_ch18_q006",
+      "chapterId": "ch_diag_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列哪组血清铁代谢检查结果最符合典型“缺铁性贫血（IDA）”？",
+      "options": {
+        "A": "SI↓，SF↓，TIBC↑，TS↓，FEP↑",
+        "B": "SI↓，SF↑，TIBC↓，TS↓，FEP↑",
+        "C": "SI↑，SF↑，TIBC↓，TS↑，FEP 正常",
+        "D": "SI↑，SF↑，TIBC 正常，TS↑，FEP 正常",
+        "E": "SI 正常，SF↑，TIBC↑，TS 正常，FEP↓"
+      },
+      "answer": "A",
+      "explanation": "A 正确：IDA 体内铁耗竭 → **SF↓（最早最灵敏）**、**SI↓**、**TS↓**；肝脏代偿合成转铁蛋白增多 → **TF↑、TIBC↑**；血红素合成缺铁导致原卟啉蓄积 → **FEP↑**。B 符合**慢性病贫血（ACD）**；C/D 符合铁粒幼细胞贫血/地中海贫血/溶血性贫血。",
+      "keyPoint": "IDA：SI↓、SF↓、TS↓、TIBC↑、FEP↑"
+    },
+    {
+      "id": "dg_ch18_q007",
+      "chapterId": "ch_diag_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "临床上鉴别“缺铁性贫血（IDA）”与“慢性病贫血（ACD）”最关键的两项铁代谢指标组合是：",
+      "options": {
+        "A": "血清铁（SI）与血红蛋白（Hb）",
+        "B": "血清铁蛋白（SF）与总铁结合力（TIBC）",
+        "C": "血清钙与血清磷",
+        "D": "网织红细胞与总胆红素",
+        "E": "转铁蛋白饱和度（TS）与白细胞计数"
+      },
+      "answer": "B",
+      "explanation": "B 正确：IDA 与 ACD 都会出现 SI 降低；但 **IDA 时 SF 明显↓、TIBC↑**，而 **ACD 因炎症刺激铁调素（Hepcidin）及急性时相蛋白反应，表现为 SF 正常或↑、TIBC↓或正常**。",
+      "keyPoint": "IDA vs ACD 看 SF 与 TIBC（反向变化）"
+    },
+    {
+      "id": "dg_ch18_q008",
+      "chapterId": "ch_diag_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "某妊娠 20 周孕妇常规体检发现 TT₄ 偏高，但无任何心悸、怕热、手抖等甲亢症状。最合理的解释及下一步首选验证指标是：",
+      "options": {
+        "A": "确诊妊娠期 Graves 病，立即抗甲状腺药物治疗",
+        "B": "雌激素致 TBG 升高引起 TT₄ 假性升高，应复查 FT₄ 与 TSH",
+        "C": "垂体 TSH 瘤所致，应立即做垂体 MRI",
+        "D": "应查 rT₃ 替代 TSH",
+        "E": "查降钙素（CT）排除甲状腺髓样癌"
+      },
+      "answer": "B",
+      "explanation": "B 正确：妊娠或口服雌激素使肝脏合成 **TBG（正常 15～34 mg/L）** 增加，导致结合型 TT₄ 假性升高；**FT₄（10.3～25.7 pmol/L）与 FT₃（6.0～11.4 pmol/L）** 不受 TBG 影响，联合 **TSH** 可准确判定真实甲功。",
+      "keyPoint": "妊娠/雌激素使 TBG↑→TT₄ 假性升高，应看 FT₄+TSH"
+    },
+    {
+      "id": "dg_ch18_q009",
+      "chapterId": "ch_diag_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "鉴别“亚急性甲状腺炎”与“假性甲状腺毒症（外源性过量服用甲状腺素）”最有价值的指标是：",
+      "options": {
+        "A": "TT₃",
+        "B": "TT₄",
+        "C": "TSH",
+        "D": "甲状腺球蛋白（Tg）",
+        "E": "降钙素（CT）"
+      },
+      "answer": "D",
+      "explanation": "D 正确：第 10 版教材明确指出，**Tg（正常 ＜85 μg/L）** 可用于二者鉴别：亚急性甲状腺炎因滤泡壁破坏释放大量 Tg 入血 → **Tg 升高**；假性甲状腺毒症因外源激素抑制 TSH → 自身滤泡不释放 Tg → **Tg 含量低**。",
+      "keyPoint": "亚甲炎 Tg↑ vs 假性甲亢 Tg↓"
+    },
+    {
+      "id": "dg_ch18_q010",
+      "chapterId": "ch_diag_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "患者反复泌尿系结石、骨痛，查生化示：PTH 显著升高、血钙升高、血磷降低。最可能的诊断是：",
+      "options": {
+        "A": "原发性甲状旁腺功能亢进症",
+        "B": "继发性甲状旁腺功能亢进症（Vit D 缺乏所致）",
+        "C": "特发性甲状旁腺功能减退症",
+        "D": "甲状腺髓样癌",
+        "E": "库欣综合征"
+      },
+      "answer": "A",
+      "explanation": "A 正确：PTH（正常 1～10 pmol/L）生理作用为升钙降磷。**PTH↑ + 高血钙 + 低血磷** 是原发性甲旁亢的经典三联征。继发甲旁亢（慢肾衰/Vit D 缺乏）血钙通常正常或偏低，且补钙后 PTH 可受抑下降。",
+      "keyPoint": "原发甲旁亢：PTH↑ + 高血钙 + 低血磷"
+    },
+    {
+      "id": "dg_ch18_q011",
+      "chapterId": "ch_diag_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列哪项激素检测结果最支持“Graves 病（原发性甲亢）”？",
+      "options": {
+        "A": "FT₄↑，FT₃↑，TSH↑，TPOAb 强阳性",
+        "B": "FT₄↑，FT₃↑，TSH↓，TRAb 阳性",
+        "C": "FT₄↓，FT₃↓，TSH↑，TGAb 阳性",
+        "D": "FT₄↓，FT₃↓，TSH↓，TRAb 阴性",
+        "E": "FT₄ 正常，FT₃↓，rT₃↑，TSH 正常"
+      },
+      "answer": "B",
+      "explanation": "B 正确：Graves 病为原发性甲亢，甲状腺自主过量分泌 FT₄、FT₃，负反馈抑制垂体 TSH 下降，且特异性抗体 **TRAb 阳性**。A 为中枢性/TSH 瘤甲亢特点；C 为桥本原发甲减；D 为中枢性甲减；E 为低 T₃ 综合征。",
+      "keyPoint": "Graves 病：FT₄/FT₃↑、TSH↓、TRAb (+)"
+    },
+    {
+      "id": "dg_ch18_q012",
+      "chapterId": "ch_diag_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于甲状腺髓样癌的实验室辅助标志物，最特异的激素是：",
+      "options": {
+        "A": "甲状旁腺激素（PTH）",
+        "B": "降钙素（CT）",
+        "C": "25-羟维生素 D",
+        "D": "催乳素（PRL）",
+        "E": "反三碘甲状腺原氨酸（rT₃）"
+      },
+      "answer": "B",
+      "explanation": "B 正确：降钙素（CT，参考区间 ＜100 ng/L）由甲状腺滤泡旁 **C 细胞**分泌，其主要生理作用是降低血钙和血磷，并作为**甲状腺髓样癌**的重要肿瘤标志物。",
+      "keyPoint": "降钙素（CT）源于甲状腺 C 细胞，诊断髓样癌"
+    },
+    {
+      "id": "dg_ch18_q013",
+      "chapterId": "ch_diag_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "评估人体内维生素 D 营养与储备状态，目前国际公认最理想的血清检测指标是：",
+      "options": {
+        "A": "维生素 D₂ 原型",
+        "B": "25-羟维生素 D［25-(OH)D］",
+        "C": "游离钙",
+        "D": "碱性磷酸酶",
+        "E": "尿磷"
+      },
+      "answer": "B",
+      "explanation": "B 正确：第 10 版教材明确指出 **25-(OH)D**（参考区间 20～30 ng/ml，老年骨质疏松建议维持在 30 ng/ml 以上）半衰期长、稳定性好，是评估体内维生素 D 水平的理想指标及佝偻病国际公认诊断指标。",
+      "keyPoint": "25-(OH)D 是评估体内 Vit D 储备的理想标志物"
+    },
+    {
+      "id": "dg_ch18_q014",
+      "chapterId": "ch_diag_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于库欣综合征（皮质醇增多症）的实验室检查特征，最核心的改变是：",
+      "options": {
+        "A": "仅上午 8 时皮质醇轻度升高，午夜 2 时明显降低",
+        "B": "血清皮质醇和 24h 尿游离皮质醇（UFC）升高，且昼夜分泌节律消失",
+        "C": "24h 尿 17-OHCS 明显减低",
+        "D": "上午 8 时/午夜 2 时皮质醇浓度比值显著 ＞5",
+        "E": "昼夜节律正常但整体水平降低"
+      },
+      "answer": "B",
+      "explanation": "B 正确：正常血清皮质醇早 8 时为峰（140～630 nmol/L）、午夜 2 时为谷（55～165 nmol/L），**昼夜比值 ＞2**；库欣综合征患者不仅血清皮质醇与 24h UFC（参考 30～276 nmol/24h）升高，**且失去昼夜变化规律**。",
+      "keyPoint": "库欣综合征：皮质醇与 24h UFC↑ + 昼夜节律消失"
+    },
+    {
+      "id": "dg_ch18_q015",
+      "chapterId": "ch_diag_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "女性患者确诊早孕后发生阴道少量流血，连续监测血 hCG 降至 450 IU/L。最符合第 10 版教材中的哪项提示？",
+      "options": {
+        "A": "正常早孕波动",
+        "B": "先兆流产观察期",
+        "C": "难免流产",
+        "D": "葡萄胎",
+        "E": "正常产后恢复"
+      },
+      "answer": "C",
+      "explanation": "C 正确：第 10 版教材明确给出阈值：早孕后如血 hCG **＜2 500 IU/L 并呈逐渐下降**有流产或死胎可能；**一旦血 hCG ＜600 IU/L，则提示难免流产**。正常早孕期每 2 天翻倍，产后无残留 2 周内消失。",
+      "keyPoint": "血 hCG ＜600 IU/L 提示难免流产"
+    },
+    {
+      "id": "dg_ch18_q016",
+      "chapterId": "ch_diag_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "某闭经溢乳综合征女性，多次测定血清催乳素（PRL）均在 260～310 μg/L。该结果高度支持：",
+      "options": {
+        "A": "生理性妊娠初期",
+        "B": "单纯口服避孕药影响",
+        "C": "垂体 PRL 分泌腺瘤",
+        "D": "单纯性肥胖",
+        "E": "原发性甲状腺功能亢进"
+      },
+      "answer": "C",
+      "explanation": "C 正确：第 10 版教材指出，垂体瘤患者若多次测定血清 **PRL ＞200 μg/L**，足以支持**垂体 PRL 分泌腺瘤**的诊断。",
+      "keyPoint": "多次血 PRL ＞200 μg/L 支持垂体 PRL 腺瘤"
+    },
+    {
+      "id": "dg_ch18_q017",
+      "chapterId": "ch_diag_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "某成年男性体检意外发现血清 hCG 明显升高（480 IU/L），临床医生首先应警惕：",
+      "options": {
+        "A": "检验标本必定污染，无需复查",
+        "B": "正常男性青春期后生理现象",
+        "C": "睾丸生殖细胞肿瘤等异源分泌 hCG 的恶性肿瘤",
+        "D": "缺铁性贫血",
+        "E": "原发性甲亢"
+      },
+      "answer": "C",
+      "explanation": "C 正确：正常男性和未孕女性血 hCG 参考区间均为 **＜5 IU/L**（绝经后 ＜10 IU/L）。男性血 hCG 异常升高在复查排除分析干扰后，应高度警惕睾丸生殖细胞肿瘤（如绒癌、胚胎癌等）。",
+      "keyPoint": "男性血 hCG 异常升高警惕生殖细胞肿瘤"
+    },
+    {
+      "id": "dg_ch18_q018",
+      "chapterId": "ch_diag_18",
+      "type": "blank",
+      "stem": "【正常值速测】按第 10 版教材填写心肌损伤标志物参考区间：cTnT 为______ μg/L（＞______诊断 AMI）；cTnI ＜______ μg/L；Mb 定量______ μg/L；LDH ______ U/L，正常 LDH1/LDH2 ＜______。",
+      "answer": "0.02～0.13；0.5；0.2；50～85；120～250；0.7",
+      "explanation": "第 10 版教材原值：cTnT 0.02～0.13 μg/L（＞0.2 临界，＞0.5 诊断 AMI）；cTnI ＜0.2 μg/L（＞1.5 临界）；Mb 50～85 μg/L（＞75 临界）；LDH 120～250 U/L；LDH1/LDH2 ＜0.7（AMI 时 ＞1.0）。",
+      "keyPoint": "心肌损伤标志物核心正常值"
+    },
+    {
+      "id": "dg_ch18_q019",
+      "chapterId": "ch_diag_18",
+      "type": "blank",
+      "stem": "【正常值速测】按第 10 版教材填写铁代谢指标参考区间：男性 SI ______ μmol/L；TF ______ g/L；男性 TIBC ______ μmol/L；TS（TFs）______；男性 SF ______ μg/L。",
+      "answer": "10.6～36.7；2.0～3.6；50～77；33%～55%；15～200",
+      "explanation": "第 10 版教材原值：SI 男 10.6～36.7 μmol/L；TF 2.0～3.6 g/L；TIBC 男 50～77 μmol/L；TFs 33%～55%；SF 男 15～200 μg/L；FEP 男 0.56～1.00 μmol/L。",
+      "keyPoint": "铁代谢核心指标参考区间"
+    },
+    {
+      "id": "dg_ch18_q020",
+      "chapterId": "ch_diag_18",
+      "type": "blank",
+      "stem": "【正常值速测】填写甲状腺与钙磷激素参考区间：TT₄ ______ nmol/L，FT₄ ______ pmol/L；TT₃ ______ nmol/L，FT₃ ______ pmol/L；PTH ______ pmol/L；CT ＜______ ng/L。",
+      "answer": "65～155；10.3～25.7；1.6～3.0；6.0～11.4；1～10；100",
+      "explanation": "第 10 版教材原值：TT₄ 65～155 nmol/L，FT₄ 10.3～25.7 pmol/L；TT₃ 1.6～3.0 nmol/L，FT₃ 6.0～11.4 pmol/L；PTH 1～10 pmol/L；CT ＜100 ng/L。",
+      "keyPoint": "甲功与钙磷激素参考区间"
+    },
+    {
+      "id": "dg_ch18_q021",
+      "chapterId": "ch_diag_18",
+      "type": "blank",
+      "stem": "【正常值速测】血清皮质醇上午 8 时为______ nmol/L，午夜 2 时为______ nmol/L，昼夜比值 ＞______；24h 尿游离皮质醇（UFC）为______ nmol/24h；未孕女性血 hCG ＜______ IU/L。",
+      "answer": "140～630；55～165；2；30～276；5",
+      "explanation": "第 10 版教材原值：皮质醇 8:00 140～630、02:00 55～165 nmol/L，比值 ＞2；UFC 30～276 nmol/24h；男或未孕女血 hCG ＜5 IU/L（绝经后 ＜10 IU/L）。",
+      "keyPoint": "皮质醇节律、UFC 与 hCG 参考区间"
+    },
+    {
+      "id": "dg_ch18_q022",
+      "chapterId": "ch_diag_18",
+      "type": "blank",
+      "stem": "【名解与英译中】写出英文缩写 cTnT、Mb、TIBC、TS、FEP、TRAb 的中文全称：______、______、______、______、______、______。",
+      "answer": "心肌肌钙蛋白 T；肌红蛋白；总铁结合力；转铁蛋白饱和度；游离红细胞原卟啉；促甲状腺素受体抗体",
+      "explanation": "均为临床生化高频英文术语，英译中题型直接对应给分。",
+      "keyPoint": "生化二核心英文术语"
+    },
+    {
+      "id": "dg_ch18_q023",
+      "chapterId": "ch_diag_18",
+      "type": "case",
+      "stem": "【表格简答】请系统比较 Mb、cTnT、cTnI、CK-MB 与 LDH 在急性心肌梗死（AMI）中的动力学曲线与临床定位。",
+      "subQuestions": [
+        "（1）按“升高时间、达峰时间、恢复正常时间”对比这 5 项指标。",
+        "（2）分别指出：①最早出现且阴性排除价值高者；②确诊 AMI 确定性标志物；③判断再梗死首选者；④就诊较晚（如第 5 天）有辅助意义者。"
+      ],
+      "answer": "见解析",
+      "explanation": "（1）**动力学对比**：\n- **Mb**：0.5～2h 升 / 5～12h 峰 / 18～30h 恢复\n- **cTnT**：3～6h 升 / 10～24h 峰 / 10～15 天恢复\n- **cTnI**：3～6h 升 / 14～20h 峰 / 5～7 天恢复\n- **CK-MB**：3～8h 升 / 9～30h 峰 / 48～72h 恢复\n- **LDH**：8～18h 升 / 24～72h 峰 / 6～10 天恢复（LDH1/LDH2 ＞1.0）\n（2）**临床分工**：①最早/早期排除：**Mb**（及 H-FABP）；②确诊金标准：**cTnT / cTnI**；③再梗死首选：**CK-MB**（或 Mb，因恢复快）；④就诊较晚：**cTnT / cTnI / LDH（看 LDH1/LDH2 倒置）**。",
+      "keyPoint": "心肌损伤标志物五项核心动力学与定位对比表"
+    },
+    {
+      "id": "dg_ch18_q024",
+      "chapterId": "ch_diag_18",
+      "type": "case",
+      "stem": "【综合病例分析】男，58 岁，高血压、吸烟史 20 年，突发剧烈胸骨后压榨性疼痛伴大汗 2 小时急诊入院。即刻查心肌标志物：Mb 165 μg/L，cTnT 0.08 μg/L，CK-MB 3.5%，LDH 190 U/L。",
+      "subQuestions": [
+        "（1）判断患者目前哪些指标异常、哪些尚在正常范围内。",
+        "（2）能否仅凭当前 cTnT 和 CK-MB 正常就排除 AMI？为什么？",
+        "（3）若该患者第 4 天再次胸痛，应动态复查哪项指标最能提示“再梗死”？"
+      ],
+      "answer": "见解析",
+      "explanation": "（1）**结果判读**：**Mb 显著升高**（165 μg/L，参考 50～85 μg/L，＞75 为临界）；cTnT（0.08 vs 0.02～0.13）、CK-MB（3.5% vs ＜5%）、LDH（190 vs 120～250）目前尚在正常范围内。\n（2）**能否排除**：**绝对不能！** 患者发病仅 **2 小时**，而 cTnT 与 CK-MB 一般在发病 **3～6h 或 3～8h** 才开始升高，LDH 更晚（8～18h）；目前仅最早出现的 Mb 已率先升高，高度预警早期 AMI，必须每 1～3 小时动态复查 cTnT/cTnI 与心电图。\n（3）**第 4 天再梗死监测**：首选 **CK-MB**（48～72h 恢复正常）或 **Mb**（18～30h 恢复）；此时 cTnT（可持续 10～15 天）仍处于高位，不利于识别新发梗死。",
+      "keyPoint": "发病 2h 内仅 Mb 升高不能排除 AMI，需动态复查 cTn"
+    },
+    {
+      "id": "dg_ch18_q025",
+      "chapterId": "ch_diag_18",
+      "type": "case",
+      "stem": "【综合病例分析】女，29 岁，月经过多 2 年，近 3 个月出现乏力、头晕、活动后心悸。查血常规呈小细胞低色素性贫血，进一步查铁代谢：SI 5.8 μmol/L，SF 6.2 μg/L，TIBC 88 μmol/L，TS 6.6%，FEP 2.4 μmol/L。",
+      "subQuestions": [
+        "（1）逐项判定上述 5 项铁代谢指标是升高还是降低，并给出最可能的诊断。",
+        "（2）若患者合并活动性类风湿关节炎或严重感染（慢性病贫血 ACD），哪些铁代谢指标会出现反向变化？原因何在？"
+      ],
+      "answer": "见解析",
+      "explanation": "（1）**判读与诊断**：对照第 10 版参考区间（男 SI 10.6～36.7 μmol/L，女略低；SF 男 15～200 μg/L，女更低；TIBC 男 50～77 μmol/L；TS 33%～55%；FEP 男 0.56～1.00 μmol/L），患者呈典型 **SI↓、SF↓↓、TIBC↑、TS↓↓、FEP↑**，结合育龄女性月经过多史与小细胞低色素性贫血，诊断为**缺铁性贫血（IDA）**。\n（2）**与 ACD 鉴别**：若为慢性病贫血，**SF 正常或升高**（急性时相反应蛋白刺激）且 **TIBC 减低或正常**（炎症致 IL-6 刺激肝脏分泌 **Hepcidin 铁调素**升高，阻止小肠吸收及巨噬细胞释放铁，但并非真缺铁储备）。",
+      "keyPoint": "IDA 铁代谢典型五项改变及与 ACD 机制鉴别"
+    },
+    {
+      "id": "dg_ch18_q026",
+      "chapterId": "ch_diag_18",
+      "type": "case",
+      "stem": "【综合病例分析】女，32 岁，近 4 个月心悸、怕热、多汗、体重下降 6 kg，查体见甲状腺弥漫性Ⅱ度肿大、双侧眼球轻度突出。实验室检查：FT₄ 42.6 pmol/L，FT₃ 21.8 pmol/L，TSH 0.01 mIU/L，TRAb 显著阳性。",
+      "subQuestions": [
+        "（1）判定各指标异常并给出最可能的临床诊断。",
+        "（2）简述若该患者治愈后早期复发，哪项甲状腺激素常最早升高？",
+        "（3）若患者后续出现**桥本甲状腺炎晚期甲减**，其 FT₄、TSH 与核心自身抗体会变成何种组合？"
+      ],
+      "answer": "见解析",
+      "explanation": "（1）**判读与诊断**：FT₄ 显著升高（参考 10.3～25.7 pmol/L），FT₃ 显著升高（参考 6.0～11.4 pmol/L），TSH 明显受抑降低，**TRAb 阳性**，结合突眼、高代谢症状与弥漫性甲状腺肿，确诊 **Graves 病（原发性甲亢）**。\n（2）**复发先兆**：**TT₃（及 FT₃）** 是诊断甲亢最灵敏指标，常在 TT₄ 增高前率先升高，可作为甲亢复发的先兆。\n（3）**桥本晚期甲减组合**：滤泡破坏致激素合成不足 → **FT₄↓、FT₃↓、TSH↑↑**（负反馈解除），核心自身抗体变为 **TPOAb (+) 与 TGAb (+)**。",
+      "keyPoint": "Graves 病 vs 桥本甲减激素与自身抗体鉴别"
+    }
+  ]
+}

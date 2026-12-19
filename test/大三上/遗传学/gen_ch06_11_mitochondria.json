@@ -1,0 +1,1127 @@
+{
+  "semesterId": "sem_3a",
+  "semesterName": "大三上",
+  "subjectId": "sub_genetics",
+  "subjectName": "医学遗传学",
+  "chapterId": "ch_gen_06_11_mitochondria",
+  "chapterName": "线粒体遗传与线粒体病（第6、11章）",
+  "order": 14,
+  "questions": [
+    {
+      "id": "gen_ch06_11_q001",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "人类线粒体基因组（mtDNA）的经典剑桥参考序列长度和实际重测长度分别是",
+      "options": {
+        "A": "16,569 bp；16,568 bp",
+        "B": "16,568 bp；16,569 bp",
+        "C": "16,596 bp；16,569 bp",
+        "D": "15,569 bp；15,568 bp",
+        "E": "17,569 bp；17,568 bp"
+      },
+      "answer": "A",
+      "explanation": "1981 年 S. Anderson 首次测序为 16,569 bp；1999 年剑桥重测发现原第 3107 位碱基不存在，实际为 16,568 bp，仍以 N 占位保留 16,569 编号。",
+      "keyPoint": "mtDNA 全长 16,569 bp（实际 16,568 bp）"
+    },
+    {
+      "id": "gen_ch06_11_q002",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "人类细胞中通常每个线粒体仅含 1 个 mtDNA 拷贝的是",
+      "options": {
+        "A": "骨骼肌细胞和心肌细胞",
+        "B": "肝细胞和肾小管上皮细胞",
+        "C": "血小板和未受精卵子",
+        "D": "淋巴细胞和神经元",
+        "E": "胰岛 β 细胞和成纤维细胞"
+      },
+      "answer": "C",
+      "explanation": "其余大多数体细胞每个线粒体一般含 2–10 个 mtDNA，唯有血小板和未受精卵子每个线粒体仅含 1 个 mtDNA。",
+      "keyPoint": "每个线粒体 mtDNA 拷贝数"
+    },
+    {
+      "id": "gen_ch06_11_q003",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "人类 mtDNA 共编码 37 个基因，其精确组成是",
+      "options": {
+        "A": "13 种多肽、22 种 tRNA、2 种 rRNA",
+        "B": "12 种多肽、23 种 tRNA、2 种 rRNA",
+        "C": "13 种多肽、20 种 tRNA、4 种 rRNA",
+        "D": "14 种多肽、21 种 tRNA、2 种 rRNA",
+        "E": "15 种多肽、20 种 tRNA、2 种 rRNA"
+      },
+      "answer": "A",
+      "explanation": "mtDNA 外环 H 链编码 28 个基因（12 多肽 + 14 tRNA + 2 rRNA），内环 L 链编码 9 个基因（1 多肽 + 8 tRNA），合计 37 个基因。",
+      "keyPoint": "mtDNA 基因总数与构成"
+    },
+    {
+      "id": "gen_ch06_11_q004",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列呼吸链复合体中，其全部亚基均由细胞核基因（nDNA）编码、不含任何 mtDNA 编码产物的是",
+      "options": {
+        "A": "复合体 I（NADH 脱氢酶）",
+        "B": "复合体 II（琥珀酸脱氢酶）",
+        "C": "复合体 III（细胞色素 c 还原酶）",
+        "D": "复合体 IV（细胞色素 c 氧化酶）",
+        "E": "复合体 V（ATP 合酶）"
+      },
+      "answer": "B",
+      "explanation": "mtDNA 编码复合体 I(7)、III(1)、IV(3)、V(2) 共 13 种亚基；复合体 II（琥珀酸脱氢酶）全部由核基因 nDNA 编码。",
+      "keyPoint": "复合体 II 全部由 nDNA 编码"
+    },
+    {
+      "id": "gen_ch06_11_q005",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "mtDNA 外环（H 链）与内环（L 链）分别富含的碱基及编码的基因数是",
+      "options": {
+        "A": "H 链富 C，编码 9 个；L 链富 G，编码 28 个",
+        "B": "H 链富 G，编码 28 个；L 链富 C，编码 9 个",
+        "C": "H 链富 A，编码 22 个；L 链富 T，编码 15 个",
+        "D": "H 链富 G，编码 19 个；L 链富 C，编码 18 个",
+        "E": "两条链碱基含量相同，各编码约一半基因"
+      },
+      "answer": "B",
+      "explanation": "H 链富含鸟嘌呤（G）分子量较重，编码 28 个基因；L 链富含胞嘧啶（C）分子量较轻，编码 9 个基因。",
+      "keyPoint": "mtDNA H 链与 L 链特征"
+    },
+    {
+      "id": "gen_ch06_11_q006",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于人类 mtDNA 控制区（D-环区，D-loop）的叙述，错误的是",
+      "options": {
+        "A": "长约 1,122 bp，是 mtDNA 中最长的非编码区",
+        "B": "含有 H 链复制起始点 O_H 及启动子 P_H1、P_H2、P_L",
+        "C": "含有进化最快的高变区 HVI 和 HVII",
+        "D": "HVI/HVII 广泛用于法医学尸源鉴定和母系亲缘鉴定",
+        "E": "同时包含 L 链复制起始点 O_L"
+      },
+      "answer": "E",
+      "explanation": "L 链复制起始点 O_L 并不在 D-环区内，而是与 O_H 相隔约 2/3 个 mtDNA 环。",
+      "keyPoint": "D-环区与 O_L 位置"
+    },
+    {
+      "id": "gen_ch06_11_q007",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于 mtDNA 的 D-环复制机制，下列说法正确的是",
+      "options": {
+        "A": "严格受细胞周期 S 期限制",
+        "B": "以 H 链转录产物作为引物先启动 L 链合成",
+        "C": "H 链延伸约 2/3 暴露出 O_L 后，L 链才开始逆时针合成",
+        "D": "新合成的 mtDNA 立即形成超螺旋结构",
+        "E": "催化酶 DNA 聚合酶 γ（POLG）由 mtDNA 编码"
+      },
+      "answer": "C",
+      "explanation": "D-环复制不受细胞周期限制，由 nDNA 编码的 Pol γ 和 Twinkle 催化；L 链转录产物作引物先启动 H 链，合成 2/3 暴露 O_L 后启动 L 链；新合成松弛型约 40 分钟后转为超螺旋。",
+      "keyPoint": "D-环不对称复制过程"
+    },
+    {
+      "id": "gen_ch06_11_q008",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "新合成的 mtDNA 由松弛环状转化为超螺旋构型大约需要的时间是",
+      "options": {
+        "A": "约 5 分钟",
+        "B": "约 15 分钟",
+        "C": "约 40 分钟",
+        "D": "约 4 小时",
+        "E": "约 24 小时"
+      },
+      "answer": "C",
+      "explanation": "mtDNA 复制完成后最初为松弛环状，约需 40 分钟才形成超螺旋构型。",
+      "keyPoint": "mtDNA 转化为超螺旋时间"
+    },
+    {
+      "id": "gen_ch06_11_q009",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "在 mtDNA 多顺反子初级转录本的加工过程中，起“加工信号”作用并在两端发生剪切的元件是",
+      "options": {
+        "A": "5' 端帽子结构",
+        "B": "内含子剪接位点",
+        "C": "穿插于 mRNA 和 rRNA 之间的 tRNA",
+        "D": "启动子 P_L",
+        "E": "高变区 HVI"
+      },
+      "answer": "C",
+      "explanation": "mtDNA 无内含子，tRNA 基因穿插于 mRNA 和 rRNA 之间，折叠后作为加工信号在两端被精准剪切。",
+      "keyPoint": "tRNA 作为 mtRNA 加工信号"
+    },
+    {
+      "id": "gen_ch06_11_q010",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "成熟的人类线粒体 mRNA 与核基因成熟 mRNA 在结构上的显著差异是",
+      "options": {
+        "A": "线粒体 mRNA 有 5' 帽，无 3' poly(A) 尾",
+        "B": "线粒体 mRNA 无 5' 帽，有 3' poly(A) 尾",
+        "C": "线粒体 mRNA 无 5' 帽，也无 3' poly(A) 尾",
+        "D": "线粒体 mRNA 富含内含子",
+        "E": "线粒体 mRNA 只能以单顺反子方式直接起始转录"
+      },
+      "answer": "B",
+      "explanation": "成熟线粒体 mRNA 的特征是无 5' 端帽子结构，但具有 3' 端 poly(A) 尾。",
+      "keyPoint": "成熟 mt-mRNA 结构特点"
+    },
+    {
+      "id": "gen_ch06_11_q011",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "人类线粒体遗传密码与通用核遗传密码不同，下列哪组对应关系完全正确",
+      "options": {
+        "A": "UGA=色氨酸；AUA=甲硫氨酸/起始；AGA/AGG=终止",
+        "B": "UGA=终止；AUA=异亮氨酸；AGA/AGG=精氨酸",
+        "C": "UGA=甲硫氨酸；AUA=色氨酸；AGA/AGG=终止",
+        "D": "UGA=色氨酸；AUA=终止；AGA/AGG=精氨酸",
+        "E": "UAA=色氨酸；AUA=甲硫氨酸；AGA/AGG=赖氨酸"
+      },
+      "answer": "A",
+      "explanation": "4 个特殊密码子：UGA 编码色氨酸（核为终止），AUA 编码甲硫氨酸兼起始（核为异亮氨酸），AGA/AGG 为终止密码子（核为精氨酸）。",
+      "keyPoint": "线粒体 4 个特殊密码子"
+    },
+    {
+      "id": "gen_ch06_11_q012",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "mtDNA 仅编码 22 种 tRNA 却能识别全部有意义密码子，其分子基础是",
+      "options": {
+        "A": "线粒体不使用遗传密码简并性",
+        "B": "其余 10 种 tRNA 从细胞质导入",
+        "C": "密码子第 3 位碱基存在较强的碱基摆动（wobble）配对",
+        "D": "核糖体直接跳过未配对密码子",
+        "E": "tRNA 通过可变剪接生成 32 种以上异构体"
+      },
+      "answer": "C",
+      "explanation": "线粒体 tRNA 的反密码子与 mRNA 密码子第 3 位碱基间存在较强的摆动配对（如 tRNA-Leu 识别 CUN 家族），故 22 种即可覆盖全部密码子。",
+      "keyPoint": "22 种 tRNA 摆动配对机制"
+    },
+    {
+      "id": "gen_ch06_11_q013",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "人类 mtDNA 非编码序列中进化速率最快、因而最常用于法医学个体识别和人类学“线粒体夏娃假说”研究的区域是",
+      "options": {
+        "A": "12S rRNA 基因区",
+        "B": "MT-ND4 基因区",
+        "C": "D-环区内的 HVI 和 HVII 高变区",
+        "D": "ATP6 与 ATP8 重叠区",
+        "E": "L 链复制起始点 O_L"
+      },
+      "answer": "C",
+      "explanation": "D-环区中的高变区 HVI（16024–16365 nt）与 HVII（73–340 nt）进化最快，母系多态性极高。",
+      "keyPoint": "HVI/HVII 高变区应用"
+    },
+    {
+      "id": "gen_ch06_11_q014",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于人类 mtDNA 间隔序列和基因排列的描述，正确的是",
+      "options": {
+        "A": "基因间间隔序列约占 30%",
+        "B": "所有基因均含 1–2 个短内含子",
+        "C": "间隔序列极短，仅约 87 bp（占 0.5%），且存在如 ATP8/ATP6 的基因重叠",
+        "D": "基因间无任何重叠现象",
+        "E": "基因密度远低于人类核基因组"
+      },
+      "answer": "C",
+      "explanation": "mtDNA 极度紧凑，无内含子，间隔序列总计约 87 bp（0.5%），ATP8 与 ATP6 等基因存在重叠。",
+      "keyPoint": "mtDNA 极紧凑无内含子"
+    },
+    {
+      "id": "gen_ch06_11_q015",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于人类线粒体的半自主性，最准确的说法是",
+      "options": {
+        "A": "线粒体全部蛋白质均由 mtDNA 独立编码",
+        "B": "线粒体不能独立进行 DNA 复制和转录",
+        "C": "超过 99% 的线粒体蛋白质仍由核基因 nDNA 编码，需核-质协同",
+        "D": "线粒体核糖体完全依赖核基因组编码的 rRNA",
+        "E": "线粒体与细胞核在功能上完全独立互不影响"
+      },
+      "answer": "C",
+      "explanation": "尽管线粒体可自主复制、转录和翻译，但 Pol γ、RNA 聚合酶、核糖体蛋白及复合体 II 等 >99% 蛋白质均由 nDNA 编码。",
+      "keyPoint": "线粒体半自主性含义"
+    },
+    {
+      "id": "gen_ch06_11_q016",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "受精过程中精子线粒体几乎不对子代 mtDNA 产生贡献，其原因不包括",
+      "options": {
+        "A": "成熟卵细胞含约 10 万个线粒体，精子仅约 100 个",
+        "B": "精子线粒体仅占受精卵线粒体总数的约 0.001%",
+        "C": "受精后父源线粒体会被泛素-蛋白酶体系统降解",
+        "D": "受精后卵细胞核酸酶可降解父源 mtDNA",
+        "E": "精子线粒体完全不含任何 mtDNA 分子"
+      },
+      "answer": "E",
+      "explanation": "精子尾部中段含有约 100 个线粒体且带有 mtDNA，但数量极少并在受精后被主动降解，因此子代 mtDNA 遵循母系遗传。",
+      "keyPoint": "母系遗传的细胞学机制"
+    },
+    {
+      "id": "gen_ch06_11_q017",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "一个男性患典型的 mtDNA 点突变所致线粒体遗传病，其与正常女性结婚后，子女的遗传规律通常是",
+      "options": {
+        "A": "所有女儿患病，所有儿子正常",
+        "B": "所有儿子患病，所有女儿正常",
+        "C": "所有子女（男女）均不继承该致病 mtDNA",
+        "D": "50% 子女患病，与性别无关",
+        "E": "所有女儿为无症状携带者，所有儿子患病"
+      },
+      "answer": "C",
+      "explanation": "母系遗传中男性不将 mtDNA 传给任何子女；注意与 X 连锁显性（XD，患病父亲女儿 100% 患病）区分。",
+      "keyPoint": "母系遗传 vs XD 鉴别"
+    },
+    {
+      "id": "gen_ch06_11_q018",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "在同一母亲产生的不同卵细胞之间，致病突变型 mtDNA 的比例往往差异极大，甚至导致单卵双胞胎表型不同，其主要原因是",
+      "options": {
+        "A": "X 染色体随机失活",
+        "B": "遗传瓶颈效应（拷贝数从约 10 万锐减至 2–200 再扩增）",
+        "C": "基因印记效应",
+        "D": "染色体平衡易位",
+        "E": "常染色体显性不完全外显"
+      },
+      "answer": "B",
+      "explanation": "卵细胞形成期 mtDNA 经历拷贝数锐减至 2–200 个再扩增的遗传瓶颈效应，随机抽样放大了卵细胞间异质比例差异。",
+      "keyPoint": "遗传瓶颈效应"
+    },
+    {
+      "id": "gen_ch06_11_q019",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "临床高度怀疑某患者为 mtDNA 突变所致线粒体病，但外周血 mtDNA 检测结果阴性，此时最合理的解释与下一步措施是",
+      "options": {
+        "A": "可直接完全排除线粒体病",
+        "B": "由于分裂旺盛的血细胞常排斥突变型 mtDNA（复制分离），应考虑骨骼肌活检再检测",
+        "C": "改查血小板计数即可确诊",
+        "D": "必定是环境因素导致，无需再做基因检测",
+        "E": "应仅排查父亲血样中的 mtDNA"
+      },
+      "answer": "B",
+      "explanation": "复制分离中，分裂旺盛的血细胞排斥突变型而趋向野生型纯质，分裂缓慢的骨骼肌、心肌、脑则累积突变型，因此抽血阴性不能排除，需做肌肉活检。",
+      "keyPoint": "血液假阴性与肌肉活检指征"
+    },
+    {
+      "id": "gen_ch06_11_q020",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "同一细胞或组织中同时存在野生型与突变型 mtDNA 的现象称为",
+      "options": {
+        "A": "同质性（Homoplasmy）",
+        "B": "异质性（Heteroplasmy）",
+        "C": "半合子（Hemizygosity）",
+        "D": "共显性（Codominance）",
+        "E": "嵌合体核型"
+      },
+      "answer": "B",
+      "explanation": "同一细胞/组织同时存在两种或以上不同序列的 mtDNA 称为异质性；序列完全一致称为同质性。",
+      "keyPoint": "异质性概念"
+    },
+    {
+      "id": "gen_ch06_11_q021",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "mtDNA 的突变率比核 DNA（nDNA）高约",
+      "options": {
+        "A": "1–2 倍",
+        "B": "2–3 倍",
+        "C": "5 倍",
+        "D": "10–20 倍",
+        "E": "100–200 倍"
+      },
+      "answer": "D",
+      "explanation": "mtDNA 突变率比 nDNA 高 10–20 倍，个体间 mtDNA 碱基差异可达 3%。",
+      "keyPoint": "mtDNA 高突变率数值"
+    },
+    {
+      "id": "gen_ch06_11_q022",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列哪项不是导致 mtDNA 高突变率的原因",
+      "options": {
+        "A": "mtDNA 裸露无组蛋白保护",
+        "B": "基因紧凑无内含子",
+        "C": "紧邻内膜直接暴露于呼吸链 ROS（易产生 8-OH-dG）",
+        "D": "D-环不对称复制使亲代 H 链长时间单链暴露",
+        "E": "线粒体具有极强的同源重组与核苷酸切除修复系统"
+      },
+      "answer": "E",
+      "explanation": "线粒体缺乏有效的 DNA 损伤修复系统，这正是其高突变率的重要原因之一。",
+      "keyPoint": "mtDNA 高突变率 5 原因"
+    },
+    {
+      "id": "gen_ch06_11_q023",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "活性氧（ROS）攻击线粒体 DNA 的鸟嘌呤（dG）后常生成的特征性氧化损伤产物是",
+      "options": {
+        "A": "5-甲基胞嘧啶",
+        "B": "8-羟基脱氧鸟苷（8-OH-dG）",
+        "C": "胸腺嘧啶二聚体",
+        "D": "尿嘧啶（dU）",
+        "E": "次黄嘌呤"
+      },
+      "answer": "B",
+      "explanation": "ROS 攻击 dG 生成 8-OH-dG，极易在复制时发生错配引起 G→T 颠换等突变，与衰老和线粒体病密切相关。",
+      "keyPoint": "8-OH-dG 氧化损伤"
+    },
+    {
+      "id": "gen_ch06_11_q024",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "能精确定量线粒体异质性（突变型 mtDNA 所占百分比）的现代高灵敏度分子检测技术是",
+      "options": {
+        "A": "常规 G 显带核型分析",
+        "B": "微滴式数字 PCR（ddPCR）",
+        "C": "瑞氏染色血涂片",
+        "D": "常规胸片",
+        "E": "血型鉴定"
+      },
+      "answer": "B",
+      "explanation": "异质比例定量常用测序、RFLP 和高灵敏度的微滴式数字 PCR（ddPCR）。",
+      "keyPoint": "异质比例定量方法"
+    },
+    {
+      "id": "gen_ch06_11_q025",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于 mtDNA 不同类型点突变所致表型的比较，下列说法正确的是",
+      "options": {
+        "A": "tRNA 点突变只影响单个呼吸链蛋白，阈值高、症状轻",
+        "B": "mRNA 点突变导致全局翻译障碍，阈值低、症状重",
+        "C": "tRNA 点突变引起全局翻译障碍，阈值低、症状重（如 MERRF、MELAS）",
+        "D": "rRNA 点突变仅引起肿瘤，不涉及药物敏感性",
+        "E": "三种点突变的发病阈值完全一致"
+      },
+      "answer": "C",
+      "explanation": "tRNA 突变累及全部 13 种 mtDNA 编码多肽的翻译，故阈值低、症状重且多系统受累；mRNA 突变只影响单个亚基，阈值高、组织特异性强（如 LHON）。",
+      "keyPoint": "tRNA vs mRNA 突变效应"
+    },
+    {
+      "id": "gen_ch06_11_q026",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "人类 mtDNA 最常见的“常见缺失”（common deletion）的大小及其占所有大片段缺失的比例约为",
+      "options": {
+        "A": "1,555 bp；1/2",
+        "B": "3,243 bp；1/4",
+        "C": "4,977 bp（约 5.0 kb）；1/3",
+        "D": "7,400 bp；2/3",
+        "E": "10,400 bp；1/2"
+      },
+      "answer": "C",
+      "explanation": "“常见缺失”长约 4,977 bp（≈5.0 kb），占所有 mtDNA 大片段缺失的约 1/3，累及 ATP8/ATP6/CO3/ND3/ND4L/ND4/ND5 及多个 tRNA。",
+      "keyPoint": "4,977 bp 常见缺失"
+    },
+    {
+      "id": "gen_ch06_11_q027",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "mtDNA 大片段缺失两端常见的顺式序列特征是",
+      "options": {
+        "A": "Poly(A) 尾",
+        "B": "2–13 bp 的同向重复序列（如 13 bp 的 5'-ACCTCCCTCACCA-3'）",
+        "C": "CpG 岛",
+        "D": "TATA 盒",
+        "E": "端粒重复序列 TTAGGG"
+      },
+      "answer": "B",
+      "explanation": "两端 2–13 bp 的同向重复序列在 D-环不对称复制中易发生滑动错配或同源重组，导致大片段缺失。",
+      "keyPoint": "大片段缺失同向重复机制"
+    },
+    {
+      "id": "gen_ch06_11_q028",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "按各器官对氧化磷酸化能量（ATP）的依赖程度排序，线粒体病最易受累到最不易受累的正确顺序是",
+      "options": {
+        "A": "肝 > 肾 > 胰腺 > 心脏 > 骨骼肌 > 中枢神经系统",
+        "B": "中枢神经系统 > 骨骼肌 > 心脏 > 胰腺 > 肾 > 肝",
+        "C": "心脏 > 肝 > 骨骼肌 > 脑 > 肾 > 胰腺",
+        "D": "骨骼肌 > 肝 > 肾 > 中枢神经系统 > 心脏 > 胰腺",
+        "E": "肾 > 肝 > 心脏 > 胰腺 > 骨骼肌 > 中枢神经系统"
+      },
+      "answer": "B",
+      "explanation": "能耗越高的组织阈值越低、越先受累：中枢神经系统 > 骨骼肌 > 心脏 > 胰腺 > 肾 > 肝。",
+      "keyPoint": "器官能量需求与受累顺序"
+    },
+    {
+      "id": "gen_ch06_11_q029",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "线粒体病命名 `MTTQ*MELAS4332A` 中，字母 `Q` 代表的是",
+      "options": {
+        "A": "谷氨酸（Glu）",
+        "B": "谷氨酰胺（Gln）",
+        "C": "赖氨酸（Lys）",
+        "D": "亮氨酸（Leu）",
+        "E": "精氨酸（Arg）"
+      },
+      "answer": "B",
+      "explanation": "MT=线粒体，T=tRNA，Q=谷氨酰胺单字母缩写，MELAS=疾病名称，4332A=第 4332 位碱基突变为 A。",
+      "keyPoint": "线粒体基因命名单字母缩写"
+    },
+    {
+      "id": "gen_ch06_11_q030",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "线粒体 DNA 耗竭综合征（MTDPS，拷贝数锐减）的根本遗传病因主要是",
+      "options": {
+        "A": "mtDNA 自身点突变",
+        "B": "母系遗传的 rRNA 突变",
+        "C": "核基因（如 TK2、POLG）缺陷，遵循孟德尔遗传",
+        "D": "线粒体夏娃单倍群多态性",
+        "E": "纯环境因素导致的暂时性乳酸升高"
+      },
+      "answer": "C",
+      "explanation": "mtDNA 耗竭虽表现为 mtDNA 数量减少，但根本病因是负责 mtDNA 复制或核苷酸池维持的核基因（nDNA）缺陷，呈 AR 或 AD 遗传。",
+      "keyPoint": "mtDNA 耗竭本质为核基因缺陷"
+    },
+    {
+      "id": "gen_ch06_11_q031",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "1988 年由 Wallace 首次证实、属于人类最早确诊的线粒体病是",
+      "options": {
+        "A": "MELAS 综合征",
+        "B": "MERRF 综合征",
+        "C": "Leber 遗传性视神经病变（LHON）",
+        "D": "Kearns-Sayre 综合征（KSS）",
+        "E": "Leigh 综合征"
+      },
+      "answer": "C",
+      "explanation": "LHON 于 1871 年首报、1988 年 Wallace 首次证实由 mtDNA 突变引起，是最早确诊的人类线粒体病。",
+      "keyPoint": "最早确诊的线粒体病 LHON"
+    },
+    {
+      "id": "gen_ch06_11_q032",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "LHON 约 95% 由三大复合体 I 错义突变引起，其中“最常见且预后最差（自愈率仅约 4%）”与“症状最轻且自愈率最高（约 37%）”的分别是",
+      "options": {
+        "A": "m.11778G>A（MT-ND4）；m.14484T>C（MT-ND6）",
+        "B": "m.14484T>C（MT-ND6）；m.11778G>A（MT-ND4）",
+        "C": "m.3460G>A（MT-ND1）；m.11778G>A（MT-ND4）",
+        "D": "m.8344A>G（MTTK）；m.3243A>G（MTTL1）",
+        "E": "m.8993T>G（MT-ATP6）；m.1555A>G（12S rRNA）"
+      },
+      "answer": "A",
+      "explanation": "LHON 三大热点：m.11778G>A (ND4, 最常见, 自愈 ~4%)、m.3460G>A (ND1, ~22%)、m.14484T>C (ND6, 最轻, ~37%)。",
+      "keyPoint": "LHON 三大原发突变预后"
+    },
+    {
+      "id": "gen_ch06_11_q033",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "患者 15 岁，表现为肌阵挛性癫痫、小脑性共济失调、耳聋及肌无力，骨骼肌活检 Gomori 三色染色见特征性破碎红纤维（RRF），最可能的突变位点是",
+      "options": {
+        "A": "MT-ND4 m.11778G>A",
+        "B": "MTTK m.8344A>G",
+        "C": "MTTL1 m.3243A>G",
+        "D": "MT-RNR1 m.1555A>G",
+        "E": "MT-ATP6 m.8993T>G"
+      },
+      "answer": "B",
+      "explanation": "典型 MERRF 综合征表现，>80% 由 tRNA-Lys 基因 MTTK m.8344A>G 突变引起。",
+      "keyPoint": "MERRF 典型表现与突变"
+    },
+    {
+      "id": "gen_ch06_11_q034",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于 MERRF 综合征的发病阈值与年龄的关系，下列说法正确的是",
+      "options": {
+        "A": "阈值随年龄增长而显著升高",
+        "B": "阈值随年龄增长而降低（如 20 岁约 95% → 60 岁约 85%）",
+        "C": "终身固定在 50%",
+        "D": "仅在婴儿期存在阈值",
+        "E": "达到 10% 突变负荷即全面发病"
+      },
+      "answer": "B",
+      "explanation": "随年龄增长线粒体整体氧化损伤累积、储备能力下降，MERRF 阈值由 20 岁约 95% 降至 60 岁约 85%。",
+      "keyPoint": "MERRF 阈值随年龄下降"
+    },
+    {
+      "id": "gen_ch06_11_q035",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "青年男性，反复出现非血管分布区的卒中样发作、严重高乳酸血症、感音神经性耳聋及身材矮小，最可能的诊断与常见突变是",
+      "options": {
+        "A": "LHON；m.11778G>A",
+        "B": "MERRF；m.8344A>G",
+        "C": "MELAS；MTTL1 m.3243A>G",
+        "D": "KSS；4,977 bp 缺失",
+        "E": "MTS；TIMM8A 突变"
+      },
+      "answer": "C",
+      "explanation": "MELAS（线粒体脑肌病伴高乳酸血症及卒中样发作）约 80% 由 MTTL1 m.3243A>G 突变引起。",
+      "keyPoint": "MELAS 临床表现与突变"
+    },
+    {
+      "id": "gen_ch06_11_q036",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "MTTL1 m.3243A>G 突变存在显著的异质比例效应，当突变比例较低（如 40%–50%）和极高（≥90%）时可分别表现为",
+      "options": {
+        "A": "Leigh 综合征；NARP 综合征",
+        "B": "肌病/耳聋（或 MIDD）；典型 MELAS",
+        "C": "LHON；KSS",
+        "D": "AAID；Pearson 综合征",
+        "E": "PEOA1；MC2D"
+      },
+      "answer": "B",
+      "explanation": "m.3243A>G 在 40%–50% 可表现为肌病/耳聋，亦可致 MIDD（母系遗传糖尿病伴耳聋），≥90% 常表现为典型 MELAS。",
+      "keyPoint": "m.3243A>G 剂量效应"
+    },
+    {
+      "id": "gen_ch06_11_q037",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "“一针致聋”（氨基糖苷类抗生素致聋，AAID）最常见的线粒体基因突变位点是",
+      "options": {
+        "A": "16S rRNA m.3243A>G",
+        "B": "12S rRNA（MT-RNR1）m.1555A>G",
+        "C": "MT-ND4 m.11778G>A",
+        "D": "MTTK m.8344A>G",
+        "E": "MT-ATP6 m.8993T>G"
+      },
+      "answer": "B",
+      "explanation": "MT-RNR1（12S rRNA）m.1555A>G（另有 m.1494C>T）增大氨基糖苷类药物结合口袋，抑制耳蜗毛细胞翻译致死。",
+      "keyPoint": "AAID 12S rRNA m.1555A>G"
+    },
+    {
+      "id": "gen_ch06_11_q038",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "Kearns-Sayre 综合征（KSS）在 20 岁前起病的经典临床三联征是",
+      "options": {
+        "A": "癫痫、高乳酸血症、卒中样发作",
+        "B": "肌阵挛、共济失调、破碎红纤维",
+        "C": "进行性眼外肌麻痹（PEO）、视网膜色素变性、心脏传导阻滞",
+        "D": "无痛性中心视力丧失、耳聋、糖尿病",
+        "E": "胰腺外分泌障碍、铁粒幼细胞贫血、低血糖"
+      },
+      "answer": "C",
+      "explanation": "KSS 三联征为 <20 岁起病 + PEO + 视网膜色素变性 + 心脏传导阻滞；多为散发大片段缺失（>85% 比例）。",
+      "keyPoint": "KSS 三联征"
+    },
+    {
+      "id": "gen_ch06_11_q039",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "与 KSS 同样多由 4,977 bp 等 mtDNA 大片段缺失引起，但在造血干细胞高比例累及且早发致命、表现为胰腺外分泌障碍伴铁粒幼细胞性贫血的疾病是",
+      "options": {
+        "A": "CPEO",
+        "B": "Pearson 骨髓胰腺综合征",
+        "C": "MIDD",
+        "D": "NARP",
+        "E": "MC1D"
+      },
+      "answer": "B",
+      "explanation": "同一大片段缺失在不同组织比例不同：>85% 致 KSS，较低比例致 CPEO，造血系统高比例致早发致命的 Pearson 综合征。",
+      "keyPoint": "KSS/CPEO/Pearson 同源缺失谱"
+    },
+    {
+      "id": "gen_ch06_11_q040",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于 Leigh 综合征与 NARP 综合征的关系，下列说法正确的是",
+      "options": {
+        "A": "均完全由 nDNA 突变引起",
+        "B": "MT-ATP6 m.8993T>G/C 负荷 70%–90% 致 NARP，90%–95% 致 Leigh",
+        "C": "Leigh 综合征仅涉及 1 个致病基因",
+        "D": "NARP 比 Leigh 临床预后更凶险、婴幼儿期即死",
+        "E": "Leigh 综合征与脑干/基底节病变无关"
+      },
+      "answer": "B",
+      "explanation": "Leigh 高度遗传异质（150+ 基因，仅 15%–20% 为 mtDNA，其余如 nDNA SURF1）。m.8993T>G/C 呈典型剂量效应：70–90% 为 NARP，90–95% 为婴幼儿致命 Leigh。",
+      "keyPoint": "Leigh 与 NARP 阈值差异"
+    },
+    {
+      "id": "gen_ch06_11_q041",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "母系遗传糖尿病伴耳聋（MIDD）患者胰岛素分泌障碍的直接线粒体病理机制是",
+      "options": {
+        "A": "自身免疫抗体破坏胰岛 β 细胞",
+        "B": "β 细胞 ATP 产生不足，无法关闭 K_ATP 通道",
+        "C": "外周肌肉胰岛素受体全部缺失",
+        "D": "生长激素分泌过多",
+        "E": "胰岛 α 细胞大量增生"
+      },
+      "answer": "B",
+      "explanation": "MIDD（最常见 MTTL1 m.3243A>G）使胰岛 β 细胞氧化磷酸化 ATP 供应不足，无法正常关闭 ATP 敏感钾通道（K_ATP）而影响胰岛素释放。",
+      "keyPoint": "MIDD 发病机制"
+    },
+    {
+      "id": "gen_ch06_11_q042",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于线粒体异常与帕金森病（PD）的关联研究，下列说法正确的是",
+      "options": {
+        "A": "PD 患者黑质致密部 4,977 bp 缺失比例明显低于正常对照",
+        "B": "PD 患者黑质多巴胺能神经元退变、见 Lewy 小体，4,977 bp 缺失可达约 5%（对照约 0.3%）",
+        "C": "PD 仅由线粒体母系遗传引起",
+        "D": "PD 患者不存在任何线粒体氧化损伤",
+        "E": "PD 的标志性病理改变是破碎红纤维（RRF）"
+      },
+      "answer": "B",
+      "explanation": "PD 特征为黑质致密部多巴胺能神经元退变与 Lewy 小体；患者黑质中 4,977 bp 缺失比例显著高于正常人（约 5% vs 0.3%）。",
+      "keyPoint": "帕金森病与 mtDNA 缺失"
+    },
+    {
+      "id": "gen_ch06_11_q043",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "核基因 POLG1（15q26）突变编码 DNA 聚合酶 γ 催化亚基缺陷，可继发肌肉 mtDNA 多重缺失并导致的常染色体显性遗传病是",
+      "options": {
+        "A": "MTDPS2",
+        "B": "PEOA1（进行性眼外肌麻痹 1 型）",
+        "C": "MTS",
+        "D": "MC2D",
+        "E": "LHON"
+      },
+      "answer": "B",
+      "explanation": "POLG1 突变呈 AD 遗传导致 PEOA1（mtDNA 多重缺失）；TK2 突变呈 AR 遗传导致 MTDPS2（mtDNA 耗竭）。",
+      "keyPoint": "POLG1 突变与 PEOA1"
+    },
+    {
+      "id": "gen_ch06_11_q044",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "核基因 TK2（16q21）突变破坏线粒体核苷酸池平衡，主要导致骨骼肌 mtDNA 耗竭的遗传方式是",
+      "options": {
+        "A": "母系遗传",
+        "B": "常染色体显性（AD）",
+        "C": "常染色体隐性（AR）",
+        "D": "Y 连锁遗传",
+        "E": "散发大片段缺失"
+      },
+      "answer": "C",
+      "explanation": "MTDPS2 由 TK2（16q21）突变所致，呈常染色体隐性（AR）遗传。",
+      "keyPoint": "TK2 与 MTDPS2"
+    },
+    {
+      "id": "gen_ch06_11_q045",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列核基因突变所致线粒体病中，属于线粒体内膜蛋白质运输缺陷且呈 X 连锁隐性（XR）遗传的是",
+      "options": {
+        "A": "MC1D（NDUFS4）",
+        "B": "MC2D（SDHA）",
+        "C": "Mohr-Tranebjaerg 综合征（MTS，TIMM8A/DDP）",
+        "D": "PEOA1（POLG1）",
+        "E": "MTDPS2（TK2）"
+      },
+      "answer": "C",
+      "explanation": "MTS（肌张力障碍-耳聋综合征）由 Xq22.1 上的 TIMM8A/DDP 突变引起，呈 XR 遗传。",
+      "keyPoint": "MTS 与 TIMM8A"
+    },
+    {
+      "id": "gen_ch06_11_q046",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "线粒体病临床“鸡尾酒”代谢支持疗法常用药物包括 CoQ10、ATP、左卡尼汀及硫胺素等，而下列哪种药物因可能抑制 β 氧化/诱发肝毒性应避免用于线粒体病（尤其 POLG 突变）患者",
+      "options": {
+        "A": "辅酶 Q10",
+        "B": "维生素 C",
+        "C": "丙戊酸",
+        "D": "左卡尼汀",
+        "E": "维生素 B1（硫胺素）"
+      },
+      "answer": "C",
+      "explanation": "线粒体病患者需避免加重因素：丙戊酸（尤 POLG 突变）、氨基糖苷类抗生素（AAID）及酒精。",
+      "keyPoint": "线粒体病禁忌/慎用药物"
+    },
+    {
+      "id": "gen_ch06_11_q047",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "传统 CRISPR/Cas9 系统难以直接用于编辑 mtDNA 的主要原因是",
+      "options": {
+        "A": "mtDNA 没有碱基配对能力",
+        "B": "引导 RNA（gRNA）难以有效进入线粒体双层膜基质",
+        "C": "线粒体内不存在任何 DNA 分子",
+        "D": "mtDNA 是单链 RNA",
+        "E": "Cas9 蛋白无法识别环状 DNA"
+      },
+      "answer": "B",
+      "explanation": "由于 gRNA 难以跨过线粒体膜进入基质，mtDNA 编辑改用无需 gRNA 的 mtZFN、mitoTALEN 或 DdCBE（Split-DddAtox）碱基编辑器。",
+      "keyPoint": "CRISPR-free DdCBE 原因"
+    },
+    {
+      "id": "gen_ch06_11_q048",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "张进团队实施的全球首例“三亲婴儿”（纺锤体移植/线粒体替换疗法）所针对阻断的遗传病是",
+      "options": {
+        "A": "血友病 A",
+        "B": "唐氏综合征",
+        "C": "Leigh 综合征（线粒体母系遗传突变）",
+        "D": "苯丙酮尿症",
+        "E": "囊性纤维化"
+      },
+      "answer": "C",
+      "explanation": "纺锤体移植（ST）替换携带 Leigh 综合征致病 mtDNA 母亲卵子的胞质/线粒体，保留双亲核基因组以从生殖源头阻断母系遗传。",
+      "keyPoint": "三亲婴儿与 Leigh 阻断"
+    },
+    {
+      "id": "gen_ch06_11_q049",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "blank",
+      "stem": "【高频名解】人类线粒体基因组（mtDNA）是位于线粒体基质内的闭合环状双链 DNA，经典全长 ______ bp（重测实际 ______ bp），共编码 ______ 个基因（含 13 种多肽、22 种 tRNA 和 2 种 rRNA）。",
+      "blanks": [
+        "16,569",
+        "16,568",
+        "37"
+      ],
+      "explanation": "剑桥参考序列编为 16,569 bp（原第 3107 位空缺以 N 占位），实际长度 16,568 bp，共 37 个基因。",
+      "keyPoint": "mtDNA 基本数据"
+    },
+    {
+      "id": "gen_ch06_11_q050",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "blank",
+      "stem": "【指征/要点速背】mtDNA 编码的 13 种多肽亚基分布于呼吸链复合体 I（______ 个）、复合体 III（______ 个）、复合体 IV（______ 个）和复合体 V（______ 个），而复合体 II 全部由 nDNA 编码。",
+      "blanks": [
+        "7",
+        "1",
+        "3",
+        "2"
+      ],
+      "explanation": "复合体 I 含 ND1–ND6、ND4L（7 个）；III 含 Cyt b（1 个）；IV 含 CO I–III（3 个）；V 含 ATP6、ATP8（2 个）；II 全由 nDNA 编码。",
+      "keyPoint": "呼吸链复合体 mtDNA 编码分布"
+    },
+    {
+      "id": "gen_ch06_11_q051",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "blank",
+      "stem": "【高频名解】mtDNA 控制区又称 ______（长约 ______ bp），包含 H 链复制起始点 O_H、启动子及进化最快的高变区 ______ 和 HVII。",
+      "blanks": [
+        "D-环区（D-loop）",
+        "1,122",
+        "HVI"
+      ],
+      "explanation": "D-环区长 1,122 bp，其内高变区 HVI（16024–16365 nt）与 HVII（73–340 nt）是法医学母系鉴定重要靶点。",
+      "keyPoint": "D-环区构成"
+    },
+    {
+      "id": "gen_ch06_11_q052",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "blank",
+      "stem": "【指征/要点速背】线粒体遗传密码中有 4 个与核 DNA 不同：UGA 编码 ______，AUA 编码 ______ 并兼起始信号，AGA 和 AGG 作为 ______。",
+      "blanks": [
+        "色氨酸",
+        "甲硫氨酸",
+        "终止信号"
+      ],
+      "explanation": "熟记 4 个特殊密码子：UGA=Trp，AUA=Met/起始，AGA/AGG=Stop。",
+      "keyPoint": "线粒体 4 个特殊密码子"
+    },
+    {
+      "id": "gen_ch06_11_q053",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "blank",
+      "stem": "【高频名解】同一细胞、组织或个体中同时存在野生型和突变型 mtDNA 的现象称为 ______；若所有 mtDNA 分子序列完全一致则称为 ______。",
+      "blanks": [
+        "异质性（Heteroplasmy）",
+        "同质性（Homoplasmy）"
+      ],
+      "explanation": "野生型 mtDNA 对突变型具有保护和代谢补偿作用，常用 ddPCR 等定量异质比例。",
+      "keyPoint": "异质性与同质性"
+    },
+    {
+      "id": "gen_ch06_11_q054",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "blank",
+      "stem": "【高频名解】在卵细胞形成过程中，mtDNA 拷贝数先从约 10 万锐减至 ______ 个，再重新扩增，导致不同卵子异质比例差异极大的现象称为 ______。",
+      "blanks": [
+        "2–200",
+        "遗传瓶颈效应"
+      ],
+      "explanation": "瓶颈效应导致同一母亲不同子代乃至单卵双胞胎之间表型差异悬殊。",
+      "keyPoint": "遗传瓶颈效应"
+    },
+    {
+      "id": "gen_ch06_11_q055",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "blank",
+      "stem": "【指征/要点速背】在长期细胞分裂的 ______ 中，分裂旺盛的组织（如外周血细胞）排斥突变型趋向野生型纯质，而分裂缓慢的组织（如 ______、心肌、脑）突变型逐渐累积。",
+      "blanks": [
+        "复制分离",
+        "骨骼肌"
+      ],
+      "explanation": "因此临床上外周血基因检测阴性绝不能排除线粒体病，必要时需行骨骼肌活检。",
+      "keyPoint": "复制分离与组织选择"
+    },
+    {
+      "id": "gen_ch06_11_q056",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "blank",
+      "stem": "【高频名解】异质细胞中突变型 mtDNA 比例必须超过某一临界值，导致 ATP 供应低于组织最低需求时才发病的现象称为 ______。",
+      "blanks": [
+        "阈值效应"
+      ],
+      "explanation": "组织易受累顺序（低阈值→高阈值）：中枢神经系统 > 骨骼肌 > 心脏 > 胰腺 > 肾 > 肝。",
+      "keyPoint": "阈值效应"
+    },
+    {
+      "id": "gen_ch06_11_q057",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "blank",
+      "stem": "【指征/要点速背】mtDNA 的高突变率（比 nDNA 高 ______ 倍）五大原因：无组蛋白保护、无内含子结构紧凑、紧邻内膜暴露于 ______、D-环复制单链暴露久以及 ______。",
+      "blanks": [
+        "10–20",
+        "ROS（活性氧）",
+        "缺乏有效的 DNA 损伤修复系统"
+      ],
+      "explanation": "ROS 氧化鸟苷产生 8-OH-dG，是衰老和线粒体病突变的常见来源。",
+      "keyPoint": "mtDNA 高突变率原因"
+    },
+    {
+      "id": "gen_ch06_11_q058",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "blank",
+      "stem": "【指征/要点速背】mtDNA 大片段缺失中约占 1/3 的“常见缺失”（common deletion）大小约为 ______ bp（≈5.0 kb），其两端常有 ______ bp 的同向重复序列。",
+      "blanks": [
+        "4,977",
+        "13"
+      ],
+      "explanation": "13 bp 同向重复序列 5'-ACCTCCCTCACCA-3' 通过滑动复制或同源重组引发 4,977 bp 缺失。",
+      "keyPoint": "4,977 bp 常见缺失"
+    },
+    {
+      "id": "gen_ch06_11_q059",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "blank",
+      "stem": "【指征/要点速背】线粒体病三大遗传特点是 ______、______ 和 ______。",
+      "blanks": [
+        "母系遗传",
+        "阈值效应",
+        "核质协同性"
+      ],
+      "explanation": "此外注意区分广义（mtDNA 和/或 nDNA）与狭义（仅 mtDNA）定义。",
+      "keyPoint": "线粒体病三大遗传特点"
+    },
+    {
+      "id": "gen_ch06_11_q060",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "blank",
+      "stem": "【指征/要点速背】LHON 三大原发热点突变位于复合体 I 亚基：m.11778G>A（______，预后最差自愈约 4%）、m.14484T>C（______，最轻自愈约 37%）和 m.3460G>A（MT-ND1，自愈约 22%）。",
+      "blanks": [
+        "MT-ND4",
+        "MT-ND6"
+      ],
+      "explanation": "三大热点合计占 LHON 病例约 95%，是两步分子检测法的第一步靶点。",
+      "keyPoint": "LHON 三大热点基因"
+    },
+    {
+      "id": "gen_ch06_11_q061",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "blank",
+      "stem": "【指征/要点速背】MERRF 综合征最常见突变是 ______（>80%），骨骼肌活检 Gomori 三色染色可见特征性 ______。",
+      "blanks": [
+        "MTTK m.8344A>G",
+        "破碎红纤维（RRF）"
+      ],
+      "explanation": "MERRF 典型表现：10–20 岁儿童起病、肌阵挛癫痫、共济失调、耳聋与肌病。",
+      "keyPoint": "MERRF 突变与病理"
+    },
+    {
+      "id": "gen_ch06_11_q062",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "blank",
+      "stem": "【指征/要点速背】MELAS 综合征最常见突变是 ______（约 80%）；氨基糖苷类抗生素致聋（AAID）最常见突变是 12S rRNA ______。",
+      "blanks": [
+        "MTTL1 m.3243A>G",
+        "m.1555A>G"
+      ],
+      "explanation": "m.3243A>G 低比例还可导致 MIDD（母系遗传糖尿病伴耳聋）；m.1555A>G 用药前筛查可预防一针致聋。",
+      "keyPoint": "MELAS 与 AAID 热点突变"
+    },
+    {
+      "id": "gen_ch06_11_q063",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "blank",
+      "stem": "【指征/要点速背】KSS 经典三联征（<20 岁起病）为进行性眼外肌麻痹（PEO）、______ 和 ______。",
+      "blanks": [
+        "视网膜色素变性",
+        "心脏传导阻滞"
+      ],
+      "explanation": "多为散发新发大片段缺失（缺失比例 >85%）；较低比例为 CPEO，造血干细胞高比例为 Pearson 综合征。",
+      "keyPoint": "KSS 三联征"
+    },
+    {
+      "id": "gen_ch06_11_q064",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "blank",
+      "stem": "【指征/要点速背】经典核基因线粒体病：PEOA1（AD）由 ______ 突变导致 mtDNA 多重缺失；MTDPS2（AR）由 ______ 突变导致骨骼肌 mtDNA 耗竭。",
+      "blanks": [
+        "POLG1（15q26）",
+        "TK2（16q21）"
+      ],
+      "explanation": "核基因缺陷所致线粒体病均遵循孟德尔遗传。",
+      "keyPoint": "PEOA1 与 MTDPS2 致病基因"
+    },
+    {
+      "id": "gen_ch06_11_q065",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "case",
+      "stem": "【高频简答/论述｜教材第6章思考题1】简述人类线粒体基因组（mtDNA）的结构特征、何谓“半自主性”与“异质性”，以及 mtDNA 高突变率的五大原因。",
+      "subQuestions": [
+        "（1）mtDNA 的结构特点（长度、构型、编码基因、非编码区）",
+        "（2）解释半自主性与异质性",
+        "（3）列举 mtDNA 突变率比 nDNA 高 10–20 倍的五大原因"
+      ],
+      "explanation": "（1）**结构特点**：闭合环状双链 DNA，全长 16,569 bp（重测实际 16,568 bp）；无组蛋白保护；极紧凑无内含子（间隔仅 87 bp/0.5%，存在 ATP8/ATP6 等重叠）；编码 **37 个基因**（13 种多肽[复合体 I:7、III:1、IV:3、V:2；复合体 II 全核编码]、22 种 tRNA、2 种 rRNA）；外环 H 链富 G（28 基因）、内环 L 链富 C（9 基因）；含两段非编码区——D-环区（1,122 bp，含 O_H、启动子、HVI/HVII）与 O_L。\n（2）**半自主性与异质性**：线粒体能独立复制、转录和翻译，但 >99% 蛋白（Pol γ、RNA 聚合酶、核糖体蛋白、复合体 II 等）仍由 nDNA 编码，需核质协同，称为**半自主性**；同一细胞/组织同时存在野生型和突变型 mtDNA 称为**异质性**。\n（3）**高突变率五大原因**：① 裸露无组蛋白保护；② 结构紧凑无内含子，突变易中靶；③ 紧邻内膜直接暴露于呼吸链 ROS（dG → 8-OH-dG）；④ D-环不对称复制使亲代 H 链长时间单链暴露易脱氨基；⑤ 缺乏有效的 DNA 损伤修复系统。",
+      "keyPoint": "mtDNA 结构特征、半自主/异质性与高突变率"
+    },
+    {
+      "id": "gen_ch06_11_q066",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "case",
+      "stem": "【高频简答/论述｜教材第6章思考题2】临床上“一针致聋”（AAID）的分子机制是什么？应采取哪些有效措施避免其发生？",
+      "subQuestions": [
+        "（1）指出最常见致病基因突变及致聋分子机制",
+        "（2）列出 3 条以上具体预防与干预措施"
+      ],
+      "explanation": "（1）**分子机制**：多由线粒体 12S rRNA（*MT-RNR1*）基因 **`m.1555A>G`**（或 *m.1494C>T*）突变所致。突变增大了核糖体结合口袋对链霉素、庆大霉素等氨基糖苷类抗生素的亲和力，药物进入耳蜗毛细胞后抑制线粒体蛋白质翻译，导致 ATP 枯竭及毛细胞凋亡、不可逆双侧感音神经性耳聋。\n（2）**有效预防措施**：① **用药前基因筛查**：新生儿或需使用氨基糖苷类药物前筛查 *m.1555A>G* 等热点突变；② **母系家族史询问与严格避用**：确诊携带者及其所有母系亲属终身禁/避用氨基糖苷类抗生素，改用替代药物；③ **遗传咨询与预警档案**：建立家族成员耳聋易感基因预警卡并做好科普宣教。",
+      "keyPoint": "AAID 分子机制与预防"
+    },
+    {
+      "id": "gen_ch06_11_q067",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "case",
+      "stem": "【高频简答/论述｜教材第6章思考题3】简述线粒体遗传病的核心遗传特点，并说明临床上如何判断一种疾病是否为线粒体遗传病。",
+      "subQuestions": [
+        "（1）线粒体遗传病的三大核心特点",
+        "（2）判断是否为线粒体遗传病的系谱、临床、病理与分子证据"
+      ],
+      "explanation": "（1）**三大核心特点**：① **母系遗传**（点突变型，无父传子/交叉遗传）；② **阈值效应**（突变比例超过临界值 ATP 不足才发病；CNS > 骨骼肌 > 心脏 > 胰腺 > 肾 > 肝）；③ **核质协同性**（同一表型可由 mtDNA 或 nDNA 引起）。另伴**异质性、瓶颈效应、复制分离**。\n（2）**判断思路**：① **系谱分析**：患病母亲可传给所有子女，患病父亲不传给子女，排除典型 X 连锁交叉遗传；② **临床特征**：高耗能多系统同时受累（脑、肌、心、眼、耳、糖尿病等）伴不明原因高乳酸血症、卒中样发作或母系药物性耳聋；③ **肌肉活检病理**：Gomori 三色染色见**破碎红纤维（RRF）**；④ **分子检测**：优先取受累组织（如**骨骼肌活检**，防范血液因复制分离出现假阴性）行 mtDNA 测序/ddPCR 及常见缺失检测；必要时加做 nDNA 全外显子测序排查核基因突变。",
+      "keyPoint": "线粒体病遗传特点与诊断思路"
+    },
+    {
+      "id": "gen_ch06_11_q068",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "case",
+      "stem": "【高频简答/论述｜教材第6章思考题4】请从线粒体遗传学与细胞能量代谢角度，解释为什么高龄妇女生育不利于“优生”。",
+      "subQuestions": [
+        "（1）年龄相关的 mtDNA 损伤累积",
+        "（2）ATP 能量不足如何引起染色体分离错误",
+        "（3）卵母细胞遗传瓶颈与后代线粒体病风险"
+      ],
+      "explanation": "（1）**衰老与 mtDNA 损伤累积**：人类卵母细胞长期停滞于减数分裂前期，随女性年龄增长，细胞内线粒体持续暴露于呼吸链 **ROS**，裸露且缺乏修复系统的 mtDNA 大量累积 **8-OH-dG** 氧化损伤、点突变及 **4,977 bp 常见缺失**。\n（2）**能量不足致非整倍体风险升高**：卵母细胞成熟与减数分裂是极高耗能过程，衰老线粒体导致的 **ATP 供应不足**会破坏纺锤体组装与微管动力，引起**染色体不分离**，显著增加胎儿 **21-三体等染色体非整倍体**及流产风险。\n（3）**母系突变传递风险**：若卵子中已累积较高比例突变型 mtDNA，经**遗传瓶颈效应**放大后可增加后代发生线粒体病及代谢缺陷的风险。",
+      "keyPoint": "高龄生育不利优生的线粒体机制"
+    },
+    {
+      "id": "gen_ch06_11_q069",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "case",
+      "stem": "【高频简答/论述｜教材第11章思考题1&3】分别解释线粒体病的狭义与广义定义及遗传分类，并解析命名 `MTTQ*MELAS4332A` 与 `m.4332G>A` 的确切含义。",
+      "subQuestions": [
+        "（1）狭义与广义线粒体病定义",
+        "（2）按遗传方式的分类及其遗传规律",
+        "（3）逐项解析 `MTTQ*MELAS4332A` 与 `m.4332G>A`"
+      ],
+      "explanation": "（1）**定义**：狭义线粒体病仅指 **mtDNA 异常**所致疾病；广义线粒体病指 **mtDNA 异常**、**nDNA 异常**或两者共同作用引起的线粒体结构或氧化磷酸化功能障碍性疾病。\n（2）**遗传分类**：① **mtDNA 突变所致**（点突变多呈母系遗传，大片段缺失多为散发）；② **nDNA 突变所致**（如 *POLG1*、*TK2*、*SDHA*、*TIMM8A*、*PDHA1* 等，均遵循孟德尔遗传 AD/AR/XD/XR）。\n（3）**命名解析**：\n- **`MTTQ*MELAS4332A`**：`MT`=线粒体基因，`T`=tRNA，`Q`=谷氨酰胺（Gln），`MELAS`=关联疾病名称，`4332A`=第 4332 位碱基突变为 A；\n- **`m.4332G>A`**：`m.`=线粒体 DNA 序列水平，`4332G>A`=mtDNA 第 4332 位上的 **G（鸟嘌呤）** 被置换为 **A（腺嘌呤）**。",
+      "keyPoint": "线粒体病定义、分类与分子命名"
+    },
+    {
+      "id": "gen_ch06_11_q070",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "case",
+      "stem": "【高频简答/论述｜教材第11章思考题2】简述 Leber 遗传性视神经病变（LHON）的临床特点、分子遗传基础（含三大常见突变预后差异）及两步分子检测策略。",
+      "subQuestions": [
+        "（1）临床特点与性别分布",
+        "（2）三大原发热点突变、发病阈值与自愈率差异",
+        "（3）两步分子检测策略"
+      ],
+      "explanation": "（1）**临床特点**：1871 年首报、1988 年 Wallace 首证（**最早确诊的人类线粒体病**）。青壮年（平均 27–34 岁）双眼急性/亚急性**无痛性中心视力丧失**、视盘充血水肿/颞侧萎缩；显著**男性高发（男:女 ≈ 5:1）**。\n（2）**分子基础与预后**：约 95% 由复合体 I 三大错义突变引起，阈值 **≥70%**：① **`m.11778G>A`（*MT-ND4*，Arg340His）**：最常见、预后最差（自愈率仅约 **4%**）；② **`m.14484T>C`（*MT-ND6*）**：症状最轻、预后最好（自愈率约 **37%**）；③ **`m.3460G>A`（*MT-ND1*）**：中等（自愈率约 **22%**）。\n（3）**两步分子检测策略**：第一步**靶向检测三大热点突变**（检出约 95% 患者）；若结果阴性但临床高度怀疑，第二步进行 **mtDNA 全序列分析**以筛查罕见致病突变。",
+      "keyPoint": "LHON 分子基础与两步检测策略"
+    },
+    {
+      "id": "gen_ch06_11_q071",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "case",
+      "stem": "【临床分析】一名 14 岁少女因“反复卒中样发作、癫痫伴血乳酸显著升高”就诊，其母亲轻度耳聋合并 2 型糖尿病。外周血 mtDNA 检测未见明显异常，但临床高度怀疑 MELAS。",
+      "subQuestions": [
+        "（1）最可能的致病位点及其对母女表型差异的解释",
+        "（2）为何外周血检测阴性？下一步应采取何种检查",
+        "（3）日常用药与治疗有哪些注意事项"
+      ],
+      "explanation": "（1）**致病位点与表型差异**：高度怀疑 **`MTTL1 m.3243A>G`** 突变。同一突变因**异质性、遗传瓶颈效应与阈值效应**导致表型不同：母亲突变负荷较低，表现为 **MIDD**（母系遗传糖尿病伴耳聋）；女儿突变比例更高（往往 ≥90%），表现为典型 **MELAS**。\n（2）**血液假阴性原因与进一步检查**：因**复制分离**作用，分裂旺盛的外周血细胞倾向于排斥突变型 mtDNA，可能造成假阴性。应进一步行**骨骼肌活检**（Gomori 三色染色查 **RRF**，并提取肌肉 DNA 行定量测序/**ddPCR**）或尿上皮细胞检测。\n（3）**治疗与禁忌**：予代谢支持（**CoQ10、ATP、左卡尼汀、硫胺素**及抗氧化剂）；**避免丙戊酸**（肝毒性与加重线粒体损伤）、氨基糖苷类抗生素及酒精。",
+      "keyPoint": "MELAS/MIDD 一因多病与肌活检指征"
+    },
+    {
+      "id": "gen_ch06_11_q072",
+      "chapterId": "ch_gen_06_11_mitochondria",
+      "type": "case",
+      "stem": "【临床分析】对比分析 mtDNA 突变（以 Leigh 常见 m.8993T>G 为例）与核基因突变（以 PEOA1、MTDPS2、PDHAD 为例）所致线粒体病的遗传规律差异，并简述目前线粒体基因治疗与生殖阻断的前沿手段。",
+      "subQuestions": [
+        "（1）对比 mtDNA 突变与 nDNA 突变所致线粒体病的遗传方式及机制",
+        "（2）指出 PDHA1（PDHAD）教材与课件的遗传方式标注差异",
+        "（3）列举 2 种以上前沿基因编辑/生殖阻断手段"
+      ],
+      "explanation": "（1）**遗传方式与机制对比**：\n- **mtDNA 突变**（如 Leigh/NARP 的 `MT-ATP6 m.8993T>G`）：点突变多呈**母系遗传**并具有显著剂量/阈值效应（70–90% 为 NARP，90–95% 为 Leigh）；而大片段缺失（KSS）多为散发。\n- **nDNA 突变**：均遵循**孟德尔遗传**，如 **PEOA1**（*POLG1* 15q26，**AD**，导致 mtDNA 多重缺失）、**MTDPS2**（*TK2* 16q21，**AR**，导致骨骼肌 mtDNA 耗竭）、**MTS**（*TIMM8A* Xq22.1，**XR**，内膜转运缺陷）。\n（2）**口径差异提示**：**PDHAD**（*PDHA1*，Xp22.12，丙酮酸脱氢酶 E1α 缺乏症）为 X 连锁遗传——第 8 版《医学遗传学》教材（p.151）标为 **XD（X 连锁显性）**，两份课堂课件标为 **XR（X 连锁隐性）**。\n（3）**前沿手段**：① **异位核表达**（改造基因+定位肽导入核内）；② **mtZFN / mitoTALEN** 选择性切割突变 mtDNA；③ **CRISPR-free 线粒体碱基编辑 DdCBE（Split-DddAtox）**（解决 gRNA 难入线粒体膜难题）；④ **线粒体替换疗法（纺锤体移植，“三亲婴儿”）**，已成功用于阻断 Leigh 综合征母系遗传。",
+      "keyPoint": "核质线粒体病对比与前沿治疗"
+    }
+  ]
+}

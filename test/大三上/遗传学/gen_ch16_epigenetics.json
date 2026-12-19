@@ -1,0 +1,1181 @@
+{
+  "semesterId": "sem_3a",
+  "semesterName": "大三上",
+  "subjectId": "sub_genetics",
+  "subjectName": "医学遗传学",
+  "chapterId": "ch_gen_16_epigenetics",
+  "chapterName": "表观遗传与表观遗传病（第16章）",
+  "order": 15,
+  "questions": [
+    {
+      "id": "gen_ch16_epi_q001",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "“表观遗传学（Epigenetics）”一词最初由谁在 1942 年结合遗传学与后成论提出",
+      "options": {
+        "A": "Watson",
+        "B": "Waddington",
+        "C": "Yamanaka",
+        "D": "Lyon",
+        "E": "Knudson"
+      },
+      "answer": "B",
+      "explanation": "1942 年发育生物学家 Waddington 将 genetics 与 epigenesis 结合提出 epigenetics，并建立著名的“表观遗传地势模型”。",
+      "keyPoint": "Waddington 1942 提出表观遗传学"
+    },
+    {
+      "id": "gen_ch16_epi_q002",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "2006 年 Yamanaka 小组将小鼠体细胞重编程为诱导多能干细胞（iPSCs）所使用的四个经典转录因子（OSKM）是",
+      "options": {
+        "A": "Oct4、Sox2、Klf4、c-Myc",
+        "B": "Oct4、Nanog、p53、Myc",
+        "C": "Sox2、BRCA1、Klf4、E2F",
+        "D": "Pax4、Pdx1、Arx、MyoD",
+        "E": "Dnmt1、Tet1、Ezh2、Ctcf"
+      },
+      "answer": "A",
+      "explanation": "Yamanaka 四因子即 Oct4、Sox2、Klf4、c-Myc（OSKM），证明细胞分化状态具可逆性，但多能性不等同于全能性。",
+      "keyPoint": "iPSCs 重编程四因子 OSKM"
+    },
+    {
+      "id": "gen_ch16_epi_q003",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于克隆羊多莉（1996 年出生）实验的生物学意义，最准确的是",
+      "options": {
+        "A": "证明体细胞分化是绝对不可逆的",
+        "B": "证明分化体细胞核仍保留完整发育遗传信息，卵细胞质可诱导其重编程",
+        "C": "证明 DNA 甲基化必然导致胚胎致死",
+        "D": "证明所有基因均只来源于父本",
+        "E": "证明 iPSCs 具有全能性"
+      },
+      "answer": "B",
+      "explanation": "将成年母羊乳腺细胞核移入去核卵细胞成功发育为多莉羊，证明卵细胞质可诱导体细胞核发生表观遗传重编程。",
+      "keyPoint": "体细胞核移植生物学意义"
+    },
+    {
+      "id": "gen_ch16_epi_q004",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "哺乳动物发育过程中发生两轮广泛的表观遗传重编程，关于这两轮重编程对基因组印记（ICR）的处理，正确的是",
+      "options": {
+        "A": "两轮均完全擦除所有印记标记",
+        "B": "两轮均完整保留所有印记标记",
+        "C": "胚胎植入前保留多数 ICR 甲基化标记；原始生殖细胞（PGC）擦除旧印记并重建性别特异新印记",
+        "D": "PGC 阶段保留旧印记；植入前擦除所有 ICR 标记",
+        "E": "仅在成年期发生印记重编程"
+      },
+      "answer": "C",
+      "explanation": "第一轮（受精卵→囊胚）清除绝大多数亲代甲基化但保留 ICR；第二轮（PGC）广泛擦除旧印记并在配子成熟时建立雌雄特异新印记。",
+      "keyPoint": "两轮表观重编程对 ICR 的处理"
+    },
+    {
+      "id": "gen_ch16_epi_q005",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于表观遗传与经典遗传突变的区别，下列说法错误的是",
+      "options": {
+        "A": "表观遗传不改变 DNA 碱基序列",
+        "B": "表观遗传修饰具有部分可逆性",
+        "C": "表观突变（Epimutation）可导致基因表达失调",
+        "D": "环境、营养和衰老可显著影响表观基因组",
+        "E": "表观遗传变化只能通过碱基替换实现"
+      },
+      "answer": "E",
+      "explanation": "表观遗传调控不依赖 DNA 序列变化，而是通过 DNA 甲基化、组蛋白修饰、染色质重塑与 ncRNA 实现。",
+      "keyPoint": "表观遗传核心定义"
+    },
+    {
+      "id": "gen_ch16_epi_q006",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "同卵双胞胎虽然拥有近乎相同的 DNA 序列，但在生长过程中可能出现不同的疾病易感性或表型差异，最主要的分子原因是",
+      "options": {
+        "A": "染色体数目在成年后全部改变",
+        "B": "环境与生活方式诱导的表观遗传修饰分歧",
+        "C": "所有基因发生相同的点突变",
+        "D": "精子随机重新受精",
+        "E": "核小体全部消失"
+      },
+      "answer": "B",
+      "explanation": "饮食、化学物质、衰老及应激等环境因素可在相同基因组上产生不同的表观遗传修饰模式。",
+      "keyPoint": "同卵双胞胎表型差异机制"
+    },
+    {
+      "id": "gen_ch16_epi_q007",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "哺乳动物表观遗传学研究中最主要的 DNA 甲基化修饰类型是",
+      "options": {
+        "A": "6mA（6-甲基腺嘌呤）",
+        "B": "4mC（4-甲基胞嘧啶）",
+        "C": "5mC（5-甲基胞嘧啶）",
+        "D": "5mU（5-甲基尿嘧啶）",
+        "E": "7mG（7-甲基鸟嘌呤）"
+      },
+      "answer": "C",
+      "explanation": "原核生物中 6mA、4mC、5mC 均可存在；哺乳动物主要关注 DNMT 催化胞嘧啶第 5 位碳原子形成的 5mC。",
+      "keyPoint": "哺乳动物 DNA 甲基化类型 5mC"
+    },
+    {
+      "id": "gen_ch16_epi_q008",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "DNA 甲基转移酶（DNMTs）催化胞嘧啶第 5 位碳原子甲基化时所依赖的甲基供体是",
+      "options": {
+        "A": "乙酰辅酶 A（Acetyl-CoA）",
+        "B": "S-腺苷甲硫氨酸（SAM）",
+        "C": "ATP",
+        "D": "NAD+",
+        "E": "FADH2"
+      },
+      "answer": "B",
+      "explanation": "DNMTs 以 SAM 为甲基供体将甲基转移至胞嘧啶 5 位碳原子生成 5mC。",
+      "keyPoint": "甲基化供体 SAM"
+    },
+    {
+      "id": "gen_ch16_epi_q009",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列哪项符合人类基因组中经典 CpG 岛（CpG island）的判定标准",
+      "options": {
+        "A": "长度 > 50 bp，GC 含量 > 30%，Obs/Exp > 0.3",
+        "B": "长度 > 200 bp，GC 含量 > 50%，Obs/Exp > 0.6",
+        "C": "长度 > 1000 bp，GC 含量 > 80%，Obs/Exp > 0.9",
+        "D": "长度 > 100 bp，GC 含量 > 40%，Obs/Exp > 0.5",
+        "E": "长度 > 500 bp，GC 含量 > 60%，Obs/Exp > 0.8"
+      },
+      "answer": "B",
+      "explanation": "CpG 岛经典三标准：N > 200 bp、GC-content > 50%、obs/exp > 0.6；人基因组约有 ~20,000 个 CpG 岛。",
+      "keyPoint": "CpG 岛三大判定标准"
+    },
+    {
+      "id": "gen_ch16_epi_q010",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于人类基因组中 DNA 甲基化分布的叙述，正确的是",
+      "options": {
+        "A": "DNA 甲基化水平一般与 CpG 密度呈正相关",
+        "B": "人类约 70% 的基因启动子与 CpG 岛相关，正常通常呈低甲基化",
+        "C": "异染色质和重复序列通常完全未甲基化",
+        "D": "人类基因组中约 80% 的全部胞嘧啶发生甲基化",
+        "E": "启动子 CpG 岛高甲基化通常显著促进转录"
+      },
+      "answer": "B",
+      "explanation": "人基因组约 4% 的胞嘧啶（70–80% 的 CpG）被甲基化，甲基化水平与 CpG 密度呈负相关；70% 启动子含低甲基化 CpG 岛，而重复序列常高甲基化。",
+      "keyPoint": "DNA 甲基化基因组分布特征"
+    },
+    {
+      "id": "gen_ch16_epi_q011",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "在 DNA 复制产生半甲基化位点时，优先识别半甲基化 DNA 并在新生链上补充甲基化标记的酶是",
+      "options": {
+        "A": "DNMT1",
+        "B": "DNMT3A",
+        "C": "DNMT3B",
+        "D": "DNMT3L",
+        "E": "TET1"
+      },
+      "answer": "A",
+      "explanation": "DNMT1 为维持性甲基转移酶，依赖母链甲基化模板维持亲代模式。",
+      "keyPoint": "维持性甲基转移酶 DNMT1"
+    },
+    {
+      "id": "gen_ch16_epi_q012",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于从头（初始）DNA 甲基转移酶及辅助因子的说法，正确的是",
+      "options": {
+        "A": "DNMT3A/3B 必须依赖半甲基化模板链才能催化",
+        "B": "DNMT3L 自身具有极强的从头甲基化催化活性",
+        "C": "DNMT3A/3B 可在未甲基化位点从头建立新模式，DNMT3L 无催化活性但可促进其活性",
+        "D": "DNMT1 是唯一不依赖模板的从头甲基转移酶",
+        "E": "DNMT3A/3B 主要负责主动去甲基化"
+      },
+      "answer": "C",
+      "explanation": "DNMT3A/3B 为从头甲基转移酶；DNMT3L 自身无催化活性，通过结合并促进 DNMT3A/3B 发挥辅助调控作用。",
+      "keyPoint": "DNMT3A/3B 与 DNMT3L"
+    },
+    {
+      "id": "gen_ch16_epi_q013",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列哪条路径准确描述了不依赖 DNA 复制的 TET 介导主动去甲基化过程",
+      "options": {
+        "A": "5mC → 5hmC → 5fC → 5caC → TDG/BER → C",
+        "B": "5mC → 5caC → 5fC → 5hmC → C",
+        "C": "5mC → U → T → C",
+        "D": "C → 5hmC → 5mC → 5fC",
+        "E": "5mC 直接由 DNMT1 水解为 C"
+      },
+      "answer": "A",
+      "explanation": "TET 双加氧酶将 5mC 连续氧化为 5hmC、5fC、5caC，再经 TDG 与碱基切除修复（BER）恢复为未甲基化 C。",
+      "keyPoint": "TET 主动去甲基化通路"
+    },
+    {
+      "id": "gen_ch16_epi_q014",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "小鼠原核移植实验证明双母源（Gynogenetic）或双父源（Androgenetic）胚胎均不能存活，其直接生物学启示是",
+      "options": {
+        "A": "卵细胞不含任何核基因",
+        "B": "存在亲本来源特异的基因组印记，双亲基因组在发育中缺一不可",
+        "C": "精子不携带任何染色体",
+        "D": "哺乳动物完全可以通过孤雌生殖产生正常后代",
+        "E": "双母源胚胎仅发生胎盘过度增生"
+      },
+      "answer": "B",
+      "explanation": "双母源缺胚外/胎盘组织，双父源胚胎本身发育极差，两者均无法存活，直接证实了基因组印记的存在。",
+      "keyPoint": "原核移植与基因组印记"
+    },
+    {
+      "id": "gen_ch16_epi_q015",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列关于基因组印记（Genomic imprinting）的叙述，错误的是",
+      "options": {
+        "A": "属于亲本来源依赖的单等位基因表达现象",
+        "B": "印记基因大多成簇排列，受印记控制区（ICR）调控",
+        "C": "父系印记通常指父源等位基因沉默",
+        "D": "在体细胞有丝分裂中印记标记完全无法维持",
+        "E": "主要调控胎儿生长、胎盘功能及神经系统发育"
+      },
+      "answer": "D",
+      "explanation": "受精后印记随同一亲源染色体在体细胞有丝分裂中稳定维持，仅在原始生殖细胞中再次擦除重建。",
+      "keyPoint": "基因组印记特征"
+    },
+    {
+      "id": "gen_ch16_epi_q016",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "第一个被发现的哺乳动物印记基因是",
+      "options": {
+        "A": "鼠 Igf2r",
+        "B": "人 FMR1",
+        "C": "人 MECP2",
+        "D": "人 DNMT1",
+        "E": "人 TP53"
+      },
+      "answer": "A",
+      "explanation": "第一个发现的印记基因是小鼠 Igf2r，目前人类和小鼠中已报道 200 多个印记基因。",
+      "keyPoint": "首个发现的印记基因 Igf2r"
+    },
+    {
+      "id": "gen_ch16_epi_q017",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "构成核小体核心的组蛋白八聚体包含",
+      "options": {
+        "A": "H1、H2A、H3、H4 各 2 分子",
+        "B": "H2A、H2B、H3、H4 各 2 分子",
+        "C": "H1、H2A、H2B、H3 各 2 分子",
+        "D": "仅 H3 和 H4 各 4 分子",
+        "E": "8 个完全相同的 H1 分子"
+      },
+      "answer": "B",
+      "explanation": "核小体核心八聚体由 H2A、H2B、H3、H4 各两分子组成，H1 为连接组蛋白。",
+      "keyPoint": "核小体八聚体组成"
+    },
+    {
+      "id": "gen_ch16_epi_q018",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列组蛋白乙酰化与去乙酰化的叙述中，正确的是",
+      "options": {
+        "A": "组蛋白乙酰化通常使染色质凝集并强烈抑制转录",
+        "B": "HAT 以乙酰辅酶 A 为供体，通常促进基因转录",
+        "C": "人类只有 2 种 HDAC",
+        "D": "HDAC 抑制剂（如 SAHA）可使染色质更加紧缩",
+        "E": "SIRT1–7 属于依赖 ATP 的 I 类 HDAC"
+      },
+      "answer": "B",
+      "explanation": "HAT（GNAT、MYST、p300/CBP）以 Acetyl-CoA 为供体乙酰化赖氨酸，中和正电荷提高 DNA 可及性、激活转录；人类共 18 种 HDAC，SIRT1–7 为 NAD+ 依赖的 III 类 HDAC。",
+      "keyPoint": "组蛋白乙酰化 HAT/HDAC"
+    },
+    {
+      "id": "gen_ch16_epi_q019",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列组蛋白甲基化修饰位点中，通常主要分布在活跃基因启动子区域、与转录激活相关的是",
+      "options": {
+        "A": "H3K9me3",
+        "B": "H3K27me3",
+        "C": "H3K4me3",
+        "D": "H4K20me3",
+        "E": "H3K4me1"
+      },
+      "answer": "C",
+      "explanation": "H3K4me3=活跃启动子；H3K4me1=增强子；H3K36me3=活跃基因体；H3K27me3 和 H3K9me3=抑制。",
+      "keyPoint": "H3K4me3 活跃启动子"
+    },
+    {
+      "id": "gen_ch16_epi_q020",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "主要分布于增强子区域、标记活跃增强子状态的组蛋白乙酰化修饰是",
+      "options": {
+        "A": "H3K9me3",
+        "B": "H3K27me3",
+        "C": "H3K27ac",
+        "D": "H4K20me3",
+        "E": "H3K36me3"
+      },
+      "answer": "C",
+      "explanation": "H3K27ac 代表活跃增强子活性；H3K4me1 则主要标记增强子区域。",
+      "keyPoint": "H3K27ac 活跃增强子"
+    },
+    {
+      "id": "gen_ch16_epi_q021",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "发育相关基因启动子上的 H3K27me3 抑制性修饰主要由下列哪个复合体的催化亚基写入",
+      "options": {
+        "A": "SWI/SNF 复合体",
+        "B": "PRC2 复合体的催化亚基 EZH2",
+        "C": "DNMT1",
+        "D": "TET2",
+        "E": "p300/CBP"
+      },
+      "answer": "B",
+      "explanation": "EZH2 是多梳抑制复合物 PRC2 的催化亚基，催化 H3K27me3 抑制发育及分化基因表达。",
+      "keyPoint": "PRC2/EZH2 催化 H3K27me3"
+    },
+    {
+      "id": "gen_ch16_epi_q022",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "非 SET 家族的组蛋白赖氨酸甲基转移酶 DOT1L 特异性催化的甲基化位点是",
+      "options": {
+        "A": "H3K4",
+        "B": "H3K9",
+        "C": "H3K27",
+        "D": "H3K36",
+        "E": "H3K79"
+      },
+      "answer": "E",
+      "explanation": "多数赖氨酸 HMT 含 SET 结构域，唯有 DOT1L 属非 SET 家族，催化 H3K79 甲基化。",
+      "keyPoint": "DOT1L 催化 H3K79"
+    },
+    {
+      "id": "gen_ch16_epi_q023",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "胚胎干细胞（ESC）中发育相关基因启动子常处于“蓄势待发”的二价状态（Bivalent genes），其标志是启动子同时富集",
+      "options": {
+        "A": "H3K4me3 与 H3K27me3",
+        "B": "H3K9me3 与 H4K20me3",
+        "C": "H3K27ac 与 H3K4me1",
+        "D": "H3K36me3 与 H3K79me3",
+        "E": "5mC 与 5caC"
+      },
+      "answer": "A",
+      "explanation": "二价启动子同时携带激活标记 H3K4me3 和抑制标记 H3K27me3，分化时迅速转向单向开启或关闭。",
+      "keyPoint": "二价基因标记"
+    },
+    {
+      "id": "gen_ch16_epi_q024",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "ATP 依赖性染色质重塑复合体中，含有识别乙酰化赖氨酸的溴结构域（Bromodomain）、负责核小体滑动与移除的家族是",
+      "options": {
+        "A": "ISWI 家族",
+        "B": "SWI/SNF 家族",
+        "C": "Mi-2/CHD 家族",
+        "D": "INO80 家族",
+        "E": "RISC 复合体"
+      },
+      "answer": "B",
+      "explanation": "SWI/SNF=Bromodomain（滑动/移除）；ISWI=SANT/SLIDE（间距调节）；Mi-2/CHD=Chromodomain（组装/定位）；INO80=Split ATPase（变体交换/修复）。",
+      "keyPoint": "SWI/SNF Bromodomain"
+    },
+    {
+      "id": "gen_ch16_epi_q025",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列哪类 ATP 依赖性染色质重塑复合体主要负责“组蛋白变体交换”和参与 DNA 损伤修复",
+      "options": {
+        "A": "SWI/SNF",
+        "B": "ISWI",
+        "C": "Mi-2/CHD",
+        "D": "INO80",
+        "E": "PRMT"
+      },
+      "answer": "D",
+      "explanation": "INO80 家族含分裂型 ATP 酶（Split ATPase），主要执行组蛋白变体交换、核小体重定位及 DNA 修复。",
+      "keyPoint": "INO80 变体交换功能"
+    },
+    {
+      "id": "gen_ch16_epi_q026",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于三类主要调控性小非编码 RNA（miRNA、siRNA、piRNA）的比较，下列哪项正确",
+      "options": {
+        "A": "piRNA 的生成严格依赖 Dicer 切割",
+        "B": "miRNA 主要调控外源病毒 RNA，siRNA 调控内源基因",
+        "C": "piRNA 与 PIWI 蛋白结合，在动物生殖细胞中抑制转座子且通常不依赖 Dicer",
+        "D": "三者长度均大于 200 nt",
+        "E": "miRNA 与靶基因严格呈一一对应关系"
+      },
+      "answer": "C",
+      "explanation": "miRNA 调控内源基因（多对多，依赖 Drosha/Dicer）；siRNA 介导 RNAi 防御外源/转座子（依赖 Dicer）；piRNA 与 PIWI 结合且通常不依赖 Dicer，保护生殖细胞基因组。",
+      "keyPoint": "小 ncRNA 三类对比"
+    },
+    {
+      "id": "gen_ch16_epi_q027",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "miRNA 经典合成途径中，位于细胞核内将 pri-miRNA 加工切割为发夹状 pre-miRNA 的复合物是",
+      "options": {
+        "A": "Dicer / TRBP",
+        "B": "Drosha / DGCR8",
+        "C": "Exportin 5",
+        "D": "AGO / RISC",
+        "E": "DNMT3A / 3L"
+      },
+      "answer": "B",
+      "explanation": "核内 Drosha/DGCR8 切割 pri-miRNA→pre-miRNA；Exportin 5 输出入胞质；胞质 Dicer/TRBP 切割→AGO 组装 RISC。",
+      "keyPoint": "miRNA 合成核内加工 Drosha/DGCR8"
+    },
+    {
+      "id": "gen_ch16_epi_q028",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列 miRNA 与其直接靶向抑制的表观遗传修饰酶的对应关系，正确的是",
+      "options": {
+        "A": "miR-29 → DNMT3A/3B；miR-449a → HDAC1；miR-101 → EZH2",
+        "B": "miR-29 → EZH2；miR-449a → DNMT1；miR-101 → HDAC4",
+        "C": "miR-29 → TET1；miR-449a → DOT1L；miR-101 → p300",
+        "D": "miR-29 → HDAC1；miR-449a → DNMT3A；miR-101 → LSD1",
+        "E": "miR-29 → PRC2；miR-449a → SWI/SNF；miR-101 → DNMT3B"
+      },
+      "answer": "A",
+      "explanation": "miR-29a/b/c 靶向 DNMT3A/3B（恢复抑癌基因）；miR-449a 靶向 HDAC1；miR-101 靶向 EZH2（降低 H3K27me3）。",
+      "keyPoint": "miRNA 调控表观修饰酶"
+    },
+    {
+      "id": "gen_ch16_epi_q029",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "在父源染色体上通过转录跨越 Igf2r 启动子、直接阻碍其转录（自我转录干扰）导致父源 Igf2r 沉默的 lncRNA 是",
+      "options": {
+        "A": "Xist",
+        "B": "Airn",
+        "C": "HOTAIR",
+        "D": "Tsix",
+        "E": "p15AS"
+      },
+      "answer": "B",
+      "explanation": "Airn 展示 lncRNA 的“自我转录干扰”机制：其转录单元与 Igf2r 启动子重叠，导致父源 Igf2r 沉默。",
+      "keyPoint": "Airn 转录干扰机制"
+    },
+    {
+      "id": "gen_ch16_epi_q030",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "在哺乳动物 X 染色体失活中心（XIC）内，直接顺式包裹失活 X 染色体（Xi）并启动沉默的 lncRNA 及其主要拮抗反义 lncRNA 分别是",
+      "options": {
+        "A": "Xist 与 Tsix",
+        "B": "Tsix 与 Xist",
+        "C": "Jpx 与 H19",
+        "D": "HOTAIR 与 Airn",
+        "E": "miR-29 与 miR-101"
+      },
+      "answer": "A",
+      "explanation": "Xist（~16.5–17 kb）顺式包裹 Xi 招募染色质修饰蛋白启动沉默；Tsix（~40 kb）为反义 lncRNA，在活性 X（Xa）上抑制 Xist。",
+      "keyPoint": "XCI 调控 Xist 与 Tsix"
+    },
+    {
+      "id": "gen_ch16_epi_q031",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "与线性 lncRNA 相比，环状 RNA（circRNA）在分子结构上的突出特征是",
+      "options": {
+        "A": "长度均短于 22 nt",
+        "B": "共价闭合环状，缺乏 5' 帽和 3' poly(A) 尾",
+        "C": "由 DNA 聚合酶直接复制合成",
+        "D": "专门编码呼吸链复合体 II",
+        "E": "含有双链 poly(U) 尾"
+      },
+      "answer": "B",
+      "explanation": "circRNA 以共价键成环，无 5' 帽及 3' poly(A) 尾，稳定性高，可通过海绵作用结合 miRNA。",
+      "keyPoint": "circRNA 结构特征"
+    },
+    {
+      "id": "gen_ch16_epi_q032",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "脆性 X 染色体综合征（FXS）是遗传性智力障碍最常见原因，当 FMR1（Xq27.3）5' UTR 的 CGG 重复达到“全突变”时，其次数与表观变化分别是",
+      "options": {
+        "A": "5–54 次；启动子低甲基化",
+        "B": "55–200 次；启动子高甲基化且 mRNA 消失",
+        "C": ">200 次；启动子及重复区异常高甲基化导致 FMR1 沉默、FMRP 缺失",
+        "D": ">200 次；启动子去甲基化导致 FMRP 过表达",
+        "E": "55–200 次；必然发展为重度 FXS"
+      },
+      "answer": "C",
+      "explanation": "正常 5–54；前突变 55–200（mRNA↑，RNA 毒性可致 FXTAS）；全突变 >200（高甲基化沉默→FMRP↓→FXS）。",
+      "keyPoint": "FXS 三分级与表观沉默"
+    },
+    {
+      "id": "gen_ch16_epi_q033",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "一名男孩呈肥胖、矮小、食欲亢进、性腺功能减退，婴儿期曾有明显肌张力减退及喂养困难；另一名患儿重度智障、无语言、频繁发笑并呈快乐木偶步态。二者最可能分别为及最常见机制是",
+      "options": {
+        "A": "PWS（父源 15q11-q13 缺失）；AS（母源 15q11-q13 缺失）",
+        "B": "AS（父源 15q11-q13 缺失）；PWS（母源 15q11-q13 缺失）",
+        "C": "BWS（11p15 缺失）；SRS（mUPD7）",
+        "D": "FXS；Rett 综合征",
+        "E": "ATR-X；ICF1"
+      },
+      "answer": "A",
+      "explanation": "PWS（肥胖/肌张力低）约 70% 为父源 15q11-q13 微缺失、20–30% 为母源 UPD；AS（快乐木偶/UBE3A 缺失）约 70% 为母源微缺失。",
+      "keyPoint": "PWS 与 AS 鉴别"
+    },
+    {
+      "id": "gen_ch16_epi_q034",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "Angelman 综合征（AS）患者中，除母源 15q11-q13 微缺失外，部分患者可由单个印记基因的致病突变引起，该基因及其在中枢神经系统的表达来源是",
+      "options": {
+        "A": "SNRPN，父源表达",
+        "B": "UBE3A，母源表达",
+        "C": "IGF2，父源表达",
+        "D": "CDKN1C，母源表达",
+        "E": "MECP2，双等位表达"
+      },
+      "answer": "B",
+      "explanation": "AS 致病基因 UBE3A（泛素蛋白连接酶）在中枢神经元呈母源特异性表达，约 13% AS 由其致病突变导致。",
+      "keyPoint": "AS 致病基因 UBE3A"
+    },
+    {
+      "id": "gen_ch16_epi_q035",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "正常人体细胞 11p15.5 印记区 IC1（IGF2-H19）的增强子-染色质屏障调控模式中，母源染色体上发生的是",
+      "options": {
+        "A": "IC1 甲基化 → CTCF 不能结合 → IGF2 表达、H19 沉默",
+        "B": "IC1 未甲基化 → CTCF 结合形成屏障阻断增强子 → H19 表达、IGF2 沉默",
+        "C": "IC1 未甲基化 → IGF2 与 H19 同时高表达",
+        "D": "IC1 甲基化 → IGF2 与 H19 同时沉默",
+        "E": "CTCF 仅结合父源甲基化 IC1"
+      },
+      "answer": "B",
+      "explanation": "母源 IC1 未甲基化→CTCF 结合形成绝缘子屏障→增强子只能激活 H19 而不能激活 IGF2；父源 IC1 甲基化则相反。",
+      "keyPoint": "11p15.5 IC1 CTCF 屏障模型"
+    },
+    {
+      "id": "gen_ch16_epi_q036",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列哪项表观遗传改变可引起过度生长综合征 Beckwith-Wiedemann（BWS，巨舌、巨大儿、脐膨出、肿瘤风险升）",
+      "options": {
+        "A": "母源 IC1 异常高甲基化（IGF2 双等位过表达）或母源 IC2 低甲基化（CDKN1C↓）",
+        "B": "父源 IC1 异常低甲基化（IGF2↓）",
+        "C": "母源 7 号染色体单亲二体（mUPD7）",
+        "D": "FMR1 CGG > 200 次高甲基化",
+        "E": "DNMT3B 双等位突变"
+      },
+      "answer": "A",
+      "explanation": "BWS 由生长促进因子 IGF2↑（母源 IC1 高甲基化）或生长抑制因子 CDKN1C↓（母源 IC2 低甲基化）引起；父源 IC1 低甲基化及 mUPD7 引起 SRS。",
+      "keyPoint": "BWS 发病机制"
+    },
+    {
+      "id": "gen_ch16_epi_q037",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "Silver-Russell 综合征（SRS）除父源 11p15.5 IC1 低甲基化导致 IGF2 表达减少外，约 10% 的患者还可见下列哪种染色体异常",
+      "options": {
+        "A": "父源 15 号染色体单亲二体",
+        "B": "母源 7 号染色体单亲二体（mUPD7）",
+        "C": "21-三体",
+        "D": "45,X 单体",
+        "E": "13q14 微缺失"
+      },
+      "answer": "B",
+      "explanation": "约 10% 的 SRS 患者由母源 7 号染色体单亲二体（mUPD7）引起。",
+      "keyPoint": "SRS 与 mUPD7"
+    },
+    {
+      "id": "gen_ch16_epi_q038",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "Rett 综合征（主要累及女童，6–18 月龄倒退、刻板手部动作）致病基因 MECP2（Xq28）编码蛋白的正常核心功能是",
+      "options": {
+        "A": "DNA 从头甲基转移酶",
+        "B": "主动去甲基化双加氧酶",
+        "C": "特异性结合甲基化 CpG 岛并招募 HDAC 等共抑制复合物阻遏转录",
+        "D": "催化 H3K4me3 激活转录",
+        "E": "呼吸链复合体 I 亚基"
+      },
+      "answer": "C",
+      "explanation": "MeCP2 含 MBD 与 TRD 结构域，作为甲基化 DNA 阅读器招募 Sin3A/NCoR1-SMRT + HDAC 凝缩染色质、维持神经元成熟。",
+      "keyPoint": "Rett 与 MECP2 机制"
+    },
+    {
+      "id": "gen_ch16_epi_q039",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "X 连锁 α-地中海贫血/智力发育迟滞综合征（ATR-X）的致病机制主要涉及",
+      "options": {
+        "A": "ATRX（含 SNF2 ATP 酶结构域）染色质重塑异常，影响重复序列甲基化及 α-珠蛋白基因表达",
+        "B": "DNMT1 完全缺失",
+        "C": "FMR1 CGG 重复扩增",
+        "D": "H19 启动子缺失",
+        "E": "mtDNA 4,977 bp 缺失"
+      },
+      "answer": "A",
+      "explanation": "ATRX 参与染色质重塑与异染色质甲基化维持，其突变导致 α-地贫、智力迟滞与生殖器异常。",
+      "keyPoint": "ATR-X 综合征机制"
+    },
+    {
+      "id": "gen_ch16_epi_q040",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "ICF1 综合征（免疫缺陷、染色体不稳定、面部畸形）是一种罕见常染色体隐性遗传病，其致病基因及标志性细胞遗传学改变是",
+      "options": {
+        "A": "DNMT1；21 号染色体三体",
+        "B": "DNMT3B（20q11.21）；1、9、16 号染色体近着丝粒卫星 DNA 低甲基化及放射状构型",
+        "C": "TET2；5p 缺失",
+        "D": "MECP2；巴氏小体增多",
+        "E": "ATRX；t(9;22) 费城染色体"
+      },
+      "answer": "B",
+      "explanation": "ICF1 由 20q11.21 的 DNMT3B 双等位突变引起，从头甲基化受损导致 1、9、16 号近着丝粒区不稳定成放射状。",
+      "keyPoint": "ICF1 与 DNMT3B"
+    },
+    {
+      "id": "gen_ch16_epi_q041",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "人类肿瘤细胞中 DNA 甲基化改变最经典的“双相模式”是",
+      "options": {
+        "A": "全基因组高甲基化，抑癌基因启动子低甲基化",
+        "B": "全基因组/重复序列（Alu、LINE-1）低甲基化，伴局部抑癌基因启动子 CpG 岛高甲基化",
+        "C": "全基因组所有 CpG 均彻底去甲基化",
+        "D": "仅线粒体 DNA 高甲基化",
+        "E": "原癌基因启动子普遍高甲基化沉默"
+      },
+      "answer": "B",
+      "explanation": "肿瘤中重复序列低甲基化致基因组不稳，而局部 APC、CDKN2A（p16）、MLH1、BRCA1 等抑癌基因启动子 CpG 岛高甲基化致沉默。",
+      "keyPoint": "肿瘤 DNA 甲基化双相模式"
+    },
+    {
+      "id": "gen_ch16_epi_q042",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "肿瘤细胞中组蛋白修饰最普遍观察到的改变是",
+      "options": {
+        "A": "H4K16ac 和 H4K20me3 显著升高",
+        "B": "H4K16ac 和 H4K20me3 显著减少，EZH2 与 H3K27me3 上调",
+        "C": "EZH2 与 H3K27me3 完全消失",
+        "D": "H3K4me3 全部转化为 H3K9me3",
+        "E": "不存在任何组蛋白修饰异常"
+      },
+      "answer": "B",
+      "explanation": "教材与两份课件均强调：H4K16ac 和 H4K20me3 显著减少为肿瘤普遍现象；EZH2 与 H3K27me3 在多种肿瘤中上调。",
+      "keyPoint": "肿瘤组蛋白修饰普遍变化"
+    },
+    {
+      "id": "gen_ch16_epi_q043",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "在肾透明细胞癌（~40%）和卵巢透明细胞癌（40%–50%）中分别高频突变的 SWI/SNF 染色质重塑复合体亚基是",
+      "options": {
+        "A": "PBRM1 与 ARID1A",
+        "B": "ARID1A 与 PBRM1",
+        "C": "SMARCB1 与 BRG1",
+        "D": "EZH2 与 LSD1",
+        "E": "DNMT3A 与 TET2"
+      },
+      "answer": "A",
+      "explanation": "PBRM1 突变见于 ~40% 肾透明细胞癌；ARID1A 突变见于 ~40–50% 卵巢透明细胞癌与 15–30% 胆管癌。",
+      "keyPoint": "SWI/SNF 亚基高频突变癌种"
+    },
+    {
+      "id": "gen_ch16_epi_q044",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "T 细胞急性淋巴细胞白血病（T-ALL）中，TAL1 基因上游非编码区体细胞突变形成致癌“超级增强子”的关键表观机制是",
+      "options": {
+        "A": "产生新的 MYB 结合位点 → 招募 CBP → H3K27ac 富集激活 TAL1",
+        "B": "引发 TAL1 启动子 CpG 岛高甲基化沉默",
+        "C": "删除整个 13q14 染色体区",
+        "D": "导致 H3K9me3 覆盖 TAL1 启动子",
+        "E": "抑制 EZH2 导致凋亡"
+      },
+      "answer": "A",
+      "explanation": "TAL1 上游突变插入新的 MYB 结合位点，招募 CBP 等共激活因子并富集 H3K27ac 形成超级增强子。",
+      "keyPoint": "TAL1 致癌超级增强子"
+    },
+    {
+      "id": "gen_ch16_epi_q045",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "在孕期高血糖（GDM）暴露模型中，哪一个世代首次未受到宫内环境直接暴露、因而其表型改变才能支持“真正跨代遗传”",
+      "options": {
+        "A": "F0（母体）",
+        "B": "F1（胎儿）",
+        "C": "F2（胎儿体内的生殖细胞所发育的个体）",
+        "D": "F3（曾外孙代）",
+        "E": "F1 与 F2 均属于真正跨代遗传"
+      },
+      "answer": "D",
+      "explanation": "孕期暴露直接影响 F0、F1 及其体内正在发育的 F2 生殖细胞（属代际效应）；直到 F3 才是首次未直接暴露世代。",
+      "keyPoint": "代际效应 vs 真正跨代遗传 F3"
+    },
+    {
+      "id": "gen_ch16_epi_q046",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "Horvath 多组织表观遗传时钟（2013）通过整合多少个 CpG 位点的甲基化水平来预测生物学年龄",
+      "options": {
+        "A": "12 个",
+        "B": "71 个",
+        "C": "94 个",
+        "D": "353 个",
+        "E": "1,030 个"
+      },
+      "answer": "D",
+      "explanation": "Horvath 多组织时钟整合 353 个 CpG 位点（Hannum 全血时钟 71 个、GrimAge 1,030 个）。",
+      "keyPoint": "Horvath 表观遗传时钟"
+    },
+    {
+      "id": "gen_ch16_epi_q047",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "全基因组重硫酸盐测序（WGBS）区分甲基化与未甲基化胞嘧啶的核心化学原理是",
+      "options": {
+        "A": "重硫酸盐将 5mC 转化为 U，保留未甲基化 C",
+        "B": "重硫酸盐将未甲基化 C 转化为 U（PCR 读作 T），而 5mC 不被转化（仍读作 C）",
+        "C": "重硫酸盐直接降解所有 DNA",
+        "D": "重硫酸盐将 A 转化为 G",
+        "E": "仅依靠紫外吸收峰差异"
+      },
+      "answer": "B",
+      "explanation": "重硫酸盐处理时未甲基化 C 经亚磺化、脱氨变为 U，而 5mC 具有抗转化特性仍保持 C。",
+      "keyPoint": "WGBS 重硫酸盐转化原理"
+    },
+    {
+      "id": "gen_ch16_epi_q048",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "欲在全基因组范围内研究特定组蛋白修饰（如 H3K27ac）或转录因子的 DNA 结合占位，首选的经典高通量测序技术是",
+      "options": {
+        "A": "WGBS",
+        "B": "ChIP-seq（染色质免疫沉淀测序）",
+        "C": "Hi-C",
+        "D": "常规核型 G 显带",
+        "E": "Western blot"
+      },
+      "answer": "B",
+      "explanation": "ChIP-seq 用特异性抗体免疫沉淀目的蛋白/修饰绑定的 DNA 片段后测序；Hi-C 用于三维构象互作。",
+      "keyPoint": "ChIP-seq 检测目的"
+    },
+    {
+      "id": "gen_ch16_epi_q049",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "2015 年获中国批准用于治疗外周 T 细胞淋巴瘤（PTCL）、被誉为中国首个原创新药小分子表观遗传抑制剂（HDACi）的药物是",
+      "options": {
+        "A": "阿扎胞苷（Azacitidine）",
+        "B": "地西他滨（Decitabine）",
+        "C": "伏立诺他（Vorinostat）",
+        "D": "西达本胺（Chidamide，爱谱沙）",
+        "E": "他泽司他（Tazemetostat）"
+      },
+      "answer": "D",
+      "explanation": "西达本胺（Chidamide，爱谱沙）为中国首个获批的小分子原创药 HDAC 抑制剂，治疗 PTCL。",
+      "keyPoint": "西达本胺 HDACi 临床地位"
+    },
+    {
+      "id": "gen_ch16_epi_q050",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "2020 年获 FDA 批准的选择性 EZH2 抑制剂、用于治疗 EZH2 突变淋巴瘤及 INI1 缺失晚期上皮样肉瘤的药物是",
+      "options": {
+        "A": "他泽司他（Tazemetostat）",
+        "B": "阿扎胞苷",
+        "C": "帕比司他",
+        "D": "罗米地辛",
+        "E": "贝利司他"
+      },
+      "answer": "A",
+      "explanation": "他泽司他（Tazemetostat）为 HMT/EZH2 抑制剂，抑制异常 H3K27me3 写入。",
+      "keyPoint": "他泽司他 EZH2 抑制剂"
+    },
+    {
+      "id": "gen_ch16_epi_q051",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "blank",
+      "stem": "【高频名解】表观遗传学研究不依赖 ______ 改变的、具有 ______ 的基因表达或染色质状态变化，主要涉及 DNA 甲基化、______ 和非编码 RNA 调控。",
+      "blanks": [
+        "DNA 序列",
+        "可遗传性",
+        "组蛋白修饰"
+      ],
+      "explanation": "经典定义三大关键词：不改变 DNA 序列、可遗传、DNA 甲基化/组蛋白修饰/ncRNA。",
+      "keyPoint": "表观遗传学标准定义"
+    },
+    {
+      "id": "gen_ch16_epi_q052",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "blank",
+      "stem": "【指征/要点速背】2006 年 Yamanaka 使用四个转录因子（OSKM）将体细胞诱导为 iPSCs，即 Oct4、______、Klf4 和 ______；但需注意多能性不等同于 ______。",
+      "blanks": [
+        "Sox2",
+        "c-Myc",
+        "全能性"
+      ],
+      "explanation": "证明细胞分化状态具可逆性。",
+      "keyPoint": "iPSCs OSKM 四因子"
+    },
+    {
+      "id": "gen_ch16_epi_q053",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "blank",
+      "stem": "【高频名解】CpG 岛的三大经典判定标准：长度 N > ______ bp、GC 含量 > ______%、Obs/Exp > ______。",
+      "blanks": [
+        "200",
+        "50",
+        "0.6"
+      ],
+      "explanation": "人基因组约有 20,000 个 CpG 岛，约 70% 的基因启动子与之相关。",
+      "keyPoint": "CpG 岛判定标准"
+    },
+    {
+      "id": "gen_ch16_epi_q054",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "blank",
+      "stem": "【指征/要点速背】DNA 甲基化反应以 ______（简称 ______）为甲基供体，将甲基共价添加至胞嘧啶第 ______ 位碳原子上生成 5mC。",
+      "blanks": [
+        "S-腺苷甲硫氨酸",
+        "SAM",
+        "5"
+      ],
+      "explanation": "哺乳动物表观遗传学主要关注 5mC。",
+      "keyPoint": "DNA 甲基化化学本质"
+    },
+    {
+      "id": "gen_ch16_epi_q055",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "blank",
+      "stem": "【指征/要点速背】维持性 DNA 甲基转移酶是 ______，依赖半甲基化模板；从头甲基转移酶是 ______ 和 DNMT3B；辅助因子 ______ 自身无催化活性。",
+      "blanks": [
+        "DNMT1",
+        "DNMT3A",
+        "DNMT3L"
+      ],
+      "explanation": "掌握维持型 vs 从头型 DNA 甲基转移酶异同。",
+      "keyPoint": "DNMT 家族分工"
+    },
+    {
+      "id": "gen_ch16_epi_q056",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "blank",
+      "stem": "【指征/要点速背】TET 双加氧酶介导的不依赖复制的主动去甲基化通路：5mC → ______ → 5fC → ______ → 经 ______ 和碱基切除修复（BER）恢复为 C。",
+      "blanks": [
+        "5hmC",
+        "5caC",
+        "TDG"
+      ],
+      "explanation": "区别于 DNMT1 不足时随复制稀释的被动去甲基化。",
+      "keyPoint": "TET 主动去甲基化通路"
+    },
+    {
+      "id": "gen_ch16_epi_q057",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "blank",
+      "stem": "【高频名解】______ 是指两个亲本等位基因因配子中建立的差异性表观修饰（主要为 ______ 的 DNA 甲基化），导致亲本来源依赖的 ______ 基因表达。",
+      "blanks": [
+        "基因组印记",
+        "ICR（印记控制区）",
+        "单等位"
+      ],
+      "explanation": "首个发现的印记基因是小鼠 Igf2r。",
+      "keyPoint": "基因组印记定义"
+    },
+    {
+      "id": "gen_ch16_epi_q058",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "blank",
+      "stem": "【指征/要点速背】组蛋白修饰关键位点：______ 标记活跃增强子，______ 标记活跃启动子，______ 标记活跃基因体，而 ______（PRC2/EZH2 催化）和 H3K9me3 则抑制转录。",
+      "blanks": [
+        "H3K4me1",
+        "H3K4me3",
+        "H3K36me3",
+        "H3K27me3"
+      ],
+      "explanation": "胚胎干细胞二价基因启动子同时携带 H3K4me3 与 H3K27me3。",
+      "keyPoint": "组蛋白甲基化位点功能"
+    },
+    {
+      "id": "gen_ch16_epi_q059",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "blank",
+      "stem": "【指征/要点速背】ATP 依赖性染色质重塑复合体四大家族是：SWI/SNF（含 ______ 结构域）、______（SANT/SLIDE）、Mi-2/CHD（含 ______ 结构域）和 ______（Split ATPase）。",
+      "blanks": [
+        "Bromodomain",
+        "ISWI",
+        "Chromodomain",
+        "INO80"
+      ],
+      "explanation": "利用 ATP 水解调节核小体滑动、移除或变体交换。",
+      "keyPoint": "四大染色质重塑复合体"
+    },
+    {
+      "id": "gen_ch16_epi_q060",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "blank",
+      "stem": "【指征/要点速背】调控性非编码小 RNA 主要包括 ______（内源多对多调控）、______（外源 RNAi 抗病毒/转座子）和 ______（生殖细胞 PIWI 结合，通常不依赖 Dicer）。",
+      "blanks": [
+        "miRNA",
+        "siRNA",
+        "piRNA"
+      ],
+      "explanation": "长链 lncRNA ≥200 nt；circRNA 为共价环状无帽无尾。",
+      "keyPoint": "调控性小 RNA 三类"
+    },
+    {
+      "id": "gen_ch16_epi_q061",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "blank",
+      "stem": "【指征/要点速背】X 染色体失活中心（XIC）中，______ 顺式包裹失活 X（Xi）启动沉默；反义 lncRNA ______ 在活性 X（Xa）上抑制前者表达。",
+      "blanks": [
+        "Xist",
+        "Tsix"
+      ],
+      "explanation": "Jpx 则反式激活 Xist。",
+      "keyPoint": "XCI 核心 lncRNA"
+    },
+    {
+      "id": "gen_ch16_epi_q062",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "blank",
+      "stem": "【指征/要点速背】脆性 X 染色体综合征（FXS）FMR1 基因 CGG 重复：正常 ______ 次，前突变 ______ 次（可致 FXTAS），全突变 ______ 次（高甲基化沉默）。",
+      "blanks": [
+        "5–54",
+        "55–200",
+        ">200"
+      ],
+      "explanation": "FMR1 位于 Xq27.3，全突变导致 FMRP 蛋白缺失。",
+      "keyPoint": "FXS CGG 重复分级"
+    },
+    {
+      "id": "gen_ch16_epi_q063",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "blank",
+      "stem": "【指征/要点速背】15q11-q13 印记病：PWS 多因父源微缺失或 ______ 引起；AS（快乐木偶）多因母源微缺失或神经元母源表达基因 ______ 致病突变引起。",
+      "blanks": [
+        "母源单亲二体（mUPD）",
+        "UBE3A"
+      ],
+      "explanation": "二者均受 SNRPN 印记中心（ICR）调控。",
+      "keyPoint": "PWS 与 AS 遗传机制"
+    },
+    {
+      "id": "gen_ch16_epi_q064",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "blank",
+      "stem": "【指征/要点速背】11p15.5 印记区 IC1 上，母源 ______ 结合形成屏障阻断增强子使 H19 表达、IGF2 沉默；母源 IC1 高甲基化或 IC2 低甲基化（______ 表达↓）导致过度生长综合征 BWS。",
+      "blanks": [
+        "CTCF",
+        "CDKN1C"
+      ],
+      "explanation": "父源 IC1 低甲基化或 mUPD7 则导致生长受限综合征 SRS。",
+      "keyPoint": "BWS 与 SRS 机制"
+    },
+    {
+      "id": "gen_ch16_epi_q065",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "blank",
+      "stem": "【指征/要点速背】肿瘤细胞 DNA 甲基化双相改变表现为：全基因组/重复序列（如 Alu、LINE-1）______ 导致基因组不稳，以及抑癌基因（如 p16、APC、MLH1）启动子 CpG 岛 ______ 导致沉默。",
+      "blanks": [
+        "低甲基化",
+        "高甲基化"
+      ],
+      "explanation": "组蛋白普遍变化为 H4K16ac 和 H4K20me3 显著减少，EZH2/H3K27me3 上调。",
+      "keyPoint": "肿瘤甲基化双相模式"
+    },
+    {
+      "id": "gen_ch16_epi_q066",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "blank",
+      "stem": "【指征/要点速背】表观遗传药物：DNMT 抑制剂代表有阿扎胞苷和 ______；中国首个原创小分子 HDAC 抑制剂是 ______；EZH2 抑制剂代表是 ______。",
+      "blanks": [
+        "地西他滨",
+        "西达本胺",
+        "他泽司他"
+      ],
+      "explanation": "分别用于 MDS/AML、PTCL 以及 EZH2 突变淋巴瘤/INI1 缺失上皮样肉瘤。",
+      "keyPoint": "三大表观遗传药物"
+    },
+    {
+      "id": "gen_ch16_epi_q067",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "case",
+      "stem": "【高频简答/论述｜朱少奇思考题1】诱导染色质重塑的表观遗传机制主要包括哪些方面？请列出 ATP 依赖性染色质重塑复合体的四大家族及其核心功能。",
+      "subQuestions": [
+        "（1）归纳可诱导染色质重塑/开放性变化的主要表观遗传机制",
+        "（2）列出四大家族名称、特征结构域及生物学功能"
+      ],
+      "explanation": "（1）**主要表观遗传机制**：① **ATP 依赖性染色质重塑复合体**（直接利用 ATP 水解滑动、移除核小体或交换组蛋白变体）；② **组蛋白共价修饰**（如 HAT 乙酰化中和正电荷使染色质松散开放，HDAC 去乙酰化或 H3K9/K27 甲基化促使凝集沉默）；③ **DNA 甲基化/去甲基化**（甲基化招募 MeCP2/HDAC 等促进异染色质凝集）；④ **非编码 RNA**（如 *Xist*、*HOTAIR*、*p15AS* 招募染色质修饰复合物重塑局部染色质）。\n（2）**四大家族**：① **`SWI/SNF`**（含 **Bromodomain**，核小体滑动与移除、提高 DNA 可及性）；② **`ISWI`**（含 **SANT/SLIDE**，调节核小体间距形成有序阵列）；③ **`Mi-2/CHD`**（含 **Chromodomain**，核小体组装与定位、参与激活或抑制）；④ **`INO80`**（含 **Split ATPase**，组蛋白变体交换与 DNA 损伤修复）。",
+      "keyPoint": "染色质重塑机制与四大家族"
+    },
+    {
+      "id": "gen_ch16_epi_q068",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "case",
+      "stem": "【高频简答/论述｜朱少奇思考题2】调控性非编码小 RNA 分子主要包括哪几类？比较它们在来源、是否依赖 Dicer、作用蛋白及核心功能上的异同。",
+      "subQuestions": [
+        "（1）列出三类主要调控性小 RNA",
+        "（2）比较来源、长度、Dicer 依赖性、结合蛋白与功能"
+      ],
+      "explanation": "主要包括三类（长度约 20–30 nt，<200 nt）：\n1. **`miRNA`（19–22 nt）**：内源性转录（*pri-miRNA* → 核内 **Drosha/DGCR8** → *pre-miRNA* → Exportin 5 → 胞质 **Dicer/TRBP** 切割）→ 结合 **AGO 形成 RISC** → 调控**内源基因**（多对多关系，促进 mRNA 降解或翻译抑制；亦可靶向 DNMT3A/3B、HDAC1、EZH2 等表观酶）。\n2. **`siRNA`（约 21 bp 双链）**：主要来源于**外源性双链 RNA**（内源见于卵子与早期胚胎），**依赖 Dicer** 切割 → 与 **AGO 组装 RISC** → 介导 **RNAi** 精准切割降解靶 RNA，防御病毒与转座子。\n3. **`piRNA`**：主要存在于**动物生殖细胞**（人类雄性生殖细胞尤为重要），**生成通常不依赖 Dicer** → 与 Ago 亚家族 **PIWI 蛋白**结合 → 主要功能是**沉默转座子**、维持生殖系基因组稳定（缺陷可致不育）。",
+      "keyPoint": "三类调控性小 RNA 比较"
+    },
+    {
+      "id": "gen_ch16_epi_q069",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "case",
+      "stem": "【高频简答/论述｜朱少奇思考题3】什么是印记疾病？请以 PWS/AS（15q11-q13）和 BWS/SRS（11p15.5）为例，阐明印记疾病涉及的主要表观遗传机制。",
+      "subQuestions": [
+        "（1）印记疾病概念与四大常见致病分子机制",
+        "（2）PWS vs AS（15q11-q13 / SNRPN 与 UBE3A）",
+        "（3）BWS vs SRS（11p15.5 / IC1-CTCF 屏障与 IC2-CDKN1C）"
+      ],
+      "explanation": "（1）**核心机制**：正常情况下印记基因依靠 **ICR/DMR 差异性甲基化**保持亲本来源依赖的单等位基因表达。一旦因 **① 亲源微缺失**、**② 单亲二体（UPD）**、**③ 印记中心（IC）突变或甲基化异常**、**④ 单印记基因突变**破坏了唯一活跃等位基因的表达，即发生印记病。\n（2）**PWS 与 AS（15q11-q13）**：**PWS** 为父源印记基因（*SNRPN* 等）表达缺失（~70% 父源微缺失、~20–30% mUPD）；**AS** 为中枢神经元母源 ***UBE3A*** 功能缺失（~70% 母源微缺失、~13% *UBE3A* 突变、~6% 印记缺陷、~3% pUPD）。\n（3）**BWS 与 SRS（11p15.5）**：正常母源 IC1 未甲基化→**CTCF 结合阻断增强子**→*H19* 表达、*IGF2* 沉默；父源 IC1 甲基化→CTCF 不结合→*IGF2* 表达。**BWS**（过度生长）见于母源 IC1 高甲基化（*IGF2*↑）或母源 IC2 低甲基化（*CDKN1C*↓）；**SRS**（生长受限）见于父源 IC1 低甲基化（*IGF2*↓）或 mUPD7（~10%）。",
+      "keyPoint": "印记疾病机制（PWS/AS 与 BWS/SRS）"
+    },
+    {
+      "id": "gen_ch16_epi_q070",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "case",
+      "stem": "【高频简答/论述｜朱少奇思考题4】维持型（DNMT1）与从头/初始型（DNMT3A/3B）DNA 甲基转移酶有何异同？并简述辅助因子 DNMT3L 的作用。",
+      "subQuestions": [
+        "（1）共同点（催化反应、供体、产物）",
+        "（2）不同点（底物、模板依赖性、主要作用时期）",
+        "（3）DNMT3L 的特殊性质与功能"
+      ],
+      "explanation": "（1）**相同点**：均为哺乳动物 DNA 甲基转移酶，以 **S-腺苷甲硫氨酸（SAM）** 为甲基供体，将甲基共价添加至 CpG 胞嘧啶第 5 位碳原子生成 **5mC**，不改变 DNA 碱基序列。\n（2）**不同点**：\n- **维持型 `DNMT1`**：底物为 DNA 复制后生成的**半甲基化双链**，**依赖母链甲基化模板**在新链补加甲基；主要作用是在体细胞有丝分裂中**忠实传递亲代甲基化模式**。\n- **从头/初始型 `DNMT3A / DNMT3B`**：底物为**未甲基化 DNA**，**不依赖已有模板链**；主要作用是在早期胚胎植入后及配子发生中**建立全新的甲基化模式**（*DNMT3B* 双等位突变可致 ICF1 综合征）。\n（3）**`DNMT3L`**：自身**没有催化活性**，通过与 DNMT3A/3B 结合充当辅助调控因子，显著促进从头甲基化建立。",
+      "keyPoint": "DNMT1 vs DNMT3A/3B 与 DNMT3L"
+    },
+    {
+      "id": "gen_ch16_epi_q071",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "case",
+      "stem": "【高频简答/论述｜教材第16章思考题1】简述肿瘤细胞中的 DNA 甲基化模式及其促癌生物学效应。",
+      "subQuestions": [
+        "（1）全基因组/重复序列低甲基化及其后果",
+        "（2）局部抑癌基因启动子 CpG 岛高甲基化及其后果",
+        "（3）列举 2 个以上代表抑癌基因及临床应用"
+      ],
+      "explanation": "肿瘤细胞呈现特征性的**“双相甲基化异常”**（两者可共存，协同促癌）：\n1. **全基因组及重复序列（卫星 DNA、`Alu`、`LINE-1`）低甲基化**：造成近着丝粒异染色质解凝集、**染色体结构不稳定与重排增加**，并使 *LINE-1* 等逆转座子去抑制、异常转录。\n2. **局部抑癌基因启动子 CpG 岛异常高甲基化**：阻碍转录因子结合并招募抑制复合物，造成关键抑癌基因（如 ***APC*、*CDKN2A（p16）*、*MLH1*、*BRCA1***）以及某些抑癌 miRNA（如 *miR-200* 家族促 EMT）的**表观遗传沉默**，引起细胞周期失控与肿瘤进展。\n3. **临床转化**：循环游离 DNA（`cfMeDIP-seq`）甲基化谱可用于早期无创诊断；**DNMT 抑制剂（阿扎胞苷、地西他滨）**已获批治疗 MDS、AML 和 CMML。",
+      "keyPoint": "肿瘤 DNA 甲基化双相模式"
+    },
+    {
+      "id": "gen_ch16_epi_q072",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "case",
+      "stem": "【高频简答/论述｜教材第16章思考题2】印记基因调控宫内胎儿生长迟缓（IUGR）的机制是什么？",
+      "subQuestions": [
+        "（1）指出核心调控位点与印记基因对",
+        "（2）说明正常 ICR1 甲基化与 IGF2/H19 的调控关系（纠偏教材笔误）",
+        "（3）阐明 IUGR 胎盘中的异常改变"
+      ],
+      "explanation": "（1）**核心基因簇**：位于 **11p15.5** 的交互印记基因 ***IGF2***（促胎儿与胎盘生长）和 ***H19***（lncRNA，限制生长），共同受 **ICR1（IC1）** 调控。\n（2）**正常机制**：**父源 ICR1 甲基化** → 阻止 CTCF 结合 → 增强子激活 ***IGF2*** 并沉默 ***H19***；**母源 ICR1 未甲基化** → CTCF 结合形成屏障阻断增强子 → 仅激活 ***H19***、沉默 ***IGF2***。（注：第 8 版教材 p.212 文字曾误写为母源“同时激活 *igf2* 和 *h19*”，复习时务必以 CTCF 屏障模型为准。）\n（3）**IUGR 中的异常**：IUGR/SGA 胎盘中 ***H19*** 启动子低甲基化/印记丢失导致 ***IGF2*** 转录与表达显著下调，同时非印记基因如胎盘 ***IGF1*** 和 ***HSD11B2***（类固醇代谢酶）高甲基化、表达↓，共同损伤胎盘功能并限制胎儿生长。",
+      "keyPoint": "印记基因调控 IUGR 机制"
+    },
+    {
+      "id": "gen_ch16_epi_q073",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "case",
+      "stem": "【高频简答/论述｜教材第16章思考题3】简述环状 RNA（circRNA）的结构特征及其与心力衰竭（HF）的关系。",
+      "subQuestions": [
+        "（1）circRNA 的结构特征与调控方式",
+        "（2）举例说明其对心衰的“双重作用”（保护 vs 恶化）"
+      ],
+      "explanation": "（1）**结构与作用方式**：circRNA 是一类**无 5' 帽和 3' poly(A) 尾**、以共价键闭合的环状非编码 RNA，稳定性高，主要充当 **miRNA 海绵**或直接结合蛋白调控基因表达。\n（2）**与心力衰竭的双重作用**：\n- **保护/延缓作用**：① **`circRNA-0005019`** 靶向 *miR-449-5p* → 抑制心肌肥厚、改善电重构；② **`circRNA-CDYL`** 靶向 *miR-4793-5p* → 促进心肌细胞增殖；③ **`circRNA Fndc3b`** 融合 RNA 结合蛋白 → 促进血管生成、减少心肌细胞及内皮细胞凋亡，改善梗死后心功能。\n- **加剧/恶化作用**：**`circRNA-000203`** 海绵吸附 *miR-26b-5p* → 加重心肌肥厚与纤维化，增加心力衰竭风险。",
+      "keyPoint": "circRNA 与心力衰竭双重作用"
+    },
+    {
+      "id": "gen_ch16_epi_q074",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "case",
+      "stem": "【高频简答/论述｜教材第16章思考题4】MECP2 基因突变通过何种表观遗传机制导致 Rett 综合征的发生？",
+      "subQuestions": [
+        "（1）指出 MECP2 定位、患者特征及高频突变结构域",
+        "（2）说明正常 MeCP2 蛋白的“阅读器/分子榫头”功能",
+        "（3）说明突变失活后的神经病理后果"
+      ],
+      "explanation": "（1）**基因与表型**：***MECP2*** 位于 **Xq28**，X 连锁显性神经发育障碍，主要累及女性（6–18 月龄出现发育停滞/倒退、头围生长缓慢、语言退化、刻板洗手样手部动作）。经典型患者约 **95%** 可检出致病突变，集中于**甲基化 DNA 结合域（MBD）**与**转录抑制域（TRD）**。\n（2）**正常功能**：**MeCP2** 作为“**甲基化阅读器 / 分子榫头**”，通过 MBD 特异性结合甲基化 CpG 岛，并通过 TRD 招募 **Sin3A / NCoR1-SMRT + HDAC** 等染色质修饰/共抑制复合物，促使组蛋白去乙酰化与染色质凝缩，维持神经元正常发育所需的转录抑制程序。\n（3）**致病机制**：功能丧失性突变破坏其结合甲基化 DNA 或招募辅助抑制因子的能力，导致下游靶基因异常去抑制与表达失调，最终引起神经元**树突分支减少、突触功能障碍**及中枢神经发育倒退。",
+      "keyPoint": "MECP2 与 Rett 综合征机制"
+    },
+    {
+      "id": "gen_ch16_epi_q075",
+      "chapterId": "ch_gen_16_epigenetics",
+      "type": "case",
+      "stem": "【临床分析】某 3 岁男童因“巨大儿、巨舌、脐膨出、新生儿期低血糖及左侧肢体较右侧粗大”就诊，超声提示需警惕儿童期胚胎性肿瘤。其表弟因“宫内发育迟缓、生后持续矮小、前额突出及下颌较小”就诊。",
+      "subQuestions": [
+        "（1）判断两名患儿最可能的诊断及共同涉及的染色体印记区",
+        "（2）从表观遗传角度解释为何两人出现完全相反的生长表型",
+        "（3）应选择哪类分子检测技术确诊甲基化异常"
+      ],
+      "explanation": "（1）**诊断与位点**：哥哥为 **Beckwith-Wiedemann 综合征（BWS，过度生长）**，表弟为 **Silver-Russell 综合征（SRS，生长受限）**；两者均主要累及 **`11p15.5`** 印记区。\n（2）**相反表型机制**：该区受 **IC1（IGF2-H19）** 与 **IC2（CDKN1C）** 调控。BWS 常因**母源 IC1 异常高甲基化**（阻碍 CTCF 结合→促生长因子 ***IGF2* 双等位过表达**）或**母源 IC2 低甲基化**（生长抑制因子 ***CDKN1C* 表达↓**）所致；SRS 常因**父源 IC1 异常低甲基化**（异常形成 CTCF 屏障→***IGF2* 表达↓**）所致（另有约 10% 由 **mUPD7** 引起）。\n（3）**检测技术**：首选甲基化特异性检测（如基于**重硫酸盐转化**原理的甲基化测序/MS-MLPA 或 **WGBS**）检测 11p15.5 IC1/IC2 甲基化水平及拷贝数变化。",
+      "keyPoint": "BWS 与 SRS 相反表型机制与诊断"
+    }
+  ]
+}

@@ -1,0 +1,1518 @@
+{
+  "semesterId": "sem_3a",
+  "semesterName": "大三上",
+  "subjectId": "sub_diag",
+  "subjectName": "临床诊断学",
+  "chapterId": "ch_diag_03",
+  "chapterName": "第三篇 第五章 胸部检查（肺与胸膜）",
+  "order": 3,
+  "questions": [
+    {
+      "id": "dg_ch03_q001",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "前胸壁计数肋骨和肋间隙最可靠的骨性标志是：",
+      "options": {
+        "A": "锁骨上缘",
+        "B": "胸骨上窝",
+        "C": "胸骨角（Louis 角）",
+        "D": "剑突",
+        "E": "乳头水平"
+      },
+      "answer": "C",
+      "explanation": "胸骨角位于胸骨柄与胸骨体交界处微凸，两侧恰好与第 2 肋软骨连接，是前胸壁计数肋骨最可靠的标志。乳头位置受性别、体型与下垂影响，仅作参考。",
+      "keyPoint": "胸骨角接第 2 肋软骨"
+    },
+    {
+      "id": "dg_ch03_q002",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "以下哪项不属于胸骨角（Louis 角）的解剖定位意义？",
+      "options": {
+        "A": "两侧与第 2 肋软骨相连",
+        "B": "气管分叉水平",
+        "C": "心房上缘与上下纵隔分界",
+        "D": "相当于第 4–5 胸椎水平",
+        "E": "心尖搏动正常位置水平"
+      },
+      "answer": "E",
+      "explanation": "胸骨角四大意义：接第 2 肋软骨、气管分叉、心房上缘及上下纵隔交界、相当于第 5 胸椎（T4 下缘/T4–T5）水平。正常心尖搏动位于第 5 肋间左锁骨中线内 0.5～1.0 cm。",
+      "keyPoint": "胸骨角四大解剖意义"
+    },
+    {
+      "id": "dg_ch03_q003",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "两手自然下垂直立时，肩胛下角一般平对：",
+      "options": {
+        "A": "第 5 肋或第 5 肋间隙",
+        "B": "第 6 肋或第 6 肋间隙",
+        "C": "第 7 肋或第 7 肋间隙",
+        "D": "第 9 肋或第 9 肋间隙",
+        "E": "第 10 肋或第 10 肋间隙"
+      },
+      "answer": "C",
+      "explanation": "肩胛下角直立自然下垂时平对第 7 肋或第 7 肋间隙（相当第 8 胸椎水平），是后胸壁计数肋骨的重要标志。",
+      "keyPoint": "肩胛下角平第 7 肋/肋间"
+    },
+    {
+      "id": "dg_ch03_q004",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "肋脊角位于：",
+      "options": {
+        "A": "第 10 肋骨与脊柱之间",
+        "B": "第 11 肋骨与脊柱之间",
+        "C": "第 12 肋骨与脊柱之间",
+        "D": "左右肋弓汇合处",
+        "E": "肩胛骨下端与脊柱之间"
+      },
+      "answer": "C",
+      "explanation": "肋脊角（CVA）是第 12 肋骨与脊柱构成的夹角，为肾脏体表投影区，叩击痛提示肾炎、肾盂肾炎或肾结石。",
+      "keyPoint": "肋脊角解剖定位与临床意义"
+    },
+    {
+      "id": "dg_ch03_q005",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于腹上角（胸骨下角）的描述，错误的是：",
+      "options": {
+        "A": "由左右肋弓在胸骨下端汇合而成",
+        "B": "正常人约为 70°～110°",
+        "C": "矮胖体型者常变钝",
+        "D": "严重肺气肿者常变锐",
+        "E": "瘦长体型者常变锐"
+      },
+      "answer": "D",
+      "explanation": "严重肺气肿（桶状胸）时胸廓前后径增大、肋骨水平化，腹上角变钝（>90°），而不是变锐。",
+      "keyPoint": "腹上角变化与胸廓形态"
+    },
+    {
+      "id": "dg_ch03_q006",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "背部肩胛间区通常对应于：",
+      "options": {
+        "A": "两肩胛冈以上区域",
+        "B": "两肩胛骨内缘之间（T1–T7 左右）",
+        "C": "两肩胛下角连线以下至 T12 水平",
+        "D": "腋前线与腋后线之间",
+        "E": "锁骨上窝至第 3 肋之间"
+      },
+      "answer": "B",
+      "explanation": "肩胛间区位于两肩胛骨内缘之间，其中 T3–T4 水平为支气管肺泡呼吸音的正常分布区之一。",
+      "keyPoint": "背部三区定位"
+    },
+    {
+      "id": "dg_ch03_q007",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "成年未产妇乳头一般位于：",
+      "options": {
+        "A": "锁骨中线第 3 肋间",
+        "B": "锁骨中线第 4 肋间",
+        "C": "锁骨中线第 5 肋间",
+        "D": "胸骨旁线第 4 肋间",
+        "E": "腋前线第 4 肋间"
+      },
+      "answer": "B",
+      "explanation": "正常成人男性与未产妇乳头通常位于锁骨中线第 4 肋间隙（可参考定位，但不能替代胸骨角精确计数）。",
+      "keyPoint": "乳头体表定位"
+    },
+    {
+      "id": "dg_ch03_q008",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "上腔静脉阻塞时，前胸壁浅静脉曲张的血流方向通常为：",
+      "options": {
+        "A": "自下而上",
+        "B": "自上而下",
+        "C": "向脐周放射",
+        "D": "自内向外",
+        "E": "双向流动"
+      },
+      "answer": "B",
+      "explanation": "上腔静脉阻塞后，血液经胸壁侧支循环绕道流入下腔静脉，故血流方向自上而下；下腔静脉阻塞则自下而上。",
+      "keyPoint": "上腔静脉阻塞血流自上而下"
+    },
+    {
+      "id": "dg_ch03_q009",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下腔静脉阻塞时，胸腹壁曲张浅静脉的血流方向为：",
+      "options": {
+        "A": "自上而下",
+        "B": "自下而上",
+        "C": "向腋窝放射",
+        "D": "向锁骨上窝汇合",
+        "E": "无固定方向"
+      },
+      "answer": "B",
+      "explanation": "下腔静脉阻塞时，下半身血液经胸腹壁侧支向上回流至上腔静脉，血流方向自下而上。",
+      "keyPoint": "下腔静脉阻塞血流自下而上"
+    },
+    {
+      "id": "dg_ch03_q010",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "触诊胸壁出现“握雪感”或“捻发感”，提示：",
+      "options": {
+        "A": "胸膜摩擦感",
+        "B": "皮下气肿",
+        "C": "肋骨骨折骨擦感",
+        "D": "语音震颤增强",
+        "E": "胸壁静脉血栓"
+      },
+      "answer": "B",
+      "explanation": "皮下气肿时气体积聚于皮下组织，触诊挤压有握雪感/捻发感，见于胸部外伤、张力性气胸、气管破裂等。",
+      "keyPoint": "皮下气肿典型触诊体征"
+    },
+    {
+      "id": "dg_ch03_q011",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "白血病患者最常见的胸壁压痛部位是：",
+      "options": {
+        "A": "肋间神经点",
+        "B": "肩胛下角",
+        "C": "胸骨中下段",
+        "D": "锁骨中段",
+        "E": "肋脊角"
+      },
+      "answer": "C",
+      "explanation": "白血病、多发性骨髓瘤等血液系统疾病骨髓异常增生常引起胸骨中下段压痛或叩击痛。",
+      "keyPoint": "胸骨压痛提示血液病"
+    },
+    {
+      "id": "dg_ch03_q012",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "典型桶状胸患者的前后径与左右径之比约为：",
+      "options": {
+        "A": "1:2.0",
+        "B": "1:1.5",
+        "C": "1:1.0",
+        "D": "1.5:1.0",
+        "E": "2:1.0"
+      },
+      "answer": "C",
+      "explanation": "正常胸廓前后径:左右径约 1:1.5；桶状胸因前后径显著增大而近似等于左右径（约 1:1），见于严重 COPD/肺气肿、老年人及矮胖体型。",
+      "keyPoint": "桶状胸前后径:左右径≈1:1"
+    },
+    {
+      "id": "dg_ch03_q013",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "以下哪项不属于佝偻病胸的典型表现？",
+      "options": {
+        "A": "佝偻病串珠",
+        "B": "肋膈沟（Harrison 沟）",
+        "C": "漏斗胸",
+        "D": "鸡胸",
+        "E": "桶状胸"
+      },
+      "answer": "E",
+      "explanation": "佝偻病胸四联征包括串珠、肋膈沟、漏斗胸、鸡胸。桶状胸见于肺气肿、老年人或矮胖者。",
+      "keyPoint": "佝偻病胸四征"
+    },
+    {
+      "id": "dg_ch03_q014",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "一侧胸廓明显塌陷、肋间隙变窄，最常见于：",
+      "options": {
+        "A": "大量胸腔积液",
+        "B": "张力性气胸",
+        "C": "代偿性肺气肿",
+        "D": "广泛胸膜增厚粘连",
+        "E": "胸腔巨大肿瘤"
+      },
+      "answer": "D",
+      "explanation": "广泛胸膜增厚粘连、肺不张、肺纤维化导致患侧胸廓塌陷；大量胸水、气胸、巨大肿瘤导致患侧膨隆。",
+      "keyPoint": "一侧胸廓塌陷病因"
+    },
+    {
+      "id": "dg_ch03_q015",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "乳腺癌患者乳房皮肤出现“桔皮样改变”的病理机制是：",
+      "options": {
+        "A": "癌肿侵犯 Cooper 韧带",
+        "B": "癌细胞阻塞皮下淋巴管致皮肤水肿",
+        "C": "癌肿侵犯胸大肌筋膜",
+        "D": "乳腺导管扩张伴出血",
+        "E": "局部皮脂腺急性化脓感染"
+      },
+      "answer": "B",
+      "explanation": "皮下淋巴管阻塞导致局部皮肤淋巴回流障碍而水肿，毛囊处相对下陷呈现“桔皮样改变”；“酒窝征”则是 Cooper 韧带受侵短缩牵拉所致。",
+      "keyPoint": "乳腺癌桔皮样变机制"
+    },
+    {
+      "id": "dg_ch03_q016",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "乳腺癌患者乳房局部皮肤凹陷形成“酒窝征”的原因是：",
+      "options": {
+        "A": "皮下淋巴管阻塞",
+        "B": "Cooper 韧带受侵短缩",
+        "C": "乳腺导管阻塞",
+        "D": "真皮毛细血管破裂",
+        "E": "腋窝淋巴结融合"
+      },
+      "answer": "B",
+      "explanation": "癌肿侵犯连接乳腺与皮肤的 Cooper 韧带，韧带短缩牵拉表面皮肤形成凹陷，即“酒窝征”。",
+      "keyPoint": "酒窝征机制"
+    },
+    {
+      "id": "dg_ch03_q017",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "正常成年男性与儿童主要的呼吸方式是：",
+      "options": {
+        "A": "胸式呼吸",
+        "B": "腹式呼吸",
+        "C": "混合式呼吸",
+        "D": "Kussmaul 呼吸",
+        "E": "叹气样呼吸"
+      },
+      "answer": "B",
+      "explanation": "正常男性及儿童以膈肌活动为主（腹式呼吸），成年女性以肋间肌活动为主（胸式呼吸）。",
+      "keyPoint": "正常呼吸运动性别年龄差异"
+    },
+    {
+      "id": "dg_ch03_q018",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "急性胸膜炎或肋骨骨折患者常表现为：",
+      "options": {
+        "A": "胸式呼吸增强、腹式呼吸减弱",
+        "B": "胸式呼吸减弱、腹式呼吸增强",
+        "C": "三凹征伴吸气延长",
+        "D": "双侧呼吸运动同步增强",
+        "E": "Kussmaul 呼吸"
+      },
+      "answer": "B",
+      "explanation": "胸膜/胸壁疼痛限制胸廓运动，患者代偿性减弱胸式呼吸、增强腹式呼吸；腹膜炎/大量腹水则相反。",
+      "keyPoint": "疼痛性呼吸运动代偿"
+    },
+    {
+      "id": "dg_ch03_q019",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "吸气性呼吸困难出现“三凹征”时，吸气期明显凹陷的三个部位是：",
+      "options": {
+        "A": "胸骨上窝、锁骨上窝、肋间隙",
+        "B": "胸骨上窝、剑突下、腋窝",
+        "C": "锁骨下窝、肋间隙、腹上角",
+        "D": "锁骨上窝、肩胛间区、胸骨旁",
+        "E": "胸骨上窝、肋脊角、腹上角"
+      },
+      "answer": "A",
+      "explanation": "严重上气道梗阻时胸腔负压剧增，胸骨上窝、锁骨上窝、肋间隙明显凹陷，称三凹征。",
+      "keyPoint": "三凹征三部位"
+    },
+    {
+      "id": "dg_ch03_q020",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "患者呼吸频率 26 次/分，按第 10 版《诊断学》教材标准判断属于：",
+      "options": {
+        "A": "呼吸过缓",
+        "B": "正常范围",
+        "C": "呼吸过速",
+        "D": "潮式呼吸",
+        "E": "间停呼吸"
+      },
+      "answer": "C",
+      "explanation": "正常成人静息呼吸频率为 12～20 次/分，超过 20 次/分即属呼吸过速（注：旧版《填空知识点》#97 记 >24 次/分，26 次/分按两版标准均属过速）。",
+      "keyPoint": "呼吸过速判断"
+    },
+    {
+      "id": "dg_ch03_q021",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "发热时体温每升高 1℃，呼吸频率大约增加：",
+      "options": {
+        "A": "1 次/分",
+        "B": "2 次/分",
+        "C": "4 次/分",
+        "D": "8 次/分",
+        "E": "10 次/分"
+      },
+      "answer": "C",
+      "explanation": "第 10 版《诊断学》教材指出，体温每升高 1℃，呼吸频率一般增加约 4 次/分。",
+      "keyPoint": "体温与呼吸频率关系"
+    },
+    {
+      "id": "dg_ch03_q022",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "表现为呼吸由浅慢逐渐变为深快，再由深快变为浅慢，随之暂停数秒至 30 秒，周而复始的异常呼吸是：",
+      "options": {
+        "A": "间停呼吸（Biot 呼吸）",
+        "B": "潮式呼吸（Cheyne-Stokes 呼吸）",
+        "C": "Kussmaul 呼吸",
+        "D": "抑制性呼吸",
+        "E": "叹气样呼吸"
+      },
+      "answer": "B",
+      "explanation": "潮式呼吸（Cheyne-Stokes）呈渐强-渐弱周期性变化伴暂停，多定位大脑皮质/皮质下水平（中枢兴奋性降低）。",
+      "keyPoint": "潮式呼吸波形特征"
+    },
+    {
+      "id": "dg_ch03_q023",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "以下关于间停呼吸（Biot 呼吸）与潮式呼吸（Cheyne-Stokes 呼吸）的比较，正确的是：",
+      "options": {
+        "A": "间停呼吸预后较潮式呼吸好",
+        "B": "间停呼吸见于大脑皮质轻度抑制",
+        "C": "间停呼吸波形深度基本相等且骤起骤停，多为延髓受损先兆",
+        "D": "潮式呼吸多为功能性焦虑所致",
+        "E": "潮式呼吸常见于糖尿病酮症酸中毒"
+      },
+      "answer": "C",
+      "explanation": "间停呼吸中枢兴奋性极度降低，定位延髓水平，常为临终前呼吸停止先兆，预后较潮式呼吸更凶险。",
+      "keyPoint": "间停呼吸 vs 潮式呼吸"
+    },
+    {
+      "id": "dg_ch03_q024",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "糖尿病酮症酸中毒患者最典型的呼吸异常是：",
+      "options": {
+        "A": "潮式呼吸",
+        "B": "间停呼吸",
+        "C": "Kussmaul 呼吸（深大呼吸）",
+        "D": "抑制性呼吸",
+        "E": "叹气样呼吸"
+      },
+      "answer": "C",
+      "explanation": "严重代谢性酸中毒刺激化学感受器引起深大而规则的 Kussmaul 呼吸，以排出过多 CO2 代偿酸中毒。",
+      "keyPoint": "Kussmaul 呼吸与代酸"
+    },
+    {
+      "id": "dg_ch03_q025",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "正常人右肺上部语音震颤较左肺上部略强，主要原因是：",
+      "options": {
+        "A": "右胸壁脂肪更厚",
+        "B": "右主支气管较短、粗、直",
+        "C": "右肺体积更小",
+        "D": "心脏位于左侧压迫左主支气管",
+        "E": "右肺泡含气量更多"
+      },
+      "answer": "B",
+      "explanation": "右主支气管短、粗且走向陡直，声波经右主支气管传导损耗更少，故正常右肺尖/上部语音震颤略强于左侧。",
+      "keyPoint": "右上语颤略强的解剖原因"
+    },
+    {
+      "id": "dg_ch03_q026",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "以下哪项疾病不会导致语音震颤增强？",
+      "options": {
+        "A": "大叶性肺炎实变期",
+        "B": "肺梗死",
+        "C": "近胸壁且与支气管相通的大空洞",
+        "D": "大量胸腔积液中下部",
+        "E": "中等量胸腔积液上方压迫性肺不张"
+      },
+      "answer": "D",
+      "explanation": "大量胸腔积液在胸膜腔形成液体屏障阻隔声波传导，语颤减弱或消失；仅积液上方受压肺组织（压迫性肺不张）可增强。",
+      "keyPoint": "语颤增强 vs 减弱鉴别"
+    },
+    {
+      "id": "dg_ch03_q027",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "支气管被肿瘤完全阻塞导致肺叶萎陷（阻塞性肺不张）时，患侧语音震颤：",
+      "options": {
+        "A": "显著增强",
+        "B": "减弱或消失",
+        "C": "呈正常强度",
+        "D": "出现胸膜摩擦感",
+        "E": "仅吸气末增强"
+      },
+      "answer": "B",
+      "explanation": "阻塞性肺不张因支气管完全堵塞，声波无法向下传导至肺组织，故语音震颤减弱或消失（不同于压迫性肺不张）。",
+      "keyPoint": "阻塞性肺不张语颤消失"
+    },
+    {
+      "id": "dg_ch03_q028",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "急性纤维素性胸膜炎时，胸膜摩擦感最易在哪个部位触及？",
+      "options": {
+        "A": "前胸上部第 1–2 肋间",
+        "B": "胸骨上窝",
+        "C": "前下侧胸壁",
+        "D": "肩胛间区",
+        "E": "锁骨上窝"
+      },
+      "answer": "C",
+      "explanation": "前下侧胸壁呼吸时脏壁层胸膜相对滑动幅度最大，故胸膜摩擦感（和摩擦音）最易在此触及/闻及。",
+      "keyPoint": "胸膜摩擦感好发部位"
+    },
+    {
+      "id": "dg_ch03_q029",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "健康成人平静呼吸时，肩胛线上的肺下界一般位于：",
+      "options": {
+        "A": "第 6 肋间",
+        "B": "第 8 肋间",
+        "C": "第 9 肋间",
+        "D": "第 10 肋间",
+        "E": "第 12 肋间"
+      },
+      "answer": "D",
+      "explanation": "正常平静呼吸肺下界记忆口诀“6-8-10”：锁骨中线第 6 肋间、腋中线第 8 肋间、肩胛线第 10 肋间。",
+      "keyPoint": "肺下界体表投影 6-8-10"
+    },
+    {
+      "id": "dg_ch03_q030",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "正常成人肩胛线肺下界移动度应为：",
+      "options": {
+        "A": "2～4 cm",
+        "B": "4～6 cm",
+        "C": "6～8 cm",
+        "D": "8～10 cm",
+        "E": "10～12 cm"
+      },
+      "answer": "C",
+      "explanation": "正常肺下界移动度为 6～8 cm（肺尖宽度 Kronig 峡为 4～6 cm）。小于 4 cm 见于肺气肿、肺不张、胸水、气胸、胸膜粘连。",
+      "keyPoint": "肺下界移动度正常值"
+    },
+    {
+      "id": "dg_ch03_q031",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "肺尖宽度（Kronig 峡）明显缩小常见于：",
+      "options": {
+        "A": "肺气肿",
+        "B": "肺尖结核或纤维化",
+        "C": "右侧大量气胸",
+        "D": "急性支气管哮喘发作",
+        "E": "正常健康人右侧"
+      },
+      "answer": "B",
+      "explanation": "肺尖宽度（Kronig 峡）正常 4～6 cm；肺尖结核、浸润或纤维化致肺尖实变，叩诊清音带变窄；肺气肿则增宽。",
+      "keyPoint": "Kronig 峡临床意义"
+    },
+    {
+      "id": "dg_ch03_q032",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "慢性阻塞性肺疾病（COPD）合并明显肺气肿时，双肺叩诊音典型表现为：",
+      "options": {
+        "A": "清音",
+        "B": "浊音",
+        "C": "实音",
+        "D": "鼓音",
+        "E": "过清音"
+      },
+      "answer": "E",
+      "explanation": "肺气肿肺泡过度充气且弹性回缩力减弱，叩诊呈过清音；鼓音见于气胸或大空洞。",
+      "keyPoint": "肺气肿叩诊过清音"
+    },
+    {
+      "id": "dg_ch03_q033",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "中等量胸腔积液时，位于**健侧**脊柱旁的三角形浊音区称为：",
+      "options": {
+        "A": "Damoiseau 曲线",
+        "B": "Garland 三角区",
+        "C": "Grocco 三角区",
+        "D": "Skoda 浊鼓音",
+        "E": "Traube 鼓音区"
+      },
+      "answer": "C",
+      "explanation": "Grocco（格罗科）三角区是健侧脊柱旁因纵隔被推向健侧形成的三角形浊音区；Garland 三角在患侧脊柱旁积液上方。",
+      "keyPoint": "Grocco 三角位于健侧"
+    },
+    {
+      "id": "dg_ch03_q034",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "中等量胸腔积液时，积液上方受压肺组织叩诊呈现的声音是：",
+      "options": {
+        "A": "过清音",
+        "B": "清音",
+        "C": "Skoda 浊鼓音",
+        "D": "实音",
+        "E": "纯鼓音"
+      },
+      "answer": "C",
+      "explanation": "积液上方受压肺组织（压迫性肺不张）含气减少且肺泡壁张力降低，叩诊呈浊音与鼓音混合的 Skoda 浊鼓音。",
+      "keyPoint": "Skoda 浊鼓音机制与部位"
+    },
+    {
+      "id": "dg_ch03_q035",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "以下哪项不会导致肺部叩诊呈鼓音？",
+      "options": {
+        "A": "气胸",
+        "B": "肺内直径 > 4 cm 的近胸壁大空洞",
+        "C": "巨大肺大疱",
+        "D": "大叶性肺炎实变期",
+        "E": "正常左前下胃泡区"
+      },
+      "answer": "D",
+      "explanation": "大叶性肺炎实变期肺泡被渗出物填满不含气，叩诊呈浊音或实音。",
+      "keyPoint": "鼓音病因鉴别"
+    },
+    {
+      "id": "dg_ch03_q036",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "右侧大量胸腔积液时，不可能出现的体征是：",
+      "options": {
+        "A": "右侧胸廓饱满、肋间隙增宽",
+        "B": "气管向左侧移位",
+        "C": "右侧语音震颤消失",
+        "D": "右侧叩诊呈鼓音",
+        "E": "右侧呼吸音减弱或消失"
+      },
+      "answer": "D",
+      "explanation": "大量胸腔积液患侧叩诊呈实音（Damoiseau 曲线消失），叩诊鼓音见于气胸。",
+      "keyPoint": "大量胸水体征识别"
+    },
+    {
+      "id": "dg_ch03_q037",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "正常肺泡呼吸音的吸气与呼气时间之比约为：",
+      "options": {
+        "A": "1:3",
+        "B": "1:2",
+        "C": "1:1",
+        "D": "2:1",
+        "E": "3:1"
+      },
+      "answer": "E",
+      "explanation": "正常呼吸音吸呼比：肺泡呼吸音 3:1（吸长呼短）、支气管肺泡呼吸音 1:1、支气管呼吸音 1:3（呼长吸短）。",
+      "keyPoint": "肺泡呼吸音吸呼比 3:1"
+    },
+    {
+      "id": "dg_ch03_q038",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "正常支气管呼吸音最经典的听诊部位不包括：",
+      "options": {
+        "A": "喉部",
+        "B": "胸骨上窝",
+        "C": "背部 C6–C7 附近",
+        "D": "背部 T1–T2 附近",
+        "E": "双侧肺底腋后线"
+      },
+      "answer": "E",
+      "explanation": "双侧肺底为典型肺泡呼吸音分布区；若闻及支气管呼吸音则为异常支气管呼吸音（管样呼吸音）。",
+      "keyPoint": "正常支气管呼吸音部位"
+    },
+    {
+      "id": "dg_ch03_q039",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "正常支气管肺泡呼吸音常见于以下哪一部位？",
+      "options": {
+        "A": "喉部",
+        "B": "胸骨角附近第 1–2 肋间及肩胛间区 T3–T4",
+        "C": "左腋中线第 6–7 肋间",
+        "D": "双侧肩胛下区",
+        "E": "胸外气管正中"
+      },
+      "answer": "B",
+      "explanation": "支气管肺泡呼吸音正常位于胸骨角附近（1–2 肋间）、背部肩胛间区（T3–T4）及右肺尖。",
+      "keyPoint": "支气管肺泡呼吸音部位"
+    },
+    {
+      "id": "dg_ch03_q040",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "正常人右肺尖有时可闻及支气管肺泡呼吸音而非纯肺泡呼吸音，其解剖原因是：",
+      "options": {
+        "A": "右肺尖肺泡壁更厚",
+        "B": "右主支气管粗、短、直，更近肺尖",
+        "C": "左心房压迫左肺尖",
+        "D": "右侧胸膜更薄",
+        "E": "正常变异伴右肺轻度纤维化"
+      },
+      "answer": "B",
+      "explanation": "因右主支气管粗短直、距胸壁较近，右肺尖正常可闻支气管肺泡呼吸音，须避免误诊为实变。",
+      "keyPoint": "右肺尖正常特例"
+    },
+    {
+      "id": "dg_ch03_q041",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "在正常肺泡呼吸音区域闻及异常支气管呼吸音（管样呼吸音），最常见于以下哪组病变？",
+      "options": {
+        "A": "COPD、支气管哮喘、肺气肿",
+        "B": "大叶性肺炎实变期、大空洞、压迫性肺不张",
+        "C": "大量气胸、大量胸水、阻塞性肺不张",
+        "D": "急性支气管炎、慢性支气管炎早期",
+        "E": "肋骨骨折、重症肌无力"
+      },
+      "answer": "B",
+      "explanation": "异常支气管呼吸音要求支气管通畅且传导介质实变或共鸣：肺组织实变、近胸壁大空洞、中等量胸水上方压迫性肺不张。",
+      "keyPoint": "异常支气管呼吸音三大病因"
+    },
+    {
+      "id": "dg_ch03_q042",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "肺泡呼吸音呼气相明显延长最常见于：",
+      "options": {
+        "A": "大叶性肺炎实变期",
+        "B": "支气管哮喘与 COPD",
+        "C": "气胸",
+        "D": "大量胸腔积液",
+        "E": "急性纤维素性胸膜炎"
+      },
+      "answer": "B",
+      "explanation": "小气道痉挛/狭窄或肺泡弹性回缩力下降使呼气阻力增加，表现为呼气音延长，见于 COPD 与支气管哮喘。",
+      "keyPoint": "呼气音延长意义"
+    },
+    {
+      "id": "dg_ch03_q043",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于异常支气管呼吸音（管样呼吸音）产生的必备前提，正确的是：",
+      "options": {
+        "A": "必须伴胸腔大量积气",
+        "B": "受累区域的支气管必须保持通畅",
+        "C": "必须伴有肺泡过度充气",
+        "D": "咳嗽后一定消失",
+        "E": "仅见于双肺底对称部位"
+      },
+      "answer": "B",
+      "explanation": "若支气管完全堵死（阻塞性肺不张），声波无法传至实变/萎陷肺区，呼吸音将减弱或消失，而非呈现管样呼吸音。",
+      "keyPoint": "管样呼吸音须支气管通畅"
+    },
+    {
+      "id": "dg_ch03_q044",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "双侧肺泡呼吸音对称性增强常见于：",
+      "options": {
+        "A": "大叶性肺炎",
+        "B": "糖尿病酮症酸中毒（Kussmaul 呼吸）",
+        "C": "大量胸腔积液",
+        "D": "双侧气胸",
+        "E": "严重肺气肿"
+      },
+      "answer": "B",
+      "explanation": "发热、剧烈运动、代谢亢进、Kussmaul 呼吸（代酸）时通气量显著增加，双侧肺泡呼吸音增强。",
+      "keyPoint": "双侧肺泡呼吸音增强病因"
+    },
+    {
+      "id": "dg_ch03_q045",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "听诊两肺底闻及高调、密集、响亮的爆裂音，极似拉开尼龙扣带声（Velcro 啰音），最有诊断意义的疾病是：",
+      "options": {
+        "A": "支气管哮喘",
+        "B": "弥漫性肺间质纤维化（IPF）",
+        "C": "大叶性肺炎充血期",
+        "D": "慢性支气管炎",
+        "E": "大量胸腔积液"
+      },
+      "answer": "B",
+      "explanation": "Velcro 啰音是弥漫性肺间质纤维化（特发性肺纤维化）的标志性听诊体征，咳嗽后不消失。",
+      "keyPoint": "Velcro 啰音=肺间质纤维化"
+    },
+    {
+      "id": "dg_ch03_q046",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "粗湿啰音（大水泡音）主要产生于气道哪个部位，出现于呼吸哪一时相？",
+      "options": {
+        "A": "肺泡，吸气末",
+        "B": "小支气管，吸气晚期",
+        "C": "中等支气管，吸气中期",
+        "D": "气管/主支气管/空洞，吸气早期",
+        "E": "细支气管，呼气相"
+      },
+      "answer": "D",
+      "explanation": "湿啰音时相对应：粗（大气道/空洞）= 吸气早期；中（中气道）= 吸气中期；细（小气道）= 吸气晚期；捻发音（肺泡）= 吸气末。",
+      "keyPoint": "粗湿啰音部位与时相"
+    },
+    {
+      "id": "dg_ch03_q047",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于干啰音的听诊特征，下列错误的是：",
+      "options": {
+        "A": "持续时间较长，带有乐性",
+        "B": "呼气相较吸气相更明显",
+        "C": "强度、性质与部位易变",
+        "D": "咳嗽后可减轻或消失",
+        "E": "高调哨笛音源自气管与主支气管"
+      },
+      "answer": "E",
+      "explanation": "高调干啰音（哨笛音，wheeze）源自**小支气管/细支气管**（如哮喘）；低调干啰音（鼾音，rhonchi）源自**气管或主支气管**。",
+      "keyPoint": "哨笛音=小气道；鼾音=大气道"
+    },
+    {
+      "id": "dg_ch03_q048",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "患者咳嗽后肺部啰音几乎完全消失或明显转移，最可能是：",
+      "options": {
+        "A": "Velcro 啰音",
+        "B": "捻发音",
+        "C": "干啰音或大气道痰鸣音",
+        "D": "心包摩擦音",
+        "E": "羊鸣音"
+      },
+      "answer": "C",
+      "explanation": "干啰音（及部分粗中湿啰音）因气道分泌物移位/排出可在咳嗽后消失或改变；捻发音与 Velcro 啰音咳嗽后不消失。",
+      "keyPoint": "咳嗽后啰音变化规律"
+    },
+    {
+      "id": "dg_ch03_q049",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "双侧肺底对称性分布的细湿啰音，最常见于：",
+      "options": {
+        "A": "左心衰竭所致肺淤血/肺水肿",
+        "B": "右侧支气管异物",
+        "C": "右上肺结核空洞",
+        "D": "左侧气胸",
+        "E": "急性喉炎"
+      },
+      "answer": "A",
+      "explanation": "左心衰导致重力依赖区（双肺底）肺毛细血管压升高、液体渗出，产生双侧对称细湿啰音；单侧固定湿啰音提示感染/支扩。",
+      "keyPoint": "双肺底细湿啰音提示左心衰"
+    },
+    {
+      "id": "dg_ch03_q050",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "听诊发现两肺满布高调哨笛音（哮鸣音）伴呼气相明显延长，最符合：",
+      "options": {
+        "A": "大叶性肺炎实变期",
+        "B": "支气管哮喘急性发作期",
+        "C": "特发性肺纤维化",
+        "D": "大量胸腔积液",
+        "E": "张力性气胸"
+      },
+      "answer": "B",
+      "explanation": "支气管哮喘急性发作因广泛小气道平滑肌痉挛、黏膜水肿，典型表现为双肺满布高调哮鸣音、呼气延长。",
+      "keyPoint": "哮喘发作典型听诊"
+    },
+    {
+      "id": "dg_ch03_q051",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于捻发音（Crepitus）的特点，正确的是：",
+      "options": {
+        "A": "发生于主支气管",
+        "B": "吸气早期出现",
+        "C": "极细小均匀，似搓揉头发声，咳嗽后不消失",
+        "D": "带有明显乐性",
+        "E": "呼气相最响"
+      },
+      "answer": "C",
+      "explanation": "捻发音源自肺泡及呼吸性细支气管粘合于吸气末骤然冲开，极细小均匀，咳嗽后通常不消失，见于肺炎早期、肺淤血、肺纤维化。",
+      "keyPoint": "捻发音特征"
+    },
+    {
+      "id": "dg_ch03_q052",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "让患者发“yi（e）”音时，听诊器中听到如鼻音重的“a（羊叫声）”，称为羊鸣音（Egophony），最特征性见于：",
+      "options": {
+        "A": "肺气肿",
+        "B": "支气管哮喘",
+        "C": "中等量胸腔积液上方受压肺组织",
+        "D": "张力性气胸",
+        "E": "阻塞性肺不张"
+      },
+      "answer": "C",
+      "explanation": "羊鸣音（egophony）典型见于中等量胸腔积液上界受压肺组织（偶见于肺实变），为语音共振增强变异型。",
+      "keyPoint": "羊鸣音=中等胸水上方"
+    },
+    {
+      "id": "dg_ch03_q053",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "区分胸膜摩擦音与心包摩擦音最简便可靠的一秒鉴别试验是：",
+      "options": {
+        "A": "让患者深吸气后屏气，胸膜摩擦音消失而心包摩擦音仍存在",
+        "B": "让患者咳嗽，胸膜摩擦音消失",
+        "C": "让患者平卧，心包摩擦音消失",
+        "D": "让患者发“yi”音",
+        "E": "加压听诊器体件"
+      },
+      "answer": "A",
+      "explanation": "胸膜摩擦音动力来自呼吸，屏气立即消失；心包摩擦音动力来自心跳，屏气时仍存在。",
+      "keyPoint": "屏气试验鉴别胸膜 vs 心包摩擦音"
+    },
+    {
+      "id": "dg_ch03_q054",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "以下哪项不是胸膜摩擦音的典型特点？",
+      "options": {
+        "A": "吸气与呼气两相均可闻及",
+        "B": "前下侧胸壁最明显",
+        "C": "屏气时消失",
+        "D": "加压听诊器体件可增强",
+        "E": "咳嗽后可彻底消失"
+      },
+      "answer": "E",
+      "explanation": "胸膜摩擦音由粗糙胸膜相互摩擦产生，咳嗽不能使其消失；加压胸壁反而拉近脏壁层胸膜使声音更响。",
+      "keyPoint": "胸膜摩擦音特征"
+    },
+    {
+      "id": "dg_ch03_q055",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "患者轻声耳语时，在正常肺泡呼吸音区域通过听诊器也能听清字音（耳语音），高度提示：",
+      "options": {
+        "A": "肺气肿",
+        "B": "气胸",
+        "C": "肺实变",
+        "D": "大量胸腔积液",
+        "E": "阻塞性肺不张"
+      },
+      "answer": "C",
+      "explanation": "耳语音（whispered pectoriloquy）是肺实变时传导增强最敏感的语音共振体征之一。",
+      "keyPoint": "耳语音提示肺实变"
+    },
+    {
+      "id": "dg_ch03_q056",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "左侧胸廓饱满、肋间隙增宽、气管向右侧移位、左肺语颤消失、叩诊呈鼓音、呼吸音消失，最可能的诊断是：",
+      "options": {
+        "A": "左侧大量胸腔积液",
+        "B": "左侧气胸",
+        "C": "左侧大叶性肺炎实变期",
+        "D": "左侧阻塞性肺不张",
+        "E": "双侧肺气肿"
+      },
+      "answer": "B",
+      "explanation": "气管推向健侧（右侧）+ 鼓音 + 语颤/呼吸音消失 = 典型左侧气胸。若叩诊实音则为大量胸腔积液。",
+      "keyPoint": "气胸典型五联征"
+    },
+    {
+      "id": "dg_ch03_q057",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "右侧胸廓塌陷、肋间隙变窄、气管向右侧移位、右肺语颤消失、叩诊呈实音、呼吸音消失，最可能的诊断是：",
+      "options": {
+        "A": "右侧大量胸腔积液",
+        "B": "右侧气胸",
+        "C": "右侧阻塞性肺不张",
+        "D": "右侧大叶性肺炎实变期",
+        "E": "右侧肺气肿"
+      },
+      "answer": "C",
+      "explanation": "气管拉向患侧（右侧）+ 胸廓塌陷 + 叩诊实音 + 语颤/呼吸音消失 = 典型右侧阻塞性肺不张。",
+      "keyPoint": "阻塞性肺不张体征"
+    },
+    {
+      "id": "dg_ch03_q058",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "右下肺叩诊呈浊音、气管居中、语音震颤增强、可闻及异常支气管呼吸音及支气管语音，最符合：",
+      "options": {
+        "A": "右下肺实变（大叶性肺炎）",
+        "B": "右侧大量胸腔积液",
+        "C": "右侧气胸",
+        "D": "右侧阻塞性肺不张",
+        "E": "肺气肿"
+      },
+      "answer": "A",
+      "explanation": "5 大病变中唯一同时具备“气管居中 + 语颤增强 + 异常支气管呼吸音 + 支气管语音”的即是肺实变（大叶性肺炎）。",
+      "keyPoint": "肺实变典型体征"
+    },
+    {
+      "id": "dg_ch03_q059",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "以下哪组病变均导致气管向健侧移位？",
+      "options": {
+        "A": "大量胸腔积液、气胸",
+        "B": "肺不张、胸膜增厚粘连",
+        "C": "大叶性肺炎实变期、肺气肿",
+        "D": "肺纤维化、肺不张",
+        "E": "支气管哮喘、肺梗死"
+      },
+      "answer": "A",
+      "explanation": "口诀：“水气推健（积液、气胸），不张拉患（肺不张、胸膜粘连、纤维化），实变气肿站中间”。",
+      "keyPoint": "气管移位口诀"
+    },
+    {
+      "id": "dg_ch03_q060",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "双侧桶状胸、呼吸运动减弱、气管居中、语音震颤双侧减弱、叩诊过清音、肺下界下移、呼气相延长，最符合：",
+      "options": {
+        "A": "双侧气胸",
+        "B": "大叶性肺炎",
+        "C": "阻塞性肺不张",
+        "D": "慢性阻塞性肺疾病（肺气肿）",
+        "E": "双侧中等量胸腔积液"
+      },
+      "answer": "D",
+      "explanation": "以上为肺气肿（COPD）全套典型视触叩听体征。",
+      "keyPoint": "肺气肿典型体征"
+    },
+    {
+      "id": "dg_ch03_q061",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "以下关于“肺实变”与“阻塞性肺不张”的鉴别点，最核心的是：",
+      "options": {
+        "A": "肺实变叩诊浊音，肺不张叩诊鼓音",
+        "B": "肺实变气管居中且语颤增强/管样呼吸音；肺不张气管向患侧移且语颤/呼吸音减弱或消失",
+        "C": "肺实变患侧胸廓塌陷，肺不张患侧胸廓饱满",
+        "D": "肺实变常伴 Damoiseau 曲线",
+        "E": "二者无法通过查体鉴别"
+      },
+      "answer": "B",
+      "explanation": "二者叩诊均为浊/实音，最关键鉴别在于气管移位方向（居中 vs 向患侧）以及语颤/呼吸音（增强+管样 vs 减弱/消失）。",
+      "keyPoint": "肺实变 vs 阻塞性肺不张"
+    },
+    {
+      "id": "dg_ch03_q062",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "以下哪项体征组合最提示**中等量**右侧胸腔积液（而非大量）？",
+      "options": {
+        "A": "右胸全面实音，气管极度左偏",
+        "B": "右胸下部实音并见 Damoiseau 曲线，上方可闻支气管呼吸音或羊鸣音，左侧脊柱旁见 Grocco 三角",
+        "C": "右肺鼓音，气管左偏",
+        "D": "右肺过清音，气管居中",
+        "E": "右肺广泛湿啰音伴气管右偏"
+      },
+      "answer": "B",
+      "explanation": "Damoiseau 曲线、Skoda 浊鼓音、Grocco 三角与上方羊鸣音/压迫性肺不张呼吸音均为**中等量胸腔积液**的经典体征。",
+      "keyPoint": "中等量胸腔积液特征"
+    },
+    {
+      "id": "dg_ch03_q063",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "以下哪种情况可同时使患侧胸廓饱满且叩诊为实音？",
+      "options": {
+        "A": "肺不张",
+        "B": "胸膜广泛增厚",
+        "C": "大量胸腔积液",
+        "D": "气胸",
+        "E": "肺气肿"
+      },
+      "answer": "C",
+      "explanation": "胸廓饱满见于胸腔积液、气胸、巨大肿瘤；其中气胸叩诊鼓音，大量胸腔积液叩诊实音。",
+      "keyPoint": "胸廓饱满+实音=大量胸水"
+    },
+    {
+      "id": "dg_ch03_q064",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "听诊器在胸壁听到极似“揉搓头发”或“尼龙扣带拉开”的声音，二者分别称为：",
+      "options": {
+        "A": "粗湿啰音、哨笛音",
+        "B": "捻发音、Velcro 啰音",
+        "C": "胸膜摩擦音、心包摩擦音",
+        "D": "鼾音、羊鸣音",
+        "E": "支气管呼吸音、耳语音"
+      },
+      "answer": "B",
+      "explanation": "揉搓头发声形象形容捻发音（crepitus）；尼龙扣带拉开声形容 Velcro 啰音（IPF）。",
+      "keyPoint": "捻发音与 Velcro 啰音"
+    },
+    {
+      "id": "dg_ch03_q065",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "肺泡呼吸音减弱或消失的原因中，属于“肺弹性改变/含气过多”的是：",
+      "options": {
+        "A": "胸腔积液",
+        "B": "气胸",
+        "C": "肺气肿",
+        "D": "胸膜增厚",
+        "E": "肋骨骨折"
+      },
+      "answer": "C",
+      "explanation": "胸水、气胸、胸膜增厚属胸膜疾病隔音；肋骨骨折属胸廓受限；肺气肿属肺弹性回缩力减弱、肺泡含气过多。",
+      "keyPoint": "肺泡呼吸音减弱病因分类"
+    },
+    {
+      "id": "dg_ch03_q066",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "原 2026 肺部查体 PPT 第 79 页误列为“胸壁病变”的疾病是哪一项（提示考试中注意区分前纵隔与胸壁肿瘤）？",
+      "options": {
+        "A": "带状疱疹",
+        "B": "肋间神经炎",
+        "C": "胸腺瘤",
+        "D": "皮下气肿",
+        "E": "胸壁脂肪瘤"
+      },
+      "answer": "C",
+      "explanation": "胸腺瘤位于前上纵隔，并非胸壁病变；该处临床意指胸壁肿瘤或胸膜肿瘤。",
+      "keyPoint": "PPT 勘误：胸腺瘤属纵隔病变"
+    },
+    {
+      "id": "dg_ch03_q067",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "一名支气管哮喘急性发作患者，其典型的肺部听诊表现为呼气延长及满布高调干啰音；此时叩诊多呈：",
+      "options": {
+        "A": "实音",
+        "B": "浊音",
+        "C": "过清音",
+        "D": "局灶性鼓音",
+        "E": "Garland 三角浊音"
+      },
+      "answer": "C",
+      "explanation": "哮喘急性发作时气体陷闭、肺过度充气，叩诊呈过清音。",
+      "keyPoint": "哮喘发作期叩诊过清音"
+    },
+    {
+      "id": "dg_ch03_q068",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "正常胸部前胸锁骨中线与腋中线之间的垂直标志线是：",
+      "options": {
+        "A": "胸骨旁线",
+        "B": "腋前线",
+        "C": "腋后线",
+        "D": "肩胛线",
+        "E": "后正中线"
+      },
+      "answer": "B",
+      "explanation": "前胸外侧沿腋窝前皱襞垂直向下为腋前线，位于锁骨中线与腋中线之间。",
+      "keyPoint": "胸部九线顺序"
+    },
+    {
+      "id": "dg_ch03_q069",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "胸腔积液患者出现患侧语颤减弱的同时，积液**上界上方**却可能出现语颤增强及支气管呼吸音，这是因为上方肺组织发生了：",
+      "options": {
+        "A": "肺气肿",
+        "B": "阻塞性肺不张",
+        "C": "压迫性肺不张",
+        "D": "气胸",
+        "E": "支气管哮喘"
+      },
+      "answer": "C",
+      "explanation": "中等量胸腔积液压迫上方肺泡排出气体，而支气管仍通畅（压迫性肺不张），故语颤增强、可闻管样呼吸音或羊鸣音。",
+      "keyPoint": "积液上方压迫性肺不张"
+    },
+    {
+      "id": "dg_ch03_q070",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "正常新生儿静息状态下的呼吸频率约为：",
+      "options": {
+        "A": "12～20 次/分",
+        "B": "20～25 次/分",
+        "C": "30 次/分",
+        "D": "44 次/分",
+        "E": "60 次/分"
+      },
+      "answer": "D",
+      "explanation": "第 10 版《诊断学》及 PPT 记载正常新生儿呼吸频率约为 44 次/分，随年龄增长逐步降至成人 12～20 次/分。",
+      "keyPoint": "新生儿呼吸频率"
+    },
+    {
+      "id": "dg_ch03_q071",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于正常成人呼吸与脉搏的比例，正确的是：",
+      "options": {
+        "A": "1:2",
+        "B": "1:3",
+        "C": "1:4",
+        "D": "1:5",
+        "E": "1:6"
+      },
+      "answer": "C",
+      "explanation": "正常成人静息状态下呼吸频率与脉搏频率之比约为 1:4。",
+      "keyPoint": "呼吸:脉搏=1:4"
+    },
+    {
+      "id": "dg_ch03_q072",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "患者反复在正常均匀呼吸中插入一次深大吸气并伴长呼气，多见于：",
+      "options": {
+        "A": "尿毒症酸中毒",
+        "B": "延髓脑桥出血",
+        "C": "神经官能症或焦虑抑郁",
+        "D": "急性胸膜炎",
+        "E": "大叶性肺炎"
+      },
+      "answer": "C",
+      "explanation": "叹气样呼吸（sighing respiration）多为功能性改变，常见于神经衰弱、抑郁症、焦虑紧张。",
+      "keyPoint": "叹气样呼吸=功能性"
+    },
+    {
+      "id": "dg_ch03_q073",
+      "chapterId": "ch_diag_03",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "患者右前下侧胸壁触及粗糙如皮革摩擦感，吸呼两相均可触及，屏气消失，提示：",
+      "options": {
+        "A": "右侧皮下气肿",
+        "B": "右侧急性纤维素性胸膜炎",
+        "C": "右侧大量气胸",
+        "D": "急性心包炎",
+        "E": "右侧肺不张"
+      },
+      "answer": "B",
+      "explanation": "前下侧胸壁、吸呼两相、屏气消失、皮革摩擦感为典型胸膜摩擦感，见于急性纤维素性胸膜炎。",
+      "keyPoint": "胸膜摩擦感临床意义"
+    },
+    {
+      "id": "dg_ch03_q074",
+      "chapterId": "ch_diag_03",
+      "type": "blank",
+      "stem": "【正常值速测】健康成人胸廓前后径与左右径之比约为 ______；桶状胸时二者之比约为 ______。",
+      "answer": "1:1.5；1:1",
+      "explanation": "正常成人胸廓呈椭圆形，前后径:左右径约 1:1.5；桶状胸前后径增大约等于左右径（1:1）。",
+      "keyPoint": "正常 vs 桶状胸比例"
+    },
+    {
+      "id": "dg_ch03_q075",
+      "chapterId": "ch_diag_03",
+      "type": "blank",
+      "stem": "【正常值速测】健康成人腹上角（胸骨下角）正常范围为 ______。",
+      "answer": "70°～110°",
+      "explanation": "矮胖、妊娠、肺气肿、大量腹水者变钝（>90°～110°），瘦长者变锐。",
+      "keyPoint": "腹上角正常范围"
+    },
+    {
+      "id": "dg_ch03_q076",
+      "chapterId": "ch_diag_03",
+      "type": "blank",
+      "stem": "【正常值速测】健康成人静息呼吸频率正常值为 ______ 次/分（第 10 版教材），呼吸与脉搏之比约为 ______。",
+      "answer": "12～20；1:4",
+      "explanation": "注：旧版《填空知识点》#97 记正常 16～18 次/分、>24 次/分为呼吸过速；第 10 版教材与 2026 PPT 为 12～20 次/分、>20 次/分为呼吸过速。",
+      "keyPoint": "呼吸频率正常值与呼吸脉搏比"
+    },
+    {
+      "id": "dg_ch03_q077",
+      "chapterId": "ch_diag_03",
+      "type": "blank",
+      "stem": "【正常值速测】体温每升高 1℃，成人呼吸频率大约增加 ______ 次/分。",
+      "answer": "4",
+      "explanation": "发热刺激呼吸中枢及代谢率增高，每升温 1℃ 约增加 4 次/分。",
+      "keyPoint": "发热对呼吸频率的影响"
+    },
+    {
+      "id": "dg_ch03_q078",
+      "chapterId": "ch_diag_03",
+      "type": "blank",
+      "stem": "【正常值速测】正常人肺尖宽度（Kronig 峡）为 ______ cm（右侧较左侧稍窄）。",
+      "answer": "4～6",
+      "explanation": "Kronig 峡缩小见于肺尖结核/纤维化，增宽见于肺气肿。",
+      "keyPoint": "Kronig 峡正常值"
+    },
+    {
+      "id": "dg_ch03_q079",
+      "chapterId": "ch_diag_03",
+      "type": "blank",
+      "stem": "【正常值速测】平静呼吸时正常肺下界体表定位：锁骨中线第 ______ 肋间、腋中线第 ______ 肋间、肩胛线第 ______ 肋间。",
+      "answer": "6；8；10",
+      "explanation": "记忆口诀：“六八十（锁腋肩）”。",
+      "keyPoint": "肺下界体表定位"
+    },
+    {
+      "id": "dg_ch03_q080",
+      "chapterId": "ch_diag_03",
+      "type": "blank",
+      "stem": "【正常值速测】正常成人肩胛线肺下界移动度为 ______ cm。",
+      "answer": "6～8",
+      "explanation": "<4 cm 或消失提示肺气肿、肺不张、胸水、气胸、胸膜粘连。",
+      "keyPoint": "肺下界移动度"
+    },
+    {
+      "id": "dg_ch03_q081",
+      "chapterId": "ch_diag_03",
+      "type": "blank",
+      "stem": "【正常值速测】正常成年未产妇乳头位于锁骨中线第 ______ 肋间；肩胛下角平对第 ______ 肋或第 ______ 肋间隙。",
+      "answer": "4；7；7",
+      "explanation": "前胸计数标志为胸骨角（接第 2 肋软骨），后胸计数标志为肩胛下角（平第 7 肋/肋间）与 C7 棘突。",
+      "keyPoint": "乳头与肩胛下角定位"
+    },
+    {
+      "id": "dg_ch03_q082",
+      "chapterId": "ch_diag_03",
+      "type": "blank",
+      "stem": "【分级/分度表】正常三种主要呼吸音的吸气:呼气时相比依次为：肺泡呼吸音 ______；支气管肺泡呼吸音 ______；支气管呼吸音 ______。",
+      "answer": "3:1；1:1；1:3",
+      "explanation": "肺泡吸长呼短（3:1），混合相等（1:1），支气管呼长吸短（1:3）。",
+      "keyPoint": "三种呼吸音吸呼比"
+    },
+    {
+      "id": "dg_ch03_q083",
+      "chapterId": "ch_diag_03",
+      "type": "blank",
+      "stem": "【分级/分度表】粗、中、细湿啰音依次出现的吸气亚时相为：粗湿啰音在 ______，中湿啰音在 ______，细湿啰音在 ______。",
+      "answer": "吸气早期；吸气中期；吸气晚期",
+      "explanation": "分别对应大气道（气管/主支气管/空洞）、中等支气管、小支气管。",
+      "keyPoint": "湿啰音三期定位"
+    },
+    {
+      "id": "dg_ch03_q084",
+      "chapterId": "ch_diag_03",
+      "type": "blank",
+      "stem": "【名解与英译中】Cheyne-Stokes respiration（中文名及核心中枢定位）：______",
+      "answer": "潮式呼吸；大脑皮质或皮质下水平",
+      "explanation": "渐浅慢→渐深快→渐浅慢→暂停，周而复始；预后较间停呼吸（延髓水平）相对轻。",
+      "keyPoint": "Cheyne-Stokes respiration"
+    },
+    {
+      "id": "dg_ch03_q085",
+      "chapterId": "ch_diag_03",
+      "type": "blank",
+      "stem": "【名解与英译中】Biot respiration（中文名及核心中枢定位）：______",
+      "answer": "间停呼吸；延髓水平",
+      "explanation": "呼吸深度大致相等、骤起骤停，中枢兴奋性极度降低，常为临终前呼吸停止先兆。",
+      "keyPoint": "Biot respiration"
+    },
+    {
+      "id": "dg_ch03_q086",
+      "chapterId": "ch_diag_03",
+      "type": "blank",
+      "stem": "【名解与英译中】Kussmaul respiration（中文名及典型病因）：______",
+      "answer": "深大呼吸；严重代谢性酸中毒（如糖尿病酮症酸中毒、尿毒症酸中毒）",
+      "explanation": "酸负荷刺激呼吸中枢深大规则呼气排出过多 CO2。",
+      "keyPoint": "Kussmaul respiration"
+    },
+    {
+      "id": "dg_ch03_q087",
+      "chapterId": "ch_diag_03",
+      "type": "blank",
+      "stem": "【名解与英译中】Egophony（中文名及特征性疾病）：______",
+      "answer": "羊鸣音；中等量胸腔积液上方受压肺组织",
+      "explanation": "患者发“yi”音听诊似鼻音重之“a（羊叫声）”。",
+      "keyPoint": "Egophony"
+    },
+    {
+      "id": "dg_ch03_q088",
+      "chapterId": "ch_diag_03",
+      "type": "blank",
+      "stem": "【名解与英译中】Velcro crackles / Velcro 啰音（听诊形象及特征性疾病）：______",
+      "answer": "尼龙扣带拉开声；弥漫性肺间质纤维化（IPF）",
+      "explanation": "双肺底高调、密集、响亮爆裂音，咳嗽后不消失。",
+      "keyPoint": "Velcro 啰音"
+    },
+    {
+      "id": "dg_ch03_q089",
+      "chapterId": "ch_diag_03",
+      "type": "blank",
+      "stem": "【名解与英译中】Vocal resonance（规范英文拼写与中文名，修正原 PPT 拼写错误）：______",
+      "answer": "语音共振（原 PPT 误拼为 vocal resonnance）",
+      "explanation": "包括支气管语音、胸语音、耳语音及羊鸣音 4 种增强形式。",
+      "keyPoint": "Vocal resonance 拼写勘误"
+    },
+    {
+      "id": "dg_ch03_q090",
+      "chapterId": "ch_diag_03",
+      "type": "blank",
+      "stem": "【分级/分度表】佝偻病胸的四大典型表现是：______、______、______、______。",
+      "answer": "佝偻病串珠；肋膈沟（Harrison 沟）；漏斗胸；鸡胸",
+      "explanation": "见于儿童维生素 D 缺乏性佝偻病导致的胸廓骨质软化变形。",
+      "keyPoint": "佝偻病胸四征"
+    },
+    {
+      "id": "dg_ch03_q091",
+      "chapterId": "ch_diag_03",
+      "type": "blank",
+      "stem": "【名解与英译中】三凹征（Three depressions sign）指吸气时明显凹陷的三个部位：______、______、______。",
+      "answer": "胸骨上窝；锁骨上窝；肋间隙",
+      "explanation": "严重上呼吸道梗阻致吸气性呼吸困难的典型体征。",
+      "keyPoint": "三凹征三部位"
+    },
+    {
+      "id": "dg_ch03_q092",
+      "chapterId": "ch_diag_03",
+      "type": "case",
+      "stem": "【表格简答】（2026 肺部查体 PPT 思考题第 1 题）请比较正常情况下肺泡呼吸音、支气管肺泡呼吸音与支气管呼吸音的产生机制、音响特点、吸呼比及正常听诊部位。",
+      "subQuestions": [
+        "简述三种呼吸音的产生机制。",
+        "分别列出三种呼吸音的音响强弱、音调高低、吸气:呼气时相比及声音性质。",
+        "分别写出三者在正常人体的听诊分布部位。"
+      ],
+      "explanation": "【标准采分表】\n1. **肺泡呼吸音**：机制=空气进出肺泡壁弹性张缩振动；特点=柔和、低音调、轻柔沙沙“夫”声；吸呼比=**3:1（吸长呼短）**；分布=**大部分肺野**。\n2. **支气管肺泡呼吸音**：机制=兼有支气管湍流与肺泡弹性振动；特点=中等响亮、中等音调、柔和兼管样；吸呼比=**1:1**；分布=**胸骨角附近第 1–2 肋间、肩胛间区 T3–T4、右肺尖**。\n3. **支气管呼吸音**：机制=空气经声门/大气道形成湍流；特点=响亮、高音调、管样“哈”声；吸呼比=**1:3（呼长吸短）**；分布=**喉部、胸骨上窝、背部 C6–C7 及 T1–T2**。",
+      "keyPoint": "三种正常呼吸音机制与比较"
+    },
+    {
+      "id": "dg_ch03_q093",
+      "chapterId": "ch_diag_03",
+      "type": "case",
+      "stem": "【表格简答】（2026 肺部查体 PPT 思考题第 2 题）何谓异常支气管呼吸音（管样呼吸音）？请阐述其产生机制、必备前提条件及三大临床病因。",
+      "subQuestions": [
+        "给出异常支气管呼吸音的定义。",
+        "说明其声学传导机制及“必备前提”。",
+        "列举三大经典临床病因与对应代表疾病。"
+      ],
+      "explanation": "【标准采分点】\n1. **定义**：在**正常肺泡呼吸音分布区域**内闻及支气管呼吸音。\n2. **机制与前提**：实心或空洞共鸣介质使原本被正常含气肺泡吸收衰减的管样声音直接传至胸壁；**前提是相应区域的支气管必须保持通畅**（若堵死则成阻塞性肺不张，呼吸音消失）。\n3. **三大病因**：①**肺组织实变**（大叶性肺炎实变期）；②**肺内大空洞**（肺脓肿、结核空洞，需与支气管相通且周围实变）；③**压迫性肺不张**（中等量胸腔积液上方受压肺组织）。",
+      "keyPoint": "异常支气管呼吸音机制与意义"
+    },
+    {
+      "id": "dg_ch03_q094",
+      "chapterId": "ch_diag_03",
+      "type": "case",
+      "stem": "【表格简答】（2026 肺部查体 PPT 思考题第 3 题）请从发生机制、声学性质、最明显时相、部位与咳嗽变化、亚型分类及临床意义 6 个维度鉴别湿啰音与干啰音。",
+      "subQuestions": [
+        "比较二者的发生机制与声学性质。",
+        "比较二者最明显的呼吸时相及咳嗽后变化特点。",
+        "列出各自主流亚型、对应气道部位及代表疾病。"
+      ],
+      "explanation": "【标准采分点】\n- **湿啰音**：机制=气流经稀薄分泌物形成水泡破裂或闭陷气道冲开；性质=断续短暂非乐性（水泡音）；时相=**吸气相/吸气末**；变化=部位相对恒定，普通湿啰音咳嗽可改变，**捻发音/Velcro 咳嗽不消失**；亚型=粗（早期/大气道，支扩/肺水肿/空洞）、中（中期/中气道，支气管炎）、细（晚期/小气道，左心衰/肺炎）、Velcro（IPF）。\n- **干啰音**：机制=气道狭窄/痉挛致湍流振动；性质=持续较长乐性音；时相=**吸呼两相皆有，呼气相明显**；变化=强度性质部位易变，咳嗽可移位/消失；亚型=高调哨笛音（小气道，哮喘）、低调鼾音（大气道，慢支）。",
+      "keyPoint": "湿啰音 vs 干啰音六维鉴别"
+    },
+    {
+      "id": "dg_ch03_q095",
+      "chapterId": "ch_diag_03",
+      "type": "case",
+      "stem": "【表格简答】（2026 肺部查体 PPT 思考题第 4 题）请完成呼吸系统 5 大常见疾病（肺实变、肺气肿、阻塞性肺不张、大量胸腔积液、气胸）在视诊、气管位置、语音震颤、叩诊音、呼吸音及语音共振上的完整对比。",
+      "subQuestions": [
+        "按“气管移位方向”将 5 种疾病分为三组并说明物理机制。",
+        "指出哪一种疾病是 5 者中唯一同时出现“语颤增强 + 异常支气管呼吸音 + 支气管语音”的病变。",
+        "说明“大量胸腔积液”与“气胸”在体征上唯一最显著的区别。"
+      ],
+      "explanation": "【标准采分表】\n- **气管移位分组**：①居中=肺实变、肺气肿（对称无单侧推拉）；②向患侧移位=阻塞性肺不张（负压萎陷牵拉）；③向健侧移位=大量胸腔积液、气胸（压力推挤）。\n- **唯一三增强病变**：**肺实变（大叶性肺炎）**（语颤↑、异常支气管呼吸音、支气管语音/胸语音/耳语音↑）。\n- **大量胸水 vs 气胸核心区别**：二者均为患侧饱满、气管推向健侧、语颤及呼吸音消失；最显著区别在于**叩诊音：胸水呈实音，气胸呈鼓音**。",
+      "keyPoint": "5 大肺与胸膜病变对比总表"
+    },
+    {
+      "id": "dg_ch03_q096",
+      "chapterId": "ch_diag_03",
+      "type": "case",
+      "stem": "【表格简答】简述中等量胸腔积液的 4 项经典叩诊/听诊体征（Damoiseau 曲线、Garland 三角、Grocco 三角、Skoda 浊鼓音）的部位与机制，并简述胸膜摩擦音与心包摩擦音的鉴别要点。",
+      "subQuestions": [
+        "说明 4 项胸水体征各自位于患侧还是健侧及其形成原因。",
+        "给出胸膜摩擦音与心包摩擦音的 3 项核心鉴别点。"
+      ],
+      "explanation": "【标准采分点】\n1. **中等量胸水四征**：①**Damoiseau 曲线**：患侧液面上界外高内低弧形曲线；②**Garland 三角**：患侧脊柱旁积液上方肺受压浊音区；③**Grocco 三角**：**健侧**脊柱旁纵隔被推向健侧形成的三角浊音区；④**Skoda 浊鼓音**：患侧积液上方受压肺张力↓形成的浊鼓混合音。\n2. **胸膜 vs 心包摩擦音**：①**屏气试验（核心）**：胸膜屏气立即消失，心包屏气仍存在；②**最响部位**：胸膜前下侧胸壁，心包胸骨左缘 3–4 肋间；③**体位/动力**：胸膜随呼吸，心包随心跳且坐位前倾呼气末更清。",
+      "keyPoint": "中等胸水三征与摩擦音鉴别"
+    },
+    {
+      "id": "dg_ch03_q097",
+      "chapterId": "ch_diag_03",
+      "type": "case",
+      "stem": "【综合病例分析】男性，24 岁，受凉后寒战、高热 3 天，体温 39.5℃，伴咳嗽、咳铁锈色痰及右侧胸痛。查体：呼吸 28 次/分，口唇轻度发绀，气管居中，右胸呼吸运动减弱，右下肺语音震颤增强，叩诊浊音，听诊闻及异常支气管呼吸音及支气管语音，耳语音阳性，并闻及少量细湿啰音。",
+      "subQuestions": [
+        "提取该患者全部阳性呼吸系统症状与体征。",
+        "用声学/解剖传导机制解释为何出现“语颤增强 + 异常支气管呼吸音 + 支气管语音”。",
+        "与“右侧阻塞性肺不张”及“右侧大量胸腔积液”进行查体鉴别。",
+        "给出最可能的初步诊断。"
+      ],
+      "explanation": "【评分解析】\n1. **阳性表现**：寒战高热（T 39.5℃）、铁锈色痰、右胸痛、R 28 次/分（呼吸过速）、发绀、右胸动度↓、气管居中、右下肺语颤↑、叩浊、管样呼吸音、支气管语音/耳语音+、细湿啰音。\n2. **机制**：肺泡内被炎性渗出物填满（实变），同时相应支气管保持通畅，实心介质使喉/大气道声音未经衰减直接传导至胸壁，形成管样呼吸音与语颤/语音增强。\n3. **鉴别**：右侧阻塞性肺不张气管向患侧（右）移且语颤/呼吸音减弱或消失；右侧大量胸水气管向健侧（左）移、叩诊实音、语颤/呼吸音减弱或消失。\n4. **初步诊断**：**右侧大叶性肺炎（实变期）**。",
+      "keyPoint": "大叶性肺炎实变期病例分析"
+    },
+    {
+      "id": "dg_ch03_q098",
+      "chapterId": "ch_diag_03",
+      "type": "case",
+      "stem": "【综合病例分析】男性，68 岁，反复咳嗽、咳痰 20 年，活动后气促 5 年，加重 1 周。查体：T 37.2℃，P 96 次/分，R 24 次/分；桶状胸，肋间隙增宽，腹上角约 120°，双侧呼吸运动减弱，气管居中，双肺语音震颤减弱，叩诊过清音，肺下界下移至锁骨中线第 7 肋间，肺下界移动度 3 cm，双肺呼吸音减弱、呼气相明显延长，可闻及散在低调鼾音与哮鸣音。",
+      "subQuestions": [
+        "分析该患者呼吸频率、胸廓形态、腹上角、肺下界及移动度是否异常。",
+        "解释叩诊呈过清音与呼气相延长的病理生理机制。",
+        "写出该患者最可能的初步诊断及鉴别诊断（如自发性气胸）。"
+      ],
+      "explanation": "【评分解析】\n1. **异常判断**：R 24 次/分（>20 次/分，呼吸过速）；桶状胸（前后径≈左右径）、腹上角 120°（>70°～110°，变钝）；肺下界锁骨中线第 7 肋间（正常第 6 肋间，下移）；移动度 3 cm（正常 6～8 cm，明显减小）。\n2. **机制**：小气道慢性炎症狭窄 + 肺泡间隔破坏导致弹性回缩力↓、呼气时小气道陷闭→气体潴留、含气量↑→过清音；呼气阻力↑→呼气延长。\n3. **诊断与鉴别**：初步诊断 **COPD 急性加重期（合并阻塞性肺气肿）**。若突发一侧剧烈胸痛伴呼吸困难加重，须警惕并发自发性气胸（患侧鼓音、气管推向健侧、呼吸音消失）。",
+      "keyPoint": "COPD/肺气肿病例分析"
+    },
+    {
+      "id": "dg_ch03_q099",
+      "chapterId": "ch_diag_03",
+      "type": "case",
+      "stem": "【综合病例分析】女性，32 岁，低热、盗汗、乏力 3 周，左侧胸痛由锐痛转为呼吸困难 1 周。查体：气管略向右侧移位，左胸廓略饱满，左肺下野语颤消失，叩诊实音，液面上界呈外高内低弧形曲线，左脊柱旁液面上方可闻及管样呼吸音及羊鸣音，右脊柱旁可叩及三角形浊音区。",
+      "subQuestions": [
+        "逐一命名该患者呈现的三项经典胸水体征及异常语音共振。",
+        "解释为何左肺下野呼吸音消失，而其上方反而出现管样呼吸音及羊鸣音。",
+        "给出初步诊断（含积液量估计）及下一步关键实验室鉴别原则。"
+      ],
+      "explanation": "【评分解析】\n1. **体征命名**：外高内低弧形液面=**Damoiseau 曲线**；右脊柱旁（健侧）三角浊音区=**Grocco 三角区**；上方管样呼吸音+羊叫声=**羊鸣音（Egophony）**（若左脊柱旁上方叩浊为 Garland 三角，Skoda 浊鼓音亦常见）。\n2. **机制**：下野因液体屏障阻断声波传导致呼吸音/语颤消失；上方肺组织受积液压迫发生**压迫性肺不张**（肺泡气体挤出但支气管通畅），反而导音增强。\n3. **诊断与下一步**：**左侧中等量胸腔积液**（结合低热盗汗年轻女性高度考虑结核性胸膜炎可能）。下一步行诊断性胸穿，按 **Light 标准**鉴别渗出液与漏出液。",
+      "keyPoint": "中等量胸腔积液综合分析"
+    }
+  ]
+}
