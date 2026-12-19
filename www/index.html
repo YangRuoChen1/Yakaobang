@@ -116,7 +116,7 @@
       // =========================================================================
       // IN-APP AUTO UPDATE CHECK (GitHub Releases latest-build)
       // =========================================================================
-      window.__YAKAOBANG_APP_VERSION__ = "1.1.8";
+      window.__YAKAOBANG_APP_VERSION__ = "1.2.1";
       window.__YAKAOBANG_BUILD_TIME__ = "2026-12-09T17:04:05.221Z";
       try {
         const _initUpdater = window.Capacitor?.Plugins?.AppUpdater;
@@ -696,6 +696,423 @@
       return Array.from(map.values()).sort((a, b) => (b.lastWrongAt || 0) - (a.lastWrongAt || 0));
     }
 
+    function mergeScheduleItemsById(localArr, cloudArr) {
+      const map = new Map();
+      [...(Array.isArray(cloudArr) ? cloudArr : []), ...(Array.isArray(localArr) ? localArr : [])].forEach(item => {
+        if (!item || !item.id) return;
+        const old = map.get(item.id);
+        if (!old || Number(item.updatedAt || 0) >= Number(old.updatedAt || 0)) {
+          map.set(item.id, item);
+        }
+      });
+      return Array.from(map.values());
+    }
+
+    function mergeDailyTodos(localTodos, cloudTodos) {
+      const merged = {};
+      const allDates = new Set([...Object.keys(localTodos || {}), ...Object.keys(cloudTodos || {})]);
+      allDates.forEach(dk => {
+        const listA = Array.isArray(cloudTodos?.[dk]) ? cloudTodos[dk] : [];
+        const listB = Array.isArray(localTodos?.[dk]) ? localTodos[dk] : [];
+        const map = new Map();
+        [...listA, ...listB].forEach(t => {
+          if (!t || !t.id) return;
+          const old = map.get(t.id);
+          if (!old) { map.set(t.id, t); return; }
+          const tTime = Number(t.doneAt || t.createdAt || 0);
+          const oTime = Number(old.doneAt || old.createdAt || 0);
+          if (tTime > oTime || (tTime === oTime && t.done && !old.done)) map.set(t.id, t);
+        });
+        const arr = Array.from(map.values());
+        if (arr.length > 0) merged[dk] = arr;
+      });
+      return merged;
+    }
+
+    const SCHEDULE_COLORS = [
+      { bg: "#e0f2fe", border: "#38bdf8", text: "#0369a1" },
+      { bg: "#ede9fe", border: "#a78bfa", text: "#5b21b6" },
+      { bg: "#dcfce7", border: "#4ade80", text: "#15803d" },
+      { bg: "#fef3c7", border: "#fbbf24", text: "#b45309" },
+      { bg: "#fce7f3", border: "#f472b6", text: "#be185d" },
+      { bg: "#ffedd5", border: "#fb923c", text: "#c2410c" },
+      { bg: "#ccfbf1", border: "#2dd4bf", text: "#0f766e" },
+      { bg: "#e0e7ff", border: "#818cf8", text: "#3730a3" },
+      { bg: "#fae8ff", border: "#e879f9", text: "#86198f" },
+      { bg: "#f1f5f9", border: "#94a3b8", text: "#334155" }
+    ];
+
+    function pickScheduleColor(seedStr) {
+      const s = String(seedStr || "");
+      let h = 0;
+      for (let i = 0; i < s.length; i++) h = ((h << 5) - h + s.charCodeAt(i)) | 0;
+      return SCHEDULE_COLORS[Math.abs(h) % SCHEDULE_COLORS.length];
+    }
+
+    function timeToMinutes(hhmm) {
+      const m = String(hhmm || "").match(/^(\d{1,2}):(\d{2})$/);
+      if (!m) return 0;
+      return Number(m[1]) * 60 + Number(m[2]);
+    }
+
+    function formatDateYMD(dt) {
+      const y = dt.getFullYear();
+      const m = String(dt.getMonth() + 1).padStart(2, "0");
+      const d = String(dt.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function parseDateYMD(ymd) {
+      const [y, m, d] = String(ymd || "").split("-").map(Number);
+      if (!y || !m || !d) return new Date();
+      return new Date(y, m - 1, d);
+    }
+
+    function addDaysYMD(ymd, deltaDays) {
+      const dt = parseDateYMD(ymd);
+      dt.setDate(dt.getDate() + deltaDays);
+      return formatDateYMD(dt);
+    }
+
+    function getWeekMondayYMD(ymd) {
+      const dt = parseDateYMD(ymd);
+      const day = dt.getDay(); // 0=Sun..6=Sat
+      const diff = day === 0 ? -6 : 1 - day;
+      dt.setDate(dt.getDate() + diff);
+      return formatDateYMD(dt);
+    }
+
+    function getTeachingWeekNum(dateYMD, termStartMondayYMD) {
+      if (!termStartMondayYMD) return null;
+      const d1 = parseDateYMD(getWeekMondayYMD(dateYMD));
+      const d0 = parseDateYMD(getWeekMondayYMD(termStartMondayYMD));
+      const diffDays = Math.round((d1.getTime() - d0.getTime()) / 86400000);
+      return Math.floor(diffDays / 7) + 1;
+    }
+
+    function layoutOverlappingEvents(items) {
+      const sorted = [...(items || [])].sort((a, b) => (a._startMin - b._startMin) || (b._endMin - a._endMin));
+      const clusters = [];
+      let curCluster = [];
+      let clusterEnd = -1;
+      sorted.forEach(ev => {
+        if (curCluster.length === 0 || ev._startMin < clusterEnd) {
+          curCluster.push(ev);
+          clusterEnd = Math.max(clusterEnd, ev._endMin);
+        } else {
+          clusters.push(curCluster);
+          curCluster = [ev];
+          clusterEnd = ev._endMin;
+        }
+      });
+      if (curCluster.length > 0) clusters.push(curCluster);
+
+      const out = [];
+      clusters.forEach(cl => {
+        const colsEnd = [];
+        cl.forEach(ev => {
+          let colIdx = colsEnd.findIndex(endMin => endMin <= ev._startMin);
+          if (colIdx === -1) {
+            colIdx = colsEnd.length;
+            colsEnd.push(ev._endMin);
+          } else {
+            colsEnd[colIdx] = ev._endMin;
+          }
+          ev._colIdx = colIdx;
+        });
+        const totalCols = Math.max(1, colsEnd.length);
+        cl.forEach(ev => {
+          ev._totalCols = totalCols;
+          out.push(ev);
+        });
+      });
+      return out;
+    }
+
+    function parseSysuDocXml(rawXml) {
+      const doc = new DOMParser().parseFromString(String(rawXml || ""), "text/xml");
+      const getEls = (parent, local) => {
+        if (!parent) return [];
+        const byTag = parent.getElementsByTagName("w:" + local);
+        if (byTag && byTag.length > 0) return Array.from(byTag);
+        return Array.from(parent.getElementsByTagNameNS("*", local));
+      };
+      const getDirectChildren = (parent, local) => {
+        if (!parent || !parent.childNodes) return [];
+        return Array.from(parent.childNodes).filter(n => n.nodeType === 1 && (n.localName === local || n.nodeName === "w:" + local));
+      };
+      const getAttr = (el, name) => {
+        if (!el) return "";
+        return el.getAttribute("w:" + name) || el.getAttribute(name) || "";
+      };
+      const getCellLines = (tc) => {
+        const ps = getEls(tc, "p");
+        if (ps.length === 0) return [(tc.textContent || "").trim()].filter(Boolean);
+        return ps.map(p => {
+          const ts = getEls(p, "t");
+          if (ts.length > 0) return ts.map(t => t.textContent || "").join("").trim();
+          return (p.textContent || "").trim();
+        }).filter(Boolean);
+      };
+
+      const tbls = getEls(doc, "tbl");
+      if (tbls.length === 0) throw new Error("未在 XML 中检测到 w:tbl 课表表格");
+      let mainTbl = tbls[0];
+      let maxRows = 0;
+      tbls.forEach(t => {
+        const rCnt = getDirectChildren(t, "tr").length || getEls(t, "tr").length;
+        if (rCnt > maxRows) { maxRows = rCnt; mainTbl = t; }
+      });
+
+      const trs = getDirectChildren(mainTbl, "tr").length > 0 ? getDirectChildren(mainTbl, "tr") : getEls(mainTbl, "tr");
+      if (trs.length < 2) throw new Error("课表行数不足");
+
+      // Extract semester name from document text (e.g. 2026学年度第一学期)
+      let detectedSemester = "2026学年度第一学期";
+      try {
+        const allPs = getEls(doc, "p").slice(0, 12);
+        for (const p of allPs) {
+          const pTxt = (p.textContent || "").trim();
+          const sm = pTxt.match(/(\d{4}学年度第[一二三]学期)/);
+          if (sm) { detectedSemester = sm[1]; break; }
+        }
+      } catch {}
+
+      const dayMap = { "星期日": 7, "周日": 7, "星期一": 1, "周一": 1, "星期二": 2, "周二": 2, "星期三": 3, "周三": 3, "星期四": 4, "周四": 4, "星期五": 5, "周五": 5, "星期六": 6, "周六": 6 };
+      const colToDay = {};
+      const headerTcs = getDirectChildren(trs[0], "tc").length > 0 ? getDirectChildren(trs[0], "tc") : getEls(trs[0], "tc");
+      let hCol = 0;
+      headerTcs.forEach(tc => {
+        const gsEl = getEls(tc, "gridSpan")[0];
+        const span = Math.max(1, parseInt(getAttr(gsEl, "val") || "1", 10) || 1);
+        const txt = getCellLines(tc).join(" ");
+        let matchedDay = 0;
+        Object.keys(dayMap).forEach(k => { if (txt.includes(k)) matchedDay = dayMap[k]; });
+        for (let s = 0; s < span; s++) {
+          if (matchedDay) colToDay[hCol + s] = matchedDay;
+        }
+        hCol += span;
+      });
+
+      const FALLBACK_PERIODS = {
+        1: ["08:00", "08:45"], 2: ["08:55", "09:40"], 3: ["10:00", "10:45"], 4: ["10:55", "11:40"],
+        5: ["14:20", "15:05"], 6: ["15:15", "16:00"], 7: ["16:20", "17:05"], 8: ["17:15", "18:00"],
+        9: ["19:00", "19:45"], 10: ["19:55", "20:40"], 11: ["20:50", "21:35"]
+      };
+      const rowTimes = {};
+      const activeMerge = {};
+      const rawBlocks = [];
+
+      for (let rIdx = 1; rIdx < trs.length; rIdx++) {
+        const tcs = getDirectChildren(trs[rIdx], "tc").length > 0 ? getDirectChildren(trs[rIdx], "tc") : getEls(trs[rIdx], "tc");
+        let curCol = 0;
+        tcs.forEach((tc, tcIdx) => {
+          const gsEl = getEls(tc, "gridSpan")[0];
+          const span = Math.max(1, parseInt(getAttr(gsEl, "val") || "1", 10) || 1);
+          const lines = getCellLines(tc);
+          const fullTxt = lines.join("\n").trim();
+
+          if (tcIdx === 0) {
+            const pMatch = fullTxt.match(/第?\s*(\d+)\s*节/);
+            const tMatch = fullTxt.match(/(\d{1,2}:\d{2})\s*[~\-–—]\s*(\d{1,2}:\d{2})/);
+            const pNum = pMatch ? parseInt(pMatch[1], 10) : rIdx;
+            const fb = FALLBACK_PERIODS[pNum] || ["08:00", "08:45"];
+            rowTimes[rIdx] = {
+              period: pNum,
+              startTime: tMatch ? tMatch[1].padStart(5, "0") : fb[0],
+              endTime: tMatch ? tMatch[2].padStart(5, "0") : fb[1]
+            };
+            curCol += span;
+            return;
+          }
+
+          const vMergeEl = getEls(tc, "vMerge")[0];
+          let vmType = "none";
+          if (vMergeEl) {
+            const vmVal = getAttr(vMergeEl, "val");
+            vmType = vmVal === "restart" ? "restart" : "continue";
+          }
+
+          if (vmType === "continue") {
+            for (let s = 0; s < span; s++) {
+              const blk = activeMerge[curCol + s];
+              if (blk) blk.endRow = Math.max(blk.endRow, rIdx);
+            }
+          } else {
+            const day = colToDay[curCol] || 0;
+            if (fullTxt && day >= 1 && day <= 7) {
+              const blk = { startRow: rIdx, endRow: rIdx, dayOfWeek: day, lines, col: curCol };
+              rawBlocks.push(blk);
+              for (let s = 0; s < span; s++) activeMerge[curCol + s] = blk;
+            } else {
+              for (let s = 0; s < span; s++) activeMerge[curCol + s] = null;
+            }
+          }
+          curCol += span;
+        });
+      }
+
+      const courses = [];
+      const seenKeys = new Set();
+      rawBlocks.forEach((blk, bIdx) => {
+        const stInfo = rowTimes[blk.startRow] || { period: blk.startRow, startTime: "08:00", endTime: "08:45" };
+        const edInfo = rowTimes[blk.endRow] || stInfo;
+
+        // Group lines into individual course entries
+        const entries = [];
+        let buf = "";
+        blk.lines.forEach(line => {
+          if (/^\d+(?:\s*[-~到]\s*\d+)?\s*[每单双]?周?\s*\//.test(line) && buf) {
+            entries.push(buf);
+            buf = line;
+          } else {
+            buf = buf ? (buf + "\n" + line) : line;
+          }
+        });
+        if (buf) entries.push(buf);
+
+        entries.forEach((entryStr, eIdx) => {
+          const parts = entryStr.replace(/\n+/g, "").split("/").map(s => s.trim());
+          const weekSeg = parts[0] || "1-18每周";
+          const rawName = parts[1] || parts[0] || "未命名课程";
+          const teacher = parts[2] || "";
+          const rawLoc = parts[3] || "";
+
+          const wm = weekSeg.match(/(\d+)\s*[-~到]\s*(\d+)/);
+          const singleW = weekSeg.match(/(\d+)/);
+          const startWeek = wm ? parseInt(wm[1], 10) : (singleW ? parseInt(singleW[1], 10) : 1);
+          const endWeek = wm ? parseInt(wm[2], 10) : startWeek;
+          const weekType = weekSeg.includes("单") ? "odd" : (weekSeg.includes("双") ? "even" : "all");
+
+          const title = rawName.replace(/^[本研]\([^)]*\)\s*/, "").trim() || rawName;
+          const shortLoc = rawLoc.replace(/^[^-]*校区-/, "").replace(/\(\d+座\)/g, "").trim();
+          const dedupKey = `${blk.dayOfWeek}_${stInfo.startTime}_${edInfo.endTime}_${title}_${startWeek}_${endWeek}_${weekType}`;
+          if (seenKeys.has(dedupKey)) return;
+          seenKeys.add(dedupKey);
+
+          courses.push({
+            id: `crs_${Date.now().toString(36)}_${bIdx}_${eIdx}_${Math.random().toString(36).slice(2, 6)}`,
+            title,
+            rawName,
+            dayOfWeek: blk.dayOfWeek,
+            startTime: stInfo.startTime,
+            endTime: edInfo.endTime,
+            startPeriod: stInfo.period,
+            endPeriod: edInfo.period,
+            startWeek,
+            endWeek,
+            weekType,
+            location: shortLoc || rawLoc,
+            fullLocation: rawLoc,
+            teacher,
+            color: pickScheduleColor(title),
+            updatedAt: Date.now()
+          });
+        });
+      });
+      return { semesterName: detectedSemester, courses };
+    }
+
+    function guessSemesterStartMonday(semesterName) {
+      const s = String(semesterName || "");
+      if (s.includes("2026") && (s.includes("第一学期") || s.includes("秋"))) return "2026-09-07";
+      const ym = s.match(/(\d{4})/);
+      const yr = ym ? parseInt(ym[1], 10) : new Date().getFullYear();
+      if (s.includes("第二学期") || s.includes("春")) {
+        // Last Monday of February of (yr + 1)
+        const targetYear = s.includes("学年度") ? yr + 1 : yr;
+        const dt = new Date(targetYear, 2, 0); // last day of Feb
+        while (dt.getDay() !== 1) dt.setDate(dt.getDate() - 1);
+        return formatDateYMD(dt);
+      }
+      // First Monday of September of yr
+      const dt = new Date(yr, 8, 1);
+      while (dt.getDay() !== 1) dt.setDate(dt.getDate() + 1);
+      return formatDateYMD(dt);
+    }
+
+    function getNotifSettings() {
+      const def = { enabled: true, advanceMinutes: 10, todoReminderEnabled: true, todoReminderTime: "23:00" };
+      const saved = safeGetLS("ykb_notif_settings_v1", null);
+      return saved && typeof saved === "object" ? { ...def, ...saved } : def;
+    }
+
+    function hashStringInt(str) {
+      let h = 0;
+      const s = String(str || "");
+      for (let i = 0; i < s.length; i++) {
+        h = ((h << 5) - h + s.charCodeAt(i)) | 0;
+      }
+      return Math.abs(h) % 2000000000;
+    }
+
+    async function sendNativeNotification(title, body, fallbackToast = null) {
+      const t = String(title || "鸭考帮提醒");
+      const b = String(body || "");
+      try {
+        if (window.__TAURI__?.core?.invoke) {
+          await window.__TAURI__.core.invoke("send_windows_notification", { title: t, body: b });
+          return true;
+        }
+      } catch {}
+      try {
+        const capNotif = window.Capacitor?.Plugins?.LocalNotifier;
+        if (capNotif && typeof capNotif.showNow === "function") {
+          await capNotif.showNow({ id: hashStringInt(t + b + Date.now()), title: t, body: b });
+          return true;
+        }
+      } catch {}
+      try {
+        if (typeof Notification !== "undefined") {
+          if (Notification.permission === "granted") {
+            new Notification(t, { body: b });
+            return true;
+          } else if (Notification.permission === "default" && typeof Notification.requestPermission === "function") {
+            const perm = await Notification.requestPermission();
+            if (perm === "granted") {
+              new Notification(t, { body: b });
+              return true;
+            }
+          }
+        }
+      } catch {}
+      if (typeof fallbackToast === "function") fallbackToast(`${t}${b ? "：" + b : ""}`, "info");
+      return false;
+    }
+
+    function migrateScheduleSemesters(meta, legacyCourses) {
+      const m = meta && typeof meta === "object" ? { ...meta } : {};
+      let startStr = m.termStartMonday || m.semesterStartDate || "2026-09-07";
+      const migratedFlag = safeGetLS("ykb_migrated_sem_20260907", "");
+      if (migratedFlag !== "1" && startStr === "2026-08-31") {
+        startStr = "2026-09-07";
+        safeSetLS("ykb_migrated_sem_20260907", "1");
+      }
+      const sems = (m.semesters && typeof m.semesters === "object") ? { ...m.semesters } : {};
+      Object.keys(sems).forEach(k => {
+        if (sems[k] && sems[k].startDate === "2026-08-31" && safeGetLS("ykb_migrated_sem_20260907", "") === "1") {
+          sems[k] = { ...sems[k], startDate: "2026-09-07" };
+        }
+      });
+      if (Object.keys(sems).length === 0 && Array.isArray(legacyCourses) && legacyCourses.length > 0) {
+        sems["2026学年度第一学期"] = {
+          startDate: startStr,
+          courses: legacyCourses.map(c => ({ ...c, semesterName: c.semesterName || "2026学年度第一学期" })),
+          updatedAt: Date.now()
+        };
+      }
+      const activeSem = m.activeSemester && sems[m.activeSemester]
+        ? m.activeSemester
+        : (Object.keys(sems)[0] || "2026学年度第一学期");
+      return {
+        ...m,
+        termStartMonday: sems[activeSem]?.startDate || startStr,
+        semesterStartDate: sems[activeSem]?.startDate || startStr,
+        activeSemester: activeSem,
+        semesters: sems
+      };
+    }
+
     function getStudyDateKey(nowMs = Date.now()) {
       const shifted = new Date(nowMs - 3 * 3600 * 1000);
       return `${shifted.getFullYear()}-${String(shifted.getMonth() + 1).padStart(2, "0")}-${String(shifted.getDate()).padStart(2, "0")}`;
@@ -1116,6 +1533,13 @@
       const [lastPosMap, setLastPosMap] = useState({});
       const [exams, setExams] = useState([]);
       const [examRoomsMap, setExamRoomsMap] = useState({});
+      const DEFAULT_SCHEDULE_META = { termStartMonday: "2026-09-07", semesterStartDate: "2026-09-07", activeSemester: "2026学年度第一学期", semesters: {}, remindMinutes: 10, todoRemindTime: "23:00", notifyEnabled: true };
+      const [scheduleMeta, setScheduleMeta] = useState(DEFAULT_SCHEDULE_META);
+      const [courseTable, setCourseTable] = useState([]);
+      const [customEvents, setCustomEvents] = useState([]);
+      const [dailyTodos, setDailyTodos] = useState({});
+      const [notifSettings, setNotifSettings] = useState(() => getNotifSettings());
+      const [showNotifSettingsModal, setShowNotifSettingsModal] = useState(false);
 
       // Dirty tracking for incremental sync & exit prompt
       const dirtyProgRef = useRef(false);
@@ -1142,10 +1566,18 @@
       useEffect(() => { lastPosMapRef.current = lastPosMap; }, [lastPosMap]);
       const examRoomsMapRef = useRef(examRoomsMap);
       useEffect(() => { examRoomsMapRef.current = examRoomsMap; }, [examRoomsMap]);
+      const scheduleMetaRef = useRef(scheduleMeta);
+      useEffect(() => { scheduleMetaRef.current = scheduleMeta; }, [scheduleMeta]);
+      const courseTableRef = useRef(courseTable);
+      useEffect(() => { courseTableRef.current = courseTable; }, [courseTable]);
+      const customEventsRef = useRef(customEvents);
+      useEffect(() => { customEventsRef.current = customEvents; }, [customEvents]);
+      const dailyTodosRef = useRef(dailyTodos);
+      useEffect(() => { dailyTodosRef.current = dailyTodos; }, [dailyTodos]);
 
       // Load Global & User Data from IndexedDB on startup / user switch
       const loadUserFromIDB = useCallback(async (uname) => {
-        const [gCur, gQs, gSlides, gSlideSecs, gSlidesOn, gExams, gKn, uAtt, uMis, uMrk, uNot, uHl, uLog, uPos, uRooms] = await Promise.all([
+        const [gCur, gQs, gSlides, gSlideSecs, gSlidesOn, gExams, gKn, uAtt, uMis, uMrk, uNot, uHl, uLog, uPos, uRooms, uSchMeta, uCourses, uEvents, uTodos] = await Promise.all([
           idbGet("ykb_global_curriculum_v1", DEFAULT_CURRICULUM),
           idbGet("ykb_global_questions_v1", SAMPLE_QUESTIONS),
           idbGet("ykb_global_slides_v1", SAMPLE_SLIDES),
@@ -1160,7 +1592,11 @@
           idbGet(getUserKey(uname, "highlights"), {}),
           idbGet(getUserKey(uname, "dailyLogs"), {}),
           idbGet(getUserKey(uname, "lastPos"), {}),
-          idbGet(getUserKey(uname, "examRooms"), {})
+          idbGet(getUserKey(uname, "examRooms"), {}),
+          idbGet(getUserKey(uname, "scheduleMeta"), DEFAULT_SCHEDULE_META),
+          idbGet(getUserKey(uname, "courseTable"), []),
+          idbGet(getUserKey(uname, "customEvents"), []),
+          idbGet(getUserKey(uname, "dailyTodos"), {})
         ]);
         setCurriculum(gCur || DEFAULT_CURRICULUM);
         setQuestions(Array.isArray(gQs) ? gQs : SAMPLE_QUESTIONS);
@@ -1204,6 +1640,10 @@
         setExams(Array.isArray(gExams) ? gExams : []);
         setKnowledgeChapters(Array.isArray(gKn) ? gKn : []);
         setExamRoomsMap(uRooms || {});
+        setScheduleMeta(migrateScheduleSemesters(uSchMeta && typeof uSchMeta === "object" ? { ...DEFAULT_SCHEDULE_META, ...uSchMeta } : DEFAULT_SCHEDULE_META, Array.isArray(uCourses) ? uCourses : []));
+        setCourseTable(Array.isArray(uCourses) ? uCourses : []);
+        setCustomEvents(Array.isArray(uEvents) ? uEvents : []);
+        setDailyTodos(uTodos && typeof uTodos === "object" ? uTodos : {});
         dirtyProgRef.current = false;
         dirtyNotesRef.current = false;
         setHasUnsynced(false);
@@ -1256,6 +1696,10 @@
       useEffect(() => { if (idbReady) idbSet("ykb_global_exams_v1", exams); }, [exams, idbReady]);
       useEffect(() => { if (idbReady) idbSet("ykb_global_knowledge_v1", knowledgeChapters); }, [knowledgeChapters, idbReady]);
       useEffect(() => { if (idbReady && currentUser !== "guest") idbSet(getUserKey(currentUser, "examRooms"), examRoomsMap); }, [examRoomsMap, currentUser, idbReady]);
+      useEffect(() => { if (idbReady) idbSet(getUserKey(currentUser, "scheduleMeta"), scheduleMeta); }, [scheduleMeta, currentUser, idbReady]);
+      useEffect(() => { if (idbReady) idbSet(getUserKey(currentUser, "courseTable"), courseTable); }, [courseTable, currentUser, idbReady]);
+      useEffect(() => { if (idbReady) idbSet(getUserKey(currentUser, "customEvents"), customEvents); }, [customEvents, currentUser, idbReady]);
+      useEffect(() => { if (idbReady) idbSet(getUserKey(currentUser, "dailyTodos"), dailyTodos); }, [dailyTodos, currentUser, idbReady]);
 
       const markProgDirty = () => { dirtyProgRef.current = true; setHasUnsynced(true); };
       const markNotesDirty = () => { dirtyNotesRef.current = true; setHasUnsynced(true); };
@@ -1299,6 +1743,194 @@
       const [newExamTime, setNewExamTime] = useState("");
       const [newExamRoom, setNewExamRoom] = useState("");
       const [examRoomDrafts, setExamRoomDrafts] = useState({});
+
+      // Schedule & Daily Todo UI States (Notion Calendar)
+      const [scheduleView, setScheduleView] = useState("week"); // week | month | year
+      const [scheduleAnchorDate, setScheduleAnchorDate] = useState(() => getLocalDateStr());
+      const [selectedScheduleDate, setSelectedScheduleDate] = useState(() => getLocalDateStr());
+      const [scheduleMobileTab, setScheduleMobileTab] = useState("calendar"); // calendar | todo
+      const [scheduleEventModal, setScheduleEventModal] = useState(null); // null | { kind: "create"|"edit_event"|"edit_course"|"view_exam", data: {...} }
+      const [scheduleImportPreview, setScheduleImportPreview] = useState(null); // null | { fileName, courses: [...] }
+      const [newTodoText, setNewTodoText] = useState("");
+      const [scheduleNowTick, setScheduleNowTick] = useState(() => Date.now());
+      const scheduleDocInputRef = useRef(null);
+      useEffect(() => {
+        if (view !== "SCHEDULE") return;
+        setScheduleNowTick(Date.now());
+        const iv = setInterval(() => setScheduleNowTick(Date.now()), 30000);
+        return () => clearInterval(iv);
+      }, [view]);
+
+      const getCoursesForDateAcrossSemesters = useCallback((ymd, schMetaObj = scheduleMeta, legacyCourses = courseTable) => {
+        const dt = parseDateYMD(ymd);
+        const dow = dt.getDay() === 0 ? 7 : dt.getDay();
+        const sems = schMetaObj?.semesters && typeof schMetaObj.semesters === "object" ? schMetaObj.semesters : {};
+        const semKeys = Object.keys(sems);
+        const result = [];
+        const filterCourseList = (list, semName, startDate) => {
+          const tWeek = getTeachingWeekNum(ymd, startDate || schMetaObj?.termStartMonday || "2026-09-07");
+          if (tWeek === null || tWeek < 1) return;
+          (Array.isArray(list) ? list : []).forEach(c => {
+            if (!c || Number(c.dayOfWeek) !== dow) return;
+            if (Array.isArray(c.excludedDates) && c.excludedDates.includes(ymd)) return;
+            if (tWeek < (c.startWeek || 1) || tWeek > (c.endWeek || 25)) return;
+            if (Array.isArray(c.weeks) && c.weeks.length > 0 && !c.weeks.includes(tWeek)) return;
+            if (c.weekType === "odd" && tWeek % 2 === 0) return;
+            if (c.weekType === "even" && tWeek % 2 === 1) return;
+            result.push({ ...c, _semesterName: semName, _teachWeek: tWeek });
+          });
+        };
+        if (semKeys.length > 0) {
+          semKeys.forEach(sk => {
+            filterCourseList(sems[sk]?.courses, sk, sems[sk]?.startDate);
+          });
+        } else {
+          filterCourseList(legacyCourses, schMetaObj?.activeSemester || "2026学年度第一学期", schMetaObj?.termStartMonday);
+        }
+        return result;
+      }, [scheduleMeta, courseTable]);
+
+      // Sync Android AlarmManager alarms (next 7 days) whenever schedule/todos/settings change
+      useEffect(() => {
+        if (!idbReady) return;
+        const capNotif = window.Capacitor?.Plugins?.LocalNotifier;
+        if (!capNotif || typeof capNotif.syncAlarms !== "function") return;
+        const timer = setTimeout(() => {
+          if (!notifSettings?.enabled) {
+            capNotif.syncAlarms({ alarms: [] }).catch(() => {});
+            return;
+          }
+          const advMin = Number(notifSettings.advanceMinutes || 10);
+          const alarms = [];
+          const nowMs = Date.now();
+          const todayStr = getLocalDateStr();
+          for (let d = 0; d < 7; d++) {
+            const ymd = addDaysYMD(todayStr, d);
+            const dayCourses = getCoursesForDateAcrossSemesters(ymd, scheduleMeta, courseTable);
+            dayCourses.forEach(c => {
+              const stMin = timeToMinutes(c.startTime);
+              if (stMin <= 0) return;
+              const dt = parseDateYMD(ymd);
+              dt.setHours(Math.floor(stMin / 60), stMin % 60, 0, 0);
+              const trigMs = dt.getTime() - advMin * 60000;
+              if (trigMs > nowMs) {
+                alarms.push({
+                  id: hashStringInt(`crs_${ymd}_${c.id}`),
+                  triggerAtMs: trigMs,
+                  title: `📚 即将上课：${c.title}`,
+                  body: `${c.startTime}-${c.endTime}${c.location ? " · " + c.location : ""}（提前 ${advMin} 分钟提醒）`
+                });
+              }
+            });
+            (customEvents || []).filter(ev => ev && ev.date === ymd).forEach(ev => {
+              const stMin = timeToMinutes(ev.startTime);
+              const dt = parseDateYMD(ymd);
+              dt.setHours(Math.floor(stMin / 60), stMin % 60, 0, 0);
+              const trigMs = dt.getTime() - advMin * 60000;
+              if (trigMs > nowMs) {
+                alarms.push({
+                  id: hashStringInt(`evt_${ymd}_${ev.id}`),
+                  triggerAtMs: trigMs,
+                  title: `🗓️ 日程提醒：${ev.title}`,
+                  body: `${ev.startTime}-${ev.endTime}${ev.location ? " · " + ev.location : ""}`
+                });
+              }
+            });
+            if (notifSettings.todoReminderEnabled) {
+              const undone = (Array.isArray(dailyTodos[ymd]) ? dailyTodos[ymd] : []).filter(t => !t.done);
+              if (undone.length > 0) {
+                const [th, tm] = String(notifSettings.todoReminderTime || "23:00").split(":").map(Number);
+                const dt = parseDateYMD(ymd);
+                dt.setHours(isNaN(th) ? 23 : th, isNaN(tm) ? 0 : tm, 0, 0);
+                if (dt.getTime() > nowMs) {
+                  const preview = undone.slice(0, 3).map(t => t.text).join("、");
+                  alarms.push({
+                    id: hashStringInt(`todo_${ymd}`),
+                    triggerAtMs: dt.getTime(),
+                    title: `✅ 今日还有 ${undone.length} 项清单未完成`,
+                    body: preview + (undone.length > 3 ? " 等" : "")
+                  });
+                }
+              }
+            }
+          }
+          capNotif.syncAlarms({ alarms }).catch(() => {});
+        }, 400);
+        return () => clearTimeout(timer);
+      }, [idbReady, notifSettings, scheduleMeta, courseTable, customEvents, dailyTodos, getCoursesForDateAcrossSemesters]);
+
+      // Foreground 30s polling (Windows EXE / Web / Android foreground fallback)
+      useEffect(() => {
+        if (!idbReady || !notifSettings?.enabled) return;
+        const checkAndNotify = () => {
+          const now = new Date();
+          const todayStr = formatDateYMD(now);
+          const nowMin = now.getHours() * 60 + now.getMinutes();
+          const advMin = Number(notifSettings.advanceMinutes || 10);
+          const rawKeys = safeGetLS("ykb_notified_keys_v1", {});
+          const notifiedMap = (rawKeys && typeof rawKeys === "object") ? { ...rawKeys } : {};
+          const cutoffStr = addDaysYMD(todayStr, -3);
+          let mapChanged = false;
+          Object.keys(notifiedMap).forEach(k => {
+            if (notifiedMap[k] < cutoffStr) { delete notifiedMap[k]; mapChanged = true; }
+          });
+
+          const dayCourses = getCoursesForDateAcrossSemesters(todayStr, scheduleMetaRef.current, courseTableRef.current);
+          dayCourses.forEach(c => {
+            const stMin = timeToMinutes(c.startTime);
+            const diff = stMin - nowMin;
+            const nKey = `crs_${todayStr}_${c.id}_${c.startTime}`;
+            if (diff >= 0 && diff <= advMin && !notifiedMap[nKey]) {
+              notifiedMap[nKey] = todayStr;
+              mapChanged = true;
+              sendNativeNotification(
+                `📚 即将上课：${c.title}`,
+                `${c.startTime}-${c.endTime}${c.location ? " · " + c.location : ""}（${diff === 0 ? "现在开始" : `${diff} 分钟后开始`}）`,
+                showToast
+              );
+            }
+          });
+
+          (customEventsRef.current || []).filter(ev => ev && ev.date === todayStr).forEach(ev => {
+            const stMin = timeToMinutes(ev.startTime);
+            const diff = stMin - nowMin;
+            const nKey = `evt_${todayStr}_${ev.id}_${ev.startTime}`;
+            if (diff >= 0 && diff <= advMin && !notifiedMap[nKey]) {
+              notifiedMap[nKey] = todayStr;
+              mapChanged = true;
+              sendNativeNotification(
+                `🗓️ 日程提醒：${ev.title}`,
+                `${ev.startTime}-${ev.endTime}${ev.location ? " · " + ev.location : ""}`,
+                showToast
+              );
+            }
+          });
+
+          if (notifSettings.todoReminderEnabled) {
+            const [th, tm] = String(notifSettings.todoReminderTime || "23:00").split(":").map(Number);
+            const todoTrigMin = (isNaN(th) ? 23 : th) * 60 + (isNaN(tm) ? 0 : tm);
+            const todoKey = `todo_${todayStr}_${todoTrigMin}`;
+            if (nowMin >= todoTrigMin && nowMin < 24 * 60 && !notifiedMap[todoKey]) {
+              const undone = (Array.isArray((dailyTodosRef.current || {})[todayStr]) ? (dailyTodosRef.current || {})[todayStr] : []).filter(t => !t.done);
+              if (undone.length > 0) {
+                notifiedMap[todoKey] = todayStr;
+                mapChanged = true;
+                const preview = undone.slice(0, 3).map(t => t.text).join("、");
+                sendNativeNotification(
+                  `✅ 今日还有 ${undone.length} 项清单未完成`,
+                  preview + (undone.length > 3 ? " 等" : ""),
+                  showToast
+                );
+              }
+            }
+          }
+
+          if (mapChanged) safeSetLS("ykb_notified_keys_v1", notifiedMap);
+        };
+        checkAndNotify();
+        const iv = setInterval(checkAndNotify, 30000);
+        return () => clearInterval(iv);
+      }, [idbReady, notifSettings, getCoursesForDateAcrossSemesters]);
 
       // Active Practice Session & Idle Detection
       const [session, setSession] = useState(null);
@@ -2894,6 +3526,42 @@
                     examRoomsMapRef.current = nextRooms;
                     setExamRoomsMap(nextRooms);
                   }
+                  if (pd.scheduleMeta && typeof pd.scheduleMeta === "object") {
+                    const curMeta = scheduleMetaRef.current || DEFAULT_SCHEDULE_META;
+                    const cloudMeta = migrateScheduleSemesters(pd.scheduleMeta, pd.courseTable);
+                    const mergedSems = { ...(cloudMeta.semesters || {}) };
+                    Object.entries(curMeta.semesters || {}).forEach(([sk, sv]) => {
+                      if (!mergedSems[sk] || Number(sv?.updatedAt || 0) >= Number(mergedSems[sk]?.updatedAt || 0)) {
+                        mergedSems[sk] = sv;
+                      }
+                    });
+                    const rawNext = Number(pd.scheduleMeta.updatedAt || 0) > Number(curMeta.updatedAt || 0)
+                      ? { ...DEFAULT_SCHEDULE_META, ...curMeta, ...cloudMeta, semesters: mergedSems }
+                      : { ...DEFAULT_SCHEDULE_META, ...cloudMeta, ...curMeta, semesters: mergedSems };
+                    const nextMeta = migrateScheduleSemesters(rawNext, pd.courseTable);
+                    scheduleMetaRef.current = nextMeta;
+                    setScheduleMeta(nextMeta);
+                  }
+                  if (Array.isArray(pd.courseTable)) {
+                    const curC = courseTableRef.current || [];
+                    const cloudClearedAt = Number(pd.scheduleMeta?.courseClearedAt || 0);
+                    const localUpdatedAt = Number(scheduleMetaRef.current?.courseUpdatedAt || 0);
+                    const nextCourses = (cloudClearedAt > localUpdatedAt && pd.courseTable.length === 0)
+                      ? []
+                      : mergeScheduleItemsById(curC, pd.courseTable);
+                    courseTableRef.current = nextCourses;
+                    setCourseTable(nextCourses);
+                  }
+                  if (Array.isArray(pd.customEvents)) {
+                    const nextEvs = mergeScheduleItemsById(customEventsRef.current, pd.customEvents);
+                    customEventsRef.current = nextEvs;
+                    setCustomEvents(nextEvs);
+                  }
+                  if (pd.dailyTodos && typeof pd.dailyTodos === "object") {
+                    const nextTodos = mergeDailyTodos(dailyTodosRef.current, pd.dailyTodos);
+                    dailyTodosRef.current = nextTodos;
+                    setDailyTodos(nextTodos);
+                  }
                 }
               }
             }
@@ -2941,11 +3609,15 @@
             const curPos = lastPosMapRef.current || lastPosMap;
             const curRooms = examRoomsMapRef.current || examRoomsMap;
             const curNotes = notesMapRef.current || notesMap;
+            const curSchMeta = scheduleMetaRef.current || scheduleMeta;
+            const curCourses = courseTableRef.current || courseTable;
+            const curEvents = customEventsRef.current || customEvents;
+            const curTodos = dailyTodosRef.current || dailyTodos;
 
             if (dirtyProgRef.current || !useKeepalive) {
               const pr = await fetch(`${baseUrl}/rest/v1/${TABLE_NAME}`, {
                 method: "POST", headers: hdrs, keepalive: useKeepalive,
-                body: JSON.stringify({ username: uProgKey, data: { attemptedMap: curAtt, mistakes: curMis, markedIds: curMrk, highlightsMap: curHl, dailyLogs: curLogs, lastPosMap: curPos, examRoomsMap: curRooms } })
+                body: JSON.stringify({ username: uProgKey, data: { attemptedMap: curAtt, mistakes: curMis, markedIds: curMrk, highlightsMap: curHl, dailyLogs: curLogs, lastPosMap: curPos, examRoomsMap: curRooms, scheduleMeta: curSchMeta, courseTable: curCourses, customEvents: curEvents, dailyTodos: curTodos } })
               });
               if (pr.ok) dirtyProgRef.current = false;
             }
@@ -2991,7 +3663,7 @@
           isSyncingRef.current = false;
           setIsSyncing(false);
         }
-      }, [currentUser, userToken, attemptedMap, mistakes, markedIds, highlightsMap, dailyLogs, lastPosMap, notesMap, examRoomsMap]);
+      }, [currentUser, userToken, attemptedMap, mistakes, markedIds, highlightsMap, dailyLogs, lastPosMap, notesMap, examRoomsMap, scheduleMeta, courseTable, customEvents, dailyTodos]);
 
       const runFullSync = useCallback(async (silent = false) => {
         if (isSyncingRef.current) return;
@@ -3968,6 +4640,9 @@
                         </button>
                         <button onClick={() => setView("MY_NOTEBOOK")} className="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold shadow flex items-center gap-1">
                           📓 My Notebook ({Object.keys(notesMap).filter(k => { const n = normalizeNote(notesMap[k]); return n.text || n.images.length > 0; }).length})
+                        </button>
+                        <button onClick={() => setView("SCHEDULE")} className="px-3 py-1.5 rounded-lg bg-sky-400 hover:bg-sky-300 text-slate-950 text-xs font-extrabold shadow flex items-center gap-1">
+                          📅 日程课表
                         </button>
                         <button onClick={() => runFullSync(false)} className={`px-3 py-1.5 rounded-lg border text-xs font-bold flex items-center gap-1.5 transition ${isSyncing ? "bg-sky-500 text-slate-950 border-sky-300" : hasUnsynced ? "bg-amber-400 text-slate-950 border-amber-300 animate-pulse" : "bg-emerald-600/90 hover:bg-emerald-500 text-white border-emerald-400"}`}>
                           <Icon name="refresh" className={`w-3.5 h-3.5 ${isSyncing ? "animate-spin" : ""}`} />
@@ -5392,6 +6067,861 @@
                       </div>
                     </div>
                   </ErrorBoundary>
+                );
+              })()}
+
+              {/* VIEW 9: NOTION CALENDAR SCHEDULE + DAILY TODO */}
+              {view === "SCHEDULE" && (() => {
+                const HOUR_START = 7;
+                const HOUR_END = 23;
+                const HOUR_HEIGHT = 56;
+                const TOTAL_HOURS = HOUR_END - HOUR_START;
+                const todayYMD = getLocalDateStr();
+                const weekMonday = getWeekMondayYMD(scheduleAnchorDate);
+                const weekDays = Array.from({ length: 7 }, (_, i) => addDaysYMD(weekMonday, i));
+                const activeSemName = scheduleMeta?.activeSemester || Object.keys(scheduleMeta?.semesters || {})[0] || "2026学年度第一学期";
+                const activeSemStart = scheduleMeta?.semesters?.[activeSemName]?.startDate || scheduleMeta?.termStartMonday || "2026-09-07";
+                const curTeachingWeek = getTeachingWeekNum(weekMonday, activeSemStart);
+                const anchorDt = parseDateYMD(scheduleAnchorDate);
+                const anchorYear = anchorDt.getFullYear();
+                const anchorMonth = anchorDt.getMonth();
+                const DAY_LABELS = ["周一", "周二", "周三", "周四", "周五", "周六", "周日"];
+
+                const getCoursesForDate = (ymd) => getCoursesForDateAcrossSemesters(ymd, scheduleMeta, courseTable);
+
+                const handleDocUpload = (e) => {
+                  const file = e.target.files?.[0];
+                  e.target.value = "";
+                  if (!file) return;
+                  const reader = new FileReader();
+                  reader.onload = () => {
+                    try {
+                      const res = parseSysuDocXml(String(reader.result || ""));
+                      const parsed = res?.courses || [];
+                      const semName = res?.semesterName || "2026学年度第一学期";
+                      if (!parsed || parsed.length === 0) {
+                        showToast("未能从该文件中解析出课程，请确认是中大教务导出的 .doc (Word XML) 文件", "error");
+                        return;
+                      }
+                      const existingStart = scheduleMeta?.semesters?.[semName]?.startDate;
+                      setScheduleImportPreview({
+                        fileName: file.name,
+                        semesterName: semName,
+                        startDate: existingStart || guessSemesterStartMonday(semName),
+                        courses: parsed
+                      });
+                    } catch (err) {
+                      showToast("解析课表失败：" + (err?.message || "XML 格式异常"), "error");
+                    }
+                  };
+                  reader.readAsText(file, "utf-8");
+                };
+
+                const confirmImportCourses = (mode) => {
+                  if (!scheduleImportPreview) return;
+                  const semName = String(scheduleImportPreview.semesterName || "2026学年度第一学期").trim() || "2026学年度第一学期";
+                  const startDate = scheduleImportPreview.startDate || guessSemesterStartMonday(semName);
+                  const imported = (scheduleImportPreview.courses || []).map(c => ({ ...c, semesterName: semName }));
+                  const prevSemCourses = scheduleMeta?.semesters?.[semName]?.courses || [];
+                  const nextSemCourses = mode === "replace" ? imported : mergeScheduleItemsById(prevSemCourses, imported);
+                  const nextSemesters = {
+                    ...(scheduleMeta?.semesters || {}),
+                    [semName]: { startDate, courses: nextSemCourses, updatedAt: Date.now() }
+                  };
+                  const allCourses = Object.values(nextSemesters).flatMap(s => Array.isArray(s?.courses) ? s.courses : []);
+                  setScheduleMeta(prev => ({
+                    ...prev,
+                    activeSemester: semName,
+                    termStartMonday: startDate,
+                    semesterStartDate: startDate,
+                    semesters: nextSemesters,
+                    courseUpdatedAt: Date.now(),
+                    updatedAt: Date.now()
+                  }));
+                  setCourseTable(allCourses);
+                  markProgDirty();
+                  setScheduleImportPreview(null);
+                  showToast(`已成功${mode === "replace" ? "导入" : "合并"}「${semName}」共 ${imported.length} 条课程块（开学首日 ${startDate}）！`, "success");
+                };
+
+                const updateCourseInSemesters = (courseObj, updater) => {
+                  const semName = courseObj._semesterName || courseObj.semesterName || activeSemName;
+                  setScheduleMeta(prev => {
+                    const sems = { ...(prev.semesters || {}) };
+                    if (sems[semName]) {
+                      const nextList = updater(sems[semName].courses || []);
+                      sems[semName] = { ...sems[semName], courses: nextList, updatedAt: Date.now() };
+                    }
+                    return { ...prev, semesters: sems, courseUpdatedAt: Date.now(), updatedAt: Date.now() };
+                  });
+                  setCourseTable(prev => updater(prev || []));
+                  markProgDirty();
+                };
+
+                const shiftAnchor = (dir) => {
+                  if (scheduleView === "week") {
+                    setScheduleAnchorDate(addDaysYMD(scheduleAnchorDate, dir * 7));
+                  } else if (scheduleView === "month") {
+                    const nd = new Date(anchorYear, anchorMonth + dir, 1);
+                    setScheduleAnchorDate(formatDateYMD(nd));
+                  } else {
+                    const nd = new Date(anchorYear + dir, anchorMonth, 1);
+                    setScheduleAnchorDate(formatDateYMD(nd));
+                  }
+                };
+
+                const openCreateEvent = (dateYMD, startHour = 14) => {
+                  const st = `${String(startHour).padStart(2, "0")}:00`;
+                  const ed = `${String(Math.min(23, startHour + 1)).padStart(2, "0")}:00`;
+                  setScheduleEventModal({
+                    kind: "create",
+                    data: {
+                      id: `evt_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+                      title: "",
+                      date: dateYMD || selectedScheduleDate,
+                      startTime: st,
+                      endTime: ed,
+                      location: "",
+                      note: "",
+                      color: SCHEDULE_COLORS[0],
+                      remindMinutes: scheduleMeta?.remindMinutes || 10
+                    }
+                  });
+                };
+
+                const saveEventModal = () => {
+                  if (!scheduleEventModal) return;
+                  const { kind, data } = scheduleEventModal;
+                  if (kind === "create" || kind === "edit_event") {
+                    if (!String(data.title || "").trim()) { showToast("请输入日程标题", "error"); return; }
+                    const item = {
+                      ...data,
+                      title: String(data.title).trim(),
+                      color: data.color || pickScheduleColor(data.title),
+                      updatedAt: Date.now()
+                    };
+                    setCustomEvents(prev => {
+                      const exists = prev.some(x => x.id === item.id);
+                      return exists ? prev.map(x => x.id === item.id ? item : x) : [...prev, item];
+                    });
+                    markProgDirty();
+                    setScheduleEventModal(null);
+                    showToast(kind === "create" ? "日程已添加" : "日程已更新", "success");
+                  } else if (kind === "edit_course") {
+                    if (!String(data.title || "").trim()) { showToast("请输入课程名称", "error"); return; }
+                    const item = {
+                      ...data,
+                      title: String(data.title).trim(),
+                      dayOfWeek: Number(data.dayOfWeek) || 1,
+                      startWeek: Number(data.startWeek) || 1,
+                      endWeek: Number(data.endWeek) || 18,
+                      updatedAt: Date.now()
+                    };
+                    delete item._kind; delete item._startMin; delete item._endMin; delete item._colIdx; delete item._totalCols; delete item._semesterName; delete item._teachWeek;
+                    updateCourseInSemesters(data, list => list.map(c => c.id === item.id ? item : c));
+                    setScheduleEventModal(null);
+                    showToast("课程信息已更新", "success");
+                  }
+                };
+
+                const skipCourseToday = () => {
+                  if (!scheduleEventModal || scheduleEventModal.kind !== "edit_course") return;
+                  const { data, clickedDate } = scheduleEventModal;
+                  if (!clickedDate) return;
+                  updateCourseInSemesters(data, list => list.map(c => {
+                    if (c.id !== data.id) return c;
+                    const ex = Array.isArray(c.excludedDates) ? c.excludedDates : [];
+                    return ex.includes(clickedDate) ? c : { ...c, excludedDates: [...ex, clickedDate], updatedAt: Date.now() };
+                  }));
+                  setScheduleEventModal(null);
+                  showToast(`已取消 ${clickedDate} 的「${data.title}」`, "info");
+                };
+
+                const truncateCourseFromWeek = () => {
+                  if (!scheduleEventModal || scheduleEventModal.kind !== "edit_course") return;
+                  const { data, clickedTeachWeek } = scheduleEventModal;
+                  const wk = Number(clickedTeachWeek || 1);
+                  if (wk <= (Number(data.startWeek) || 1) || wk <= 1) {
+                    updateCourseInSemesters(data, list => list.filter(c => c.id !== data.id));
+                    setScheduleEventModal(null);
+                    showToast(`已删除课程「${data.title}」`, "info");
+                  } else {
+                    const newEnd = wk - 1;
+                    updateCourseInSemesters(data, list => list.map(c => {
+                      if (c.id !== data.id) return c;
+                      const nextWeeks = Array.isArray(c.weeks) ? c.weeks.filter(w => w < wk) : undefined;
+                      return { ...c, endWeek: newEnd, ...(nextWeeks ? { weeks: nextWeeks } : {}), updatedAt: Date.now() };
+                    }));
+                    setScheduleEventModal(null);
+                    showToast(`「${data.title}」已从第 ${wk} 周起提前结课（仅保留至第 ${newEnd} 周）`, "success");
+                  }
+                };
+
+                const deleteModalItem = () => {
+                  if (!scheduleEventModal) return;
+                  const { kind, data } = scheduleEventModal;
+                  if (kind === "edit_event") {
+                    setCustomEvents(prev => prev.filter(x => x.id !== data.id));
+                    markProgDirty();
+                    setScheduleEventModal(null);
+                    showToast("日程已删除", "info");
+                  } else if (kind === "edit_course") {
+                    updateCourseInSemesters(data, list => list.filter(c => c.id !== data.id));
+                    setScheduleEventModal(null);
+                    showToast("已删除整条课程", "info");
+                  }
+                };
+
+                // Daily Todo Helpers
+                const selTodos = Array.isArray(dailyTodos[selectedScheduleDate]) ? dailyTodos[selectedScheduleDate] : [];
+                const sortedTodos = [...selTodos].sort((a, b) => (Number(!!a.done) - Number(!!b.done)) || ((a.createdAt || 0) - (b.createdAt || 0)));
+                const doneTodoCnt = selTodos.filter(t => t.done).length;
+                const handleAddTodo = () => {
+                  const txt = newTodoText.trim();
+                  if (!txt) return;
+                  const item = { id: `td_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`, text: txt, done: false, createdAt: Date.now(), doneAt: null };
+                  setDailyTodos(prev => ({
+                    ...prev,
+                    [selectedScheduleDate]: [...(prev[selectedScheduleDate] || []), item]
+                  }));
+                  setNewTodoText("");
+                  markProgDirty();
+                };
+                const toggleTodoDone = (todoId) => {
+                  setDailyTodos(prev => {
+                    const list = Array.isArray(prev[selectedScheduleDate]) ? prev[selectedScheduleDate] : [];
+                    return {
+                      ...prev,
+                      [selectedScheduleDate]: list.map(t => t.id === todoId ? { ...t, done: !t.done, doneAt: !t.done ? Date.now() : null } : t)
+                    };
+                  });
+                  markProgDirty();
+                };
+                const deleteTodoItem = (todoId) => {
+                  setDailyTodos(prev => {
+                    const list = Array.isArray(prev[selectedScheduleDate]) ? prev[selectedScheduleDate] : [];
+                    return { ...prev, [selectedScheduleDate]: list.filter(t => t.id !== todoId) };
+                  });
+                  markProgDirty();
+                };
+                const postponeUndoneTodos = () => {
+                  const undone = selTodos.filter(t => !t.done);
+                  if (undone.length === 0) { showToast("当天没有未完成任务可顺延", "info"); return; }
+                  const tomorrow = addDaysYMD(selectedScheduleDate, 1);
+                  setDailyTodos(prev => ({
+                    ...prev,
+                    [selectedScheduleDate]: (prev[selectedScheduleDate] || []).filter(t => t.done),
+                    [tomorrow]: [...(prev[tomorrow] || []), ...undone.map(t => ({ ...t, createdAt: Date.now() }))]
+                  }));
+                  markProgDirty();
+                  showToast(`已将 ${undone.length} 项未完成任务顺延至 ${tomorrow}`, "success");
+                };
+
+                // Current time line offset
+                const nowObj = new Date(scheduleNowTick);
+                const nowMin = nowObj.getHours() * 60 + nowObj.getMinutes();
+                const showNowLine = nowMin >= HOUR_START * 60 && nowMin <= HOUR_END * 60;
+                const nowLineTop = ((nowMin - HOUR_START * 60) / 60) * HOUR_HEIGHT;
+
+                return (
+                  <div className="flex-1 flex flex-col bg-slate-50 min-h-screen">
+                    <header className="bg-slate-900 text-white px-4 sm:px-6 py-3 shadow flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-3">
+                        <button onClick={() => setView("DASHBOARD")} className="flex items-center gap-1 text-xs sm:text-sm font-bold hover:text-sky-300"><Icon name="chevronLeft" className="w-4 h-4" /> 返回题库</button>
+                        <h2 className="font-extrabold text-sm sm:text-base">📅 日程课表 · Notion Calendar</h2>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        {Object.keys(scheduleMeta?.semesters || {}).length > 1 && (
+                          <select value={activeSemName} onChange={(e) => {
+                            const sk = e.target.value;
+                            const sd = scheduleMeta?.semesters?.[sk]?.startDate || guessSemesterStartMonday(sk);
+                            setScheduleMeta(prev => ({ ...prev, activeSemester: sk, termStartMonday: sd, semesterStartDate: sd }));
+                          }} className="bg-slate-800 text-white text-[11px] font-bold px-2 py-1 rounded-lg border border-slate-700 outline-none">
+                            {Object.keys(scheduleMeta.semesters).map(sk => <option key={sk} value={sk}>{sk}</option>)}
+                          </select>
+                        )}
+                        <label className="flex items-center gap-1.5 bg-slate-800 px-2.5 py-1 rounded-lg text-[11px] text-slate-200 border border-slate-700">
+                          <span>开学首日</span>
+                          <input type="date" value={activeSemStart} onChange={(e) => {
+                            const val = e.target.value;
+                            if (!val) return;
+                            setScheduleMeta(prev => {
+                              const sems = { ...(prev.semesters || {}) };
+                              if (sems[activeSemName]) sems[activeSemName] = { ...sems[activeSemName], startDate: val, updatedAt: Date.now() };
+                              return { ...prev, termStartMonday: val, semesterStartDate: val, semesters: sems, updatedAt: Date.now() };
+                            });
+                            markProgDirty();
+                          }} className="bg-transparent text-white font-bold outline-none text-[11px]" />
+                        </label>
+                        <button onClick={() => setShowNotifSettingsModal(true)} className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 text-xs font-extrabold">🔔 提醒设置</button>
+                        <input ref={scheduleDocInputRef} type="file" accept=".doc,.xml" onChange={handleDocUpload} className="hidden" />
+                        <button onClick={() => scheduleDocInputRef.current?.click()} className="px-3 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-extrabold shadow">📥 导入课表 (.doc)</button>
+                        <button onClick={() => openCreateEvent(selectedScheduleDate, 14)} className="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold shadow">＋ 新建日程</button>
+                      </div>
+                    </header>
+
+                    {/* Mobile view switcher */}
+                    <div className="lg:hidden flex border-b border-slate-200 bg-white px-3 py-2 gap-2">
+                      <button onClick={() => setScheduleMobileTab("calendar")} className={`flex-1 py-1.5 rounded-lg text-xs font-extrabold ${scheduleMobileTab === "calendar" ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-600"}`}>📅 日历视图</button>
+                      <button onClick={() => setScheduleMobileTab("todo")} className={`flex-1 py-1.5 rounded-lg text-xs font-extrabold ${scheduleMobileTab === "todo" ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-600"}`}>✅ 每日清单 ({doneTodoCnt}/{selTodos.length})</button>
+                    </div>
+
+                    <div className="flex-1 flex flex-col lg:flex-row max-w-[1600px] w-full mx-auto overflow-hidden">
+                      {/* LEFT: MAIN CALENDAR */}
+                      <div className={`flex-1 flex flex-col bg-white border-r border-slate-200 min-w-0 ${scheduleMobileTab === "todo" ? "hidden lg:flex" : "flex"}`}>
+                        {/* Calendar toolbar */}
+                        <div className="px-4 py-2.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 bg-white">
+                          <div className="flex items-center gap-2.5">
+                            <span className="text-base sm:text-lg font-extrabold text-slate-900">{anchorYear}年 {anchorMonth + 1}月</span>
+                            {scheduleView === "week" && (
+                              <span className={`px-2.5 py-0.5 rounded-full text-xs font-extrabold ${curTeachingWeek && curTeachingWeek >= 1 ? "bg-sky-100 text-sky-800 border border-sky-200" : "bg-slate-100 text-slate-600"}`}>
+                                {curTeachingWeek && curTeachingWeek >= 1 ? `第 ${curTeachingWeek} 教学周` : "未开学 / 假期"}
+                              </span>
+                            )}
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <div className="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-0.5">
+                              <button onClick={() => shiftAnchor(-1)} className="px-2.5 py-1 text-xs font-bold text-slate-700 hover:bg-white rounded-md">◀</button>
+                              <button onClick={() => { setScheduleAnchorDate(todayYMD); setSelectedScheduleDate(todayYMD); }} className="px-2.5 py-1 text-xs font-extrabold text-blue-700 hover:bg-white rounded-md">今天</button>
+                              <button onClick={() => shiftAnchor(1)} className="px-2.5 py-1 text-xs font-bold text-slate-700 hover:bg-white rounded-md">▶</button>
+                            </div>
+                            <div className="inline-flex rounded-lg border border-slate-200 bg-slate-100 p-0.5">
+                              {[["week", "周"], ["month", "月"], ["year", "年"]].map(([k, lbl]) => (
+                                <button key={k} onClick={() => setScheduleView(k)} className={`px-3 py-1 rounded-md text-xs font-extrabold transition ${scheduleView === k ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-900"}`}>{lbl}</button>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* WEEK VIEW */}
+                        {scheduleView === "week" && (
+                          <div className="flex-1 overflow-auto">
+                            <div className="min-w-[680px]">
+                              {/* Week day header */}
+                              <div className="grid grid-cols-[54px_repeat(7,minmax(0,1fr))] sticky top-0 z-20 bg-white border-b border-slate-200 shadow-xs">
+                                <div className="py-2 text-center text-[10px] font-bold text-slate-400 border-r border-slate-100">GMT+8</div>
+                                {weekDays.map((ymd, dIdx) => {
+                                  const isToday = ymd === todayYMD;
+                                  const isSel = ymd === selectedScheduleDate;
+                                  const dayExams = (exams || []).filter(ex => ex && ex.date === ymd);
+                                  return (
+                                    <div key={ymd} onClick={() => setSelectedScheduleDate(ymd)} className={`py-1.5 px-1 text-center border-r border-slate-100 cursor-pointer transition ${isSel ? "bg-sky-50/70" : "hover:bg-slate-50"}`}>
+                                      <div className="text-[11px] font-bold text-slate-500">{DAY_LABELS[dIdx]}</div>
+                                      <div className={`inline-flex items-center justify-center w-7 h-7 rounded-full text-xs font-extrabold mt-0.5 ${isToday ? "bg-rose-600 text-white" : isSel ? "bg-sky-600 text-white" : "text-slate-800"}`}>
+                                        {ymd.slice(8, 10)}
+                                      </div>
+                                      {dayExams.length > 0 && (
+                                        <div className="mt-0.5 space-y-0.5">
+                                          {dayExams.map(ex => (
+                                            <div key={ex.id} onClick={(ev) => { ev.stopPropagation(); setScheduleEventModal({ kind: "view_exam", data: ex }); }} className="mx-0.5 px-1 py-0.5 rounded bg-rose-600 text-white text-[10px] font-extrabold truncate" title={`考试：${ex.subject}`}>
+                                              📝 {ex.subject}
+                                            </div>
+                                          ))}
+                                        </div>
+                                      )}
+                                    </div>
+                                  );
+                                })}
+                              </div>
+
+                              {/* Hourly grid */}
+                              <div className="grid grid-cols-[54px_repeat(7,minmax(0,1fr))] relative" style={{ height: `${TOTAL_HOURS * HOUR_HEIGHT}px` }}>
+                                {/* Time axis */}
+                                <div className="border-r border-slate-200 bg-slate-50/60 relative">
+                                  {Array.from({ length: TOTAL_HOURS }, (_, idx) => {
+                                    const hr = HOUR_START + idx;
+                                    return (
+                                      <div key={hr} className="border-b border-slate-100 text-[10px] font-semibold text-slate-400 pr-1.5 text-right pt-0.5" style={{ height: `${HOUR_HEIGHT}px` }}>
+                                        {`${String(hr).padStart(2, "0")}:00`}
+                                      </div>
+                                    );
+                                  })}
+                                </div>
+
+                                {/* 7 Day columns */}
+                                {weekDays.map((ymd) => {
+                                  const isToday = ymd === todayYMD;
+                                  const dayCourses = getCoursesForDate(ymd).map(c => ({
+                                    ...c,
+                                    _kind: "course",
+                                    _startMin: Math.max(HOUR_START * 60, timeToMinutes(c.startTime)),
+                                    _endMin: Math.min(HOUR_END * 60, Math.max(timeToMinutes(c.startTime) + 30, timeToMinutes(c.endTime)))
+                                  }));
+                                  const dayCustom = (customEvents || []).filter(ev => ev && ev.date === ymd).map(ev => ({
+                                    ...ev,
+                                    _kind: "event",
+                                    _startMin: Math.max(HOUR_START * 60, timeToMinutes(ev.startTime)),
+                                    _endMin: Math.min(HOUR_END * 60, Math.max(timeToMinutes(ev.startTime) + 30, timeToMinutes(ev.endTime)))
+                                  }));
+                                  const positioned = layoutOverlappingEvents([...dayCourses, ...dayCustom]);
+
+                                  return (
+                                    <div key={ymd} className={`relative border-r border-slate-100 ${isToday ? "bg-sky-50/20" : ""}`}>
+                                      {/* Clickable empty hour slots */}
+                                      {Array.from({ length: TOTAL_HOURS }, (_, idx) => {
+                                        const hr = HOUR_START + idx;
+                                        return (
+                                          <div
+                                            key={hr}
+                                            onClick={() => { setSelectedScheduleDate(ymd); openCreateEvent(ymd, hr); }}
+                                            className="border-b border-slate-100 hover:bg-sky-50/60 cursor-pointer transition-colors"
+                                            style={{ height: `${HOUR_HEIGHT}px` }}
+                                            title={`点击新建 ${ymd} ${String(hr).padStart(2, "0")}:00 日程`}
+                                          />
+                                        );
+                                      })}
+
+                                      {/* Current time red line */}
+                                      {isToday && showNowLine && (
+                                        <div className="absolute left-0 right-0 z-10 pointer-events-none flex items-center" style={{ top: `${nowLineTop}px` }}>
+                                          <span className="w-2 h-2 rounded-full bg-rose-500 -ml-1 shadow" />
+                                          <div className="flex-1 h-[2px] bg-rose-500 shadow-xs" />
+                                        </div>
+                                      )}
+
+                                      {/* Course & Event Cards */}
+                                      {positioned.map(item => {
+                                        const topPx = ((item._startMin - HOUR_START * 60) / 60) * HOUR_HEIGHT;
+                                        const heightPx = Math.max(24, ((item._endMin - item._startMin) / 60) * HOUR_HEIGHT - 2);
+                                        const widthPct = 100 / (item._totalCols || 1);
+                                        const leftPct = (item._colIdx || 0) * widthPct;
+                                        const colObj = item.color && item.color.bg ? item.color : pickScheduleColor(item.title);
+                                        return (
+                                          <div
+                                            key={item.id}
+                                            onClick={(e) => {
+                                              e.stopPropagation();
+                                              setSelectedScheduleDate(ymd);
+                                              setScheduleEventModal({
+                                                kind: item._kind === "course" ? "edit_course" : "edit_event",
+                                                clickedDate: ymd,
+                                                clickedTeachWeek: item._teachWeek || curTeachingWeek,
+                                                data: { ...item }
+                                              });
+                                            }}
+                                            className="absolute z-10 rounded-lg px-1.5 py-1 overflow-hidden cursor-pointer shadow-xs hover:shadow-md transition border-l-[3px]"
+                                            style={{
+                                              top: `${topPx + 1}px`,
+                                              height: `${heightPx}px`,
+                                              left: `calc(${leftPct}% + 2px)`,
+                                              width: `calc(${widthPct}% - 4px)`,
+                                              backgroundColor: colObj.bg,
+                                              borderLeftColor: colObj.border,
+                                              color: colObj.text
+                                            }}
+                                          >
+                                            <div className="text-[11px] font-extrabold leading-tight truncate">{item.title}</div>
+                                            <div className="text-[10px] opacity-85 truncate">{item.startTime}-{item.endTime}</div>
+                                            {heightPx >= 42 && item.location && (
+                                              <div className="text-[10px] opacity-80 truncate">📍 {item.location}</div>
+                                            )}
+                                          </div>
+                                        );
+                                      })}
+                                    </div>
+                                  );
+                                })}
+                              </div>
+                            </div>
+                          </div>
+                        )}
+
+                        {/* MONTH VIEW */}
+                        {scheduleView === "month" && (() => {
+                          const firstDay = new Date(anchorYear, anchorMonth, 1);
+                          const startDow = firstDay.getDay() === 0 ? 7 : firstDay.getDay();
+                          const daysInMonth = new Date(anchorYear, anchorMonth + 1, 0).getDate();
+                          const cells = [];
+                          for (let i = 1; i < startDow; i++) cells.push(null);
+                          for (let d = 1; d <= daysInMonth; d++) cells.push(formatDateYMD(new Date(anchorYear, anchorMonth, d)));
+                          while (cells.length % 7 !== 0) cells.push(null);
+
+                          return (
+                            <div className="flex-1 overflow-auto p-3">
+                              <div className="grid grid-cols-7 gap-1 mb-1">
+                                {DAY_LABELS.map(dl => (
+                                  <div key={dl} className="text-center text-xs font-bold text-slate-500 py-1">{dl}</div>
+                                ))}
+                              </div>
+                              <div className="grid grid-cols-7 gap-1.5">
+                                {cells.map((ymd, idx) => {
+                                  if (!ymd) return <div key={`empty_${idx}`} className="min-h-[88px] rounded-xl bg-slate-50/50" />;
+                                  const isToday = ymd === todayYMD;
+                                  const isSel = ymd === selectedScheduleDate;
+                                  const tWeek = getTeachingWeekNum(ymd, scheduleMeta?.termStartMonday);
+                                  const dayC = getCoursesForDate(ymd);
+                                  const dayE = (customEvents || []).filter(ev => ev && ev.date === ymd);
+                                  const dayEx = (exams || []).filter(ex => ex && ex.date === ymd);
+                                  const dayTd = Array.isArray(dailyTodos[ymd]) ? dailyTodos[ymd] : [];
+                                  const tdDone = dayTd.filter(t => t.done).length;
+                                  return (
+                                    <div
+                                      key={ymd}
+                                      onClick={() => setSelectedScheduleDate(ymd)}
+                                      onDoubleClick={() => { setScheduleAnchorDate(ymd); setScheduleView("week"); }}
+                                      className={`min-h-[92px] rounded-xl border p-1.5 cursor-pointer transition flex flex-col gap-1 ${isSel ? "border-sky-500 bg-sky-50/40 ring-2 ring-sky-200" : isToday ? "border-rose-300 bg-rose-50/30" : "border-slate-200 bg-white hover:border-slate-300"}`}
+                                    >
+                                      <div className="flex items-center justify-between">
+                                        <span className={`inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-extrabold ${isToday ? "bg-rose-600 text-white" : "text-slate-800"}`}>{Number(ymd.slice(8, 10))}</span>
+                                        {dayTd.length > 0 && (
+                                          <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${tdDone === dayTd.length ? "bg-emerald-100 text-emerald-700" : "bg-slate-100 text-slate-600"}`}>✓ {tdDone}/{dayTd.length}</span>
+                                        )}
+                                      </div>
+                                      <div className="space-y-0.5 overflow-hidden">
+                                        {dayEx.map(ex => (
+                                          <div key={ex.id} className="px-1 py-0.5 rounded bg-rose-600 text-white text-[10px] font-bold truncate">📝 {ex.subject}</div>
+                                        ))}
+                                        {[...dayE, ...dayC].slice(0, 3).map(item => {
+                                          const c = item.color && item.color.bg ? item.color : pickScheduleColor(item.title);
+                                          return (
+                                            <div key={item.id} className="px-1 py-0.5 rounded text-[10px] font-bold truncate" style={{ backgroundColor: c.bg, color: c.text }}>{item.title}</div>
+                                          );
+                                        })}
+                                        {dayE.length + dayC.length > 3 && (
+                                          <div className="text-[10px] text-slate-400 font-bold pl-1">+{dayE.length + dayC.length - 3} 项</div>
+                                        )}
+                                      </div>
+                                    </div>
+                                  );
+                                })}
+                              </div>
+                            </div>
+                          );
+                        })()}
+
+                        {/* YEAR VIEW */}
+                        {scheduleView === "year" && (
+                          <div className="flex-1 overflow-auto p-4">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4">
+                              {Array.from({ length: 12 }, (_, mIdx) => {
+                                const firstD = new Date(anchorYear, mIdx, 1);
+                                const startDow = firstD.getDay() === 0 ? 7 : firstD.getDay();
+                                const dim = new Date(anchorYear, mIdx + 1, 0).getDate();
+                                const cells = [];
+                                for (let i = 1; i < startDow; i++) cells.push(null);
+                                for (let d = 1; d <= dim; d++) cells.push(formatDateYMD(new Date(anchorYear, mIdx, d)));
+                                return (
+                                  <div
+                                    key={mIdx}
+                                    onClick={() => { setScheduleAnchorDate(formatDateYMD(new Date(anchorYear, mIdx, 1))); setScheduleView("month"); }}
+                                    className="bg-white border border-slate-200 rounded-xl p-3 cursor-pointer hover:border-sky-400 hover:shadow-sm transition"
+                                  >
+                                    <div className="font-extrabold text-sm text-slate-800 mb-2">{mIdx + 1} 月</div>
+                                    <div className="grid grid-cols-7 gap-0.5 text-center text-[10px] text-slate-400 font-bold mb-1">
+                                      {["一", "二", "三", "四", "五", "六", "日"].map(w => <span key={w}>{w}</span>)}
+                                    </div>
+                                    <div className="grid grid-cols-7 gap-0.5 text-center">
+                                      {cells.map((ymd, cIdx) => {
+                                        if (!ymd) return <span key={`e_${cIdx}`} className="h-6" />;
+                                        const isToday = ymd === todayYMD;
+                                        const hasExam = (exams || []).some(ex => ex && ex.date === ymd);
+                                        const hasEvt = (customEvents || []).some(ev => ev && ev.date === ymd);
+                                        const hasCheckin = (dailyLogs[ymd]?.qCount || 0) >= 1;
+                                        return (
+                                          <div key={ymd} className={`h-6 flex flex-col items-center justify-center rounded text-[11px] font-semibold ${isToday ? "bg-rose-600 text-white font-extrabold" : "text-slate-700"}`}>
+                                            <span>{Number(ymd.slice(8, 10))}</span>
+                                            <div className="flex gap-0.5 h-1">
+                                              {hasExam && <span className="w-1 h-1 rounded-full bg-rose-500" />}
+                                              {hasEvt && <span className="w-1 h-1 rounded-full bg-sky-500" />}
+                                              {hasCheckin && <span className="w-1 h-1 rounded-full bg-emerald-500" />}
+                                            </div>
+                                          </div>
+                                        );
+                                      })}
+                                    </div>
+                                  </div>
+                                );
+                              })}
+                            </div>
+                          </div>
+                        )}
+                      </div>
+
+                      {/* RIGHT: DAILY TODO SIDEBAR */}
+                      <aside className={`w-full lg:w-80 xl:w-96 bg-slate-50 flex flex-col shrink-0 ${scheduleMobileTab === "calendar" ? "hidden lg:flex" : "flex"}`}>
+                        <div className="p-4 border-b border-slate-200 bg-white space-y-2">
+                          <div className="flex items-center justify-between">
+                            <div>
+                              <h3 className="font-extrabold text-sm text-slate-900">✅ 每日清单 (Daily Todo)</h3>
+                              <p className="text-[11px] text-slate-500 mt-0.5">当前日期：<strong>{selectedScheduleDate}</strong></p>
+                            </div>
+                            <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">已完成 {doneTodoCnt}/{selTodos.length}</span>
+                          </div>
+                          {selTodos.length > 0 && (
+                            <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                              <div className="h-full bg-emerald-500 transition-all" style={{ width: `${Math.round((doneTodoCnt / selTodos.length) * 100)}%` }} />
+                            </div>
+                          )}
+                          <div className="flex gap-1.5 pt-1">
+                            <input
+                              type="text"
+                              value={newTodoText}
+                              onChange={(e) => setNewTodoText(e.target.value)}
+                              onKeyDown={(e) => { if (e.key === "Enter") handleAddTodo(); }}
+                              placeholder="输入任务，回车快速添加..."
+                              className="flex-1 px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white focus:outline-none focus:border-sky-500"
+                            />
+                            <button onClick={handleAddTodo} className="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">添加</button>
+                          </div>
+                        </div>
+
+                        <div className="flex-1 overflow-auto p-3 space-y-2">
+                          {sortedTodos.length === 0 ? (
+                            <div className="text-center py-10 text-xs text-slate-400">暂无清单任务，在上方输入框添加一个吧</div>
+                          ) : sortedTodos.map(todo => (
+                            <div key={todo.id} className={`flex items-start gap-2.5 p-2.5 rounded-xl border transition ${todo.done ? "bg-slate-100/70 border-slate-200" : "bg-white border-slate-200 shadow-2xs"}`}>
+                              <input type="checkbox" checked={!!todo.done} onChange={() => toggleTodoDone(todo.id)} className="mt-0.5 w-4 h-4 accent-emerald-600 cursor-pointer" />
+                              <span onClick={() => toggleTodoDone(todo.id)} className={`flex-1 text-xs leading-relaxed cursor-pointer break-words ${todo.done ? "text-slate-400 line-through" : "text-slate-800 font-medium"}`}>{todo.text}</span>
+                              <button onClick={() => deleteTodoItem(todo.id)} className="text-slate-400 hover:text-rose-500 text-xs font-bold px-1" title="删除">✕</button>
+                            </div>
+                          ))}
+                        </div>
+
+                        <div className="p-3 border-t border-slate-200 bg-white">
+                          <button onClick={postponeUndoneTodos} className="w-full py-2 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-extrabold transition">
+                            ⏭️ 把未完成任务顺延到明天
+                          </button>
+                        </div>
+                      </aside>
+                    </div>
+
+                    {/* MODAL: .doc IMPORT PREVIEW */}
+                    {scheduleImportPreview && (
+                      <div className="fixed inset-0 z-[100] bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4">
+                        <div className="w-full max-w-lg bg-white rounded-2xl shadow-2xl p-5 space-y-4">
+                          <div className="flex items-center justify-between">
+                            <h3 className="font-extrabold text-base text-slate-900">📥 教务课表解析预览</h3>
+                            <button onClick={() => setScheduleImportPreview(null)} className="text-slate-400 hover:text-slate-700 font-bold">✕</button>
+                          </div>
+                          <div className="p-3 rounded-xl bg-sky-50 border border-sky-200 text-xs text-sky-900 space-y-2">
+                            <div>文件 <strong>{scheduleImportPreview.fileName}</strong> 成功解析 <strong>{scheduleImportPreview.courses.length}</strong> 条课程块！</div>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                              <div>
+                                <label className="font-bold text-slate-700 block mb-0.5">识别学期名称</label>
+                                <input type="text" value={scheduleImportPreview.semesterName || ""} onChange={(e) => {
+                                  const nm = e.target.value;
+                                  setScheduleImportPreview(prev => ({ ...prev, semesterName: nm, startDate: guessSemesterStartMonday(nm) }));
+                                }} className="w-full px-2.5 py-1.5 rounded-lg border border-sky-300 bg-white text-slate-900 font-bold" />
+                              </div>
+                              <div>
+                                <label className="font-bold text-slate-700 block mb-0.5">开学第 1 周周一</label>
+                                <input type="date" value={scheduleImportPreview.startDate || "2026-09-07"} onChange={(e) => setScheduleImportPreview(prev => ({ ...prev, startDate: e.target.value }))} className="w-full px-2.5 py-1.5 rounded-lg border border-sky-300 bg-white text-slate-900 font-bold" />
+                              </div>
+                            </div>
+                          </div>
+                          <div className="max-h-60 overflow-auto space-y-1.5 pr-1">
+                            {scheduleImportPreview.courses.slice(0, 20).map(c => (
+                              <div key={c.id} className="p-2 rounded-lg border border-slate-200 text-xs flex items-center justify-between gap-2">
+                                <div className="min-w-0">
+                                  <div className="font-bold text-slate-800 truncate">{c.title}</div>
+                                  <div className="text-[11px] text-slate-500 truncate">周{["一", "二", "三", "四", "五", "六", "日"][c.dayOfWeek - 1]} {c.startTime}-{c.endTime} · {c.startWeek}-{c.endWeek}周{c.weekType === "odd" ? "(单)" : c.weekType === "even" ? "(双)" : ""} · {c.location || "待定"}</div>
+                                </div>
+                                <span className="w-3 h-3 rounded-full shrink-0" style={{ backgroundColor: c.color?.border || "#38bdf8" }} />
+                              </div>
+                            ))}
+                            {scheduleImportPreview.courses.length > 20 && (
+                              <div className="text-center text-[11px] text-slate-400">... 还有 {scheduleImportPreview.courses.length - 20} 条课程</div>
+                            )}
+                          </div>
+                          <div className="flex flex-wrap gap-2 pt-1">
+                            <button onClick={() => confirmImportCourses("replace")} className="flex-1 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-extrabold">确认导入（覆盖本学期）</button>
+                            <button onClick={() => confirmImportCourses("merge")} className="flex-1 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">合并到本学期</button>
+                            <button onClick={() => setScheduleImportPreview(null)} className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">取消</button>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+
+                    {/* MODAL: CREATE / EDIT EVENT OR COURSE / VIEW EXAM */}
+                    {scheduleEventModal && (
+                      <div className="fixed inset-0 z-[100] bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4">
+                        <div className="w-full max-w-md bg-white rounded-2xl shadow-2xl p-5 space-y-3.5">
+                          <div className="flex items-center justify-between">
+                            <h3 className="font-extrabold text-base text-slate-900">
+                              {scheduleEventModal.kind === "create" ? "＋ 新建日程" : scheduleEventModal.kind === "edit_event" ? "✏️ 编辑日程" : scheduleEventModal.kind === "edit_course" ? "📚 课程详情" : "📝 考试安排"}
+                            </h3>
+                            <button onClick={() => setScheduleEventModal(null)} className="text-slate-400 hover:text-slate-700 font-bold">✕</button>
+                          </div>
+
+                          {scheduleEventModal.kind === "view_exam" ? (
+                            <div className="space-y-2 text-xs text-slate-700">
+                              <div><strong>科目：</strong>{scheduleEventModal.data.subject}</div>
+                              <div><strong>日期：</strong>{scheduleEventModal.data.date}</div>
+                              <div><strong>时间：</strong>{scheduleEventModal.data.time || "待定"}</div>
+                              {examRoomsMap[scheduleEventModal.data.id] && <div><strong>考场：</strong>{examRoomsMap[scheduleEventModal.data.id]}</div>}
+                            </div>
+                          ) : (
+                            <div className="space-y-2.5 text-xs">
+                              <div>
+                                <label className="font-bold text-slate-600 block mb-1">标题</label>
+                                <input type="text" value={scheduleEventModal.data.title || ""} onChange={(e) => setScheduleEventModal(prev => ({ ...prev, data: { ...prev.data, title: e.target.value } }))} className="w-full px-3 py-2 rounded-lg border border-slate-300" placeholder="如：病理生理学实验 / 复习内科学" />
+                              </div>
+                              {scheduleEventModal.kind !== "edit_course" && (
+                                <div>
+                                  <label className="font-bold text-slate-600 block mb-1">日期</label>
+                                  <input type="date" value={scheduleEventModal.data.date || ""} onChange={(e) => setScheduleEventModal(prev => ({ ...prev, data: { ...prev.data, date: e.target.value } }))} className="w-full px-3 py-2 rounded-lg border border-slate-300" />
+                                </div>
+                              )}
+                              <div className="grid grid-cols-2 gap-2">
+                                <div>
+                                  <label className="font-bold text-slate-600 block mb-1">开始时间</label>
+                                  <input type="time" value={scheduleEventModal.data.startTime || ""} onChange={(e) => setScheduleEventModal(prev => ({ ...prev, data: { ...prev.data, startTime: e.target.value } }))} className="w-full px-3 py-2 rounded-lg border border-slate-300" />
+                                </div>
+                                <div>
+                                  <label className="font-bold text-slate-600 block mb-1">结束时间</label>
+                                  <input type="time" value={scheduleEventModal.data.endTime || ""} onChange={(e) => setScheduleEventModal(prev => ({ ...prev, data: { ...prev.data, endTime: e.target.value } }))} className="w-full px-3 py-2 rounded-lg border border-slate-300" />
+                                </div>
+                              </div>
+                              <div>
+                                <label className="font-bold text-slate-600 block mb-1">地点</label>
+                                <input type="text" value={scheduleEventModal.data.location || ""} onChange={(e) => setScheduleEventModal(prev => ({ ...prev, data: { ...prev.data, location: e.target.value } }))} className="w-full px-3 py-2 rounded-lg border border-slate-300" placeholder="可选" />
+                              </div>
+                              {scheduleEventModal.kind === "edit_course" && (
+                                <div className="space-y-2.5">
+                                  <div className="grid grid-cols-3 gap-2">
+                                    <div>
+                                      <label className="font-bold text-slate-600 block mb-1">星期几</label>
+                                      <select value={scheduleEventModal.data.dayOfWeek || 1} onChange={(e) => setScheduleEventModal(prev => ({ ...prev, data: { ...prev.data, dayOfWeek: Number(e.target.value) } }))} className="w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white">
+                                        {["周一", "周二", "周三", "周四", "周五", "周六", "周日"].map((d, idx) => <option key={idx} value={idx + 1}>{d}</option>)}
+                                      </select>
+                                    </div>
+                                    <div>
+                                      <label className="font-bold text-slate-600 block mb-1">起始周</label>
+                                      <input type="number" min={1} max={30} value={scheduleEventModal.data.startWeek || 1} onChange={(e) => setScheduleEventModal(prev => ({ ...prev, data: { ...prev.data, startWeek: Number(e.target.value) } }))} className="w-full px-2 py-1.5 rounded-lg border border-slate-300" />
+                                    </div>
+                                    <div>
+                                      <label className="font-bold text-slate-600 block mb-1">结束周</label>
+                                      <input type="number" min={1} max={30} value={scheduleEventModal.data.endWeek || 17} onChange={(e) => setScheduleEventModal(prev => ({ ...prev, data: { ...prev.data, endWeek: Number(e.target.value) } }))} className="w-full px-2 py-1.5 rounded-lg border border-slate-300" />
+                                    </div>
+                                  </div>
+                                  <div className="grid grid-cols-2 gap-2">
+                                    <div>
+                                      <label className="font-bold text-slate-600 block mb-1">单双周</label>
+                                      <select value={scheduleEventModal.data.weekType || "all"} onChange={(e) => setScheduleEventModal(prev => ({ ...prev, data: { ...prev.data, weekType: e.target.value } }))} className="w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white">
+                                        <option value="all">每周</option>
+                                        <option value="odd">仅单周</option>
+                                        <option value="even">仅双周</option>
+                                      </select>
+                                    </div>
+                                    <div>
+                                      <label className="font-bold text-slate-600 block mb-1">任课教师</label>
+                                      <input type="text" value={scheduleEventModal.data.teacher || ""} onChange={(e) => setScheduleEventModal(prev => ({ ...prev, data: { ...prev.data, teacher: e.target.value } }))} className="w-full px-2 py-1.5 rounded-lg border border-slate-300" />
+                                    </div>
+                                  </div>
+                                  <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-[11px] text-slate-600 space-y-1">
+                                    <div><strong>完整名称：</strong>{scheduleEventModal.data.rawName || scheduleEventModal.data.title}</div>
+                                    <div><strong>完整地点：</strong>{scheduleEventModal.data.fullLocation || scheduleEventModal.data.location || "无"}</div>
+                                    {scheduleEventModal.clickedDate && <div><strong>当前选中：</strong>{scheduleEventModal.clickedDate}（第 {scheduleEventModal.clickedTeachWeek || "?"} 周）</div>}
+                                  </div>
+                                  <div className="grid grid-cols-2 gap-2 pt-1">
+                                    <button type="button" onClick={skipCourseToday} className="py-2 px-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-800 text-[11px] font-extrabold">
+                                      ⏭ 仅取消本节（跳过今天）
+                                    </button>
+                                    <button type="button" onClick={truncateCourseFromWeek} className="py-2 px-2 rounded-xl bg-orange-50 hover:bg-orange-100 border border-orange-300 text-orange-800 text-[11px] font-extrabold">
+                                      ✂️ 从第 {scheduleEventModal.clickedTeachWeek || 1} 周起提前结课
+                                    </button>
+                                  </div>
+                                </div>
+                              )}
+                              {scheduleEventModal.kind !== "edit_course" && (
+                                <div>
+                                  <label className="font-bold text-slate-600 block mb-1">备注</label>
+                                  <textarea rows={2} value={scheduleEventModal.data.note || ""} onChange={(e) => setScheduleEventModal(prev => ({ ...prev, data: { ...prev.data, note: e.target.value } }))} className="w-full px-3 py-2 rounded-lg border border-slate-300" placeholder="可选备注" />
+                                </div>
+                              )}
+                              <div className="flex items-center gap-1.5 pt-1">
+                                <span className="font-bold text-slate-600 mr-1">色标：</span>
+                                {SCHEDULE_COLORS.slice(0, 8).map((c, idx) => (
+                                  <button key={idx} type="button" onClick={() => setScheduleEventModal(prev => ({ ...prev, data: { ...prev.data, color: c } }))} className={`w-5 h-5 rounded-full border-2 ${scheduleEventModal.data.color?.border === c.border ? "border-slate-900 scale-110" : "border-transparent"}`} style={{ backgroundColor: c.border }} />
+                                ))}
+                              </div>
+                            </div>
+                          )}
+
+                          <div className="flex items-center justify-between gap-2 pt-2">
+                            {(scheduleEventModal.kind === "edit_event" || scheduleEventModal.kind === "edit_course") ? (
+                              <button onClick={deleteModalItem} className="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-extrabold">{scheduleEventModal.kind === "edit_course" ? "🗑 删除整条课程" : "🗑 删除"}</button>
+                            ) : <span />}
+                            <div className="flex gap-2">
+                              <button onClick={() => setScheduleEventModal(null)} className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">关闭</button>
+                              {scheduleEventModal.kind !== "view_exam" && (
+                                <button onClick={saveEventModal} className="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-extrabold">保存</button>
+                              )}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+
+                    {/* MODAL: NOTIFICATION SETTINGS */}
+                    {showNotifSettingsModal && (
+                      <div className="fixed inset-0 z-[100] bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4">
+                        <div className="w-full max-w-md bg-white rounded-2xl shadow-2xl p-5 space-y-4">
+                          <div className="flex items-center justify-between">
+                            <h3 className="font-extrabold text-base text-slate-900">🔔 课程与日程提醒设置</h3>
+                            <button onClick={() => setShowNotifSettingsModal(false)} className="text-slate-400 hover:text-slate-700 font-bold">✕</button>
+                          </div>
+                          <div className="space-y-3 text-xs">
+                            <label className="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
+                              <div>
+                                <div className="font-extrabold text-slate-800">开启系统提醒</div>
+                                <div className="text-[11px] text-slate-500">支持 Android 后台定时闹钟与 Windows 右下角弹窗</div>
+                              </div>
+                              <input type="checkbox" checked={!!notifSettings.enabled} onChange={(e) => {
+                                const next = { ...notifSettings, enabled: e.target.checked };
+                                setNotifSettings(next);
+                                safeSetLS("ykb_notif_settings_v1", next);
+                              }} className="w-4 h-4 accent-sky-600" />
+                            </label>
+                            <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+                              <div className="font-extrabold text-slate-800">课前/日程提前提醒时间</div>
+                              <div className="grid grid-cols-4 gap-1.5">
+                                {[5, 10, 15, 30].map(m => (
+                                  <button key={m} type="button" onClick={() => {
+                                    const next = { ...notifSettings, advanceMinutes: m };
+                                    setNotifSettings(next);
+                                    safeSetLS("ykb_notif_settings_v1", next);
+                                  }} className={`py-1.5 rounded-lg font-extrabold border ${Number(notifSettings.advanceMinutes) === m ? "bg-sky-600 text-white border-sky-600" : "bg-white text-slate-700 border-slate-300"}`}>
+                                    提前 {m} 分
+                                  </button>
+                                ))}
+                              </div>
+                            </div>
+                            <label className="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
+                              <div>
+                                <div className="font-extrabold text-slate-800">每日 23:00 未完成清单提醒</div>
+                                <div className="text-[11px] text-slate-500">若当天仍有未勾掉的 Todo 任务，准点推送提醒</div>
+                              </div>
+                              <input type="checkbox" checked={!!notifSettings.todoReminderEnabled} onChange={(e) => {
+                                const next = { ...notifSettings, todoReminderEnabled: e.target.checked };
+                                setNotifSettings(next);
+                                safeSetLS("ykb_notif_settings_v1", next);
+                              }} className="w-4 h-4 accent-emerald-600" />
+                            </label>
+                          </div>
+                          <div className="flex items-center justify-between gap-2 pt-1">
+                            <button type="button" onClick={async () => {
+                              try {
+                                const capNotif = window.Capacitor?.Plugins?.LocalNotifier;
+                                if (capNotif && typeof capNotif.requestPermission === "function") {
+                                  const perm = await capNotif.requestPermission();
+                                  if (!perm?.granted) {
+                                    showToast("未授予系统通知权限，请在系统设置中开启", "error");
+                                    return;
+                                  }
+                                }
+                              } catch {}
+                              await sendNativeNotification("🔔 鸭考帮测试通知", "课程与日程提醒通道工作正常！", showToast);
+                              showToast("已发送测试通知", "success");
+                            }} className="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold">
+                              🔔 发送测试通知
+                            </button>
+                            <button type="button" onClick={() => setShowNotifSettingsModal(false)} className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold">完成</button>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
                 );
               })()}
 

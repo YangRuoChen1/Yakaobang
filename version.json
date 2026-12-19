@@ -1,7 +1,7 @@
 {
-  "version": "1.1.8",
+  "version": "1.2.1",
   "updatedAt": "2026-12-18",
-  "notes": "新增国内多镜像 CDN 自动兜底（解决无 VPN 初次同步切片失败），并重构基于设备维度的 dailyLogs 多端合并与实时后台同步机制",
+  "notes": "升级课表多学期独立存档与导入确认弹窗（默认 2026-09-07 开学）、支持单节取消与提前结课，并新增 Android 后台闹钟与 Windows 原生右下角弹窗提醒",
   "downloadUrl": "https://github.com/YangRuoChen1/Yakaobang/releases/tag/latest-build",
   "apkUrl": "https://github.com/YangRuoChen1/Yakaobang/releases/download/latest-build/YaKaoBang-Android.apk"
 }
