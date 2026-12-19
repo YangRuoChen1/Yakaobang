@@ -581,7 +581,8 @@
     const decodeCred = (s) => { try { return decodeURIComponent(escape(atob(s || ""))); } catch { return ""; } };
     const safeGetLS = (key, fallback) => { try { const r = localStorage.getItem(key); return r ? JSON.parse(r) : fallback; } catch { return fallback; } };
     const safeSetLS = (key, val) => { try { localStorage.setItem(key, JSON.stringify(val)); } catch {} };
-    const getUserKey = (uname, suffix) => `ykb_u_${uname || "guest"}_${suffix}`;
+    const normalizeUserId = (uname) => String(uname || "guest").trim().toLowerCase() || "guest";
+    const getUserKey = (uname, suffix) => `ykb_u_${normalizeUserId(uname)}_${suffix}`;
 
     // =========================================================================
     // 4. HELPERS: STUDY DAY, CHUNKING, MARKDOWN+KATEX, IMAGE COMPRESSION, FSRS
@@ -1031,9 +1032,9 @@
       return formatDateYMD(dt);
     }
 
-    function getNotifSettings() {
+    function getNotifSettings(uname = "guest") {
       const def = { enabled: true, advanceMinutes: 10, todoReminderEnabled: true, todoReminderTime: "23:00" };
-      const saved = safeGetLS("ykb_notif_settings_v1", null);
+      const saved = safeGetLS(getUserKey(uname, "notif_settings_v1"), null);
       return saved && typeof saved === "object" ? { ...def, ...saved } : def;
     }
 
@@ -1080,17 +1081,18 @@
       return false;
     }
 
-    function migrateScheduleSemesters(meta, legacyCourses) {
+    function migrateScheduleSemesters(meta, legacyCourses, uname = "guest") {
       const m = meta && typeof meta === "object" ? { ...meta } : {};
       let startStr = m.termStartMonday || m.semesterStartDate || "2026-09-07";
-      const migratedFlag = safeGetLS("ykb_migrated_sem_20260907", "");
+      const migKey = getUserKey(uname, "migrated_sem_20260907");
+      const migratedFlag = safeGetLS(migKey, "");
       if (migratedFlag !== "1" && startStr === "2026-08-31") {
         startStr = "2026-09-07";
-        safeSetLS("ykb_migrated_sem_20260907", "1");
+        safeSetLS(migKey, "1");
       }
       const sems = (m.semesters && typeof m.semesters === "object") ? { ...m.semesters } : {};
       Object.keys(sems).forEach(k => {
-        if (sems[k] && sems[k].startDate === "2026-08-31" && safeGetLS("ykb_migrated_sem_20260907", "") === "1") {
+        if (sems[k] && sems[k].startDate === "2026-08-31" && safeGetLS(migKey, "") === "1") {
           sems[k] = { ...sems[k], startDate: "2026-09-07" };
         }
       });
@@ -1538,8 +1540,9 @@
       const [courseTable, setCourseTable] = useState([]);
       const [customEvents, setCustomEvents] = useState([]);
       const [dailyTodos, setDailyTodos] = useState({});
-      const [notifSettings, setNotifSettings] = useState(() => getNotifSettings());
+      const [notifSettings, setNotifSettings] = useState(() => getNotifSettings(currentUser));
       const [showNotifSettingsModal, setShowNotifSettingsModal] = useState(false);
+      const loadedUserRef = useRef("");
 
       // Dirty tracking for incremental sync & exit prompt
       const dirtyProgRef = useRef(false);
@@ -1577,6 +1580,25 @@
 
       // Load Global & User Data from IndexedDB on startup / user switch
       const loadUserFromIDB = useCallback(async (uname) => {
+        const normUname = normalizeUserId(uname);
+        loadedUserRef.current = "";
+        setIdbReady(false);
+        // Immediately clear previous account's schedule/todo state & Android alarms to prevent cross-account leakage
+        setScheduleMeta(DEFAULT_SCHEDULE_META);
+        setCourseTable([]);
+        setCustomEvents([]);
+        setDailyTodos({});
+        scheduleMetaRef.current = DEFAULT_SCHEDULE_META;
+        courseTableRef.current = [];
+        customEventsRef.current = [];
+        dailyTodosRef.current = {};
+        setScheduleEventModal(null);
+        setScheduleImportPreview(null);
+        setNotifSettings(getNotifSettings(normUname));
+        try {
+          window.Capacitor?.Plugins?.LocalNotifier?.syncAlarms?.({ alarms: [] }).catch(() => {});
+        } catch {}
+
         const [gCur, gQs, gSlides, gSlideSecs, gSlidesOn, gExams, gKn, uAtt, uMis, uMrk, uNot, uHl, uLog, uPos, uRooms, uSchMeta, uCourses, uEvents, uTodos] = await Promise.all([
           idbGet("ykb_global_curriculum_v1", DEFAULT_CURRICULUM),
           idbGet("ykb_global_questions_v1", SAMPLE_QUESTIONS),
@@ -1640,14 +1662,20 @@
         setExams(Array.isArray(gExams) ? gExams : []);
         setKnowledgeChapters(Array.isArray(gKn) ? gKn : []);
         setExamRoomsMap(uRooms || {});
-        setScheduleMeta(migrateScheduleSemesters(uSchMeta && typeof uSchMeta === "object" ? { ...DEFAULT_SCHEDULE_META, ...uSchMeta } : DEFAULT_SCHEDULE_META, Array.isArray(uCourses) ? uCourses : []));
+        const migratedSchMeta = migrateScheduleSemesters(uSchMeta && typeof uSchMeta === "object" ? { ...DEFAULT_SCHEDULE_META, ...uSchMeta } : DEFAULT_SCHEDULE_META, Array.isArray(uCourses) ? uCourses : [], normUname);
+        setScheduleMeta(migratedSchMeta);
         setCourseTable(Array.isArray(uCourses) ? uCourses : []);
         setCustomEvents(Array.isArray(uEvents) ? uEvents : []);
         setDailyTodos(uTodos && typeof uTodos === "object" ? uTodos : {});
+        scheduleMetaRef.current = migratedSchMeta;
+        courseTableRef.current = Array.isArray(uCourses) ? uCourses : [];
+        customEventsRef.current = Array.isArray(uEvents) ? uEvents : [];
+        dailyTodosRef.current = uTodos && typeof uTodos === "object" ? uTodos : {};
         dirtyProgRef.current = false;
         dirtyNotesRef.current = false;
         setHasUnsynced(false);
-        setLastSyncAtState(Number(safeGetLS(getUserKey(uname, "lastSyncAt"), 0) || 0));
+        setLastSyncAtState(Number(safeGetLS(getUserKey(normUname, "lastSyncAt"), 0) || 0));
+        loadedUserRef.current = normUname;
         setIdbReady(true);
       }, []);
 
@@ -1695,11 +1723,11 @@
       useEffect(() => { if (idbReady && currentUser !== "guest") idbSet(getUserKey(currentUser, "lastPos"), lastPosMap); }, [lastPosMap, currentUser, idbReady]);
       useEffect(() => { if (idbReady) idbSet("ykb_global_exams_v1", exams); }, [exams, idbReady]);
       useEffect(() => { if (idbReady) idbSet("ykb_global_knowledge_v1", knowledgeChapters); }, [knowledgeChapters, idbReady]);
-      useEffect(() => { if (idbReady && currentUser !== "guest") idbSet(getUserKey(currentUser, "examRooms"), examRoomsMap); }, [examRoomsMap, currentUser, idbReady]);
-      useEffect(() => { if (idbReady) idbSet(getUserKey(currentUser, "scheduleMeta"), scheduleMeta); }, [scheduleMeta, currentUser, idbReady]);
-      useEffect(() => { if (idbReady) idbSet(getUserKey(currentUser, "courseTable"), courseTable); }, [courseTable, currentUser, idbReady]);
-      useEffect(() => { if (idbReady) idbSet(getUserKey(currentUser, "customEvents"), customEvents); }, [customEvents, currentUser, idbReady]);
-      useEffect(() => { if (idbReady) idbSet(getUserKey(currentUser, "dailyTodos"), dailyTodos); }, [dailyTodos, currentUser, idbReady]);
+      useEffect(() => { if (idbReady && currentUser !== "guest" && loadedUserRef.current === normalizeUserId(currentUser)) idbSet(getUserKey(currentUser, "examRooms"), examRoomsMap); }, [examRoomsMap, currentUser, idbReady]);
+      useEffect(() => { if (idbReady && loadedUserRef.current === normalizeUserId(currentUser)) idbSet(getUserKey(currentUser, "scheduleMeta"), scheduleMeta); }, [scheduleMeta, currentUser, idbReady]);
+      useEffect(() => { if (idbReady && loadedUserRef.current === normalizeUserId(currentUser)) idbSet(getUserKey(currentUser, "courseTable"), courseTable); }, [courseTable, currentUser, idbReady]);
+      useEffect(() => { if (idbReady && loadedUserRef.current === normalizeUserId(currentUser)) idbSet(getUserKey(currentUser, "customEvents"), customEvents); }, [customEvents, currentUser, idbReady]);
+      useEffect(() => { if (idbReady && loadedUserRef.current === normalizeUserId(currentUser)) idbSet(getUserKey(currentUser, "dailyTodos"), dailyTodos); }, [dailyTodos, currentUser, idbReady]);
 
       const markProgDirty = () => { dirtyProgRef.current = true; setHasUnsynced(true); };
       const markNotesDirty = () => { dirtyNotesRef.current = true; setHasUnsynced(true); };
@@ -1867,7 +1895,8 @@
           const todayStr = formatDateYMD(now);
           const nowMin = now.getHours() * 60 + now.getMinutes();
           const advMin = Number(notifSettings.advanceMinutes || 10);
-          const rawKeys = safeGetLS("ykb_notified_keys_v1", {});
+          const notifiedLsKey = getUserKey(currentUser, "notified_keys_v1");
+          const rawKeys = safeGetLS(notifiedLsKey, {});
           const notifiedMap = (rawKeys && typeof rawKeys === "object") ? { ...rawKeys } : {};
           const cutoffStr = addDaysYMD(todayStr, -3);
           let mapChanged = false;
@@ -1925,12 +1954,12 @@
             }
           }
 
-          if (mapChanged) safeSetLS("ykb_notified_keys_v1", notifiedMap);
+          if (mapChanged) safeSetLS(notifiedLsKey, notifiedMap);
         };
         checkAndNotify();
         const iv = setInterval(checkAndNotify, 30000);
         return () => clearInterval(iv);
-      }, [idbReady, notifSettings, getCoursesForDateAcrossSemesters]);
+      }, [idbReady, currentUser, notifSettings, getCoursesForDateAcrossSemesters]);
 
       // Active Practice Session & Idle Detection
       const [session, setSession] = useState(null);
@@ -3458,11 +3487,12 @@
 
       // User Progress Incremental Pull & Push (Only uploads/downloads changed parts!)
       const syncUserProgress = useCallback(async (mode = "auto_pull", silent = false, useKeepalive = false) => {
-        if (!currentUser || currentUser === "guest") return;
+        const normUser = normalizeUserId(currentUser);
+        if (!normUser || normUser === "guest") return;
         const baseUrl = cloudCfg.url.replace(/\/rest\/v1\/?$/, "").replace(/\/$/, "");
-        const uMetaKey = `ykb_u_${currentUser}_meta`;
-        const uProgKey = `ykb_u_${currentUser}_prog`;
-        const uNotesKey = `ykb_u_${currentUser}_notes`;
+        const uMetaKey = `ykb_u_${normUser}_meta`;
+        const uProgKey = `ykb_u_${normUser}_prog`;
+        const uNotesKey = `ykb_u_${normUser}_notes`;
 
         try {
           if (!silent && (mode === "pull" || mode === "auto_pull")) setSyncProgress({ label: "正在拉取云端个人进度与笔记...", pct: 35, detail: currentUser });
@@ -3528,7 +3558,7 @@
                   }
                   if (pd.scheduleMeta && typeof pd.scheduleMeta === "object") {
                     const curMeta = scheduleMetaRef.current || DEFAULT_SCHEDULE_META;
-                    const cloudMeta = migrateScheduleSemesters(pd.scheduleMeta, pd.courseTable);
+                    const cloudMeta = migrateScheduleSemesters(pd.scheduleMeta, pd.courseTable, normUser);
                     const mergedSems = { ...(cloudMeta.semesters || {}) };
                     Object.entries(curMeta.semesters || {}).forEach(([sk, sv]) => {
                       if (!mergedSems[sk] || Number(sv?.updatedAt || 0) >= Number(mergedSems[sk]?.updatedAt || 0)) {
@@ -3538,7 +3568,7 @@
                     const rawNext = Number(pd.scheduleMeta.updatedAt || 0) > Number(curMeta.updatedAt || 0)
                       ? { ...DEFAULT_SCHEDULE_META, ...curMeta, ...cloudMeta, semesters: mergedSems }
                       : { ...DEFAULT_SCHEDULE_META, ...cloudMeta, ...curMeta, semesters: mergedSems };
-                    const nextMeta = migrateScheduleSemesters(rawNext, pd.courseTable);
+                    const nextMeta = migrateScheduleSemesters(rawNext, pd.courseTable, normUser);
                     scheduleMetaRef.current = nextMeta;
                     setScheduleMeta(nextMeta);
                   }
@@ -6870,7 +6900,7 @@
                               <input type="checkbox" checked={!!notifSettings.enabled} onChange={(e) => {
                                 const next = { ...notifSettings, enabled: e.target.checked };
                                 setNotifSettings(next);
-                                safeSetLS("ykb_notif_settings_v1", next);
+                                safeSetLS(getUserKey(currentUser, "notif_settings_v1"), next);
                               }} className="w-4 h-4 accent-sky-600" />
                             </label>
                             <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
@@ -6880,7 +6910,7 @@
                                   <button key={m} type="button" onClick={() => {
                                     const next = { ...notifSettings, advanceMinutes: m };
                                     setNotifSettings(next);
-                                    safeSetLS("ykb_notif_settings_v1", next);
+                                    safeSetLS(getUserKey(currentUser, "notif_settings_v1"), next);
                                   }} className={`py-1.5 rounded-lg font-extrabold border ${Number(notifSettings.advanceMinutes) === m ? "bg-sky-600 text-white border-sky-600" : "bg-white text-slate-700 border-slate-300"}`}>
                                     提前 {m} 分
                                   </button>
@@ -6895,7 +6925,7 @@
                               <input type="checkbox" checked={!!notifSettings.todoReminderEnabled} onChange={(e) => {
                                 const next = { ...notifSettings, todoReminderEnabled: e.target.checked };
                                 setNotifSettings(next);
-                                safeSetLS("ykb_notif_settings_v1", next);
+                                safeSetLS(getUserKey(currentUser, "notif_settings_v1"), next);
                               }} className="w-4 h-4 accent-emerald-600" />
                             </label>
                           </div>
@@ -7882,7 +7912,25 @@
                     <div className="flex justify-between font-bold text-base"><span>账号、增量同步与本地保底备份</span><button onClick={() => setShowAuthModal(false)}><Icon name="x" className="w-5 h-5" /></button></div>
                     <div className="p-3 bg-slate-50 rounded-xl border flex justify-between items-center">
                       <span>当前账号: <strong>{currentUser}</strong> {isAdmin && <span className="ml-1 px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">管理员</span>}</span>
-                      <button onClick={async () => { await syncUserProgress("push", true); manualLogoutRef.current = true; setUserToken(""); setRefreshToken(""); setCurrentUser("guest"); setShowAuthModal(false); }} className="text-rose-600 font-bold">保存并退出</button>
+                      <button onClick={async () => {
+                        await syncUserProgress("push", true);
+                        manualLogoutRef.current = true;
+                        setScheduleMeta(DEFAULT_SCHEDULE_META);
+                        setCourseTable([]);
+                        setCustomEvents([]);
+                        setDailyTodos({});
+                        scheduleMetaRef.current = DEFAULT_SCHEDULE_META;
+                        courseTableRef.current = [];
+                        customEventsRef.current = [];
+                        dailyTodosRef.current = {};
+                        setScheduleEventModal(null);
+                        setScheduleImportPreview(null);
+                        try { window.Capacitor?.Plugins?.LocalNotifier?.syncAlarms?.({ alarms: [] }).catch(() => {}); } catch {}
+                        setUserToken("");
+                        setRefreshToken("");
+                        setCurrentUser("guest");
+                        setShowAuthModal(false);
+                      }} className="text-rose-600 font-bold">保存并退出</button>
                     </div>
                     <div className="flex gap-2">
                       <button disabled={cloudBusy} onClick={() => syncUserProgress("push", false)} className="flex-1 py-2.5 rounded-xl bg-blue-700 text-white font-bold">增量上传进度与笔记</button>
