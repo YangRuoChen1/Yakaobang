@@ -1,7 +1,7 @@
 {
-  "version": "1.2.1",
-  "updatedAt": "2026-12-18",
-  "notes": "升级课表多学期独立存档与导入确认弹窗（默认 2026-09-07 开学）、支持单节取消与提前结课，并新增 Android 后台闹钟与 Windows 原生右下角弹窗提醒",
+  "version": "1.2.2",
+  "updatedAt": "2026-12-20",
+  "notes": "升级知识点掌握状态按账号持久化与大小板块联动同步、全站搜索上下文片段高亮与精准直达、题目荧光笔单处擦除/橡皮擦模式/清空及多端防回弹同步",
   "downloadUrl": "https://github.com/YangRuoChen1/Yakaobang/releases/tag/latest-build",
   "apkUrl": "https://github.com/YangRuoChen1/Yakaobang/releases/download/latest-build/YaKaoBang-Android.apk"
 }

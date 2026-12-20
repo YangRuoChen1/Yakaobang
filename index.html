@@ -116,7 +116,7 @@
       // =========================================================================
       // IN-APP AUTO UPDATE CHECK (GitHub Releases latest-build)
       // =========================================================================
-      window.__YAKAOBANG_APP_VERSION__ = "1.2.1";
+      window.__YAKAOBANG_APP_VERSION__ = "1.2.2";
       window.__YAKAOBANG_BUILD_TIME__ = "2026-12-09T17:04:05.221Z";
       try {
         const _initUpdater = window.Capacitor?.Plugins?.AppUpdater;
@@ -313,7 +313,17 @@
     #root header {
       padding-top: calc(0.75rem + env(safe-area-inset-top));
     }
-    mark.ykb-hl { background-color: #fef08a; color: #0f172a; padding: 0 2px; border-radius: 2px; }
+    mark.ykb-hl { background-color: #fef08a; color: #0f172a; padding: 0 2px; border-radius: 3px; cursor: pointer; transition: opacity 0.15s, box-shadow 0.15s; }
+    mark.ykb-hl-yellow { background-color: #fef08a; }
+    mark.ykb-hl-green { background-color: #bbf7d0; }
+    mark.ykb-hl-blue { background-color: #bae6fd; }
+    mark.ykb-hl-pink { background-color: #fbcfe8; }
+    .ykb-eraser-on mark.ykb-hl:hover { opacity: 0.55; text-decoration: line-through; box-shadow: 0 0 0 2px #f43f5e; cursor: crosshair; }
+    @keyframes ykbJumpPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+      25%, 65% { box-shadow: 0 0 0 5px rgba(245, 158, 11, 0.55); background-color: #fffbeb; }
+    }
+    .ykb-jump-flash { animation: ykbJumpPulse 1.5s ease-in-out 1; }
     .md-body h1, .md-body h2, .md-body h3 { font-weight: 800; margin: 0.6em 0 0.3em; }
     .md-body h1 { font-size: 1.25em; }
     .md-body h2 { font-size: 1.12em; }
@@ -1274,16 +1284,118 @@
       }
     }
 
+    function isKnDone(map, key) {
+      if (!map || typeof map !== "object") return false;
+      const v = map[key];
+      if (v === true) return true;
+      return !!(v && typeof v === "object" && v.done);
+    }
+
+    function mergeKnowledgeMastered(localMap, cloudMap) {
+      const merged = {};
+      const allKeys = new Set([...Object.keys(localMap || {}), ...Object.keys(cloudMap || {})]);
+      allKeys.forEach(k => {
+        const lv = localMap?.[k];
+        const rv = cloudMap?.[k];
+        if (lv === undefined) {
+          merged[k] = typeof rv === "object" && rv !== null ? { done: !!rv.done, updatedAt: Number(rv.updatedAt || 0) } : { done: !!rv, updatedAt: 0 };
+          return;
+        }
+        if (rv === undefined) {
+          merged[k] = typeof lv === "object" && lv !== null ? { done: !!lv.done, updatedAt: Number(lv.updatedAt || 0) } : { done: !!lv, updatedAt: 0 };
+          return;
+        }
+        const lObj = typeof lv === "object" && lv !== null ? { done: !!lv.done, updatedAt: Number(lv.updatedAt || 0) } : { done: !!lv, updatedAt: 0 };
+        const rObj = typeof rv === "object" && rv !== null ? { done: !!rv.done, updatedAt: Number(rv.updatedAt || 0) } : { done: !!rv, updatedAt: 0 };
+        if (lObj.updatedAt > rObj.updatedAt) merged[k] = lObj;
+        else if (rObj.updatedAt > lObj.updatedAt) merged[k] = rObj;
+        else merged[k] = lObj;
+      });
+      return merged;
+    }
+
+    function getHlItems(val) {
+      if (!val) return [];
+      const rawArr = Array.isArray(val) ? val : (Array.isArray(val.items) ? val.items : []);
+      const seen = new Set();
+      const out = [];
+      rawArr.forEach(item => {
+        const text = typeof item === "string" ? item.trim() : (item && typeof item.text === "string" ? item.text.trim() : "");
+        if (!text || text.length < 1 || seen.has(text)) return;
+        seen.add(text);
+        const color = (item && typeof item === "object" && item.color) ? String(item.color) : "yellow";
+        out.push({ text, color });
+      });
+      return out;
+    }
+
+    function getHlUpdatedAt(val) {
+      return (val && typeof val === "object" && !Array.isArray(val)) ? Number(val.updatedAt || 0) : 0;
+    }
+
+    function mergeHighlightsMaps(localMap, cloudMap) {
+      const merged = {};
+      const allKeys = new Set([...Object.keys(localMap || {}), ...Object.keys(cloudMap || {})]);
+      allKeys.forEach(qid => {
+        const lv = localMap?.[qid];
+        const rv = cloudMap?.[qid];
+        if (lv === undefined) { merged[qid] = rv; return; }
+        if (rv === undefined) { merged[qid] = lv; return; }
+        const lAt = getHlUpdatedAt(lv);
+        const rAt = getHlUpdatedAt(rv);
+        if (lAt > rAt) {
+          merged[qid] = lv;
+        } else if (rAt > lAt) {
+          merged[qid] = rv;
+        } else {
+          // Both legacy (updatedAt === 0): prefer local if it exists with items, else cloud
+          const lItems = getHlItems(lv);
+          const rItems = getHlItems(rv);
+          merged[qid] = lItems.length >= rItems.length ? lv : rv;
+        }
+      });
+      return merged;
+    }
+
+    function extractMatchSnippet(text, query, radius = 26) {
+      const q = String(query || "").trim();
+      const plain = String(text || "")
+        .replace(/```[\s\S]*?```/g, " ")
+        .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+        .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+        .replace(/[#>*_`~|]+/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+      if (!plain || !q) return { before: plain.slice(0, radius * 2), match: "", after: "" };
+      const idx = plain.toLowerCase().indexOf(q.toLowerCase());
+      if (idx === -1) return null;
+      const start = Math.max(0, idx - radius);
+      const end = Math.min(plain.length, idx + q.length + radius);
+      return {
+        before: (start > 0 ? "..." : "") + plain.slice(start, idx),
+        match: plain.slice(idx, idx + q.length),
+        after: plain.slice(idx + q.length, end) + (end < plain.length ? "..." : "")
+      };
+    }
+
     function applyHighlightsToHtml(html, highlights) {
-      if (!html || !Array.isArray(highlights) || highlights.length === 0) return html;
-      const clean = highlights.filter(h => typeof h === "string" && h.trim().length > 0);
-      if (clean.length === 0) return html;
+      if (!html || !highlights) return html;
+      const items = getHlItems(highlights);
+      if (items.length === 0) return html;
+      // Sort longest first to avoid partial shadowing
+      const sorted = [...items].sort((a, b) => b.text.length - a.text.length);
+      const colorByText = {};
+      sorted.forEach(it => { colorByText[it.text] = it.color || "yellow"; });
       try {
-        const escaped = clean.map(h => h.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+        const escaped = sorted.map(h => h.text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
         const re = new RegExp(`(${escaped.join("|")})`, "g");
         return html.replace(/(<[^>]+>)|([^<]+)/g, (match, tag, txt) => {
           if (tag) return tag;
-          return txt.replace(re, '<mark class="ykb-hl">$1</mark>');
+          return txt.replace(re, (m) => {
+            const c = colorByText[m] || "yellow";
+            const safeAttr = m.replace(/"/g, "&quot;").replace(/</g, "&lt;");
+            return `<mark class="ykb-hl ykb-hl-${c}" data-hl-text="${safeAttr}">${m}</mark>`;
+          });
         });
       } catch {
         return html;
@@ -1540,6 +1652,7 @@
       const [courseTable, setCourseTable] = useState([]);
       const [customEvents, setCustomEvents] = useState([]);
       const [dailyTodos, setDailyTodos] = useState({});
+      const [knowledgeMasteredMap, setKnowledgeMasteredMap] = useState({});
       const [notifSettings, setNotifSettings] = useState(() => getNotifSettings(currentUser));
       const [showNotifSettingsModal, setShowNotifSettingsModal] = useState(false);
       const loadedUserRef = useRef("");
@@ -1577,6 +1690,8 @@
       useEffect(() => { customEventsRef.current = customEvents; }, [customEvents]);
       const dailyTodosRef = useRef(dailyTodos);
       useEffect(() => { dailyTodosRef.current = dailyTodos; }, [dailyTodos]);
+      const knowledgeMasteredMapRef = useRef(knowledgeMasteredMap);
+      useEffect(() => { knowledgeMasteredMapRef.current = knowledgeMasteredMap; }, [knowledgeMasteredMap]);
 
       // Load Global & User Data from IndexedDB on startup / user switch
       const loadUserFromIDB = useCallback(async (uname) => {
@@ -1588,10 +1703,12 @@
         setCourseTable([]);
         setCustomEvents([]);
         setDailyTodos({});
+        setKnowledgeMasteredMap({});
         scheduleMetaRef.current = DEFAULT_SCHEDULE_META;
         courseTableRef.current = [];
         customEventsRef.current = [];
         dailyTodosRef.current = {};
+        knowledgeMasteredMapRef.current = {};
         setScheduleEventModal(null);
         setScheduleImportPreview(null);
         setNotifSettings(getNotifSettings(normUname));
@@ -1599,7 +1716,7 @@
           window.Capacitor?.Plugins?.LocalNotifier?.syncAlarms?.({ alarms: [] }).catch(() => {});
         } catch {}
 
-        const [gCur, gQs, gSlides, gSlideSecs, gSlidesOn, gExams, gKn, uAtt, uMis, uMrk, uNot, uHl, uLog, uPos, uRooms, uSchMeta, uCourses, uEvents, uTodos] = await Promise.all([
+        const [gCur, gQs, gSlides, gSlideSecs, gSlidesOn, gExams, gKn, uAtt, uMis, uMrk, uNot, uHl, uLog, uPos, uRooms, uSchMeta, uCourses, uEvents, uTodos, uKnMastered] = await Promise.all([
           idbGet("ykb_global_curriculum_v1", DEFAULT_CURRICULUM),
           idbGet("ykb_global_questions_v1", SAMPLE_QUESTIONS),
           idbGet("ykb_global_slides_v1", SAMPLE_SLIDES),
@@ -1618,7 +1735,8 @@
           idbGet(getUserKey(uname, "scheduleMeta"), DEFAULT_SCHEDULE_META),
           idbGet(getUserKey(uname, "courseTable"), []),
           idbGet(getUserKey(uname, "customEvents"), []),
-          idbGet(getUserKey(uname, "dailyTodos"), {})
+          idbGet(getUserKey(uname, "dailyTodos"), {}),
+          idbGet(getUserKey(uname, "knowledgeMastered"), {})
         ]);
         setCurriculum(gCur || DEFAULT_CURRICULUM);
         setQuestions(Array.isArray(gQs) ? gQs : SAMPLE_QUESTIONS);
@@ -1667,10 +1785,13 @@
         setCourseTable(Array.isArray(uCourses) ? uCourses : []);
         setCustomEvents(Array.isArray(uEvents) ? uEvents : []);
         setDailyTodos(uTodos && typeof uTodos === "object" ? uTodos : {});
+        const loadedKnM = (uKnMastered && typeof uKnMastered === "object") ? uKnMastered : {};
+        setKnowledgeMasteredMap(loadedKnM);
         scheduleMetaRef.current = migratedSchMeta;
         courseTableRef.current = Array.isArray(uCourses) ? uCourses : [];
         customEventsRef.current = Array.isArray(uEvents) ? uEvents : [];
         dailyTodosRef.current = uTodos && typeof uTodos === "object" ? uTodos : {};
+        knowledgeMasteredMapRef.current = loadedKnM;
         dirtyProgRef.current = false;
         dirtyNotesRef.current = false;
         setHasUnsynced(false);
@@ -1680,7 +1801,7 @@
       }, []);
 
       useEffect(() => { loadUserFromIDB(currentUser); }, [currentUser, loadUserFromIDB]);
-      useEffect(() => { safeSetLS("ykb_knowledge_mastered_v1", knowledgeMasteredMap); }, [knowledgeMasteredMap]);
+      useEffect(() => { if (idbReady && loadedUserRef.current === normalizeUserId(currentUser)) idbSet(getUserKey(currentUser, "knowledgeMastered"), knowledgeMasteredMap); }, [knowledgeMasteredMap, currentUser, idbReady]);
       const slidesLazyLoadedRef = useRef(false);
       const knowledgeLazyLoadedRef = useRef(false);
       /* 启动同步已统一由 runStartupForcedSync 强同步门禁接管 */
@@ -1718,7 +1839,7 @@
       useEffect(() => { if (idbReady && currentUser !== "guest") idbSet(getUserKey(currentUser, "mistakes"), mistakes); }, [mistakes, currentUser, idbReady]);
       useEffect(() => { if (idbReady && currentUser !== "guest") idbSet(getUserKey(currentUser, "marked"), markedIds); }, [markedIds, currentUser, idbReady]);
       useEffect(() => { if (idbReady && currentUser !== "guest") idbSet(getUserKey(currentUser, "notes"), notesMap); }, [notesMap, currentUser, idbReady]);
-      useEffect(() => { if (idbReady && currentUser !== "guest") idbSet(getUserKey(currentUser, "highlights"), highlightsMap); }, [highlightsMap, currentUser, idbReady]);
+      useEffect(() => { if (idbReady && currentUser !== "guest" && loadedUserRef.current === normalizeUserId(currentUser)) idbSet(getUserKey(currentUser, "highlights"), highlightsMap); }, [highlightsMap, currentUser, idbReady]);
       useEffect(() => { if (idbReady && currentUser !== "guest") idbSet(getUserKey(currentUser, "dailyLogs"), dailyLogs); }, [dailyLogs, currentUser, idbReady]);
       useEffect(() => { if (idbReady && currentUser !== "guest") idbSet(getUserKey(currentUser, "lastPos"), lastPosMap); }, [lastPosMap, currentUser, idbReady]);
       useEffect(() => { if (idbReady) idbSet("ykb_global_exams_v1", exams); }, [exams, idbReady]);
@@ -1966,6 +2087,11 @@
       const [darkMode, setDarkMode] = useState(false);
       const [textSize, setTextSize] = useState(1);
       const [highlightMode, setHighlightMode] = useState(false);
+      const [highlightEraserMode, setHighlightEraserMode] = useState(false);
+      const [highlightColor, setHighlightColor] = useState("yellow");
+      const [hlPopover, setHlPopover] = useState(null); // { qid, text, color, x, y }
+      const [pendingKnowledgeTarget, setPendingKnowledgeTarget] = useState(null); // { chapterId, secIdx }
+      const [flashedKnSecKey, setFlashedKnSecKey] = useState("");
       const [showNotesModal, setShowNotesModal] = useState(false);
       const [noteTab, setNoteTab] = useState("edit"); // edit | preview
       const [zoomImage, setZoomImage] = useState(null);
@@ -1995,7 +2121,6 @@
 
       // Static Test & Knowledge Mode States
       const [knowledgeChapters, setKnowledgeChapters] = useState([]);
-      const [knowledgeMasteredMap, setKnowledgeMasteredMap] = useState(() => safeGetLS("ykb_knowledge_mastered_v1", {}));
       const [activeKnowledgeSubject, setActiveKnowledgeSubject] = useState("ALL");
       const [activeKnowledgeChapterId, setActiveKnowledgeChapterId] = useState(null);
       const [knowledgeSearch, setKnowledgeSearch] = useState("");
@@ -3537,9 +3662,14 @@
                     setMarkedIds(nextMrk);
                   }
                   if (pd.highlightsMap) {
-                    const nextHl = { ...pd.highlightsMap, ...(highlightsMapRef.current || {}) };
+                    const nextHl = mergeHighlightsMaps(highlightsMapRef.current, pd.highlightsMap);
                     highlightsMapRef.current = nextHl;
                     setHighlightsMap(nextHl);
+                  }
+                  if (pd.knowledgeMasteredMap && typeof pd.knowledgeMasteredMap === "object") {
+                    const nextKnM = mergeKnowledgeMastered(knowledgeMasteredMapRef.current, pd.knowledgeMasteredMap);
+                    knowledgeMasteredMapRef.current = nextKnM;
+                    setKnowledgeMasteredMap(nextKnM);
                   }
                   if (pd.dailyLogs) {
                     const nextLogs = mergeDailyLogs(dailyLogsRef.current, pd.dailyLogs);
@@ -3643,11 +3773,12 @@
             const curCourses = courseTableRef.current || courseTable;
             const curEvents = customEventsRef.current || customEvents;
             const curTodos = dailyTodosRef.current || dailyTodos;
+            const curKnMastered = knowledgeMasteredMapRef.current || knowledgeMasteredMap;
 
             if (dirtyProgRef.current || !useKeepalive) {
               const pr = await fetch(`${baseUrl}/rest/v1/${TABLE_NAME}`, {
                 method: "POST", headers: hdrs, keepalive: useKeepalive,
-                body: JSON.stringify({ username: uProgKey, data: { attemptedMap: curAtt, mistakes: curMis, markedIds: curMrk, highlightsMap: curHl, dailyLogs: curLogs, lastPosMap: curPos, examRoomsMap: curRooms, scheduleMeta: curSchMeta, courseTable: curCourses, customEvents: curEvents, dailyTodos: curTodos } })
+                body: JSON.stringify({ username: uProgKey, data: { attemptedMap: curAtt, mistakes: curMis, markedIds: curMrk, highlightsMap: curHl, dailyLogs: curLogs, lastPosMap: curPos, examRoomsMap: curRooms, scheduleMeta: curSchMeta, courseTable: curCourses, customEvents: curEvents, dailyTodos: curTodos, knowledgeMasteredMap: curKnMastered } })
               });
               if (pr.ok) dirtyProgRef.current = false;
             }
@@ -3693,7 +3824,7 @@
           isSyncingRef.current = false;
           setIsSyncing(false);
         }
-      }, [currentUser, userToken, attemptedMap, mistakes, markedIds, highlightsMap, dailyLogs, lastPosMap, notesMap, examRoomsMap, scheduleMeta, courseTable, customEvents, dailyTodos]);
+      }, [currentUser, userToken, attemptedMap, mistakes, markedIds, highlightsMap, dailyLogs, lastPosMap, notesMap, examRoomsMap, scheduleMeta, courseTable, customEvents, dailyTodos, knowledgeMasteredMap]);
 
       const runFullSync = useCallback(async (silent = false) => {
         if (isSyncingRef.current) return;
@@ -4472,13 +4603,207 @@
 
       // Global Search Results
       const dashSearchResults = useMemo(() => {
-        const kw = dashSearchQuery.trim().toLowerCase();
+        const rawKw = dashSearchQuery.trim();
+        const kw = rawKw.toLowerCase();
         if (!kw) return [];
-        return questions.filter(q => {
+        const out = [];
+
+        // 1. Questions
+        const chQsMap = {};
+        for (const q of questions) {
+          if (!chQsMap[q.chapterId]) chQsMap[q.chapterId] = [];
+          chQsMap[q.chapterId].push(q);
+        }
+        for (const q of questions) {
+          if (out.length >= 40) break;
           const note = normalizeNote(notesMap[q.id]);
-          return (q.stem || "").toLowerCase().includes(kw) || (q.explanation || "").toLowerCase().includes(kw) || (q.keyPoint || "").toLowerCase().includes(kw) || note.text.toLowerCase().includes(kw);
-        }).slice(0, 30);
-      }, [dashSearchQuery, questions, notesMap]);
+          const optText = q.options && typeof q.options === "object" ? Object.entries(q.options).map(([k, v]) => `${k}. ${toPlainText(v, true)}`).join(" ") : "";
+          const candidates = [
+            ["题干", q.stem || ""],
+            ["选项", optText],
+            ["解析", q.explanation || ""],
+            ["考点", q.keyPoint || ""],
+            ["笔记", note.text || ""]
+          ];
+          for (const [field, txt] of candidates) {
+            const snip = extractMatchSnippet(txt, rawKw, 26);
+            if (snip && snip.match) {
+              const qIdx = (chQsMap[q.chapterId] || []).findIndex(item => item.id === q.id);
+              const chLabel = getChapterLabel(q.chapterId);
+              out.push({
+                kind: "question",
+                id: `q_${q.id}`,
+                target: q,
+                field,
+                breadcrumb: `${chLabel}${qIdx >= 0 ? ` · 第 ${qIdx + 1} 题` : ""}`,
+                snippet: snip
+              });
+              break;
+            }
+          }
+        }
+
+        // 2. Knowledge chapters/sections
+        for (const ch of (knowledgeChapters || [])) {
+          if (out.length >= 60) break;
+          const secs = Array.isArray(ch.sections) ? ch.sections : [];
+          secs.forEach((s, idx) => {
+            if (!s || out.length >= 60) return;
+            const tableText = [
+              ...(Array.isArray(s.comparisonTable) ? s.comparisonTable : (s.comparisonTable ? [s.comparisonTable] : [])),
+              ...(Array.isArray(s.comparisonTables) ? s.comparisonTables : [])
+            ].map(t => JSON.stringify(t)).join(" ");
+            const candidates = [
+              ["标题", toPlainText(s.title || "")],
+              ["核心主线", toPlainText(s.summary || "")],
+              ["正文", toPlainText(s.content || s.explanation || "")],
+              ["考点", (Array.isArray(s.keyPoints) ? s.keyPoints : []).map(x => toPlainText(x)).join(" ")],
+              ["口诀", toPlainText(s.memoryTips || s.mnemonic || "")],
+              ["陷阱", toPlainText(s.pitfalls || s.traps || "")],
+              ["表格", tableText]
+            ];
+            for (const [field, txt] of candidates) {
+              const snip = extractMatchSnippet(txt, rawKw, 26);
+              if (snip && snip.match) {
+                out.push({
+                  kind: "knowledge",
+                  id: `kn_${ch.id}_${idx}`,
+                  chapterId: ch.id,
+                  secIdx: idx,
+                  field,
+                  breadcrumb: `${ch.subjectName || "知识点"} · ${ch.chapterName || ""} · ${toPlainText(s.title) || `模块 ${idx + 1}`}`,
+                  snippet: snip
+                });
+                break;
+              }
+            }
+          });
+        }
+
+        // 3. Slides
+        for (const sl of (slides || [])) {
+          if (!sl || sl.id === "slide_demo_1" || out.length >= 75) continue;
+          const secObj = (slideSections || []).find(s => s.id === (sl.sectionId || "sec_diag"));
+          const candidates = [
+            ["名称", sl.name || ""],
+            ["特征", sl.features || ""],
+            ["鉴别", sl.confuse || sl.diff || ""],
+            ["分类", sl.category || ""]
+          ];
+          for (const [field, txt] of candidates) {
+            const snip = extractMatchSnippet(txt, rawKw, 26);
+            if (snip && snip.match) {
+              out.push({
+                kind: "slide",
+                id: `sl_${sl.id}`,
+                slide: sl,
+                field,
+                breadcrumb: `${secObj?.name || "镜检切片"} · ${sl.category || "未分类"} · ${sl.name || ""}`,
+                snippet: snip
+              });
+              break;
+            }
+          }
+        }
+        return out;
+      }, [dashSearchQuery, questions, notesMap, knowledgeChapters, slides, slideSections]);
+
+      const renderMatchSnippet = (snip) => {
+        if (!snip) return null;
+        return (
+          <span>
+            {snip.before}
+            {snip.match && <mark className="bg-amber-200 text-slate-950 font-bold px-0.5 rounded">{snip.match}</mark>}
+            {snip.after}
+          </span>
+        );
+      };
+
+      // Scroll & flash when jumping to a knowledge section from search
+      useEffect(() => {
+        if (view !== "KNOWLEDGE_READER" || !pendingKnowledgeTarget) return;
+        if (pendingKnowledgeTarget.chapterId !== activeKnowledgeChapterId) return;
+        const secIdx = pendingKnowledgeTarget.secIdx;
+        const key = `${pendingKnowledgeTarget.chapterId}::${secIdx}`;
+        const timer = setTimeout(() => {
+          const el = document.getElementById(`kn_sec_${secIdx}`);
+          if (el) {
+            el.scrollIntoView({ behavior: "smooth", block: "center" });
+            setFlashedKnSecKey(key);
+            setTimeout(() => setFlashedKnSecKey(prev => prev === key ? "" : prev), 1600);
+          }
+          setPendingKnowledgeTarget(null);
+        }, 120);
+        return () => clearTimeout(timer);
+      }, [view, activeKnowledgeChapterId, pendingKnowledgeTarget]);
+
+      // Question Highlighter Helpers (versioned with updatedAt to prevent cloud resurrection)
+      const addQuestionHighlight = (qid, rawText, color = highlightColor) => {
+        const text = String(rawText || "").trim();
+        if (!qid || text.length < 2) return;
+        setHighlightsMap(prev => {
+          const curItems = getHlItems(prev[qid]);
+          const nextItems = curItems.some(it => it.text === text)
+            ? curItems.map(it => it.text === text ? { ...it, color } : it)
+            : [...curItems, { text, color }];
+          return { ...prev, [qid]: { items: nextItems, updatedAt: Date.now() } };
+        });
+        markProgDirty();
+      };
+
+      const eraseQuestionHighlight = (qid, targetText) => {
+        const t = String(targetText || "").trim();
+        if (!qid || !t) return;
+        setHighlightsMap(prev => {
+          const curItems = getHlItems(prev[qid]);
+          const nextItems = curItems.filter(it => it.text !== t);
+          return { ...prev, [qid]: { items: nextItems, updatedAt: Date.now() } };
+        });
+        setHlPopover(null);
+        markProgDirty();
+        showToast("已擦除该处高亮", "info");
+      };
+
+      const recolorQuestionHighlight = (qid, targetText, newColor) => {
+        const t = String(targetText || "").trim();
+        if (!qid || !t) return;
+        setHighlightsMap(prev => {
+          const curItems = getHlItems(prev[qid]);
+          const nextItems = curItems.map(it => it.text === t ? { ...it, color: newColor } : it);
+          return { ...prev, [qid]: { items: nextItems, updatedAt: Date.now() } };
+        });
+        setHlPopover(prev => prev ? { ...prev, color: newColor } : null);
+        markProgDirty();
+      };
+
+      const clearQuestionHighlights = (qid) => {
+        if (!qid) return;
+        setHighlightsMap(prev => ({ ...prev, [qid]: { items: [], updatedAt: Date.now() } }));
+        setHlPopover(null);
+        markProgDirty();
+        showToast("已清除本题全部高亮", "info");
+      };
+
+      const handleHlAreaClick = (e, qid) => {
+        const markEl = e.target && e.target.closest ? e.target.closest("mark.ykb-hl") : null;
+        if (!markEl) return;
+        const hlText = markEl.getAttribute("data-hl-text") || markEl.textContent || "";
+        if (!hlText.trim()) return;
+        e.stopPropagation();
+        if (highlightEraserMode) {
+          eraseQuestionHighlight(qid, hlText);
+          return;
+        }
+        const rect = markEl.getBoundingClientRect();
+        const curItem = getHlItems(highlightsMap[qid]).find(it => it.text === hlText);
+        setHlPopover({
+          qid,
+          text: hlText,
+          color: curItem?.color || "yellow",
+          x: Math.min(window.innerWidth - 220, Math.max(12, rect.left + rect.width / 2 - 105)),
+          y: Math.max(12, rect.top - 48)
+        });
+      };
 
       // Note Helpers
       const updateQuestionNote = (qid, patch) => {
@@ -5023,20 +5348,51 @@
                     <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 space-y-3">
                       <div className="flex items-center gap-2">
                         <Icon name="search" className="w-4 h-4 text-slate-400 shrink-0" />
-                        <input type="text" value={dashSearchQuery} onChange={(e) => setDashSearchQuery(e.target.value)} placeholder="🔍 全局关键词搜题（支持搜索题干、解析、考点或个人笔记）..." className="w-full text-xs sm:text-sm outline-none bg-transparent" />
+                        <input type="text" value={dashSearchQuery} onChange={(e) => setDashSearchQuery(e.target.value)} placeholder="🔍 全站搜索（题目 / 选项 / 解析 / 笔记 / 知识点 / 镜检切片）..." className="w-full text-xs sm:text-sm outline-none bg-transparent" />
                         {dashSearchQuery && <button onClick={() => setDashSearchQuery("")} className="text-xs text-slate-400 hover:text-slate-700">清空</button>}
                       </div>
                       {dashSearchQuery.trim() && (
-                        <div className="border-t pt-2.5 max-h-60 overflow-y-auto space-y-1.5 text-xs">
-                          {dashSearchResults.length === 0 ? <div className="text-center text-slate-400 py-3">未找到匹配题目</div> : dashSearchResults.map(q => (
-                            <div key={q.id} onClick={() => { setActiveChapterId(q.chapterId); startChapterSession(q.chapterId, "practice", "all", q.id); }} className="p-2.5 rounded-xl border hover:border-blue-400 hover:bg-blue-50/40 cursor-pointer flex justify-between items-center gap-2">
-                              <div className="min-w-0">
-                                <div className="font-bold text-blue-700 text-[11px]">{getChapterLabel(q.chapterId)}</div>
-                                <div className="text-slate-800 truncate">{toPlainText(q.stem, true)}</div>
+                        <div className="border-t pt-2.5 max-h-80 overflow-y-auto space-y-1.5 text-xs">
+                          {dashSearchResults.length === 0 ? <div className="text-center text-slate-400 py-3">未找到匹配内容</div> : dashSearchResults.map(res => {
+                            const badgeCls = res.kind === "question" ? "bg-blue-100 text-blue-800" : res.kind === "knowledge" ? "bg-violet-100 text-violet-800" : "bg-cyan-100 text-cyan-800";
+                            const badgeTxt = res.kind === "question" ? "题目" : res.kind === "knowledge" ? "知识点" : "切片";
+                            const btnCls = res.kind === "question" ? "bg-blue-700 hover:bg-blue-600" : res.kind === "knowledge" ? "bg-violet-700 hover:bg-violet-600" : "bg-cyan-700 hover:bg-cyan-600";
+                            const handleJump = () => {
+                              if (res.kind === "question") {
+                                setActiveChapterId(res.target.chapterId);
+                                startChapterSession(res.target.chapterId, "practice", "all", res.target.id);
+                              } else if (res.kind === "knowledge") {
+                                setActiveKnowledgeChapterId(res.chapterId);
+                                setPendingKnowledgeTarget({ chapterId: res.chapterId, secIdx: res.secIdx });
+                                setView("KNOWLEDGE_READER");
+                              } else if (res.kind === "slide") {
+                                const sl = res.slide;
+                                const secId = sl.sectionId || "sec_diag";
+                                const queue = slides.filter(x => (x.sectionId || "sec_diag") === secId);
+                                const idx = Math.max(0, queue.findIndex(x => x.id === sl.id));
+                                setActiveSlideSectionId(secId);
+                                setSlideQueue(queue);
+                                setSlideIdx(idx);
+                                setSlideRevealed(true);
+                                setSlideZoom(1);
+                                setSlidePan({ x: 0, y: 0 });
+                                setView("SLIDE_DETAIL");
+                              }
+                            };
+                            return (
+                              <div key={res.id} onClick={handleJump} className="p-2.5 rounded-xl border border-slate-200 hover:border-blue-400 hover:bg-slate-50 cursor-pointer flex justify-between items-center gap-2 transition">
+                                <div className="min-w-0 space-y-1">
+                                  <div className="flex flex-wrap items-center gap-1.5">
+                                    <span className={`px-1.5 py-0.5 rounded text-[10px] font-extrabold ${badgeCls}`}>{badgeTxt}</span>
+                                    <span className="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-bold">命中：{res.field}</span>
+                                    <span className="font-bold text-slate-700 text-[11px] truncate">{res.breadcrumb}</span>
+                                  </div>
+                                  <div className="text-slate-600 leading-snug line-clamp-2">{renderMatchSnippet(res.snippet)}</div>
+                                </div>
+                                <span className={`px-2.5 py-1 rounded-lg text-white text-[11px] font-bold shrink-0 ${btnCls}`}>直达</span>
                               </div>
-                              <span className="px-2 py-1 rounded bg-blue-700 text-white text-[11px] font-bold shrink-0">直达本题</span>
-                            </div>
-                          ))}
+                            );
+                          })}
                         </div>
                       )}
                     </div>
@@ -5277,8 +5633,12 @@
                         <button disabled={session.currentIndex === 0} onClick={() => setSession(p => ({ ...p, currentIndex: p.currentIndex - 1 }))} className="px-2.5 py-1 rounded bg-blue-800 disabled:opacity-40 text-xs font-semibold">上一题</button>
                         <button disabled={session.currentIndex >= session.qIds.length - 1} onClick={() => setSession(p => ({ ...p, currentIndex: p.currentIndex + 1 }))} className="px-2.5 py-1 rounded bg-blue-800 disabled:opacity-40 text-xs font-semibold">下一题</button>
                       </div>
-                      <div className="flex items-center gap-1 text-xs">
-                        <button onClick={() => setHighlightMode(!highlightMode)} className={`px-2 py-1 rounded ${highlightMode ? "bg-yellow-400 text-slate-950 font-bold" : "hover:bg-blue-800"}`}>荧光笔</button>
+                      <div className="flex flex-wrap items-center gap-1 text-xs">
+                        <button onClick={() => { setHighlightMode(!highlightMode); if (!highlightMode) setHighlightEraserMode(false); }} className={`px-2 py-1 rounded ${highlightMode ? "bg-yellow-400 text-slate-950 font-bold" : "hover:bg-blue-800"}`}>🖍 荧光笔</button>
+                        <button onClick={() => { setHighlightEraserMode(!highlightEraserMode); if (!highlightEraserMode) setHighlightMode(false); setHlPopover(null); }} className={`px-2 py-1 rounded ${highlightEraserMode ? "bg-rose-400 text-slate-950 font-bold" : "hover:bg-blue-800"}`}>🧹 橡皮擦</button>
+                        {getHlItems(highlightsMap[q.id]).length > 0 && (
+                          <button onClick={() => clearQuestionHighlights(q.id)} className="px-2 py-1 rounded bg-rose-700/80 hover:bg-rose-600 text-white font-bold" title="清除本题全部高亮">🗑️ 清除高亮</button>
+                        )}
                         <button onClick={() => { setNoteTab("edit"); setShowNotesModal(true); }} className="px-2 py-1 rounded bg-amber-500/90 text-slate-950 font-bold">📓 笔记</button>
                         <button onClick={() => setDarkMode(!darkMode)} className="px-2 py-1 rounded hover:bg-blue-800"><Icon name={darkMode ? "sun" : "moon"} className="w-4 h-4" /></button>
                         <button onClick={() => setTextSize(s => (s + 1) % 3)} className="px-2 py-1 rounded hover:bg-blue-800 font-bold">A</button>
@@ -5313,16 +5673,45 @@
                                   ↺ 重置本题状态
                                 </button>
                               )}
+                              <div className="flex items-center gap-1 mr-1">
+                                {[["yellow", "#fef08a"], ["green", "#bbf7d0"], ["blue", "#bae6fd"], ["pink", "#fbcfe8"]].map(([ck, hex]) => (
+                                  <button key={ck} type="button" onClick={() => setHighlightColor(ck)} className={`w-4 h-4 rounded-full border ${highlightColor === ck ? "border-slate-900 scale-110 ring-1 ring-slate-400" : "border-slate-300"}`} style={{ backgroundColor: hex }} title={`高亮颜色：${ck}`} />
+                                ))}
+                              </div>
                               <button onClick={() => {
                                 const sel = window.getSelection()?.toString().trim();
-                                if (sel && sel.length >= 2) { setHighlightsMap(p => ({ ...p, [q.id]: [...(p[q.id] || []), sel] })); markProgDirty(); }
+                                if (sel && sel.length >= 2) { addQuestionHighlight(q.id, sel, highlightColor); }
                               }} className="px-2 py-1 rounded bg-yellow-100 text-yellow-900 border border-yellow-300">高亮选中</button>
                             </div>
                           </div>
 
-                          <div onMouseUp={() => { if (!highlightMode) return; const sel = window.getSelection()?.toString().trim(); if (sel && sel.length >= 2) { setHighlightsMap(p => ({ ...p, [q.id]: [...(p[q.id] || []), sel] })); markProgDirty(); } }} className={`leading-relaxed font-medium ${fontSizeCls}`}>
-                            <MarkdownLatex text={q.stem} className={`${fontSizeCls} ${darkMode ? "text-slate-100 dark-md" : "text-slate-900"}`} highlights={highlightsMap[q.id] || []} />
+                          <div
+                            onClick={(e) => handleHlAreaClick(e, q.id)}
+                            onMouseUp={() => { if (!highlightMode || highlightEraserMode) return; const sel = window.getSelection()?.toString().trim(); if (sel && sel.length >= 2) { addQuestionHighlight(q.id, sel, highlightColor); } }}
+                            className={`leading-relaxed font-medium ${fontSizeCls} ${highlightEraserMode ? "ykb-eraser-on" : ""}`}
+                          >
+                            <MarkdownLatex text={q.stem} className={`${fontSizeCls} ${darkMode ? "text-slate-100 dark-md" : "text-slate-900"}`} highlights={getHlItems(highlightsMap[q.id])} />
                           </div>
+                          {highlightEraserMode && (
+                            <div className="text-[11px] font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-lg px-2.5 py-1 inline-flex items-center gap-1.5">
+                              <span>🧹 橡皮擦模式已开启：直接点击任意高亮文字即可一步擦除</span>
+                              <button onClick={() => setHighlightEraserMode(false)} className="underline ml-1">退出</button>
+                            </div>
+                          )}
+                          {hlPopover && hlPopover.qid === q.id && (
+                            <div
+                              style={{ left: `${hlPopover.x}px`, top: `${hlPopover.y}px` }}
+                              className="fixed z-[120] bg-slate-900 text-white rounded-xl shadow-xl px-2.5 py-1.5 flex items-center gap-1.5 text-[11px] border border-slate-700"
+                              onClick={(e) => e.stopPropagation()}
+                            >
+                              {[["yellow", "#fef08a"], ["green", "#bbf7d0"], ["blue", "#bae6fd"], ["pink", "#fbcfe8"]].map(([ck, hex]) => (
+                                <button key={ck} type="button" onClick={() => recolorQuestionHighlight(hlPopover.qid, hlPopover.text, ck)} className={`w-4 h-4 rounded-full border ${hlPopover.color === ck ? "border-white scale-110" : "border-transparent"}`} style={{ backgroundColor: hex }} title={`切换为 ${ck}`} />
+                              ))}
+                              <span className="w-px h-3.5 bg-slate-600 mx-0.5" />
+                              <button type="button" onClick={() => eraseQuestionHighlight(hlPopover.qid, hlPopover.text)} className="px-2 py-0.5 rounded-md bg-rose-500 hover:bg-rose-400 text-white font-bold">🧹 擦除</button>
+                              <button type="button" onClick={() => setHlPopover(null)} className="px-1 text-slate-400 hover:text-white font-bold">✕</button>
+                            </div>
+                          )}
                           {q.image && <img src={q.image} alt="" onClick={() => setZoomImage(q.image)} className="max-h-72 rounded-lg border mx-auto cursor-zoom-in" />}
 
                           {q.type === "choice" && q.options && (
@@ -5406,8 +5795,18 @@
                                   </span>
                                 )}
                               </div>
-                              {q.explanation && <div className="space-y-1"><div className="text-xs font-extrabold text-blue-700">详细解析</div><MarkdownLatex text={q.explanation} className="text-xs sm:text-sm leading-relaxed text-slate-800" /></div>}
-                              {q.keyPoint && <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-200 space-y-1"><div className="text-xs font-extrabold text-amber-800">核心考点</div><MarkdownLatex text={q.keyPoint} className="text-xs sm:text-sm text-amber-950" /></div>}
+                              {q.explanation && (
+                                <div className={`space-y-1 ${highlightEraserMode ? "ykb-eraser-on" : ""}`} onClick={(e) => handleHlAreaClick(e, q.id)} onMouseUp={() => { if (!highlightMode || highlightEraserMode) return; const sel = window.getSelection()?.toString().trim(); if (sel && sel.length >= 2) { addQuestionHighlight(q.id, sel, highlightColor); } }}>
+                                  <div className="text-xs font-extrabold text-blue-700">详细解析</div>
+                                  <MarkdownLatex text={q.explanation} className="text-xs sm:text-sm leading-relaxed text-slate-800" highlights={getHlItems(highlightsMap[q.id])} />
+                                </div>
+                              )}
+                              {q.keyPoint && (
+                                <div className={`p-3.5 rounded-xl bg-amber-50 border border-amber-200 space-y-1 ${highlightEraserMode ? "ykb-eraser-on" : ""}`} onClick={(e) => handleHlAreaClick(e, q.id)} onMouseUp={() => { if (!highlightMode || highlightEraserMode) return; const sel = window.getSelection()?.toString().trim(); if (sel && sel.length >= 2) { addQuestionHighlight(q.id, sel, highlightColor); } }}>
+                                  <div className="text-xs font-extrabold text-amber-800">核心考点</div>
+                                  <MarkdownLatex text={q.keyPoint} className="text-xs sm:text-sm text-amber-950" highlights={getHlItems(highlightsMap[q.id])} />
+                                </div>
+                              )}
                             </div>
                           )}
                         </div>
@@ -5869,25 +6268,30 @@
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                           {filteredChs.map(ch => {
                             const secs = ch.sections || [];
-                            const doneCnt = secs.filter((s, idx) => knowledgeMasteredMap[`${ch.id}::${s.id || idx}`]).length;
+                            const doneCnt = secs.filter((s, idx) => isKnDone(knowledgeMasteredMap, `${ch.id}::${s.id || idx}`)).length;
                             const pct = secs.length > 0 ? Math.round((doneCnt / secs.length) * 100) : 0;
+                            const chMastered = secs.length > 0 ? doneCnt === secs.length : isKnDone(knowledgeMasteredMap, `${ch.id}::__CHAPTER__`);
+                            const matchedSecIdx = kw ? secs.findIndex(s => s && (toPlainText(s.title).toLowerCase().includes(kw) || toPlainText(s.summary).toLowerCase().includes(kw) || toPlainText(s.content || s.explanation || "").toLowerCase().includes(kw) || toPlainText(s.memoryTips || s.mnemonic || "").toLowerCase().includes(kw))) : -1;
+                            const matchedSnip = (kw && matchedSecIdx >= 0) ? extractMatchSnippet(toPlainText(secs[matchedSecIdx].content || secs[matchedSecIdx].summary || secs[matchedSecIdx].title || ""), knowledgeSearch, 24) : null;
                             return (
-                              <div key={ch.id} onClick={() => { setActiveKnowledgeChapterId(ch.id); setView("KNOWLEDGE_READER"); }} className="bg-white rounded-2xl border border-slate-200 hover:border-violet-400 shadow-sm hover:shadow-md transition p-5 cursor-pointer flex flex-col justify-between space-y-3">
+                              <div key={ch.id} onClick={() => { setActiveKnowledgeChapterId(ch.id); if (matchedSecIdx >= 0) setPendingKnowledgeTarget({ chapterId: ch.id, secIdx: matchedSecIdx }); setView("KNOWLEDGE_READER"); }} className={`bg-white rounded-2xl border shadow-sm hover:shadow-md transition p-5 cursor-pointer flex flex-col justify-between space-y-3 ${chMastered ? "border-emerald-300 bg-emerald-50/20" : "border-slate-200 hover:border-violet-400"}`}>
                                 <div className="space-y-2">
                                   <div className="flex items-center justify-between gap-2">
                                     <span className="px-2 py-0.5 rounded-full bg-violet-100 text-violet-800 text-[11px] font-extrabold">{ch.subjectName}</span>
-                                    <span className="text-[11px] text-slate-400 font-semibold">{secs.length} 个知识模块</span>
+                                    <span className={`text-[11px] font-extrabold ${chMastered ? "text-emerald-700" : "text-slate-400"}`}>{chMastered ? "✓ 已掌握" : `${secs.length} 个知识模块`}</span>
                                   </div>
                                   <h3 className="font-extrabold text-base text-slate-900">{ch.chapterName}</h3>
-                                  {ch.overview && <p className="text-xs text-slate-600 line-clamp-3">{toPlainText(ch.overview, true)}</p>}
+                                  {matchedSnip && matchedSnip.match ? (
+                                    <p className="text-xs text-slate-700 bg-amber-50/70 border border-amber-200 rounded-lg px-2 py-1 leading-snug">{renderMatchSnippet(matchedSnip)}</p>
+                                  ) : (ch.overview && <p className="text-xs text-slate-600 line-clamp-3">{toPlainText(ch.overview, true)}</p>)}
                                 </div>
                                 <div className="space-y-1.5 pt-2 border-t">
                                   <div className="flex justify-between text-[11px] font-bold text-slate-500">
-                                    <span>学习进度：{doneCnt} / {secs.length}</span>
-                                    <span className="text-violet-700">{pct}%</span>
+                                    <span>已掌握：{doneCnt}/{secs.length}</span>
+                                    <span className={chMastered ? "text-emerald-700" : "text-violet-700"}>{pct}%</span>
                                   </div>
                                   <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                                    <div className="h-full bg-violet-600 transition-all" style={{ width: `${pct}%` }} />
+                                    <div className={`h-full transition-all ${chMastered ? "bg-emerald-500" : "bg-violet-600"}`} style={{ width: `${pct}%` }} />
                                   </div>
                                 </div>
                               </div>
@@ -5905,7 +6309,22 @@
                 const ch = knowledgeChapters.find(c => c.id === activeKnowledgeChapterId) || knowledgeChapters[0];
                 if (!ch) return null;
                 const secs = (Array.isArray(ch.sections) ? ch.sections : []).filter(s => s && typeof s === "object");
-                const doneCnt = secs.filter((s, idx) => knowledgeMasteredMap[`${ch.id}::${s.id || idx}`]).length;
+                const chMasterKey = `${ch.id}::__CHAPTER__`;
+                const doneCnt = secs.filter((s, idx) => isKnDone(knowledgeMasteredMap, `${ch.id}::${s.id || idx}`)).length;
+                const chPct = secs.length > 0 ? Math.round((doneCnt / secs.length) * 100) : 0;
+                const isChMastered = secs.length > 0 ? doneCnt === secs.length : isKnDone(knowledgeMasteredMap, chMasterKey);
+                const toggleChapterMastered = () => {
+                  const nextDone = !isChMastered;
+                  const nowMs = Date.now();
+                  setKnowledgeMasteredMap(prev => {
+                    const next = { ...prev, [chMasterKey]: { done: nextDone, updatedAt: nowMs } };
+                    secs.forEach((s, idx) => {
+                      next[`${ch.id}::${s.id || idx}`] = { done: nextDone, updatedAt: nowMs };
+                    });
+                    return next;
+                  });
+                  markProgDirty();
+                };
                 const jumpToPractice = () => {
                   const targetCh = (curriculum.chapters || []).find(c =>
                     (ch.testChapterId && c.id === ch.testChapterId) ||
@@ -5973,6 +6392,9 @@
                         </div>
                         <div className="flex items-center gap-2 text-xs">
                           <span className="px-2.5 py-1 rounded-lg bg-violet-800 font-bold">已掌握 {doneCnt}/{secs.length}</span>
+                          <button onClick={toggleChapterMastered} className={`px-3 py-1.5 rounded-lg font-extrabold border transition ${isChMastered ? "bg-emerald-600 text-white border-emerald-400" : "bg-violet-800 hover:bg-violet-700 text-white border-violet-600"}`}>
+                            {isChMastered ? "✓ 本章已掌握" : "标记本章已掌握"}
+                          </button>
                           <button onClick={jumpToPractice} className="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold shadow">✍️ 进入本章刷题</button>
                         </div>
                       </header>
@@ -5980,10 +6402,16 @@
                       <div className="max-w-7xl w-full mx-auto p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
                         <aside className="lg:col-span-3 space-y-2 lg:sticky lg:top-16 lg:self-start max-h-[82vh] overflow-y-auto">
                           <div className="bg-white rounded-2xl border p-4 space-y-2 shadow-sm">
-                            <div className="font-extrabold text-xs text-slate-500 uppercase">本章知识目录</div>
+                            <div className="flex items-center justify-between">
+                              <div className="font-extrabold text-xs text-slate-500 uppercase">本章知识目录</div>
+                              <span className="text-[11px] font-bold text-emerald-700">{doneCnt}/{secs.length}</span>
+                            </div>
+                            <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                              <div className={`h-full transition-all ${isChMastered ? "bg-emerald-500" : "bg-violet-600"}`} style={{ width: `${chPct}%` }} />
+                            </div>
                             {secs.map((s, idx) => {
                               const key = `${ch.id}::${s.id || idx}`;
-                              const mastered = !!knowledgeMasteredMap[key];
+                              const mastered = isKnDone(knowledgeMasteredMap, key);
                               return (
                                 <a key={key} href={`#kn_sec_${idx}`} className={`flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-xs font-bold transition ${mastered ? "bg-emerald-50 text-emerald-800" : "hover:bg-violet-50 text-slate-700"}`}>
                                   <span className="truncate">{idx + 1}. {toPlainText(s.title) || `模块 ${idx + 1}`}</span>
@@ -6004,8 +6432,19 @@
 
                           {secs.map((s, idx) => {
                             const key = `${ch.id}::${s.id || idx}`;
-                            const mastered = !!knowledgeMasteredMap[key];
-                            const toggleMaster = () => setKnowledgeMasteredMap(p => ({ ...p, [key]: !p[key] }));
+                            const mastered = isKnDone(knowledgeMasteredMap, key);
+                            const isFlashed = flashedKnSecKey === `${ch.id}::${idx}`;
+                            const toggleMaster = () => {
+                              const nextDone = !mastered;
+                              const nowMs = Date.now();
+                              setKnowledgeMasteredMap(p => {
+                                const next = { ...p, [key]: { done: nextDone, updatedAt: nowMs } };
+                                const allDone = secs.length > 0 && secs.every((sc, sIdx) => isKnDone(next, `${ch.id}::${sc.id || sIdx}`));
+                                next[chMasterKey] = { done: allDone, updatedAt: nowMs };
+                                return next;
+                              });
+                              markProgDirty();
+                            };
                             const keyPointsList = Array.isArray(s.keyPoints) ? s.keyPoints : (s.keyPoints ? [s.keyPoints] : []);
                             const tablesList = [];
                             if (s.comparisonTable) {
@@ -6015,7 +6454,7 @@
                             if (Array.isArray(s.comparisonTables)) tablesList.push(...s.comparisonTables);
                             const imgList = Array.isArray(s.images) ? s.images.filter(Boolean) : [];
                             return (
-                              <section id={`kn_sec_${idx}`} key={key} className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4 scroll-mt-20">
+                              <section id={`kn_sec_${idx}`} key={key} className={`rounded-2xl border shadow-sm p-5 sm:p-6 space-y-4 scroll-mt-20 transition ${mastered ? "bg-emerald-50/20 border-emerald-200" : "bg-white border-slate-200"} ${isFlashed ? "ykb-jump-flash" : ""}`}>
                                 <div className="flex flex-wrap items-start justify-between gap-2 border-b pb-3">
                                   <div className="space-y-1">
                                     <div className="flex flex-wrap items-center gap-2">
@@ -7919,10 +8358,12 @@
                         setCourseTable([]);
                         setCustomEvents([]);
                         setDailyTodos({});
+                        setKnowledgeMasteredMap({});
                         scheduleMetaRef.current = DEFAULT_SCHEDULE_META;
                         courseTableRef.current = [];
                         customEventsRef.current = [];
                         dailyTodosRef.current = {};
+                        knowledgeMasteredMapRef.current = {};
                         setScheduleEventModal(null);
                         setScheduleImportPreview(null);
                         try { window.Capacitor?.Plugins?.LocalNotifier?.syncAlarms?.({ alarms: [] }).catch(() => {}); } catch {}
