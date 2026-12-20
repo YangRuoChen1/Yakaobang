@@ -116,7 +116,7 @@
       // =========================================================================
       // IN-APP AUTO UPDATE CHECK (GitHub Releases latest-build)
       // =========================================================================
-      window.__YAKAOBANG_APP_VERSION__ = "1.2.7";
+      window.__YAKAOBANG_APP_VERSION__ = "1.3.1";
       window.__YAKAOBANG_BUILD_TIME__ = "2026-12-09T17:04:05.221Z";
       try {
         const _initUpdater = window.Capacitor?.Plugins?.AppUpdater;
@@ -1125,6 +1125,156 @@
       };
     }
 
+    function mergeFocusPresets(localArr, cloudArr) {
+      const map = new Map();
+      [...(Array.isArray(cloudArr) ? cloudArr : []), ...(Array.isArray(localArr) ? localArr : [])].forEach(item => {
+        if (!item || !item.id) return;
+        const old = map.get(item.id);
+        if (!old || Number(item.updatedAt || 0) >= Number(old.updatedAt || 0)) {
+          map.set(item.id, item);
+        }
+      });
+      return Array.from(map.values());
+    }
+
+    function mergeFocusLogs(localArr, cloudArr) {
+      const map = new Map();
+      [...(Array.isArray(cloudArr) ? cloudArr : []), ...(Array.isArray(localArr) ? localArr : [])].forEach(item => {
+        if (!item || !item.id) return;
+        const old = map.get(item.id);
+        if (!old || Number(item.endAt || 0) > Number(old.endAt || 0) || (Number(item.endAt || 0) === Number(old.endAt || 0) && item.completed && !old.completed)) {
+          map.set(item.id, item);
+        }
+      });
+      return Array.from(map.values()).sort((a, b) => Number(b.startAt || 0) - Number(a.startAt || 0));
+    }
+
+    const DEFAULT_FOCUS_PROFILES = [
+      { id: "prof_quiz", name: "🎯 纯刷题模式", apps: [], domains: [] },
+      { id: "prof_read", name: "📖 看书做笔记模式", apps: [], domains: [] },
+      { id: "prof_video", name: "🎬 看网课模式", apps: [], domains: [] }
+    ];
+    const MEDICAL_STUDY_DOMAINS = [
+      { label: "PubMed", domain: "pubmed.ncbi.nlm.nih.gov" },
+      { label: "UpToDate", domain: "uptodate.com" },
+      { label: "鸭考帮", domain: "yangruochen1.github.io" },
+      { label: "NCBI", domain: "ncbi.nlm.nih.gov" },
+      { label: "中国知网", domain: "cnki.net" },
+      { label: "丁香园", domain: "dxy.cn" }
+    ];
+    const DEFAULT_FOCUS_WHITELIST = {
+      enabled: false,
+      activeProfileId: "prof_quiz",
+      profiles: DEFAULT_FOCUS_PROFILES,
+      updatedAt: 0
+    };
+    function normalizeFocusWhitelist(raw) {
+      if (!raw || typeof raw !== "object") {
+        return { enabled: false, activeProfileId: "prof_quiz", profiles: DEFAULT_FOCUS_PROFILES.map(p => ({ ...p, apps: [], domains: [] })), updatedAt: 0 };
+      }
+      if (Array.isArray(raw.profiles) && raw.profiles.length > 0) {
+        const profiles = raw.profiles.map((p, idx) => ({
+          id: p.id || `prof_${idx}`,
+          name: p.name || `方案 ${idx + 1}`,
+          apps: Array.isArray(p.apps) ? p.apps.map(a => ({
+            id: a.id || `wa_${idx}_${(a.identifier || a.name || "").replace(/\W+/g, "_")}`,
+            name: a.name || a.identifier || "",
+            identifier: String(a.identifier || a.name || "").trim(),
+            icon: a.icon || ""
+          })).filter(a => a.identifier) : [],
+          domains: Array.isArray(p.domains) ? p.domains.map(d => ({
+            id: d.id || `wd_${idx}_${(d.domain || d.label || "").replace(/\W+/g, "_")}`,
+            label: d.label || d.domain || "",
+            domain: normalizeDomainInput(d.domain || d.label || "")
+          })).filter(d => d.domain) : []
+        }));
+        const activeId = profiles.some(p => p.id === raw.activeProfileId) ? raw.activeProfileId : profiles[0].id;
+        return { enabled: !!raw.enabled, activeProfileId: activeId, profiles, updatedAt: Number(raw.updatedAt || 0) };
+      }
+      // Migrate v1.3.0 flat schema { enabled, apps, urls, updatedAt }
+      const oldApps = Array.isArray(raw.apps) ? raw.apps.map(a => ({
+        id: a.id || `wa_${(a.identifier || a.name || "").replace(/\W+/g, "_")}`,
+        name: a.name || a.identifier || "",
+        identifier: String(a.identifier || a.name || "").trim(),
+        icon: ""
+      })).filter(a => a.identifier) : [];
+      const oldDomains = Array.isArray(raw.urls) ? raw.urls.map(u => ({
+        id: u.id || `wd_${(u.domain || u.label || "").replace(/\W+/g, "_")}`,
+        label: u.label || u.domain || "",
+        domain: normalizeDomainInput(u.domain || u.label || "")
+      })).filter(u => u.domain) : [];
+      const profiles = DEFAULT_FOCUS_PROFILES.map((p, i) => i === 0 ? { ...p, apps: oldApps, domains: oldDomains } : { ...p, apps: [], domains: [] });
+      return { enabled: !!raw.enabled, activeProfileId: "prof_quiz", profiles, updatedAt: Number(raw.updatedAt || 0) };
+    }
+    function getActiveFocusProfile(wl) {
+      const norm = normalizeFocusWhitelist(wl);
+      return norm.profiles.find(p => p.id === norm.activeProfileId) || norm.profiles[0];
+    }
+    function mergeFocusWhitelist(localWl, cloudWl) {
+      const l = normalizeFocusWhitelist(localWl);
+      const c = normalizeFocusWhitelist(cloudWl);
+      return c.updatedAt >= l.updatedAt ? c : l;
+    }
+    const DEFAULT_FOCUS_STATE = {
+      phase: "idle", // idle | focusing | paused | breaking | break_paused | finished
+      mode: "countdown", // countdown | countup
+      subject: "病理生理学",
+      type: "刷题",
+      targetSec: 25 * 60,
+      accumulatedMs: 0,
+      segmentStartAt: null,
+      sessionStartAt: null,
+      finishedKind: null
+    };
+    const FOCUS_CHART_COLORS = ["#0284c7", "#7c3aed", "#059669", "#d97706", "#e11d48", "#0891b2", "#4f46e5", "#65a30d", "#c026d3", "#ea580c"];
+
+    function playFocusChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(659.25, ctx.currentTime + 0.18);
+        gain.gain.setValueAtTime(0.001, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.22, ctx.currentTime + 0.05);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.75);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.8);
+      } catch {}
+    }
+
+    function formatClockHMS(totalSec) {
+      const s = Math.max(0, Math.floor(Number(totalSec) || 0));
+      const hh = Math.floor(s / 3600);
+      const mm = Math.floor((s % 3600) / 60);
+      const ss = s % 60;
+      if (hh > 0) return `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}:${String(ss).padStart(2, "0")}`;
+      return `${String(mm).padStart(2, "0")}:${String(ss).padStart(2, "0")}`;
+    }
+
+    function formatFocusDurationText(totalSec) {
+      const s = Math.max(0, Math.floor(Number(totalSec) || 0));
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      if (h > 0 && m > 0) return `${h}小时${m}分`;
+      if (h > 0) return `${h}小时`;
+      if (m > 0) return `${m}分钟`;
+      return `${s}秒`;
+    }
+
+    function normalizeDomainInput(raw) {
+      let s = String(raw || "").trim().toLowerCase();
+      if (!s) return "";
+      s = s.replace(/^https?:\/\//i, "").replace(/^www\./i, "");
+      s = s.split(/[/?#]/)[0].trim();
+      return s;
+    }
+
     function getStudyDateKey(nowMs = Date.now()) {
       const shifted = new Date(nowMs - 3 * 3600 * 1000);
       return `${shifted.getFullYear()}-${String(shifted.getMonth() + 1).padStart(2, "0")}-${String(shifted.getDate()).padStart(2, "0")}`;
@@ -1653,6 +1803,41 @@
       const [customEvents, setCustomEvents] = useState([]);
       const [dailyTodos, setDailyTodos] = useState({});
       const [knowledgeMasteredMap, setKnowledgeMasteredMap] = useState({});
+      const [focusPresets, setFocusPresets] = useState([]);
+      const [focusLogs, setFocusLogs] = useState([]);
+      const [focusWhitelist, setFocusWhitelist] = useState(DEFAULT_FOCUS_WHITELIST);
+      const [focusState, setFocusState] = useState(DEFAULT_FOCUS_STATE);
+      const [focusTick, setFocusTick] = useState(() => Date.now());
+      const [focusTab, setFocusTab] = useState("timer"); // timer | stats | whitelist
+      const [focusModeDraft, setFocusModeDraft] = useState("countdown");
+      const [focusDurDraft, setFocusDurDraft] = useState(25);
+      const [focusSubjDraft, setFocusSubjDraft] = useState("病理生理学");
+      const [focusTypeDraft, setFocusTypeDraft] = useState("刷题");
+      const [focusPresetEditing, setFocusPresetEditing] = useState(null);
+      const [focusFullscreen, setFocusFullscreen] = useState(false);
+      const [focusFsControlsVisible, setFocusFsControlsVisible] = useState(true);
+      const [focusConfirmModal, setFocusConfirmModal] = useState(null); // { elapsedSec, isTooShort }
+      const [focusBreakMinDraft, setFocusBreakMinDraft] = useState(5);
+      const [focusStatsScope, setFocusStatsScope] = useState("week"); // day | week | month | year
+      const [focusStatsAnchor, setFocusStatsAnchor] = useState(() => getLocalDateStr());
+      const [focusStatsTypeFilter, setFocusStatsTypeFilter] = useState("ALL");
+      const [focusStatsSelectedSubj, setFocusStatsSelectedSubj] = useState("");
+      const [focusWlAppDraft, setFocusWlAppDraft] = useState("");
+      const [focusWlUrlDraft, setFocusWlUrlDraft] = useState("");
+      const [focusWlUrlLabelDraft, setFocusWlUrlLabelDraft] = useState("");
+      const [androidPerms, setAndroidPerms] = useState({ usageStats: false, overlay: false, accessibility: false });
+      const [androidApps, setAndroidApps] = useState([]);
+      const [androidAppsLoading, setAndroidAppsLoading] = useState(false);
+      const [androidAppSearch, setAndroidAppSearch] = useState("");
+      const [winOpenWindows, setWinOpenWindows] = useState([]);
+      const [winInstalledApps, setWinInstalledApps] = useState([]);
+      const [winInstalledSearch, setWinInstalledSearch] = useState("");
+      const [winLoading, setWinLoading] = useState(false);
+      const [newProfileNameDraft, setNewProfileNameDraft] = useState("");
+      const focusGuardActiveRef = useRef(false);
+      const focusWakeLockRef = useRef(null);
+      const focusFsTimerRef = useRef(null);
+      const focusFinishHandledRef = useRef(false);
       const [notifSettings, setNotifSettings] = useState(() => getNotifSettings(currentUser));
       const [showNotifSettingsModal, setShowNotifSettingsModal] = useState(false);
       const loadedUserRef = useRef("");
@@ -1705,6 +1890,12 @@
       useEffect(() => { dailyTodosRef.current = dailyTodos; }, [dailyTodos]);
       const knowledgeMasteredMapRef = useRef(knowledgeMasteredMap);
       useEffect(() => { knowledgeMasteredMapRef.current = knowledgeMasteredMap; }, [knowledgeMasteredMap]);
+      const focusPresetsRef = useRef(focusPresets);
+      useEffect(() => { focusPresetsRef.current = focusPresets; }, [focusPresets]);
+      const focusLogsRef = useRef(focusLogs);
+      useEffect(() => { focusLogsRef.current = focusLogs; }, [focusLogs]);
+      const focusWhitelistRef = useRef(focusWhitelist);
+      useEffect(() => { focusWhitelistRef.current = focusWhitelist; }, [focusWhitelist]);
 
       // Load Global & User Data from IndexedDB on startup / user switch
       const loadUserFromIDB = useCallback(async (uname) => {
@@ -1717,19 +1908,32 @@
         setCustomEvents([]);
         setDailyTodos({});
         setKnowledgeMasteredMap({});
+        setFocusPresets([]);
+        setFocusLogs([]);
+        setFocusWhitelist(DEFAULT_FOCUS_WHITELIST);
+        setFocusState(DEFAULT_FOCUS_STATE);
+        setFocusFullscreen(false);
+        setFocusConfirmModal(null);
+        focusFinishHandledRef.current = false;
         scheduleMetaRef.current = DEFAULT_SCHEDULE_META;
         courseTableRef.current = [];
         customEventsRef.current = [];
         dailyTodosRef.current = {};
         knowledgeMasteredMapRef.current = {};
+        focusPresetsRef.current = [];
+        focusLogsRef.current = [];
+        focusWhitelistRef.current = DEFAULT_FOCUS_WHITELIST;
         setScheduleEventModal(null);
         setScheduleImportPreview(null);
         setNotifSettings(getNotifSettings(normUname));
         try {
           window.Capacitor?.Plugins?.LocalNotifier?.syncAlarms?.({ alarms: [] }).catch(() => {});
+          window.Capacitor?.Plugins?.FocusGuard?.stopFocusGuard?.().catch(() => {});
+          window.__TAURI__?.core?.invoke?.("stop_windows_focus_guard").catch(() => {});
+          focusGuardActiveRef.current = false;
         } catch {}
 
-        const [gCur, gQs, gSlides, gSlideSecs, gSlidesOn, gExams, gKn, uAtt, uMis, uMrk, uNot, uHl, uLog, uPos, uRooms, uSchMeta, uCourses, uEvents, uTodos, uKnMastered] = await Promise.all([
+        const [gCur, gQs, gSlides, gSlideSecs, gSlidesOn, gExams, gKn, uAtt, uMis, uMrk, uNot, uHl, uLog, uPos, uRooms, uSchMeta, uCourses, uEvents, uTodos, uKnMastered, uFocusPresets, uFocusLogs, uFocusWl] = await Promise.all([
           idbGet("ykb_global_curriculum_v1", DEFAULT_CURRICULUM),
           idbGet("ykb_global_questions_v1", SAMPLE_QUESTIONS),
           idbGet("ykb_global_slides_v1", SAMPLE_SLIDES),
@@ -1749,7 +1953,10 @@
           idbGet(getUserKey(uname, "courseTable"), []),
           idbGet(getUserKey(uname, "customEvents"), []),
           idbGet(getUserKey(uname, "dailyTodos"), {}),
-          idbGet(getUserKey(uname, "knowledgeMastered"), {})
+          idbGet(getUserKey(uname, "knowledgeMastered"), {}),
+          idbGet(getUserKey(uname, "focusPresets"), []),
+          idbGet(getUserKey(uname, "focusLogs"), []),
+          idbGet(getUserKey(uname, "focusWhitelist"), DEFAULT_FOCUS_WHITELIST)
         ]);
         setCurriculum(gCur || DEFAULT_CURRICULUM);
         setQuestions(Array.isArray(gQs) ? gQs : SAMPLE_QUESTIONS);
@@ -1799,12 +2006,21 @@
         setCustomEvents(Array.isArray(uEvents) ? uEvents : []);
         setDailyTodos(uTodos && typeof uTodos === "object" ? uTodos : {});
         const loadedKnM = (uKnMastered && typeof uKnMastered === "object") ? uKnMastered : {};
+        const loadedFP = Array.isArray(uFocusPresets) ? uFocusPresets : [];
+        const loadedFL = Array.isArray(uFocusLogs) ? uFocusLogs : [];
+        const loadedFW = normalizeFocusWhitelist(uFocusWl);
         setKnowledgeMasteredMap(loadedKnM);
+        setFocusPresets(loadedFP);
+        setFocusLogs(loadedFL);
+        setFocusWhitelist(loadedFW);
         scheduleMetaRef.current = migratedSchMeta;
         courseTableRef.current = Array.isArray(uCourses) ? uCourses : [];
         customEventsRef.current = Array.isArray(uEvents) ? uEvents : [];
         dailyTodosRef.current = uTodos && typeof uTodos === "object" ? uTodos : {};
         knowledgeMasteredMapRef.current = loadedKnM;
+        focusPresetsRef.current = loadedFP;
+        focusLogsRef.current = loadedFL;
+        focusWhitelistRef.current = loadedFW;
         dirtyProgRef.current = false;
         dirtyNotesRef.current = false;
         setHasUnsynced(false);
@@ -1862,6 +2078,9 @@
       useEffect(() => { if (idbReady && loadedUserRef.current === normalizeUserId(currentUser)) idbSet(getUserKey(currentUser, "courseTable"), courseTable); }, [courseTable, currentUser, idbReady]);
       useEffect(() => { if (idbReady && loadedUserRef.current === normalizeUserId(currentUser)) idbSet(getUserKey(currentUser, "customEvents"), customEvents); }, [customEvents, currentUser, idbReady]);
       useEffect(() => { if (idbReady && loadedUserRef.current === normalizeUserId(currentUser)) idbSet(getUserKey(currentUser, "dailyTodos"), dailyTodos); }, [dailyTodos, currentUser, idbReady]);
+      useEffect(() => { if (idbReady && loadedUserRef.current === normalizeUserId(currentUser)) idbSet(getUserKey(currentUser, "focusPresets"), focusPresets); }, [focusPresets, currentUser, idbReady]);
+      useEffect(() => { if (idbReady && loadedUserRef.current === normalizeUserId(currentUser)) idbSet(getUserKey(currentUser, "focusLogs"), focusLogs); }, [focusLogs, currentUser, idbReady]);
+      useEffect(() => { if (idbReady && loadedUserRef.current === normalizeUserId(currentUser)) idbSet(getUserKey(currentUser, "focusWhitelist"), focusWhitelist); }, [focusWhitelist, currentUser, idbReady]);
 
       const scheduleSilentPush = () => {
         if (currentUser === "guest") return;
@@ -2026,10 +2245,31 @@
               }
             }
           }
+          if (focusState.phase === "focusing" && focusState.mode === "countdown" && focusState.segmentStartAt) {
+            const trigMs = focusState.segmentStartAt + (focusState.targetSec * 1000 - focusState.accumulatedMs);
+            if (trigMs > nowMs) {
+              alarms.push({
+                id: 990001,
+                triggerAtMs: trigMs,
+                title: "🎉 专注完成！",
+                body: `${focusState.subject || "专注"} · ${focusState.type || "学习"} 已结束`
+              });
+            }
+          } else if (focusState.phase === "breaking" && focusState.segmentStartAt) {
+            const trigMs = focusState.segmentStartAt + (focusState.targetSec * 1000 - focusState.accumulatedMs);
+            if (trigMs > nowMs) {
+              alarms.push({
+                id: 990001,
+                triggerAtMs: trigMs,
+                title: "☕ 休息结束",
+                body: "休息结束，准备开始下一轮专注！"
+              });
+            }
+          }
           capNotif.syncAlarms({ alarms }).catch(() => {});
         }, 400);
         return () => clearTimeout(timer);
-      }, [idbReady, notifSettings, scheduleMeta, courseTable, customEvents, dailyTodos, getCoursesForDateAcrossSemesters]);
+      }, [idbReady, notifSettings, scheduleMeta, courseTable, customEvents, dailyTodos, focusState, getCoursesForDateAcrossSemesters]);
 
       // Push snapshot to Android home-screen widget AND Windows Tauri widget.html
       const syncAndroidWidgetSnapshot = useCallback((forceGuest = false) => {
@@ -3826,6 +4066,21 @@
                     knowledgeMasteredMapRef.current = nextKnM;
                     setKnowledgeMasteredMap(nextKnM);
                   }
+                  if (Array.isArray(pd.focusPresets)) {
+                    const nextFP = mergeFocusPresets(focusPresetsRef.current, pd.focusPresets);
+                    focusPresetsRef.current = nextFP;
+                    setFocusPresets(nextFP);
+                  }
+                  if (Array.isArray(pd.focusLogs)) {
+                    const nextFL = mergeFocusLogs(focusLogsRef.current, pd.focusLogs);
+                    focusLogsRef.current = nextFL;
+                    setFocusLogs(nextFL);
+                  }
+                  if (pd.focusWhitelist && typeof pd.focusWhitelist === "object") {
+                    const nextFW = mergeFocusWhitelist(focusWhitelistRef.current, pd.focusWhitelist);
+                    focusWhitelistRef.current = nextFW;
+                    setFocusWhitelist(nextFW);
+                  }
                   if (pd.dailyLogs) {
                     const nextLogs = mergeDailyLogs(dailyLogsRef.current, pd.dailyLogs);
                     dailyLogsRef.current = nextLogs;
@@ -3929,11 +4184,14 @@
             const curEvents = customEventsRef.current || customEvents;
             const curTodos = dailyTodosRef.current || dailyTodos;
             const curKnMastered = knowledgeMasteredMapRef.current || knowledgeMasteredMap;
+            const curFP = focusPresetsRef.current || focusPresets;
+            const curFL = focusLogsRef.current || focusLogs;
+            const curFW = focusWhitelistRef.current || focusWhitelist;
 
             if (dirtyProgRef.current || !useKeepalive) {
               const pr = await fetch(`${baseUrl}/rest/v1/${TABLE_NAME}`, {
                 method: "POST", headers: hdrs, keepalive: useKeepalive,
-                body: JSON.stringify({ username: uProgKey, data: { attemptedMap: curAtt, mistakes: curMis, markedIds: curMrk, highlightsMap: curHl, dailyLogs: curLogs, lastPosMap: curPos, examRoomsMap: curRooms, scheduleMeta: curSchMeta, courseTable: curCourses, customEvents: curEvents, dailyTodos: curTodos, knowledgeMasteredMap: curKnMastered } })
+                body: JSON.stringify({ username: uProgKey, data: { attemptedMap: curAtt, mistakes: curMis, markedIds: curMrk, highlightsMap: curHl, dailyLogs: curLogs, lastPosMap: curPos, examRoomsMap: curRooms, scheduleMeta: curSchMeta, courseTable: curCourses, customEvents: curEvents, dailyTodos: curTodos, knowledgeMasteredMap: curKnMastered, focusPresets: curFP, focusLogs: curFL, focusWhitelist: curFW } })
               });
               if (pr.ok) dirtyProgRef.current = false;
             }
@@ -3980,7 +4238,7 @@
           isSyncingRef.current = false;
           setIsSyncing(false);
         }
-      }, [currentUser, userToken, attemptedMap, mistakes, markedIds, highlightsMap, dailyLogs, lastPosMap, notesMap, examRoomsMap, scheduleMeta, courseTable, customEvents, dailyTodos, knowledgeMasteredMap]);
+      }, [currentUser, userToken, attemptedMap, mistakes, markedIds, highlightsMap, dailyLogs, lastPosMap, notesMap, examRoomsMap, scheduleMeta, courseTable, customEvents, dailyTodos, knowledgeMasteredMap, focusPresets, focusLogs, focusWhitelist]);
 
       const runFullSync = useCallback(async (silent = false) => {
         if (isSyncingRef.current) return;
@@ -5184,6 +5442,339 @@
         } catch { showToast("JSON 格式有误", "error"); }
       };
 
+      // =========================================================================
+      // FOCUS TIMER ENGINE (timestamp-based, drift-proof, WakeLock + Fullscreen)
+      // =========================================================================
+      const releaseFocusWakeLock = useCallback(() => {
+        try {
+          if (focusWakeLockRef.current && typeof focusWakeLockRef.current.release === "function") {
+            focusWakeLockRef.current.release().catch(() => {});
+          }
+        } catch {}
+        focusWakeLockRef.current = null;
+      }, []);
+
+      const requestFocusWakeLock = useCallback(async () => {
+        try {
+          if (navigator.wakeLock && typeof navigator.wakeLock.request === "function") {
+            focusWakeLockRef.current = await navigator.wakeLock.request("screen");
+          }
+        } catch {}
+      }, []);
+
+      const exitFocusFullscreen = useCallback(() => {
+        setFocusFullscreen(false);
+        releaseFocusWakeLock();
+        try {
+          if (document.fullscreenElement && typeof document.exitFullscreen === "function") {
+            document.exitFullscreen().catch(() => {});
+          }
+        } catch {}
+      }, [releaseFocusWakeLock]);
+
+      const enterFocusFullscreen = useCallback(() => {
+        setFocusFullscreen(true);
+        setFocusFsControlsVisible(true);
+        requestFocusWakeLock();
+        try {
+          const el = document.documentElement;
+          if (!document.fullscreenElement && el && typeof el.requestFullscreen === "function") {
+            el.requestFullscreen().catch(() => {});
+          }
+        } catch {}
+      }, [requestFocusWakeLock]);
+
+      const getFocusElapsedMs = useCallback((st = focusState, nowMs = focusTick) => {
+        const acc = Number(st.accumulatedMs || 0);
+        if ((st.phase === "focusing" || st.phase === "breaking") && st.segmentStartAt) {
+          return acc + Math.max(0, nowMs - st.segmentStartAt);
+        }
+        return acc;
+      }, [focusState, focusTick]);
+
+      const startFocusSession = useCallback((cfg = null) => {
+        const mode = cfg?.mode || focusModeDraft;
+        const durMin = Math.max(1, Math.min(360, Number(cfg?.durationMin || focusDurDraft) || 25));
+        const subject = String(cfg?.subject ?? focusSubjDraft).trim() || "自由专注";
+        const type = String(cfg?.type ?? focusTypeDraft).trim() || "学习";
+        const nowMs = Date.now();
+        focusFinishHandledRef.current = false;
+        setFocusConfirmModal(null);
+        setFocusState({
+          phase: "focusing",
+          mode,
+          subject,
+          type,
+          targetSec: mode === "countdown" ? durMin * 60 : 0,
+          accumulatedMs: 0,
+          segmentStartAt: nowMs,
+          sessionStartAt: nowMs,
+          finishedKind: null
+        });
+        setFocusTick(nowMs);
+        setView("FOCUS");
+        setFocusTab("timer");
+      }, [focusModeDraft, focusDurDraft, focusSubjDraft, focusTypeDraft]);
+
+      const startBreakSession = useCallback((minutes) => {
+        const m = Math.max(1, Math.min(120, Number(minutes) || 5));
+        const nowMs = Date.now();
+        focusFinishHandledRef.current = false;
+        setFocusState(prev => ({
+          ...prev,
+          phase: "breaking",
+          targetSec: m * 60,
+          accumulatedMs: 0,
+          segmentStartAt: nowMs,
+          finishedKind: null
+        }));
+        setFocusTick(nowMs);
+      }, []);
+
+      const toggleFocusPause = useCallback(() => {
+        const nowMs = Date.now();
+        setFocusState(prev => {
+          if (prev.phase === "focusing") {
+            const acc = (prev.accumulatedMs || 0) + (prev.segmentStartAt ? Math.max(0, nowMs - prev.segmentStartAt) : 0);
+            return { ...prev, phase: "paused", accumulatedMs: acc, segmentStartAt: null };
+          }
+          if (prev.phase === "paused") {
+            return { ...prev, phase: "focusing", segmentStartAt: nowMs };
+          }
+          if (prev.phase === "breaking") {
+            const acc = (prev.accumulatedMs || 0) + (prev.segmentStartAt ? Math.max(0, nowMs - prev.segmentStartAt) : 0);
+            return { ...prev, phase: "break_paused", accumulatedMs: acc, segmentStartAt: null };
+          }
+          if (prev.phase === "break_paused") {
+            return { ...prev, phase: "breaking", segmentStartAt: nowMs };
+          }
+          return prev;
+        });
+        setFocusTick(nowMs);
+      }, []);
+
+      const saveFocusRecord = useCallback((st, durationSec, completed) => {
+        const endAt = Date.now();
+        const startAt = st.sessionStartAt || (endAt - durationSec * 1000);
+        const rec = {
+          id: `fl_${endAt}_${Math.random().toString(36).slice(2, 6)}`,
+          subject: st.subject || "自由专注",
+          type: st.type || "学习",
+          mode: st.mode || "countdown",
+          startAt,
+          endAt,
+          durationSec: Math.max(1, Math.round(durationSec)),
+          date: formatDateYMD(new Date(endAt)),
+          completed: !!completed
+        };
+        setFocusLogs(prev => [rec, ...(Array.isArray(prev) ? prev : [])]);
+        markProgDirty();
+      }, []);
+
+      const isAndroidCap = !!(window.Capacitor?.isNativePlatform?.() && window.Capacitor?.getPlatform?.() === "android");
+      const isTauriWin = !!(window.__TAURI__?.core?.invoke);
+
+      const stopNativeFocusGuard = useCallback(() => {
+        try { window.Capacitor?.Plugins?.FocusGuard?.stopFocusGuard?.().catch(() => {}); } catch {}
+        try { window.__TAURI__?.core?.invoke?.("stop_windows_focus_guard").catch(() => {}); } catch {}
+        focusGuardActiveRef.current = false;
+      }, []);
+
+      const refreshAndroidGuardState = useCallback(async (withApps = false) => {
+        if (!window.Capacitor?.Plugins?.FocusGuard) return;
+        try {
+          const perms = await window.Capacitor.Plugins.FocusGuard.checkPermissions();
+          if (perms && typeof perms === "object") {
+            setAndroidPerms({ usageStats: !!perms.usageStats, overlay: !!perms.overlay, accessibility: !!perms.accessibility });
+          }
+        } catch {}
+        if (withApps) {
+          setAndroidAppsLoading(true);
+          try {
+            const res = await window.Capacitor.Plugins.FocusGuard.getInstalledApps();
+            if (res && Array.isArray(res.apps)) setAndroidApps(res.apps);
+          } catch (e) {
+            showToast("读取手机应用列表失败", "error");
+          } finally {
+            setAndroidAppsLoading(false);
+          }
+        }
+      }, []);
+
+      useEffect(() => {
+        if (view === "FOCUS" && focusTab === "whitelist" && isAndroidCap) {
+          refreshAndroidGuardState(androidApps.length === 0);
+        }
+      }, [view, focusTab, isAndroidCap, androidApps.length, refreshAndroidGuardState]);
+
+      // Auto start/stop native FocusGuard synced with focus timer phase
+      useEffect(() => {
+        const normWL = normalizeFocusWhitelist(focusWhitelist);
+        const shouldGuard = normWL.enabled && focusState.phase === "focusing";
+        if (shouldGuard) {
+          const prof = getActiveFocusProfile(normWL);
+          const allowedPkgs = (prof.apps || []).map(a => a.identifier).filter(Boolean);
+          const allowedDomains = (prof.domains || []).map(d => d.domain).filter(Boolean);
+          try {
+            if (isAndroidCap && window.Capacitor?.Plugins?.FocusGuard?.startFocusGuard) {
+              window.Capacitor.Plugins.FocusGuard.startFocusGuard({
+                allowedPackages: allowedPkgs,
+                allowedDomains,
+                subject: focusState.subject || "专注学习"
+              }).catch(() => {});
+              focusGuardActiveRef.current = true;
+            } else if (isTauriWin) {
+              const allowedExes = allowedPkgs.map(p => p.toLowerCase().endsWith(".exe") ? p.toLowerCase() : `${p.toLowerCase()}.exe`);
+              window.__TAURI__.core.invoke("start_windows_focus_guard", {
+                allowedExes,
+                allowedDomains
+              }).catch(() => {});
+              focusGuardActiveRef.current = true;
+            }
+          } catch {}
+        } else if (focusGuardActiveRef.current) {
+          stopNativeFocusGuard();
+        }
+      }, [focusState.phase, focusState.subject, focusWhitelist, isAndroidCap, isTauriWin, stopNativeFocusGuard]);
+
+      const updateActiveWlProfile = useCallback((updater) => {
+        setFocusWhitelist(prev => {
+          const norm = normalizeFocusWhitelist(prev);
+          const profiles = norm.profiles.map(p => p.id === norm.activeProfileId ? updater(p) : p);
+          return { ...norm, profiles, updatedAt: Date.now() };
+        });
+        markProgDirty();
+      }, []);
+
+      const toggleWlApp = useCallback((appItem) => {
+        const ident = String(appItem.identifier || appItem.name || "").trim();
+        if (!ident) return;
+        const identLow = ident.toLowerCase();
+        updateActiveWlProfile(p => {
+          const exists = (p.apps || []).some(a => String(a.identifier || "").toLowerCase() === identLow);
+          const nextApps = exists
+            ? (p.apps || []).filter(a => String(a.identifier || "").toLowerCase() !== identLow)
+            : [...(p.apps || []), { id: `wa_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`, name: appItem.name || ident, identifier: ident, icon: appItem.icon || "" }];
+          return { ...p, apps: nextApps };
+        });
+      }, [updateActiveWlProfile]);
+
+      const addWlDomain = useCallback((rawDomain, rawLabel = "") => {
+        const domain = normalizeDomainInput(rawDomain);
+        if (!domain) { showToast("请输入有效网址或域名", "error"); return false; }
+        const label = (rawLabel || "").trim() || domain;
+        updateActiveWlProfile(p => {
+          if ((p.domains || []).some(d => d.domain === domain)) return p;
+          return { ...p, domains: [...(p.domains || []), { id: `wd_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`, label, domain }] };
+        });
+        return true;
+      }, [updateActiveWlProfile]);
+
+      const loadWinOpenWindows = useCallback(async () => {
+        if (!window.__TAURI__?.core?.invoke) return;
+        setWinLoading(true);
+        try {
+          const raw = await window.__TAURI__.core.invoke("list_open_windows");
+          const list = JSON.parse(raw || "[]");
+          setWinOpenWindows(Array.isArray(list) ? list : []);
+          showToast(`已扫描到 ${Array.isArray(list) ? list.length : 0} 个打开的窗口`, "info");
+        } catch (e) {
+          showToast("扫描当前窗口失败", "error");
+        } finally {
+          setWinLoading(false);
+        }
+      }, []);
+
+      const loadWinInstalledApps = useCallback(async () => {
+        if (!window.__TAURI__?.core?.invoke) return;
+        setWinLoading(true);
+        try {
+          const raw = await window.__TAURI__.core.invoke("list_installed_apps");
+          const list = JSON.parse(raw || "[]");
+          setWinInstalledApps(Array.isArray(list) ? list : []);
+          showToast(`已读取 ${Array.isArray(list) ? list.length : 0} 个本机应用`, "info");
+        } catch (e) {
+          showToast("读取本机已安装应用失败", "error");
+        } finally {
+          setWinLoading(false);
+        }
+      }, []);
+
+      const grabActiveBrowserDomain = useCallback(async () => {
+        if (!window.__TAURI__?.core?.invoke) return;
+        try {
+          const dom = await window.__TAURI__.core.invoke("get_active_browser_domain");
+          if (dom && dom.trim()) {
+            addWlDomain(dom.trim(), dom.trim());
+            showToast(`已抓取并添加域名：${dom.trim()}`, "success");
+          } else {
+            showToast("未检测到 Chrome/Edge 打开的网页域名", "info");
+          }
+        } catch {
+          showToast("抓取浏览器域名失败", "error");
+        }
+      }, [addWlDomain]);
+
+      const pickWinAppFile = useCallback(async () => {
+        if (!window.__TAURI__?.core?.invoke) return;
+        try {
+          const raw = await window.__TAURI__.core.invoke("pick_app_file");
+          if (!raw) return;
+          const obj = JSON.parse(raw);
+          if (obj && obj.exeName) {
+            toggleWlApp({ name: obj.name || obj.exeName, identifier: obj.exeName });
+            showToast(`已切换软件：${obj.name || obj.exeName}`, "success");
+          }
+        } catch {
+          showToast("选择快捷方式失败", "error");
+        }
+      }, [toggleWlApp]);
+
+      const requestEndFocus = useCallback(() => {
+        const nowMs = Date.now();
+        const elapsedSec = Math.floor(getFocusElapsedMs(focusState, nowMs) / 1000);
+        if (focusState.phase === "breaking" || focusState.phase === "break_paused" || focusState.phase === "finished") {
+          setFocusState(DEFAULT_FOCUS_STATE);
+          exitFocusFullscreen();
+          return;
+        }
+        if (focusState.mode === "countup" && elapsedSec < 60) {
+          setFocusConfirmModal({ elapsedSec, isTooShort: true });
+        } else {
+          setFocusConfirmModal({ elapsedSec, isTooShort: false });
+        }
+      }, [focusState, getFocusElapsedMs, exitFocusFullscreen]);
+
+      useEffect(() => {
+        if (focusState.phase !== "focusing" && focusState.phase !== "breaking") return;
+        const iv = setInterval(() => {
+          const nowMs = Date.now();
+          setFocusTick(nowMs);
+          if (focusFinishHandledRef.current) return;
+          const elapsedMs = (focusState.accumulatedMs || 0) + (focusState.segmentStartAt ? Math.max(0, nowMs - focusState.segmentStartAt) : 0);
+          const isCountdownFocus = focusState.phase === "focusing" && focusState.mode === "countdown";
+          const isBreaking = focusState.phase === "breaking";
+          if ((isCountdownFocus || isBreaking) && elapsedMs >= focusState.targetSec * 1000) {
+            focusFinishHandledRef.current = true;
+            playFocusChime();
+            releaseFocusWakeLock();
+            if (isCountdownFocus) {
+              saveFocusRecord(focusState, focusState.targetSec, true);
+              sendNativeNotification(
+                "🎉 专注完成！",
+                `${focusState.subject || "专注"} · ${focusState.type || "学习"}（${formatFocusDurationText(focusState.targetSec)}）`,
+                showToast
+              );
+              setFocusState(prev => ({ ...prev, phase: "finished", finishedKind: "focus", accumulatedMs: prev.targetSec * 1000, segmentStartAt: null }));
+            } else {
+              sendNativeNotification("☕ 休息结束", "准备开始下一轮专注！", showToast);
+              setFocusState(prev => ({ ...prev, phase: "finished", finishedKind: "break", accumulatedMs: prev.targetSec * 1000, segmentStartAt: null }));
+            }
+          }
+        }, 250);
+        return () => clearInterval(iv);
+      }, [focusState, releaseFocusWakeLock, saveFocusRecord]);
+
       const formatTime = (sec) => `${String(Math.floor((sec || 0) / 60)).padStart(2, "0")}:${String((sec || 0) % 60).padStart(2, "0")}`;
 
       // =========================================================================
@@ -5349,6 +5940,29 @@
             </div>
           )}
 
+          {/* CROSS-PAGE MINI FOCUS CAPSULE */}
+          {focusState.phase !== "idle" && view !== "FOCUS" && !focusFullscreen && (() => {
+            const elapsedSec = Math.floor(getFocusElapsedMs(focusState, focusTick) / 1000);
+            const showSec = (focusState.phase === "breaking" || focusState.phase === "break_paused" || focusState.mode === "countdown")
+              ? Math.max(0, (focusState.targetSec || 0) - elapsedSec)
+              : elapsedSec;
+            const isBreak = focusState.phase === "breaking" || focusState.phase === "break_paused";
+            const isPaused = focusState.phase === "paused" || focusState.phase === "break_paused";
+            return (
+              <div className="fixed bottom-4 right-4 z-[85] bg-slate-900/95 backdrop-blur text-white rounded-full shadow-2xl border border-slate-700 pl-3 pr-1.5 py-1.5 flex items-center gap-2 text-xs">
+                <button onClick={() => setView("FOCUS")} className="flex items-center gap-1.5 font-bold hover:text-sky-300">
+                  <span className={`w-2 h-2 rounded-full ${isPaused ? "bg-amber-400" : isBreak ? "bg-emerald-400 animate-pulse" : "bg-rose-400 animate-pulse"}`} />
+                  <span className="max-w-[90px] truncate">{isBreak ? "☕ 休息" : focusState.subject}</span>
+                  <span className="font-mono font-extrabold text-sky-300">{formatClockHMS(showSec)}</span>
+                </button>
+                {focusState.phase !== "finished" && (
+                  <button onClick={toggleFocusPause} className="w-6 h-6 rounded-full bg-slate-700 hover:bg-slate-600 flex items-center justify-center text-[10px]" title={isPaused ? "继续" : "暂停"}>{isPaused ? "▶" : "⏸"}</button>
+                )}
+                <button onClick={enterFocusFullscreen} className="w-6 h-6 rounded-full bg-slate-700 hover:bg-slate-600 flex items-center justify-center text-[10px]" title="全屏时钟">⛶</button>
+              </div>
+            );
+          })()}
+
           {/* LOGIN GATE */}
           {currentUser === "guest" ? (
             <div className="flex-1 min-h-screen bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 flex items-center justify-center p-4">
@@ -5426,6 +6040,9 @@
                         </button>
                         <button onClick={() => setView("SCHEDULE")} className="px-3 py-1.5 rounded-lg bg-sky-400 hover:bg-sky-300 text-slate-950 text-xs font-extrabold shadow flex items-center gap-1">
                           📅 日程课表
+                        </button>
+                        <button onClick={() => setView("FOCUS")} className="px-3 py-1.5 rounded-lg bg-rose-400 hover:bg-rose-300 text-slate-950 text-xs font-extrabold shadow flex items-center gap-1">
+                          ⏱️ 专注
                         </button>
                         <button onClick={() => runFullSync(false)} title="已开启自动静默实时同步，点击可立即全量校验" className="px-2.5 py-1 rounded-full bg-blue-950/50 hover:bg-blue-800/70 border border-blue-500/30 text-[11px] font-semibold flex items-center gap-1.5 text-blue-100 transition">
                           <span className={`w-2 h-2 rounded-full ${isSyncing ? "bg-sky-400 animate-ping" : hasUnsynced ? "bg-amber-400" : realtimeStatus === "live" ? "bg-emerald-400" : "bg-emerald-500/70"}`} />
@@ -7829,6 +8446,703 @@
                 );
               })()}
 
+              {/* VIEW 10: FOCUS (POMODORO / COUNTUP + STATS + WHITELIST) */}
+              {view === "FOCUS" && (() => {
+                const elapsedMs = getFocusElapsedMs(focusState, focusTick);
+                const elapsedSec = Math.floor(elapsedMs / 1000);
+                const isRunning = focusState.phase === "focusing" || focusState.phase === "breaking";
+                const isPaused = focusState.phase === "paused" || focusState.phase === "break_paused";
+                const isBreak = focusState.phase === "breaking" || focusState.phase === "break_paused";
+                const displaySec = (isBreak || focusState.mode === "countdown")
+                  ? Math.max(0, (focusState.targetSec || 0) - elapsedSec)
+                  : elapsedSec;
+
+                const subjectSuggestions = Array.from(new Set([
+                  ...(curriculum.subjects || []).map(s => s.name).filter(Boolean),
+                  ...(courseTable || []).map(c => c.title).filter(Boolean),
+                  ...Object.values(scheduleMeta?.semesters || {}).flatMap(s => (s?.courses || []).map(c => c.title)).filter(Boolean)
+                ])).slice(0, 12);
+                const TYPE_SUGGESTIONS = ["刷题", "背知识点", "看切片", "看网课", "读教材", "写报告"];
+                const QUICK_APPS = ["Anki", "Word", "WPS", "Notion", "Chrome", "Edge", "OneNote"];
+
+                const saveCurrentAsPreset = () => {
+                  const name = `${focusSubjDraft.trim() || "专注"} · ${focusTypeDraft.trim() || "学习"}`;
+                  const item = {
+                    id: focusPresetEditing?.id || `fp_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+                    name: focusPresetEditing?.name || name,
+                    subject: focusSubjDraft.trim() || "自由专注",
+                    type: focusTypeDraft.trim() || "学习",
+                    mode: focusModeDraft,
+                    durationMin: Math.max(1, Number(focusDurDraft) || 25),
+                    color: pickScheduleColor(focusSubjDraft),
+                    updatedAt: Date.now()
+                  };
+                  setFocusPresets(prev => {
+                    const exists = prev.some(p => p.id === item.id);
+                    return exists ? prev.map(p => p.id === item.id ? item : p) : [...prev, item];
+                  });
+                  setFocusPresetEditing(null);
+                  markProgDirty();
+                  showToast("已保存为固定专注项目！", "success");
+                };
+
+                // Stats range computation
+                const anchorDt = parseDateYMD(focusStatsAnchor);
+                let rangeStart = focusStatsAnchor;
+                let rangeEnd = focusStatsAnchor;
+                let rangeLabel = focusStatsAnchor;
+                let daysInScope = 1;
+                if (focusStatsScope === "week") {
+                  rangeStart = getWeekMondayYMD(focusStatsAnchor);
+                  rangeEnd = addDaysYMD(rangeStart, 6);
+                  rangeLabel = `${rangeStart} ~ ${rangeEnd.slice(5)}`;
+                  daysInScope = 7;
+                } else if (focusStatsScope === "month") {
+                  const y = anchorDt.getFullYear(), m = anchorDt.getMonth();
+                  rangeStart = formatDateYMD(new Date(y, m, 1));
+                  const dim = new Date(y, m + 1, 0).getDate();
+                  rangeEnd = formatDateYMD(new Date(y, m, dim));
+                  rangeLabel = `${y}年${m + 1}月`;
+                  daysInScope = dim;
+                } else if (focusStatsScope === "year") {
+                  const y = anchorDt.getFullYear();
+                  rangeStart = `${y}-01-01`;
+                  rangeEnd = `${y}-12-31`;
+                  rangeLabel = `${y}年`;
+                  daysInScope = 365;
+                }
+                const shiftStatsAnchor = (dir) => {
+                  if (focusStatsScope === "day") setFocusStatsAnchor(addDaysYMD(focusStatsAnchor, dir));
+                  else if (focusStatsScope === "week") setFocusStatsAnchor(addDaysYMD(focusStatsAnchor, dir * 7));
+                  else if (focusStatsScope === "month") setFocusStatsAnchor(formatDateYMD(new Date(anchorDt.getFullYear(), anchorDt.getMonth() + dir, 1)));
+                  else setFocusStatsAnchor(formatDateYMD(new Date(anchorDt.getFullYear() + dir, anchorDt.getMonth(), 1)));
+                };
+
+                const allTypes = Array.from(new Set([...TYPE_SUGGESTIONS, ...(focusLogs || []).map(l => l.type).filter(Boolean)]));
+                const scopedLogs = (focusLogs || []).filter(l => {
+                  if (!l || !l.date) return false;
+                  if (l.date < rangeStart || l.date > rangeEnd) return false;
+                  if (focusStatsTypeFilter !== "ALL" && l.type !== focusStatsTypeFilter) return false;
+                  return true;
+                });
+                const totalSec = scopedLogs.reduce((a, l) => a + Number(l.durationSec || 0), 0);
+                const subjMap = {};
+                scopedLogs.forEach(l => {
+                  const k = l.subject || "未分类";
+                  subjMap[k] = (subjMap[k] || 0) + Number(l.durationSec || 0);
+                });
+                const subjEntries = Object.entries(subjMap).sort((a, b) => b[1] - a[1]).map(([subj, sec], idx) => ({
+                  subj, sec, pct: totalSec > 0 ? (sec / totalSec) * 100 : 0, color: FOCUS_CHART_COLORS[idx % FOCUS_CHART_COLORS.length]
+                }));
+
+                // SVG Donut slices
+                const R = 70, CX = 100, CY = 100, STROKE = 28;
+                const CIRC = 2 * Math.PI * R;
+                let cumOffset = 0;
+                const donutSlices = subjEntries.map(it => {
+                  const dash = totalSec > 0 ? (it.sec / totalSec) * CIRC : 0;
+                  const seg = { ...it, dash, offset: cumOffset };
+                  cumOffset += dash;
+                  return seg;
+                });
+                const activeSlice = subjEntries.find(it => it.subj === focusStatsSelectedSubj) || null;
+
+                return (
+                  <div className="flex-1 flex flex-col bg-slate-50 min-h-screen">
+                    <header className="bg-slate-900 text-white px-4 sm:px-6 py-3 shadow flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-3">
+                        <button onClick={() => setView("DASHBOARD")} className="flex items-center gap-1 text-xs sm:text-sm font-bold hover:text-rose-300"><Icon name="chevronLeft" className="w-4 h-4" /> 返回题库</button>
+                        <h2 className="font-extrabold text-sm sm:text-base">⏱️ 专注（番茄钟 / 正计时）</h2>
+                      </div>
+                      <div className="inline-flex rounded-xl bg-slate-800 p-1 gap-1 text-xs font-extrabold">
+                        {[["timer", "⏱️ 专注计时"], ["stats", "📊 专注统计"], ["whitelist", "🛡️ 白名单"]].map(([k, lbl]) => (
+                          <button key={k} onClick={() => setFocusTab(k)} className={`px-3 py-1 rounded-lg transition ${focusTab === k ? "bg-rose-500 text-white shadow" : "text-slate-300 hover:text-white"}`}>{lbl}</button>
+                        ))}
+                      </div>
+                    </header>
+
+                    <main className="max-w-5xl w-full mx-auto p-4 sm:p-6 space-y-5">
+                      {/* TAB 1: TIMER */}
+                      {focusTab === "timer" && (
+                        <div className="space-y-5">
+                          {focusPresets.length > 0 && focusState.phase === "idle" && (
+                            <div className="space-y-2">
+                              <div className="text-xs font-extrabold text-slate-500">📌 固定专注项目（一键开始）</div>
+                              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
+                                {focusPresets.map(p => {
+                                  const col = p.color && p.color.bg ? p.color : pickScheduleColor(p.subject);
+                                  return (
+                                    <div key={p.id} className="rounded-xl border p-3 flex items-center justify-between gap-2 shadow-2xs" style={{ backgroundColor: col.bg, borderColor: col.border, color: col.text }}>
+                                      <button onClick={() => startFocusSession(p)} className="text-left min-w-0 flex-1">
+                                        <div className="font-extrabold text-xs truncate">{p.subject} · {p.type}</div>
+                                        <div className="text-[11px] opacity-85">{p.mode === "countdown" ? `倒计时 ${p.durationMin} 分钟` : "正计时"}</div>
+                                      </button>
+                                      <div className="flex gap-1 shrink-0">
+                                        <button onClick={() => {
+                                          setFocusSubjDraft(p.subject); setFocusTypeDraft(p.type);
+                                          setFocusModeDraft(p.mode); setFocusDurDraft(p.durationMin || 25);
+                                          setFocusPresetEditing(p);
+                                        }} className="px-1.5 py-0.5 rounded bg-white/70 hover:bg-white text-[10px] font-bold">编辑</button>
+                                        <button onClick={() => { setFocusPresets(prev => prev.filter(x => x.id !== p.id)); markProgDirty(); }} className="px-1.5 py-0.5 rounded bg-white/70 hover:bg-rose-100 text-rose-600 text-[10px] font-bold">✕</button>
+                                      </div>
+                                    </div>
+                                  );
+                                })}
+                              </div>
+                            </div>
+                          )}
+
+                          {focusState.phase === "idle" ? (
+                            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-5">
+                              <div className="flex flex-wrap items-center justify-between gap-3">
+                                <div className="inline-flex rounded-xl bg-slate-100 p-1 text-xs font-extrabold">
+                                  <button onClick={() => setFocusModeDraft("countdown")} className={`px-4 py-1.5 rounded-lg transition ${focusModeDraft === "countdown" ? "bg-slate-900 text-white shadow" : "text-slate-600"}`}>🍅 倒计时（番茄钟）</button>
+                                  <button onClick={() => setFocusModeDraft("countup")} className={`px-4 py-1.5 rounded-lg transition ${focusModeDraft === "countup" ? "bg-slate-900 text-white shadow" : "text-slate-600"}`}>⏱ 正计时</button>
+                                </div>
+                                {focusPresetEditing && <span className="text-xs font-bold text-amber-600">正在编辑固定项目（点击下方保存覆盖）</span>}
+                              </div>
+
+                              {focusModeDraft === "countdown" && (
+                                <div className="space-y-2">
+                                  <div className="text-xs font-bold text-slate-600">专注时长</div>
+                                  <div className="flex flex-wrap items-center gap-2">
+                                    {[25, 45, 60, 90].map(m => (
+                                      <button key={m} onClick={() => setFocusDurDraft(m)} className={`px-4 py-2 rounded-xl text-xs font-extrabold border transition ${Number(focusDurDraft) === m ? "bg-rose-500 text-white border-rose-500" : "bg-slate-50 text-slate-700 border-slate-200 hover:border-rose-300"}`}>{m} 分钟</button>
+                                    ))}
+                                    <label className="flex items-center gap-1.5 text-xs font-bold text-slate-600">
+                                      <span>自定义</span>
+                                      <input type="number" min={1} max={360} value={focusDurDraft} onChange={(e) => setFocusDurDraft(Number(e.target.value) || 25)} className="w-16 px-2 py-1.5 rounded-lg border border-slate-300 text-center font-extrabold" />
+                                      <span>分钟</span>
+                                    </label>
+                                  </div>
+                                </div>
+                              )}
+
+                              <div className="space-y-2">
+                                <div className="text-xs font-bold text-slate-600">科目名称</div>
+                                <input type="text" value={focusSubjDraft} onChange={(e) => setFocusSubjDraft(e.target.value)} placeholder="输入或点选科目..." className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-bold outline-none focus:border-rose-500" />
+                                <div className="flex flex-wrap gap-1.5">
+                                  {subjectSuggestions.map(s => (
+                                    <button key={s} onClick={() => setFocusSubjDraft(s)} className={`px-2.5 py-1 rounded-full text-[11px] font-bold border ${focusSubjDraft === s ? "bg-slate-900 text-white border-slate-900" : "bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-400"}`}>{s}</button>
+                                  ))}
+                                </div>
+                              </div>
+
+                              <div className="space-y-2">
+                                <div className="text-xs font-bold text-slate-600">专注类型</div>
+                                <input type="text" value={focusTypeDraft} onChange={(e) => setFocusTypeDraft(e.target.value)} placeholder="如：刷题、背知识点、看网课..." className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-bold outline-none focus:border-rose-500" />
+                                <div className="flex flex-wrap gap-1.5">
+                                  {TYPE_SUGGESTIONS.map(t => (
+                                    <button key={t} onClick={() => setFocusTypeDraft(t)} className={`px-2.5 py-1 rounded-full text-[11px] font-bold border ${focusTypeDraft === t ? "bg-rose-500 text-white border-rose-500" : "bg-slate-50 text-slate-600 border-slate-200 hover:border-rose-300"}`}>{t}</button>
+                                  ))}
+                                </div>
+                              </div>
+
+                              <div className="space-y-2">
+                                <div className="flex items-center justify-between gap-2">
+                                  <span className="text-xs font-bold text-slate-600">🛡️ 白名单方案</span>
+                                  <label className="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-600 cursor-pointer">
+                                    <input type="checkbox" checked={!!focusWhitelist.enabled} onChange={(e) => {
+                                      setFocusWhitelist(prev => ({ ...normalizeFocusWhitelist(prev), enabled: e.target.checked, updatedAt: Date.now() }));
+                                      markProgDirty();
+                                    }} className="accent-emerald-600" />
+                                    <span>专注时启用拦截</span>
+                                  </label>
+                                </div>
+                                <div className="flex flex-wrap gap-1.5">
+                                  {normalizeFocusWhitelist(focusWhitelist).profiles.map(prof => {
+                                    const active = prof.id === normalizeFocusWhitelist(focusWhitelist).activeProfileId;
+                                    return (
+                                      <button key={prof.id} onClick={() => {
+                                        setFocusWhitelist(prev => ({ ...normalizeFocusWhitelist(prev), activeProfileId: prof.id, updatedAt: Date.now() }));
+                                        markProgDirty();
+                                      }} className={`px-3 py-1 rounded-full text-[11px] font-bold border transition ${active ? "bg-emerald-600 text-white border-emerald-600" : "bg-slate-50 text-slate-600 border-slate-200 hover:border-emerald-300"}`}>
+                                        {prof.name}
+                                      </button>
+                                    );
+                                  })}
+                                </div>
+                              </div>
+
+                              <div className="flex flex-wrap gap-2.5 pt-2">
+                                <button onClick={() => startFocusSession()} className="flex-1 py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-extrabold text-sm shadow-lg transition">🚀 开始专注</button>
+                                <button onClick={saveCurrentAsPreset} className="px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold text-xs border border-slate-300">📌 保存为固定项目</button>
+                                {focusPresetEditing && <button onClick={() => setFocusPresetEditing(null)} className="px-3 py-3 rounded-xl text-slate-500 text-xs font-bold">取消编辑</button>}
+                              </div>
+                            </div>
+                          ) : (
+                            <div className="bg-slate-900 text-white rounded-3xl p-8 sm:p-12 text-center shadow-2xl space-y-6">
+                              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-xs font-bold">
+                                <span className={`w-2 h-2 rounded-full ${isPaused ? "bg-amber-400" : isBreak ? "bg-emerald-400 animate-pulse" : "bg-rose-400 animate-pulse"}`} />
+                                <span>{isBreak ? "☕ 休息中" : `${focusState.subject} · ${focusState.type}`}{isPaused ? "（已暂停）" : ""}</span>
+                              </div>
+                              <div className="font-mono font-black tracking-tight text-6xl sm:text-8xl leading-none tabular-nums">
+                                {formatClockHMS(displaySec)}
+                              </div>
+                              <div className="text-xs text-slate-400">
+                                {isBreak ? "休息倒计时结束后将发送提醒" : focusState.mode === "countdown" ? `目标 ${Math.round(focusState.targetSec / 60)} 分钟 · 已专注 ${formatFocusDurationText(elapsedSec)}` : "正计时进行中 · 可自由切换去刷题/背书"}
+                              </div>
+                              <div className="flex flex-wrap justify-center gap-3 pt-2">
+                                {focusState.phase !== "finished" && (
+                                  <button onClick={toggleFocusPause} className={`px-6 py-2.5 rounded-xl font-extrabold text-sm shadow ${isPaused ? "bg-emerald-500 hover:bg-emerald-400 text-slate-950" : "bg-amber-400 hover:bg-amber-300 text-slate-950"}`}>
+                                    {isPaused ? "▶ 继续" : "⏸ 暂停"}
+                                  </button>
+                                )}
+                                <button onClick={enterFocusFullscreen} className="px-5 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-extrabold text-sm">⛶ 全屏计时</button>
+                                <button onClick={requestEndFocus} className="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-extrabold text-sm">■ 结束</button>
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      )}
+
+                      {/* TAB 2: STATS (SVG DONUT PIE CHART) */}
+                      {focusTab === "stats" && (
+                        <div className="space-y-4">
+                          <div className="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3">
+                            <div className="inline-flex rounded-xl bg-slate-100 p-1 text-xs font-extrabold">
+                              {[["day", "日"], ["week", "周"], ["month", "月"], ["year", "年"]].map(([k, lbl]) => (
+                                <button key={k} onClick={() => setFocusStatsScope(k)} className={`px-3.5 py-1 rounded-lg ${focusStatsScope === k ? "bg-slate-900 text-white shadow" : "text-slate-600"}`}>{lbl}</button>
+                              ))}
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <button onClick={() => shiftStatsAnchor(-1)} className="px-2.5 py-1 rounded-lg border bg-slate-50 hover:bg-slate-100 text-xs font-bold">◀</button>
+                              <span className="text-xs sm:text-sm font-extrabold text-slate-800 min-w-[120px] text-center">{rangeLabel}</span>
+                              <button onClick={() => shiftStatsAnchor(1)} className="px-2.5 py-1 rounded-lg border bg-slate-50 hover:bg-slate-100 text-xs font-bold">▶</button>
+                            </div>
+                            <select value={focusStatsTypeFilter} onChange={(e) => setFocusStatsTypeFilter(e.target.value)} className="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-bold bg-white">
+                              <option value="ALL">全部类型</option>
+                              {allTypes.map(t => <option key={t} value={t}>{t}</option>)}
+                            </select>
+                          </div>
+
+                          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                            <div className="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 flex flex-col items-center justify-center">
+                              {totalSec === 0 ? (
+                                <div className="text-center py-12 text-xs text-slate-400">当前周期暂无专注记录</div>
+                              ) : (
+                                <>
+                                  <svg viewBox="0 0 200 200" className="w-56 h-56">
+                                    <circle cx={CX} cy={CY} r={R} fill="none" stroke="#f1f5f9" strokeWidth={STROKE} />
+                                    {donutSlices.map(sl => (
+                                      <circle
+                                        key={sl.subj}
+                                        cx={CX} cy={CY} r={R}
+                                        fill="none"
+                                        stroke={sl.color}
+                                        strokeWidth={focusStatsSelectedSubj === sl.subj ? STROKE + 6 : STROKE}
+                                        strokeDasharray={`${sl.dash} ${CIRC - sl.dash}`}
+                                        strokeDashoffset={-sl.offset}
+                                        transform={`rotate(-90 ${CX} ${CY})`}
+                                        className="cursor-pointer transition-all"
+                                        onMouseEnter={() => setFocusStatsSelectedSubj(sl.subj)}
+                                        onClick={() => setFocusStatsSelectedSubj(prev => prev === sl.subj ? "" : sl.subj)}
+                                      />
+                                    ))}
+                                    <text x={CX} y={CY - 6} textAnchor="middle" className="fill-slate-400 text-[10px] font-bold">
+                                      {activeSlice ? activeSlice.subj : "总专注时长"}
+                                    </text>
+                                    <text x={CX} y={CY + 14} textAnchor="middle" className="fill-slate-900 text-[14px] font-extrabold">
+                                      {formatFocusDurationText(activeSlice ? activeSlice.sec : totalSec)}
+                                    </text>
+                                    {activeSlice && (
+                                      <text x={CX} y={CY + 30} textAnchor="middle" className="fill-sky-600 text-[10px] font-bold">
+                                        {activeSlice.pct.toFixed(1)}%
+                                      </text>
+                                    )}
+                                  </svg>
+                                  <div className="text-[11px] text-slate-400 mt-1">悬停或点击扇区查看精确时长与占比</div>
+                                </>
+                              )}
+                            </div>
+
+                            <div className="lg:col-span-7 space-y-4">
+                              <div className="grid grid-cols-3 gap-3">
+                                <div className="bg-white rounded-2xl border p-4 text-center">
+                                  <div className="text-[11px] text-slate-500">总专注时长</div>
+                                  <div className="text-base sm:text-lg font-extrabold text-sky-700 mt-1">{formatFocusDurationText(totalSec)}</div>
+                                </div>
+                                <div className="bg-white rounded-2xl border p-4 text-center">
+                                  <div className="text-[11px] text-slate-500">专注次数</div>
+                                  <div className="text-base sm:text-lg font-extrabold text-violet-700 mt-1">{scopedLogs.length} 次</div>
+                                </div>
+                                <div className="bg-white rounded-2xl border p-4 text-center">
+                                  <div className="text-[11px] text-slate-500">日均专注</div>
+                                  <div className="text-base sm:text-lg font-extrabold text-emerald-700 mt-1">{formatFocusDurationText(Math.round(totalSec / Math.max(1, daysInScope)))}</div>
+                                </div>
+                              </div>
+
+                              <div className="bg-white rounded-2xl border border-slate-200 p-4 space-y-2.5">
+                                <div className="text-xs font-extrabold text-slate-700">科目排行明细</div>
+                                {subjEntries.length === 0 ? (
+                                  <div className="text-xs text-slate-400 py-4 text-center">暂无数据</div>
+                                ) : subjEntries.map(it => (
+                                  <div key={it.subj} onClick={() => setFocusStatsSelectedSubj(it.subj)} className={`space-y-1 p-2 rounded-xl cursor-pointer transition ${focusStatsSelectedSubj === it.subj ? "bg-slate-100" : "hover:bg-slate-50"}`}>
+                                    <div className="flex items-center justify-between text-xs font-bold">
+                                      <span className="flex items-center gap-2"><span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: it.color }} />{it.subj}</span>
+                                      <span className="text-slate-600">{formatFocusDurationText(it.sec)} · {it.pct.toFixed(1)}%</span>
+                                    </div>
+                                    <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                                      <div className="h-full rounded-full" style={{ width: `${it.pct}%`, backgroundColor: it.color }} />
+                                    </div>
+                                  </div>
+                                ))}
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      )}
+
+                      {/* TAB 3: WHITELIST */}
+                      {focusTab === "whitelist" && (() => {
+                        const normWL = normalizeFocusWhitelist(focusWhitelist);
+                        const activeProf = getActiveFocusProfile(normWL);
+                        const allowedIdSet = new Set((activeProf.apps || []).map(a => String(a.identifier || "").toLowerCase()));
+                        const androidFiltered = (androidApps || [])
+                          .filter(a => !androidAppSearch.trim() || `${a.name} ${a.packageName}`.toLowerCase().includes(androidAppSearch.trim().toLowerCase()))
+                          .sort((a, b) => {
+                            const aa = allowedIdSet.has(String(a.packageName || "").toLowerCase()) ? 0 : 1;
+                            const bb = allowedIdSet.has(String(b.packageName || "").toLowerCase()) ? 0 : 1;
+                            if (aa !== bb) return aa - bb;
+                            return String(a.name || "").localeCompare(String(b.name || ""));
+                          });
+                        const winInstalledFiltered = (winInstalledApps || [])
+                          .filter(a => !winInstalledSearch.trim() || `${a.name} ${a.exeName}`.toLowerCase().includes(winInstalledSearch.trim().toLowerCase()))
+                          .sort((a, b) => {
+                            const aa = allowedIdSet.has(String(a.exeName || "").toLowerCase()) ? 0 : 1;
+                            const bb = allowedIdSet.has(String(b.exeName || "").toLowerCase()) ? 0 : 1;
+                            if (aa !== bb) return aa - bb;
+                            return String(a.name || "").localeCompare(String(b.name || ""));
+                          });
+                        return (
+                          <div className="space-y-4">
+                            <label className="bg-white rounded-2xl border border-slate-200 p-4 flex items-center justify-between cursor-pointer">
+                              <div>
+                                <div className="font-extrabold text-sm text-slate-900">启用专注白名单强制守护</div>
+                                <div className="text-xs text-slate-500 mt-0.5">
+                                  {isAndroidCap ? "Android 端已接入原生前台守护服务，专注中切到非白名单应用将弹出拦截遮罩（休息/暂停自动解除）"
+                                    : isTauriWin ? "Windows 桌面端已接入零依赖守卫进程，专注中非白名单窗口将自动最小化（休息/暂停自动解除）"
+                                      : "白名单与多方案已云同步，在 Android APK / Windows EXE 中开启专注时自动执行原生强制拦截"}
+                                </div>
+                              </div>
+                              <input type="checkbox" checked={!!normWL.enabled} onChange={(e) => {
+                                setFocusWhitelist(prev => ({ ...normalizeFocusWhitelist(prev), enabled: e.target.checked, updatedAt: Date.now() }));
+                                markProgDirty();
+                              }} className="w-5 h-5 accent-emerald-600 shrink-0 ml-3" />
+                            </label>
+
+                            {/* Profile Switcher */}
+                            <div className="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+                              <div className="flex flex-wrap items-center justify-between gap-2">
+                                <div className="font-extrabold text-sm text-slate-900">🎭 场景方案切换</div>
+                                <span className="text-[11px] text-slate-500">当前：{activeProf.name}（{(activeProf.apps || []).length} 软件 · {(activeProf.domains || []).length} 域名）</span>
+                              </div>
+                              <div className="flex flex-wrap gap-2">
+                                {normWL.profiles.map(p => {
+                                  const isAct = p.id === activeProf.id;
+                                  return (
+                                    <div key={p.id} className={`inline-flex items-center rounded-full border text-xs font-bold overflow-hidden ${isAct ? "bg-emerald-600 text-white border-emerald-600" : "bg-slate-50 text-slate-700 border-slate-200"}`}>
+                                      <button onClick={() => {
+                                        setFocusWhitelist(prev => ({ ...normalizeFocusWhitelist(prev), activeProfileId: p.id, updatedAt: Date.now() }));
+                                        markProgDirty();
+                                      }} className="px-3 py-1">{p.name}</button>
+                                      {normWL.profiles.length > 1 && (
+                                        <button onClick={() => {
+                                          setFocusWhitelist(prev => {
+                                            const cur = normalizeFocusWhitelist(prev);
+                                            const nextProfs = cur.profiles.filter(x => x.id !== p.id);
+                                            if (nextProfs.length === 0) return cur;
+                                            const nextAct = nextProfs.some(x => x.id === cur.activeProfileId) ? cur.activeProfileId : nextProfs[0].id;
+                                            return { ...cur, activeProfileId: nextAct, profiles: nextProfs, updatedAt: Date.now() };
+                                          });
+                                          markProgDirty();
+                                        }} className={`pr-2.5 pl-1 py-1 text-[10px] ${isAct ? "text-emerald-100 hover:text-white" : "text-slate-400 hover:text-rose-500"}`} title="删除方案">✕</button>
+                                      )}
+                                    </div>
+                                  );
+                                })}
+                              </div>
+                              <div className="flex gap-2">
+                                <input type="text" value={newProfileNameDraft} onChange={(e) => setNewProfileNameDraft(e.target.value)} placeholder="新增自定义方案（如：📝 写论文模式）" className="flex-1 px-3 py-1.5 rounded-lg border border-slate-300 text-xs" />
+                                <button onClick={() => {
+                                  const nm = newProfileNameDraft.trim();
+                                  if (!nm) return;
+                                  const nid = `prof_${Date.now()}`;
+                                  setFocusWhitelist(prev => {
+                                    const cur = normalizeFocusWhitelist(prev);
+                                    return { ...cur, activeProfileId: nid, profiles: [...cur.profiles, { id: nid, name: nm, apps: [], domains: [] }], updatedAt: Date.now() };
+                                  });
+                                  setNewProfileNameDraft("");
+                                  markProgDirty();
+                                }} className="px-3.5 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-bold">新增方案</button>
+                              </div>
+                            </div>
+
+                            {/* Android Native Permission & App Manager */}
+                            {isAndroidCap && (
+                              <div className="bg-white rounded-2xl border border-emerald-200 p-4 space-y-3">
+                                <div className="flex items-center justify-between gap-2">
+                                  <div className="font-extrabold text-sm text-emerald-900">🤖 Android 守护权限与本机应用管理</div>
+                                  <button onClick={() => refreshAndroidGuardState(true)} className="px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-bold">🔄 刷新权限/应用</button>
+                                </div>
+                                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                  {[
+                                    ["usageStats", "使用情况访问", "必需"],
+                                    ["overlay", "悬浮窗权限", "必需"],
+                                    ["accessibility", "无障碍服务", "网页域名可选"]
+                                  ].map(([key, label, hint]) => {
+                                    const granted = !!androidPerms[key];
+                                    return (
+                                      <button key={key} onClick={() => window.Capacitor?.Plugins?.FocusGuard?.openPermissionSettings?.({ type: key })} className={`p-2.5 rounded-xl border text-left transition ${granted ? "bg-emerald-50 border-emerald-200 text-emerald-800" : "bg-amber-50 border-amber-200 text-amber-900"}`}>
+                                        <div className="text-xs font-extrabold">{granted ? "✅ " : "⚠️ "}{label}</div>
+                                        <div className="text-[10px] opacity-80 mt-0.5">{granted ? "已授权" : `点击前往开启（${hint}）`}</div>
+                                      </button>
+                                    );
+                                  })}
+                                </div>
+                                <input type="text" value={androidAppSearch} onChange={(e) => setAndroidAppSearch(e.target.value)} placeholder="🔍 搜索手机应用名或包名（已放行应用自动置顶）..." className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+                                <div className="max-h-72 overflow-y-auto space-y-1.5 pr-1">
+                                  {androidAppsLoading ? <div className="text-xs text-slate-400 text-center py-6">正在读取本机应用列表...</div>
+                                    : androidFiltered.length === 0 ? <div className="text-xs text-slate-400 text-center py-4">暂无匹配应用</div>
+                                      : androidFiltered.map(app => {
+                                        const isOn = allowedIdSet.has(String(app.packageName || "").toLowerCase());
+                                        return (
+                                          <label key={app.packageName} className={`flex items-center justify-between gap-3 px-3 py-2 rounded-xl border cursor-pointer ${isOn ? "bg-emerald-50 border-emerald-200" : "bg-slate-50 border-slate-200"}`}>
+                                            <div className="flex items-center gap-2.5 min-w-0">
+                                              {app.iconBase64 ? <img src={app.iconBase64} alt="" className="w-8 h-8 rounded-lg shrink-0" /> : <div className="w-8 h-8 rounded-lg bg-slate-200 shrink-0" />}
+                                              <div className="min-w-0">
+                                                <div className="text-xs font-extrabold text-slate-900 truncate">{app.name}</div>
+                                                <div className="text-[10px] text-slate-400 truncate">{app.packageName}</div>
+                                              </div>
+                                            </div>
+                                            <input type="checkbox" checked={isOn} onChange={() => toggleWlApp({ name: app.name, identifier: app.packageName, icon: app.iconBase64 || "" })} className="w-4 h-4 accent-emerald-600 shrink-0" />
+                                          </label>
+                                        );
+                                      })}
+                                </div>
+                              </div>
+                            )}
+
+                            {/* Windows Tauri 4 Humanized Selectors */}
+                            {isTauriWin && (
+                              <div className="bg-white rounded-2xl border border-sky-200 p-4 space-y-3">
+                                <div className="font-extrabold text-sm text-sky-900">🪟 Windows 桌面端快捷选择（4 种方式）</div>
+                                <div className="flex flex-wrap gap-2">
+                                  <button disabled={winLoading} onClick={loadWinOpenWindows} className="px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold">🔍 扫描当前打开的软件</button>
+                                  <button disabled={winLoading} onClick={loadWinInstalledApps} className="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold">📦 本机已安装应用</button>
+                                  <button onClick={grabActiveBrowserDomain} className="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">🌐 一键抓取当前浏览器网站</button>
+                                  <button onClick={pickWinAppFile} className="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold">📂 点选快捷方式 (.lnk/.exe)</button>
+                                </div>
+
+                                {winOpenWindows.length > 0 && (
+                                  <div className="space-y-1.5 pt-1">
+                                    <div className="text-[11px] font-bold text-slate-500">当前打开的窗口（点击勾选放行）</div>
+                                    <div className="max-h-44 overflow-y-auto space-y-1 pr-1">
+                                      {winOpenWindows.map((w, i) => {
+                                        const isOn = allowedIdSet.has(String(w.exeName || "").toLowerCase());
+                                        return (
+                                          <label key={`${w.exeName}_${i}`} className={`flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg border text-xs cursor-pointer ${isOn ? "bg-emerald-50 border-emerald-200" : "bg-slate-50 border-slate-200"}`}>
+                                            <span className="truncate"><strong>{w.name}</strong> <span className="text-slate-500">· {w.windowTitle}</span> <span className="text-[10px] text-slate-400">({w.exeName})</span></span>
+                                            <input type="checkbox" checked={isOn} onChange={() => toggleWlApp({ name: w.name, identifier: w.exeName })} className="accent-emerald-600 shrink-0" />
+                                          </label>
+                                        );
+                                      })}
+                                    </div>
+                                  </div>
+                                )}
+
+                                {winInstalledApps.length > 0 && (
+                                  <div className="space-y-1.5 pt-1">
+                                    <input type="text" value={winInstalledSearch} onChange={(e) => setWinInstalledSearch(e.target.value)} placeholder="🔍 搜索已安装应用（如 微信、Word、Edge、Anki）..." className="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs" />
+                                    <div className="max-h-56 overflow-y-auto space-y-1 pr-1">
+                                      {winInstalledFiltered.slice(0, 120).map(a => {
+                                        const isOn = allowedIdSet.has(String(a.exeName || "").toLowerCase());
+                                        return (
+                                          <label key={a.exeName} className={`flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg border text-xs cursor-pointer ${isOn ? "bg-emerald-50 border-emerald-200" : "bg-slate-50 border-slate-200"}`}>
+                                            <span className="truncate"><strong>{a.name}</strong> <span className="text-[10px] text-slate-400 ml-1">{a.exeName}</span></span>
+                                            <input type="checkbox" checked={isOn} onChange={() => toggleWlApp({ name: a.name, identifier: a.exeName })} className="accent-emerald-600 shrink-0" />
+                                          </label>
+                                        );
+                                      })}
+                                    </div>
+                                  </div>
+                                )}
+                              </div>
+                            )}
+
+                            {/* Allowed Apps Summary & Manual Fallback */}
+                            <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
+                              <div className="font-extrabold text-sm text-slate-900">📱 当前方案允许的软件（{(activeProf.apps || []).length}）</div>
+                              <div className="flex flex-wrap gap-1.5">
+                                {QUICK_APPS.map(appName => (
+                                  <button key={appName} onClick={() => toggleWlApp({ name: appName, identifier: appName })} className="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-sky-100 text-xs font-bold text-slate-700">＋ {appName}</button>
+                                ))}
+                              </div>
+                              <div className="flex gap-2">
+                                <input type="text" value={focusWlAppDraft} onChange={(e) => setFocusWlAppDraft(e.target.value)} onKeyDown={(e) => {
+                                  if (e.key === "Enter" && focusWlAppDraft.trim()) {
+                                    toggleWlApp({ name: focusWlAppDraft.trim(), identifier: focusWlAppDraft.trim() });
+                                    setFocusWlAppDraft("");
+                                  }
+                                }} placeholder="手动输入软件名、.exe 或包名..." className="flex-1 px-3 py-1.5 rounded-lg border border-slate-300 text-xs" />
+                                <button onClick={() => {
+                                  const nm = focusWlAppDraft.trim(); if (!nm) return;
+                                  toggleWlApp({ name: nm, identifier: nm });
+                                  setFocusWlAppDraft("");
+                                }} className="px-4 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-bold">添加</button>
+                              </div>
+                              <div className="flex flex-wrap gap-2">
+                                {(activeProf.apps || []).length === 0 ? <span className="text-xs text-slate-400">暂无允许软件</span> : (activeProf.apps || []).map(a => (
+                                  <span key={a.id || a.identifier} className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-xs font-bold text-sky-900">
+                                    {a.icon && <img src={a.icon} alt="" className="w-4 h-4 rounded" />}
+                                    <span>{a.name}</span>
+                                    <button onClick={() => updateActiveWlProfile(p => ({ ...p, apps: (p.apps || []).filter(x => x.identifier !== a.identifier) }))} className="text-slate-400 hover:text-rose-500">✕</button>
+                                  </span>
+                                ))}
+                              </div>
+                            </div>
+
+                            {/* Allowed Domains & Medical Study Presets */}
+                            <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
+                              <div className="font-extrabold text-sm text-slate-900">🌐 当前方案允许访问的网站域名（{(activeProf.domains || []).length}）</div>
+                              <div className="flex flex-wrap gap-1.5">
+                                {MEDICAL_STUDY_DOMAINS.map(m => {
+                                  const exists = (activeProf.domains || []).some(d => d.domain === m.domain);
+                                  return (
+                                    <button key={m.domain} onClick={() => {
+                                      if (exists) updateActiveWlProfile(p => ({ ...p, domains: (p.domains || []).filter(d => d.domain !== m.domain) }));
+                                      else addWlDomain(m.domain, m.label);
+                                    }} className={`px-2.5 py-1 rounded-full text-[11px] font-bold border ${exists ? "bg-emerald-600 text-white border-emerald-600" : "bg-slate-100 text-slate-700 border-slate-200 hover:bg-emerald-50"}`}>
+                                      {exists ? "✓ " : "＋ "}{m.label}
+                                    </button>
+                                  );
+                                })}
+                              </div>
+                              <div className="flex flex-wrap gap-2">
+                                <input type="text" value={focusWlUrlLabelDraft} onChange={(e) => setFocusWlUrlLabelDraft(e.target.value)} placeholder="备注名（可选）" className="w-32 px-3 py-1.5 rounded-lg border border-slate-300 text-xs" />
+                                <input type="text" value={focusWlUrlDraft} onChange={(e) => setFocusWlUrlDraft(e.target.value)} placeholder="如 https://www.ncbi.nlm.nih.gov" className="flex-1 min-w-[180px] px-3 py-1.5 rounded-lg border border-slate-300 text-xs" />
+                                <button onClick={() => {
+                                  if (addWlDomain(focusWlUrlDraft, focusWlUrlLabelDraft)) {
+                                    setFocusWlUrlDraft(""); setFocusWlUrlLabelDraft("");
+                                  }
+                                }} className="px-4 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-bold">添加</button>
+                              </div>
+                              <div className="space-y-1.5">
+                                {(activeProf.domains || []).length === 0 ? <span className="text-xs text-slate-400">暂无允许域名（留空时仅按软件白名单拦截）</span> : (activeProf.domains || []).map(u => (
+                                  <div key={u.id || u.domain} className="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                                    <span><strong>{u.label}</strong> <span className="text-slate-400 ml-1">{u.domain}</span></span>
+                                    <button onClick={() => updateActiveWlProfile(p => ({ ...p, domains: (p.domains || []).filter(x => x.domain !== u.domain) }))} className="text-slate-400 hover:text-rose-500 font-bold">✕</button>
+                                  </div>
+                                ))}
+                              </div>
+                            </div>
+                          </div>
+                        );
+                      })()}
+                    </main>
+                  </div>
+                );
+              })()}
+
+              {/* FULLSCREEN BLACK CLOCK OVERLAY */}
+              {focusFullscreen && focusState.phase !== "idle" && (() => {
+                const elapsedSec = Math.floor(getFocusElapsedMs(focusState, focusTick) / 1000);
+                const isBreak = focusState.phase === "breaking" || focusState.phase === "break_paused";
+                const isPaused = focusState.phase === "paused" || focusState.phase === "break_paused";
+                const displaySec = (isBreak || focusState.mode === "countdown")
+                  ? Math.max(0, (focusState.targetSec || 0) - elapsedSec)
+                  : elapsedSec;
+                const pokeControls = () => {
+                  setFocusFsControlsVisible(true);
+                  if (focusFsTimerRef.current) clearTimeout(focusFsTimerRef.current);
+                  focusFsTimerRef.current = setTimeout(() => setFocusFsControlsVisible(false), 3500);
+                };
+                return (
+                  <div onClick={pokeControls} onMouseMove={pokeControls} className="fixed inset-0 z-[99999] bg-black text-white flex flex-col items-center justify-center p-6 select-none">
+                    <div className="text-sm sm:text-base font-bold text-white/60 mb-6 tracking-wide">
+                      {isBreak ? "☕ 休息中" : `${focusState.subject} · 专注中`}{isPaused ? "（已暂停）" : ""}
+                    </div>
+                    <div className="font-mono font-black tracking-tight tabular-nums leading-none" style={{ fontSize: "clamp(4rem, 22vw, 15rem)" }}>
+                      {formatClockHMS(displaySec)}
+                    </div>
+                    <div className={`fixed bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-3 transition-opacity duration-300 ${focusFsControlsVisible ? "opacity-100" : "opacity-0 pointer-events-none"}`}>
+                      {focusState.phase !== "finished" && (
+                        <button onClick={(e) => { e.stopPropagation(); toggleFocusPause(); }} className="px-5 py-2.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-extrabold backdrop-blur">{isPaused ? "▶ 继续" : "⏸ 暂停"}</button>
+                      )}
+                      <button onClick={(e) => { e.stopPropagation(); requestEndFocus(); }} className="px-5 py-2.5 rounded-full bg-rose-600/90 hover:bg-rose-500 text-white text-xs font-extrabold">■ 结束</button>
+                      <button onClick={(e) => { e.stopPropagation(); exitFocusFullscreen(); }} className="px-5 py-2.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-extrabold backdrop-blur">退出全屏</button>
+                    </div>
+                  </div>
+                );
+              })()}
+
+              {/* MODAL: ANTI-MISOPERATION CONFIRMATION */}
+              {focusConfirmModal && (
+                <div className="fixed inset-0 z-[100001] bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4">
+                  <div className="w-full max-w-sm bg-white rounded-2xl shadow-2xl p-5 space-y-4 text-center">
+                    <h3 className="font-extrabold text-base text-slate-900">确认结束专注？</h3>
+                    <p className="text-xs text-slate-600">
+                      {focusConfirmModal.isTooShort
+                        ? `当前正计时仅 ${focusConfirmModal.elapsedSec} 秒（不足 60 秒），结束将直接放弃且不写入统计。`
+                        : `已专注 ${formatFocusDurationText(focusConfirmModal.elapsedSec)}，请选择后续操作：`}
+                    </p>
+                    <div className="flex flex-col gap-2">
+                      <button onClick={() => setFocusConfirmModal(null)} className="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold">继续专注</button>
+                      {!focusConfirmModal.isTooShort && (
+                        <button onClick={() => {
+                          saveFocusRecord(focusState, focusConfirmModal.elapsedSec, false);
+                          setFocusConfirmModal(null);
+                          setFocusState(DEFAULT_FOCUS_STATE);
+                          exitFocusFullscreen();
+                          showToast("已提前结束并保存本次专注时长", "success");
+                        }} className="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">提前结束并保存已专注时长</button>
+                      )}
+                      <button onClick={() => {
+                        setFocusConfirmModal(null);
+                        setFocusState(DEFAULT_FOCUS_STATE);
+                        exitFocusFullscreen();
+                        showToast("已放弃本次专注", "info");
+                      }} className="w-full py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-extrabold border border-rose-200">直接放弃（不计入统计）</button>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* MODAL: FOCUS / BREAK FINISHED SETTLEMENT */}
+              {focusState.phase === "finished" && (
+                <div className="fixed inset-0 z-[100001] bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4">
+                  <div className="w-full max-w-sm bg-white rounded-2xl shadow-2xl p-6 space-y-4 text-center">
+                    <div className="text-4xl">{focusState.finishedKind === "break" ? "☕" : "🎉"}</div>
+                    <h3 className="font-extrabold text-lg text-slate-900">
+                      {focusState.finishedKind === "break" ? "休息结束，准备开始下一轮专注" : "本次专注已完成！"}
+                    </h3>
+                    {focusState.finishedKind === "focus" ? (
+                      <>
+                        <p className="text-xs text-slate-600">已记录 <strong>{focusState.subject}</strong> · {focusState.type}（{formatFocusDurationText(focusState.targetSec)}）</p>
+                        <div className="space-y-2">
+                          <div className="text-xs font-bold text-slate-500">休息一会儿再继续：</div>
+                          <div className="flex items-center justify-center gap-1.5">
+                            {[5, 10, 15].map(m => (
+                              <button key={m} onClick={() => setFocusBreakMinDraft(m)} className={`px-3 py-1 rounded-lg text-xs font-extrabold border ${Number(focusBreakMinDraft) === m ? "bg-emerald-600 text-white border-emerald-600" : "bg-slate-50 text-slate-700 border-slate-300"}`}>{m} 分</button>
+                            ))}
+                            <input type="number" min={1} max={120} value={focusBreakMinDraft} onChange={(e) => setFocusBreakMinDraft(Number(e.target.value) || 5)} className="w-14 px-2 py-1 rounded-lg border border-slate-300 text-xs font-bold text-center" />
+                          </div>
+                        </div>
+                        <div className="flex flex-col gap-2 pt-1">
+                          <button onClick={() => startBreakSession(focusBreakMinDraft)} className="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">☕ 休息 {focusBreakMinDraft} 分钟后再次计时</button>
+                          <button onClick={() => { setFocusState(DEFAULT_FOCUS_STATE); exitFocusFullscreen(); }} className="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">结束退出</button>
+                        </div>
+                      </>
+                    ) : (
+                      <div className="flex flex-col gap-2 pt-1">
+                        <button onClick={() => startFocusSession({ subject: focusState.subject, type: focusState.type, mode: focusState.mode, durationMin: Math.max(1, Math.round((focusState.targetSec || 1500) / 60)) })} className="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold">🚀 开始下一轮专注</button>
+                        <button onClick={() => { setFocusState(DEFAULT_FOCUS_STATE); exitFocusFullscreen(); }} className="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">结束退出</button>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )}
+
               {/* MODAL: KNOWLEDGE BETA GATE (NON-ADMIN) */}
               {startupGate.status !== "ready" && (
                 <div className="fixed inset-0 z-[90] bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
@@ -8794,14 +10108,26 @@
                         setCustomEvents([]);
                         setDailyTodos({});
                         setKnowledgeMasteredMap({});
+                        setFocusPresets([]);
+                        setFocusLogs([]);
+                        setFocusWhitelist(DEFAULT_FOCUS_WHITELIST);
+                        setFocusState(DEFAULT_FOCUS_STATE);
+                        setFocusFullscreen(false);
+                        setFocusConfirmModal(null);
                         scheduleMetaRef.current = DEFAULT_SCHEDULE_META;
                         courseTableRef.current = [];
                         customEventsRef.current = [];
                         dailyTodosRef.current = {};
                         knowledgeMasteredMapRef.current = {};
+                        focusPresetsRef.current = [];
+                        focusLogsRef.current = [];
+                        focusWhitelistRef.current = DEFAULT_FOCUS_WHITELIST;
                         setScheduleEventModal(null);
                         setScheduleImportPreview(null);
                         try { window.Capacitor?.Plugins?.LocalNotifier?.syncAlarms?.({ alarms: [] }).catch(() => {}); } catch {}
+                        try { window.Capacitor?.Plugins?.FocusGuard?.stopFocusGuard?.().catch(() => {}); } catch {}
+                        try { window.__TAURI__?.core?.invoke?.("stop_windows_focus_guard").catch(() => {}); } catch {}
+                        focusGuardActiveRef.current = false;
                         syncAndroidWidgetSnapshot(true);
                         setUserToken("");
                         setRefreshToken("");

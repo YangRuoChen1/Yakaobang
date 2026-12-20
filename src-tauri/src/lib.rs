@@ -1,5 +1,400 @@
 use std::fs;
 use std::path::PathBuf;
+use std::process::Child;
+use std::sync::{Mutex, OnceLock};
+
+#[cfg(target_os = "windows")]
+static FOCUS_GUARD_CHILD: OnceLock<Mutex<Option<Child>>> = OnceLock::new();
+
+#[cfg(target_os = "windows")]
+fn get_focus_guard_slot() -> &'static Mutex<Option<Child>> {
+    FOCUS_GUARD_CHILD.get_or_init(|| Mutex::new(None))
+}
+
+fn stop_windows_focus_guard_inner() {
+    #[cfg(target_os = "windows")]
+    {
+        if let Ok(mut guard) = get_focus_guard_slot().lock() {
+            if let Some(mut child) = guard.take() {
+                let _ = child.kill();
+                let _ = child.wait();
+            }
+        }
+    }
+}
+
+#[cfg(target_os = "windows")]
+fn run_ps_output(script: &str, sta: bool) -> Result<String, String> {
+    use std::os::windows::process::CommandExt;
+    const CREATE_NO_WINDOW: u32 = 0x08000000;
+    let wrapped = format!(
+        "[Console]::OutputEncoding = [System.Text.Encoding]::UTF8; $OutputEncoding = [System.Text.Encoding]::UTF8;\n{}",
+        script
+    );
+    let mut cmd = std::process::Command::new("powershell");
+    if sta {
+        cmd.arg("-STA");
+    }
+    cmd.args(["-NoProfile", "-WindowStyle", "Hidden", "-Command", &wrapped])
+        .creation_flags(CREATE_NO_WINDOW);
+    let out = cmd
+        .output()
+        .map_err(|e| format!("Failed to run PowerShell: {}", e))?;
+    if !out.status.success() {
+        let stderr = String::from_utf8_lossy(&out.stderr).trim().to_string();
+        return Err(if stderr.is_empty() {
+            "PowerShell command failed".to_string()
+        } else {
+            stderr
+        });
+    }
+    Ok(String::from_utf8_lossy(&out.stdout).trim().to_string())
+}
+
+#[tauri::command]
+fn list_open_windows() -> Result<String, String> {
+    #[cfg(target_os = "windows")]
+    {
+        let ps = r#"
+$ErrorActionPreference = 'SilentlyContinue'
+$skip = @('explorer.exe','applicationframehost.exe','shellexperiencehost.exe','searchhost.exe','textinputhost.exe','lockapp.exe','systemsettings.exe','yakaobang.exe')
+$seen = @{}
+$res = @()
+Get-Process | Where-Object { $_.MainWindowHandle -ne 0 -and $_.MainWindowTitle -ne '' } | ForEach-Object {
+    $exe = ($_.ProcessName + '.exe').ToLower()
+    if ($skip -contains $exe -or $exe -like '*yakaobang*') { return }
+    $key = $exe + '|' + $_.MainWindowTitle
+    if ($seen.ContainsKey($key)) { return }
+    $seen[$key] = $true
+    $res += [PSCustomObject]@{
+        name = $_.ProcessName
+        exeName = $exe
+        windowTitle = $_.MainWindowTitle
+    }
+}
+if ($res.Count -eq 0) { '[]' } else { ConvertTo-Json -InputObject @($res) -Compress }
+"#;
+        let out = run_ps_output(ps, false)?;
+        if out.is_empty() { Ok("[]".to_string()) } else { Ok(out) }
+    }
+    #[cfg(not(target_os = "windows"))]
+    {
+        Ok("[]".to_string())
+    }
+}
+
+#[tauri::command]
+fn list_installed_apps() -> Result<String, String> {
+    #[cfg(target_os = "windows")]
+    {
+        let ps = r#"
+$ErrorActionPreference = 'SilentlyContinue'
+$shell = New-Object -ComObject WScript.Shell
+$dirs = @(
+    "$env:APPDATA\Microsoft\Windows\Start Menu\Programs",
+    "$env:ALLUSERSPROFILE\Microsoft\Windows\Start Menu\Programs"
+)
+$ignoreWords = @('uninstall','卸载','help','帮助','readme','update','更新','website','官方网站')
+$seen = @{}
+$res = @()
+foreach ($d in $dirs) {
+    if (-not (Test-Path $d)) { continue }
+    Get-ChildItem -Path $d -Filter '*.lnk' -Recurse | ForEach-Object {
+        $baseName = $_.BaseName.Trim()
+        if (-not $baseName) { return }
+        $lowerName = $baseName.ToLower()
+        foreach ($w in $ignoreWords) { if ($lowerName -like "*$w*") { return } }
+        $sc = $shell.CreateShortcut($_.FullName)
+        $target = $sc.TargetPath
+        if (-not $target -or -not $target.ToLower().EndsWith('.exe')) { return }
+        $exe = [System.IO.Path]::GetFileName($target).ToLower()
+        if (-not $exe -or $exe -like '*unins*' -or $exe -like '*yakaobang*') { return }
+        $key = $exe
+        if ($seen.ContainsKey($key)) { return }
+        $seen[$key] = $true
+        $res += [PSCustomObject]@{
+            name = $baseName
+            exeName = $exe
+        }
+    }
+}
+$sorted = @($res | Sort-Object name)
+if ($sorted.Count -eq 0) { '[]' } else { ConvertTo-Json -InputObject $sorted -Compress }
+"#;
+        let out = run_ps_output(ps, false)?;
+        if out.is_empty() { Ok("[]".to_string()) } else { Ok(out) }
+    }
+    #[cfg(not(target_os = "windows"))]
+    {
+        Ok("[]".to_string())
+    }
+}
+
+#[tauri::command]
+fn get_active_browser_domain() -> Result<String, String> {
+    #[cfg(target_os = "windows")]
+    {
+        let ps = r#"
+$ErrorActionPreference = 'SilentlyContinue'
+Add-Type -AssemblyName UIAutomationClient
+Add-Type -AssemblyName UIAutomationTypes
+function Extract-Domain($raw) {
+    if (-not $raw) { return '' }
+    $s = $raw.Trim().ToLower()
+    $s = $s -replace '^[a-z]+://',''
+    $s = $s -replace '/.*$',''
+    $s = $s -replace '\?.*$',''
+    $s = $s -replace '#.*$',''
+    $s = $s -replace ':\d+$',''
+    $s = $s -replace '^www\.',''
+    if ($s -notmatch '\.' -or $s -match '\s') { return '' }
+    return $s.Trim()
+}
+$procs = Get-Process -Name 'msedge','chrome' | Where-Object { $_.MainWindowHandle -ne 0 }
+foreach ($p in $procs) {
+    $root = [System.Windows.Automation.AutomationElement]::FromHandle($p.MainWindowHandle)
+    if (-not $root) { continue }
+    $cond = New-Object System.Windows.Automation.PropertyCondition(
+        [System.Windows.Automation.AutomationElement]::ControlTypeProperty,
+        [System.Windows.Automation.ControlType]::Edit
+    )
+    $edits = $root.FindAll([System.Windows.Automation.TreeScope]::Descendants, $cond)
+    foreach ($e in $edits) {
+        $vp = $null
+        if ($e.TryGetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern, [ref]$vp)) {
+            $val = $vp.Current.Value
+            $dom = Extract-Domain $val
+            if ($dom) {
+                Write-Output $dom
+                exit 0
+            }
+        }
+    }
+}
+Write-Output ''
+"#;
+        run_ps_output(ps, false)
+    }
+    #[cfg(not(target_os = "windows"))]
+    {
+        Ok(String::new())
+    }
+}
+
+#[tauri::command]
+fn pick_app_file() -> Result<String, String> {
+    #[cfg(target_os = "windows")]
+    {
+        let ps = r#"
+$ErrorActionPreference = 'Stop'
+Add-Type -AssemblyName System.Windows.Forms
+$dlg = New-Object System.Windows.Forms.OpenFileDialog
+$dlg.Title = '选择允许使用的软件快捷方式或程序'
+$dlg.Filter = '应用或快捷方式 (*.lnk;*.exe)|*.lnk;*.exe|所有文件 (*.*)|*.*'
+$dlg.Multiselect = $false
+$res = $dlg.ShowDialog()
+if ($res -ne [System.Windows.Forms.DialogResult]::OK) {
+    Write-Output ''
+    exit 0
+}
+$path = $dlg.FileName
+$baseName = [System.IO.Path]::GetFileNameWithoutExtension($path)
+$exePath = $path
+if ($path.ToLower().EndsWith('.lnk')) {
+    $shell = New-Object -ComObject WScript.Shell
+    $sc = $shell.CreateShortcut($path)
+    if ($sc.TargetPath) { $exePath = $sc.TargetPath }
+}
+$exeName = [System.IO.Path]::GetFileName($exePath).ToLower()
+if (-not $exeName.EndsWith('.exe')) {
+    Write-Output ''
+    exit 0
+}
+$obj = [PSCustomObject]@{ name = $baseName; exeName = $exeName }
+ConvertTo-Json -InputObject $obj -Compress
+"#;
+        run_ps_output(ps, true)
+    }
+    #[cfg(not(target_os = "windows"))]
+    {
+        Ok(String::new())
+    }
+}
+
+#[tauri::command]
+fn start_windows_focus_guard(
+    allowed_exes: Vec<String>,
+    allowed_domains: Vec<String>,
+) -> Result<(), String> {
+    stop_windows_focus_guard_inner();
+    #[cfg(target_os = "windows")]
+    {
+        use std::os::windows::process::CommandExt;
+        const CREATE_NO_WINDOW: u32 = 0x08000000;
+        let exes_joined = allowed_exes
+            .into_iter()
+            .map(|s| s.trim().to_lowercase())
+            .filter(|s| !s.is_empty())
+            .collect::<Vec<_>>()
+            .join("|");
+        let domains_joined = allowed_domains
+            .into_iter()
+            .map(|s| {
+                let mut d = s.trim().to_lowercase();
+                if let Some(pos) = d.find("://") {
+                    d = d[pos + 3..].to_string();
+                }
+                if let Some(pos) = d.find('/') {
+                    d = d[..pos].to_string();
+                }
+                if let Some(pos) = d.find(':') {
+                    d = d[..pos].to_string();
+                }
+                if let Some(stripped) = d.strip_prefix("www.") {
+                    d = stripped.to_string();
+                }
+                d
+            })
+            .filter(|s| !s.is_empty())
+            .collect::<Vec<_>>()
+            .join("|");
+
+        let ps_guard = r#"
+$ErrorActionPreference = 'SilentlyContinue'
+Add-Type -AssemblyName UIAutomationClient
+Add-Type -AssemblyName UIAutomationTypes
+Add-Type @"
+using System;
+using System.Runtime.InteropServices;
+public static class YkbWin32 {
+    [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
+    [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr hWnd, out uint pid);
+    [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
+    [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr hWnd);
+}
+"@
+
+$builtInAllow = @(
+    'explorer.exe','taskmgr.exe','dwm.exe','shellexperiencehost.exe',
+    'searchhost.exe','applicationframehost.exe','lockapp.exe',
+    'textinputhost.exe','startmenuexperiencehost.exe','yakaobang.exe'
+)
+$userExes = @()
+if ($env:YKB_ALLOWED_EXES) {
+    $userExes = $env:YKB_ALLOWED_EXES.Split('|') | Where-Object { $_ -ne '' }
+}
+$userDomains = @()
+if ($env:YKB_ALLOWED_DOMAINS) {
+    $userDomains = $env:YKB_ALLOWED_DOMAINS.Split('|') | Where-Object { $_ -ne '' }
+}
+
+function Normalize-Domain($raw) {
+    if (-not $raw) { return '' }
+    $s = $raw.Trim().ToLower()
+    $s = $s -replace '^[a-z]+://',''
+    $s = $s -replace '/.*$',''
+    $s = $s -replace '\?.*$',''
+    $s = $s -replace '#.*$',''
+    $s = $s -replace ':\d+$',''
+    $s = $s -replace '^www\.',''
+    if ($s -notmatch '\.' -or $s -match '\s') { return '' }
+    return $s.Trim()
+}
+
+function Bring-YaKaoBangFront {
+    $ykb = Get-Process | Where-Object { $_.ProcessName -like '*yakaobang*' -and $_.MainWindowHandle -ne 0 } | Select-Object -First 1
+    if ($ykb) {
+        [YkbWin32]::ShowWindow($ykb.MainWindowHandle, 9) | Out-Null
+        [YkbWin32]::SetForegroundWindow($ykb.MainWindowHandle) | Out-Null
+    }
+}
+
+function Get-BrowserDomain($hwnd) {
+    $root = [System.Windows.Automation.AutomationElement]::FromHandle($hwnd)
+    if (-not $root) { return '' }
+    $cond = New-Object System.Windows.Automation.PropertyCondition(
+        [System.Windows.Automation.AutomationElement]::ControlTypeProperty,
+        [System.Windows.Automation.ControlType]::Edit
+    )
+    $edits = $root.FindAll([System.Windows.Automation.TreeScope]::Descendants, $cond)
+    foreach ($e in $edits) {
+        $vp = $null
+        if ($e.TryGetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern, [ref]$vp)) {
+            $dom = Normalize-Domain $vp.Current.Value
+            if ($dom) { return $dom }
+        }
+    }
+    return ''
+}
+
+function Is-DomainAllowed($dom) {
+    if (-not $dom) { return $true }
+    foreach ($a in $userDomains) {
+        if ($dom -eq $a -or $dom.EndsWith(".$a")) { return $true }
+    }
+    return $false
+}
+
+while ($true) {
+    $hwnd = [YkbWin32]::GetForegroundWindow()
+    if ($hwnd -ne [IntPtr]::Zero) {
+        $pidVal = [uint32]0
+        [YkbWin32]::GetWindowThreadProcessId($hwnd, [ref]$pidVal) | Out-Null
+        if ($pidVal -gt 0) {
+            $proc = Get-Process -Id $pidVal
+            if ($proc) {
+                $exe = ($proc.ProcessName + '.exe').ToLower()
+                $isSelf = ($exe -like '*yakaobang*')
+                if (-not $isSelf) {
+                    $allowed = ($builtInAllow -contains $exe) -or ($userExes -contains $exe)
+                    if (-not $allowed) {
+                        [YkbWin32]::ShowWindow($hwnd, 6) | Out-Null
+                        Bring-YaKaoBangFront
+                    } elseif (($exe -eq 'chrome.exe' -or $exe -eq 'msedge.exe') -and $userDomains.Count -gt 0) {
+                        $dom = Get-BrowserDomain $hwnd
+                        if ($dom -and -not (Is-DomainAllowed $dom)) {
+                            [YkbWin32]::ShowWindow($hwnd, 6) | Out-Null
+                            Bring-YaKaoBangFront
+                        }
+                    }
+                }
+            }
+        }
+    }
+    Start-Sleep -Milliseconds 1000
+}
+"#;
+        let child = std::process::Command::new("powershell")
+            .args([
+                "-NoProfile",
+                "-NonInteractive",
+                "-WindowStyle",
+                "Hidden",
+                "-Command",
+                ps_guard,
+            ])
+            .env("YKB_ALLOWED_EXES", exes_joined)
+            .env("YKB_ALLOWED_DOMAINS", domains_joined)
+            .creation_flags(CREATE_NO_WINDOW)
+            .spawn()
+            .map_err(|e| format!("Failed to start Windows focus guard: {}", e))?;
+
+        if let Ok(mut guard) = get_focus_guard_slot().lock() {
+            *guard = Some(child);
+        }
+    }
+    #[cfg(not(target_os = "windows"))]
+    {
+        let _ = (allowed_exes, allowed_domains);
+    }
+    Ok(())
+}
+
+#[tauri::command]
+fn stop_windows_focus_guard() -> Result<(), String> {
+    stop_windows_focus_guard_inner();
+    Ok(())
+}
 
 fn get_cache_dir() -> Result<PathBuf, String> {
     let base_dir = std::env::current_exe()
@@ -178,6 +573,7 @@ pub fn run() {
             use tauri::Manager;
             if window.label() == "main" {
                 if let tauri::WindowEvent::Destroyed = event {
+                    stop_windows_focus_guard_inner();
                     if let Some(w) = window.app_handle().get_webview_window("floating_widget") {
                         let _ = w.destroy();
                     }
@@ -192,7 +588,13 @@ pub fn run() {
             toggle_floating_widget,
             set_widget_always_on_top,
             resize_floating_widget,
-            close_floating_widget
+            close_floating_widget,
+            list_open_windows,
+            list_installed_apps,
+            get_active_browser_domain,
+            pick_app_file,
+            start_windows_focus_guard,
+            stop_windows_focus_guard
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

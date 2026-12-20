@@ -15,6 +15,7 @@ public class MainActivity extends BridgeActivity {
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(AppUpdaterPlugin.class);
         registerPlugin(LocalNotifierPlugin.class);
+        registerPlugin(FocusGuardPlugin.class);
         super.onCreate(savedInstanceState);
 
         View rootView = findViewById(android.R.id.content);

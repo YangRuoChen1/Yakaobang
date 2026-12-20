@@ -1,7 +1,7 @@
 {
-  "version": "1.2.7",
+  "version": "1.3.1",
   "updatedAt": "2026-12-20",
-  "notes": "修复 CI 构建时清空 www/ 导致 widget.html 丢失、悬浮窗回退显示主应用 index.html 的问题（将 widget.html 置于仓库根目录并在 build-apps.yml 中同步复制）",
+  "notes": "升级专注白名单至原生强制拦截版：新增多套场景方案切换（纯刷题/看书做笔记/看网课），Android APK 接入应用管理式白名单列表与前台守护服务/可选无障碍域名拦截，Windows EXE 新增 4 种人性化白名单选择器与零依赖后台守卫进程",
   "downloadUrl": "https://github.com/YangRuoChen1/Yakaobang/releases/tag/latest-build",
   "apkUrl": "https://github.com/YangRuoChen1/Yakaobang/releases/download/latest-build/YaKaoBang-Android.apk"
 }
