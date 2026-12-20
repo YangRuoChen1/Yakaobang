@@ -128,8 +128,9 @@ fn toggle_floating_widget(app: tauri::AppHandle) -> Result<bool, String> {
     tauri::WebviewWindowBuilder::new(
         &app,
         "floating_widget",
-        tauri::WebviewUrl::App("index.html?widget=1".into()),
+        tauri::WebviewUrl::App("index.html".into()),
     )
+    .initialization_script("window.__YKB_IS_FLOATING_WIDGET__ = true;")
     .title("鸭考帮 · 今日安排")
     .inner_size(340.0, 460.0)
     .min_inner_size(260.0, 56.0)

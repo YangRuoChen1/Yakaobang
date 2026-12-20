@@ -1,7 +1,7 @@
 {
-  "version": "1.2.4",
+  "version": "1.2.5",
   "updatedAt": "2026-12-20",
-  "notes": "升级 Supabase Realtime 实时静默同步（2.5秒防抖自动推送 + 15秒轮询兜底 + 切回窗口秒拉）并弱化顶部同步指示器；Android 桌面小组件升级为「今日日程/每日清单」双面切换、可上下滚动并支持直接勾选同步；优化电脑分屏日程页布局",
+  "notes": "修复 Windows Tauri 桌面悬浮窗白屏问题（改用 index.html + initialization_script 注入悬浮窗标志，避免 Tauri v2 资产解析带查询参数白屏）",
   "downloadUrl": "https://github.com/YangRuoChen1/Yakaobang/releases/tag/latest-build",
   "apkUrl": "https://github.com/YangRuoChen1/Yakaobang/releases/download/latest-build/YaKaoBang-Android.apk"
 }

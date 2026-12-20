@@ -116,7 +116,7 @@
       // =========================================================================
       // IN-APP AUTO UPDATE CHECK (GitHub Releases latest-build)
       // =========================================================================
-      window.__YAKAOBANG_APP_VERSION__ = "1.2.4";
+      window.__YAKAOBANG_APP_VERSION__ = "1.2.5";
       window.__YAKAOBANG_BUILD_TIME__ = "2026-12-09T17:04:05.221Z";
       try {
         const _initUpdater = window.Capacitor?.Plugins?.AppUpdater;
@@ -1657,7 +1657,11 @@
       const [showNotifSettingsModal, setShowNotifSettingsModal] = useState(false);
       const loadedUserRef = useRef("");
       const isFloatingWidgetMode = useMemo(() => {
-        try { return new URLSearchParams(window.location.search).get("widget") === "1"; } catch { return false; }
+        try {
+          return window.__YKB_IS_FLOATING_WIDGET__ === true
+            || new URLSearchParams(window.location.search).get("widget") === "1"
+            || window.location.hash === "#widget";
+        } catch { return false; }
       }, []);
       const [widgetPinned, setWidgetPinned] = useState(true);
       const [widgetCollapsed, setWidgetCollapsed] = useState(false);
