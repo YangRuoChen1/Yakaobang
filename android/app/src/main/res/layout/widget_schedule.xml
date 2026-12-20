@@ -5,10 +5,11 @@
     android:layout_height="match_parent"
     android:background="@drawable/widget_bg"
     android:orientation="vertical"
-    android:padding="12dp">
+    android:padding="10dp">
 
-    <!-- 顶部栏 -->
+    <!-- 顶部栏：标题 + 待办统计 -->
     <LinearLayout
+        android:id="@+id/widget_header_area"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
@@ -32,47 +33,71 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:background="#E0F2FE"
-            android:paddingLeft="8dp"
+            android:paddingLeft="7dp"
             android:paddingTop="2dp"
-            android:paddingRight="8dp"
+            android:paddingRight="7dp"
             android:paddingBottom="2dp"
             android:text="待办 0/0"
             android:textColor="#0369A1"
+            android:textSize="10sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- 双面切换 Tab -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingBottom="6dp">
+
+        <TextView
+            android:id="@+id/widget_tab_schedule"
+            android:layout_width="0dp"
+            android:layout_height="26dp"
+            android:layout_marginEnd="4dp"
+            android:layout_weight="1"
+            android:background="#0F172A"
+            android:gravity="center"
+            android:text="📅 今日日程"
+            android:textColor="#FFFFFF"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/widget_tab_todo"
+            android:layout_width="0dp"
+            android:layout_height="26dp"
+            android:layout_marginStart="4dp"
+            android:layout_weight="1"
+            android:background="#E2E8F0"
+            android:gravity="center"
+            android:text="✅ 每日清单"
+            android:textColor="#334155"
             android:textSize="11sp"
             android:textStyle="bold" />
     </LinearLayout>
 
-    <!-- 分隔线 -->
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="#E2E8F0" />
-
-    <!-- 中间区：课程/日程 -->
-    <TextView
-        android:id="@+id/widget_schedule_lines"
+    <!-- 可上下滚动列表区 -->
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1"
-        android:ellipsize="end"
-        android:lineSpacingExtra="3dp"
-        android:maxLines="4"
-        android:paddingTop="6dp"
-        android:paddingBottom="4dp"
-        android:text="今日无课，自由安排 ✨"
-        android:textColor="#1E293B"
-        android:textSize="12sp" />
+        android:layout_weight="1">
 
-    <!-- 底部区：每日清单 -->
-    <TextView
-        android:id="@+id/widget_todo_lines"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:ellipsize="end"
-        android:lineSpacingExtra="2dp"
-        android:maxLines="3"
-        android:paddingTop="4dp"
-        android:text="今日清单已全部完成 🎉"
-        android:textColor="#475569"
-        android:textSize="11sp" />
+        <ListView
+            android:id="@+id/widget_list_view"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:divider="#E2E8F0"
+            android:dividerHeight="1dp" />
+
+        <TextView
+            android:id="@+id/widget_empty_view"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:text="今日无课，自由安排 ✨"
+            android:textColor="#64748B"
+            android:textSize="12sp"
+            android:visibility="gone" />
+    </FrameLayout>
 </LinearLayout>

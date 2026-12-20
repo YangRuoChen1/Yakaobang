@@ -1,7 +1,7 @@
 {
-  "version": "1.2.3",
+  "version": "1.2.4",
   "updatedAt": "2026-12-20",
-  "notes": "新增 Android 原生桌面小组件（今日课表 + 每日清单）与 Windows Tauri EXE 置顶可拖动/可折叠迷你悬浮窗，支持双端实时同步与账号隔离",
+  "notes": "升级 Supabase Realtime 实时静默同步（2.5秒防抖自动推送 + 15秒轮询兜底 + 切回窗口秒拉）并弱化顶部同步指示器；Android 桌面小组件升级为「今日日程/每日清单」双面切换、可上下滚动并支持直接勾选同步；优化电脑分屏日程页布局",
   "downloadUrl": "https://github.com/YangRuoChen1/Yakaobang/releases/tag/latest-build",
   "apkUrl": "https://github.com/YangRuoChen1/Yakaobang/releases/download/latest-build/YaKaoBang-Android.apk"
 }

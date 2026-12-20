@@ -116,7 +116,7 @@
       // =========================================================================
       // IN-APP AUTO UPDATE CHECK (GitHub Releases latest-build)
       // =========================================================================
-      window.__YAKAOBANG_APP_VERSION__ = "1.2.3";
+      window.__YAKAOBANG_APP_VERSION__ = "1.2.4";
       window.__YAKAOBANG_BUILD_TIME__ = "2026-12-09T17:04:05.221Z";
       try {
         const _initUpdater = window.Capacitor?.Plugins?.AppUpdater;
@@ -1666,6 +1666,9 @@
       // Dirty tracking for incremental sync & exit prompt
       const dirtyProgRef = useRef(false);
       const dirtyNotesRef = useRef(false);
+      const debouncedPushTimerRef = useRef(null);
+      const lastSelfPushAtRef = useRef(0);
+      const [realtimeStatus, setRealtimeStatus] = useState("off"); // off | connecting | live | polling
       const [hasUnsynced, setHasUnsynced] = useState(false);
       const [lastSyncAtState, setLastSyncAtState] = useState(() => Number(safeGetLS(getUserKey(currentUser, "lastSyncAt"), 0) || 0));
       const [isSyncing, setIsSyncing] = useState(false);
@@ -1856,8 +1859,18 @@
       useEffect(() => { if (idbReady && loadedUserRef.current === normalizeUserId(currentUser)) idbSet(getUserKey(currentUser, "customEvents"), customEvents); }, [customEvents, currentUser, idbReady]);
       useEffect(() => { if (idbReady && loadedUserRef.current === normalizeUserId(currentUser)) idbSet(getUserKey(currentUser, "dailyTodos"), dailyTodos); }, [dailyTodos, currentUser, idbReady]);
 
-      const markProgDirty = () => { dirtyProgRef.current = true; setHasUnsynced(true); };
-      const markNotesDirty = () => { dirtyNotesRef.current = true; setHasUnsynced(true); };
+      const scheduleSilentPush = () => {
+        if (currentUser === "guest") return;
+        if (debouncedPushTimerRef.current) clearTimeout(debouncedPushTimerRef.current);
+        debouncedPushTimerRef.current = setTimeout(() => {
+          debouncedPushTimerRef.current = null;
+          if ((dirtyProgRef.current || dirtyNotesRef.current) && !isSyncingRef.current) {
+            syncUserProgress("push", true);
+          }
+        }, 2500);
+      };
+      const markProgDirty = () => { dirtyProgRef.current = true; setHasUnsynced(true); scheduleSilentPush(); };
+      const markNotesDirty = () => { dirtyNotesRef.current = true; setHasUnsynced(true); scheduleSilentPush(); };
 
       // Navigation & Search UI
       const [view, setView] = useState("DASHBOARD"); // DASHBOARD | CHAPTER_OVERVIEW | PRACTICE | TEST_RESULT | MY_NOTEBOOK
@@ -2023,8 +2036,11 @@
           capNotif.updateWidgetSnapshot({
             headerTitle: "今日日程 · 鸭考帮",
             todoSummary: "未登录",
+            dateKey: "",
             scheduleLines: ["请登录鸭考帮查看今日日程"],
-            todoLines: []
+            todoLines: [],
+            scheduleItems: [{ id: "guest_0", title: "请登录鸭考帮查看今日日程", time: "", location: "", isNext: false }],
+            todoItems: []
           }).catch(() => {});
           return;
         }
@@ -2038,27 +2054,47 @@
 
         const nowMin = new Date().getHours() * 60 + new Date().getMinutes();
         const dayCourses = getCoursesForDateAcrossSemesters(todayStr, scheduleMetaRef.current, courseTableRef.current).map(c => ({
+          id: c.id,
+          title: c.title,
+          time: `${c.startTime}-${c.endTime}`,
+          location: c.location || "",
           sortMin: timeToMinutes(c.startTime),
           endMin: timeToMinutes(c.endTime),
           text: `${c.startTime} ${c.title}${c.location ? " · " + c.location : ""}`
         }));
         const dayEvents = (customEventsRef.current || []).filter(ev => ev && ev.date === todayStr).map(ev => ({
+          id: ev.id,
+          title: ev.title,
+          time: `${ev.startTime}-${ev.endTime}`,
+          location: ev.location || "",
           sortMin: timeToMinutes(ev.startTime),
           endMin: timeToMinutes(ev.endTime),
           text: `${ev.startTime} ${ev.title}${ev.location ? " · " + ev.location : ""}`
         }));
         const combined = [...dayCourses, ...dayEvents].sort((a, b) => a.sortMin - b.sortMin);
+        const nextItem = combined.find(it => (it.endMin || it.sortMin) >= nowMin) || null;
+        const scheduleItems = combined.map(it => ({
+          id: it.id,
+          title: it.title,
+          time: it.time,
+          location: it.location,
+          isNext: !!(nextItem && nextItem.id === it.id)
+        }));
         const upcoming = combined.filter(it => (it.endMin || it.sortMin) >= nowMin - 15);
         const scheduleLines = (upcoming.length > 0 ? upcoming : combined).slice(0, 4).map(it => it.text);
 
         const dayTd = Array.isArray((dailyTodosRef.current || {})[todayStr]) ? (dailyTodosRef.current || {})[todayStr] : [];
         const doneCnt = dayTd.filter(t => t.done).length;
         const undoneLines = dayTd.filter(t => !t.done).slice(0, 3).map(t => t.text);
+        const todoItems = dayTd.map(t => ({ id: t.id, text: t.text, done: !!t.done }));
         capNotif.updateWidgetSnapshot({
           headerTitle,
           todoSummary: `待办 ${doneCnt}/${dayTd.length}`,
+          dateKey: todayStr,
           scheduleLines,
-          todoLines: undoneLines
+          todoLines: undoneLines,
+          scheduleItems,
+          todoItems
         }).catch(() => {});
       }, [currentUser, getCoursesForDateAcrossSemesters]);
 
@@ -3890,6 +3926,7 @@
               })
             });
             if (!mr.ok && !useKeepalive) throw new Error(await readErrMsg(mr));
+            lastSelfPushAtRef.current = nowMs;
             safeSetLS(getUserKey(currentUser, "lastSyncAt"), nowMs);
             setLastSyncAtState(nowMs);
             setHasUnsynced(dirtyProgRef.current || dirtyNotesRef.current);
@@ -3942,16 +3979,151 @@
         }
       }, [currentUser, pullGlobalIncremental, pullStaticManifestSlides, pullExamsIncremental, syncUserProgress]);
 
-      // Background auto-sync every 60s when there are unsynced changes
+      // Drain direct todo checkoffs made from Android home-screen widget
+      const drainAndroidWidgetToggles = useCallback(async () => {
+        const capNotif = window.Capacitor?.Plugins?.LocalNotifier;
+        if (!capNotif || typeof capNotif.consumePendingTodoToggles !== "function") return;
+        if (currentUser === "guest" || !idbReady) return;
+        try {
+          const res = await capNotif.consumePendingTodoToggles();
+          const toggles = Array.isArray(res?.toggles) ? res.toggles : [];
+          if (toggles.length === 0) return;
+          setDailyTodos(prev => {
+            const next = { ...(prev || {}) };
+            toggles.forEach(tg => {
+              if (!tg || !tg.dateKey || !tg.todoId) return;
+              const list = Array.isArray(next[tg.dateKey]) ? next[tg.dateKey] : [];
+              next[tg.dateKey] = list.map(t => t.id === tg.todoId ? { ...t, done: !!tg.done, doneAt: tg.done ? (tg.updatedAt || Date.now()) : null } : t);
+            });
+            dailyTodosRef.current = next;
+            return next;
+          });
+          markProgDirty();
+        } catch {}
+      }, [currentUser, idbReady]);
+
+      // Supabase Realtime WebSocket subscription (zero dependencies, Phoenix Channels v1.0.0)
       useEffect(() => {
-        if (currentUser === "guest") return;
-        const iv = setInterval(() => {
-          if ((dirtyProgRef.current || dirtyNotesRef.current) && !isSyncingRef.current) {
-            syncUserProgress("push", true);
+        const normU = normalizeUserId(currentUser);
+        if (!idbReady || !normU || normU === "guest" || !userToken) {
+          setRealtimeStatus("off");
+          return;
+        }
+        let ws = null;
+        let hbTimer = null;
+        let reconnectTimer = null;
+        let pullDebounce = null;
+        let closedByEffect = false;
+        let refCounter = 1;
+        const nextRef = () => String(refCounter++);
+
+        const connect = () => {
+          if (closedByEffect) return;
+          try {
+            const baseHttp = cloudCfg.url.replace(/\/rest\/v1\/?$/, "").replace(/\/$/, "");
+            const wsBase = baseHttp.replace(/^https:/i, "wss:").replace(/^http:/i, "ws:");
+            const anonKey = cloudCfg.anonKey || "";
+            const wsUrl = `${wsBase}/realtime/v1/websocket?apikey=${encodeURIComponent(anonKey)}&vsn=1.0.0`;
+            setRealtimeStatus("connecting");
+            ws = new WebSocket(wsUrl);
+
+            ws.onopen = () => {
+              if (closedByEffect || !ws) return;
+              const metaFilter = `username=eq.ykb_u_${normU}_meta`;
+              ws.send(JSON.stringify({
+                topic: `realtime:public:${TABLE_NAME}`,
+                event: "phx_join",
+                payload: {
+                  config: {
+                    broadcast: { ack: false, self: false },
+                    presence: { key: "" },
+                    postgres_changes: [
+                      { event: "*", schema: "public", table: TABLE_NAME, filter: metaFilter }
+                    ]
+                  },
+                  access_token: userToken
+                },
+                ref: nextRef()
+              }));
+              setRealtimeStatus("live");
+              if (hbTimer) clearInterval(hbTimer);
+              hbTimer = setInterval(() => {
+                if (ws && ws.readyState === WebSocket.OPEN) {
+                  ws.send(JSON.stringify({ topic: "phoenix", event: "heartbeat", payload: {}, ref: nextRef() }));
+                }
+              }, 25000);
+            };
+
+            ws.onmessage = (ev) => {
+              try {
+                const msg = JSON.parse(ev.data);
+                if (msg?.event === "postgres_changes") {
+                  const recData = msg?.payload?.data?.record?.data;
+                  const remoteUpdated = Number(recData?.updatedAt || 0);
+                  if (remoteUpdated > 0 && remoteUpdated <= lastSelfPushAtRef.current + 500) return;
+                  if (pullDebounce) clearTimeout(pullDebounce);
+                  pullDebounce = setTimeout(() => {
+                    if (!isSyncingRef.current && !dirtyProgRef.current && !dirtyNotesRef.current) {
+                      syncUserProgress("auto_pull", true);
+                    }
+                  }, 400);
+                }
+              } catch {}
+            };
+
+            ws.onerror = () => {
+              if (!closedByEffect) setRealtimeStatus("polling");
+            };
+
+            ws.onclose = () => {
+              if (hbTimer) { clearInterval(hbTimer); hbTimer = null; }
+              if (closedByEffect) return;
+              setRealtimeStatus("polling");
+              reconnectTimer = setTimeout(connect, 6000);
+            };
+          } catch {
+            setRealtimeStatus("polling");
           }
-        }, 60000);
-        return () => clearInterval(iv);
-      }, [currentUser, syncUserProgress]);
+        };
+
+        connect();
+        return () => {
+          closedByEffect = true;
+          if (hbTimer) clearInterval(hbTimer);
+          if (reconnectTimer) clearTimeout(reconnectTimer);
+          if (pullDebounce) clearTimeout(pullDebounce);
+          if (ws) { try { ws.close(); } catch {} }
+        };
+      }, [idbReady, currentUser, userToken, syncUserProgress]);
+
+      // 15s lightweight auto-pull + backup push + Android widget toggle drain
+      useEffect(() => {
+        if (!idbReady || currentUser === "guest") return;
+        drainAndroidWidgetToggles();
+        const iv = setInterval(() => {
+          if (document.visibilityState !== "visible" || isSyncingRef.current) return;
+          if (dirtyProgRef.current || dirtyNotesRef.current) {
+            syncUserProgress("push", true);
+          } else {
+            syncUserProgress("auto_pull", true);
+          }
+        }, 15000);
+        const onFocusOrVisible = () => {
+          if (document.visibilityState === "visible") {
+            drainAndroidWidgetToggles();
+            if (!isSyncingRef.current && !dirtyProgRef.current && !dirtyNotesRef.current) {
+              syncUserProgress("auto_pull", true);
+            }
+          }
+        };
+        window.addEventListener("focus", onFocusOrVisible);
+        document.addEventListener("visibilitychange", onFocusOrVisible);
+        return () => {
+          clearInterval(iv);
+          window.removeEventListener("focus", onFocusOrVisible);
+          document.removeEventListener("visibilitychange", onFocusOrVisible);
+        };
+      }, [idbReady, currentUser, syncUserProgress, drainAndroidWidgetToggles]);
 
       // Exit confirmation + visibilitychange / pagehide automatic keepalive push
       useEffect(() => {
@@ -5217,9 +5389,9 @@
                         <button onClick={() => setView("SCHEDULE")} className="px-3 py-1.5 rounded-lg bg-sky-400 hover:bg-sky-300 text-slate-950 text-xs font-extrabold shadow flex items-center gap-1">
                           📅 日程课表
                         </button>
-                        <button onClick={() => runFullSync(false)} className={`px-3 py-1.5 rounded-lg border text-xs font-bold flex items-center gap-1.5 transition ${isSyncing ? "bg-sky-500 text-slate-950 border-sky-300" : hasUnsynced ? "bg-amber-400 text-slate-950 border-amber-300 animate-pulse" : "bg-emerald-600/90 hover:bg-emerald-500 text-white border-emerald-400"}`}>
-                          <Icon name="refresh" className={`w-3.5 h-3.5 ${isSyncing ? "animate-spin" : ""}`} />
-                          <span>{isSyncing ? `同步中 ${syncProgress?.pct || 0}%` : hasUnsynced ? "🟡 未同步 (点击同步)" : (lastSyncAtState > 0 ? `🟢 已同步 · ${new Date(lastSyncAtState).toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit", hour12: false })}` : "🟢 已同步")}</span>
+                        <button onClick={() => runFullSync(false)} title="已开启自动静默实时同步，点击可立即全量校验" className="px-2.5 py-1 rounded-full bg-blue-950/50 hover:bg-blue-800/70 border border-blue-500/30 text-[11px] font-semibold flex items-center gap-1.5 text-blue-100 transition">
+                          <span className={`w-2 h-2 rounded-full ${isSyncing ? "bg-sky-400 animate-ping" : hasUnsynced ? "bg-amber-400" : realtimeStatus === "live" ? "bg-emerald-400" : "bg-emerald-500/70"}`} />
+                          <span>{isSyncing ? "同步中" : hasUnsynced ? "待上传" : realtimeStatus === "live" ? "实时同步" : "自动同步"}</span>
                         </button>
                         {isAdmin && (
                           <button onClick={() => setShowAdminModal(true)} className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow flex items-center gap-1">
@@ -7046,23 +7218,23 @@
                           } else {
                             showToast("桌面悬浮窗仅支持 Windows 桌面版应用使用", "info");
                           }
-                        }} className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 text-xs font-extrabold">📌 桌面悬浮窗</button>
-                        <button onClick={() => setShowNotifSettingsModal(true)} className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 text-xs font-extrabold">🔔 提醒设置</button>
+                        }} className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 text-[11px] font-extrabold">📌 悬浮窗</button>
+                        <button onClick={() => setShowNotifSettingsModal(true)} className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 text-[11px] font-extrabold">🔔 提醒</button>
                         <input ref={scheduleDocInputRef} type="file" accept=".doc,.xml" onChange={handleDocUpload} className="hidden" />
-                        <button onClick={() => scheduleDocInputRef.current?.click()} className="px-3 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-extrabold shadow">📥 导入课表 (.doc)</button>
-                        <button onClick={() => openCreateEvent(selectedScheduleDate, 14)} className="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold shadow">＋ 新建日程</button>
+                        <button onClick={() => scheduleDocInputRef.current?.click()} className="px-2.5 py-1 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 text-[11px] font-extrabold shadow">📥 导入</button>
+                        <button onClick={() => openCreateEvent(selectedScheduleDate, 14)} className="px-2.5 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-[11px] font-extrabold shadow">＋ 新建</button>
                       </div>
                     </header>
 
-                    {/* Mobile view switcher */}
-                    <div className="lg:hidden flex border-b border-slate-200 bg-white px-3 py-2 gap-2">
+                    {/* Mobile view switcher (< 768px only, desktop split-screen stays side-by-side) */}
+                    <div className="md:hidden flex border-b border-slate-200 bg-white px-3 py-2 gap-2">
                       <button onClick={() => setScheduleMobileTab("calendar")} className={`flex-1 py-1.5 rounded-lg text-xs font-extrabold ${scheduleMobileTab === "calendar" ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-600"}`}>📅 日历视图</button>
                       <button onClick={() => setScheduleMobileTab("todo")} className={`flex-1 py-1.5 rounded-lg text-xs font-extrabold ${scheduleMobileTab === "todo" ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-600"}`}>✅ 每日清单 ({doneTodoCnt}/{selTodos.length})</button>
                     </div>
 
-                    <div className="flex-1 flex flex-col lg:flex-row max-w-[1600px] w-full mx-auto overflow-hidden">
+                    <div className="flex-1 flex flex-col md:flex-row max-w-[1600px] w-full mx-auto overflow-hidden">
                       {/* LEFT: MAIN CALENDAR */}
-                      <div className={`flex-1 flex flex-col bg-white border-r border-slate-200 min-w-0 ${scheduleMobileTab === "todo" ? "hidden lg:flex" : "flex"}`}>
+                      <div className={`flex-1 flex flex-col bg-white border-r border-slate-200 min-w-0 ${scheduleMobileTab === "todo" ? "hidden md:flex" : "flex"}`}>
                         {/* Calendar toolbar */}
                         <div className="px-4 py-2.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 bg-white">
                           <div className="flex items-center gap-2.5">
@@ -7332,7 +7504,7 @@
                       </div>
 
                       {/* RIGHT: DAILY TODO SIDEBAR */}
-                      <aside className={`w-full lg:w-80 xl:w-96 bg-slate-50 flex flex-col shrink-0 ${scheduleMobileTab === "calendar" ? "hidden lg:flex" : "flex"}`}>
+                      <aside className={`w-full md:w-64 lg:w-72 xl:w-80 bg-slate-50 flex flex-col shrink-0 ${scheduleMobileTab === "calendar" ? "hidden md:flex" : "flex"}`}>
                         <div className="p-4 border-b border-slate-200 bg-white space-y-2">
                           <div className="flex items-center justify-between">
                             <div>

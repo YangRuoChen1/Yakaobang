@@ -169,32 +169,51 @@ public class LocalNotifierPlugin extends Plugin {
         try {
             String headerTitle = call.getString("headerTitle", "今日日程 · 鸭考帮");
             String todoSummary = call.getString("todoSummary", "待办 0/0");
+            String dateKey = call.getString("dateKey", "");
             JSArray scheduleLines = call.getArray("scheduleLines");
             JSArray todoLines = call.getArray("todoLines");
+            JSArray scheduleItems = call.getArray("scheduleItems");
+            JSArray todoItems = call.getArray("todoItems");
 
             JSONObject snap = new JSONObject();
             snap.put("headerTitle", headerTitle);
             snap.put("todoSummary", todoSummary);
+            snap.put("dateKey", dateKey);
             snap.put("scheduleLines", scheduleLines != null ? scheduleLines : new JSArray());
             snap.put("todoLines", todoLines != null ? todoLines : new JSArray());
+            snap.put("scheduleItems", scheduleItems != null ? scheduleItems : new JSArray());
+            snap.put("todoItems", todoItems != null ? todoItems : new JSArray());
 
             SharedPreferences prefs = ctx.getSharedPreferences(ScheduleWidgetProvider.PREFS_NAME, Context.MODE_PRIVATE);
             prefs.edit().putString(ScheduleWidgetProvider.KEY_SNAPSHOT, snap.toString()).apply();
 
+            ScheduleWidgetProvider.refreshAllWidgets(ctx);
             AppWidgetManager awm = AppWidgetManager.getInstance(ctx);
             int[] ids = awm.getAppWidgetIds(new ComponentName(ctx, ScheduleWidgetProvider.class));
-            if (ids != null && ids.length > 0) {
-                Intent updateIntent = new Intent(ctx, ScheduleWidgetProvider.class);
-                updateIntent.setAction(AppWidgetManager.ACTION_APPWIDGET_UPDATE);
-                updateIntent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, ids);
-                ctx.sendBroadcast(updateIntent);
-            }
             JSObject ret = new JSObject();
             ret.put("ok", true);
             ret.put("count", ids != null ? ids.length : 0);
             call.resolve(ret);
         } catch (Exception e) {
             call.reject("Failed to update widget snapshot: " + e.getMessage());
+        }
+    }
+
+    @PluginMethod
+    public void consumePendingTodoToggles(PluginCall call) {
+        Context ctx = getContext();
+        SharedPreferences prefs = ctx.getSharedPreferences(ScheduleWidgetProvider.PREFS_NAME, Context.MODE_PRIVATE);
+        String raw = prefs.getString(ScheduleWidgetProvider.KEY_PENDING_TOGGLES, "[]");
+        prefs.edit().putString(ScheduleWidgetProvider.KEY_PENDING_TOGGLES, "[]").apply();
+        try {
+            JSArray arr = new JSArray(raw != null && !raw.isEmpty() ? raw : "[]");
+            JSObject ret = new JSObject();
+            ret.put("toggles", arr);
+            call.resolve(ret);
+        } catch (Exception e) {
+            JSObject ret = new JSObject();
+            ret.put("toggles", new JSArray());
+            call.resolve(ret);
         }
     }
 }
