@@ -24,8 +24,19 @@
     // NATIVE FILE CACHE LAYER (Capacitor Android + Tauri v2 Windows)
     // =========================================================================
     (function () {
+      window.__ykbGetTauriInvoke = function () {
+        try {
+          if (window.__TAURI__ && window.__TAURI__.core && typeof window.__TAURI__.core.invoke === "function") {
+            return window.__TAURI__.core.invoke.bind(window.__TAURI__.core);
+          }
+          if (window.__TAURI_INTERNALS__ && typeof window.__TAURI_INTERNALS__.invoke === "function") {
+            return window.__TAURI_INTERNALS__.invoke.bind(window.__TAURI_INTERNALS__);
+          }
+        } catch {}
+        return null;
+      };
       function isTauri() {
-        return Boolean(window.__TAURI__ && window.__TAURI__.core && typeof window.__TAURI__.core.invoke === "function");
+        return Boolean(window.__ykbGetTauriInvoke());
       }
       function isCapacitorNative() {
         try {
@@ -64,7 +75,7 @@
           const fname = safeFileName(filename);
           try {
             if (isTauri()) {
-              return await window.__TAURI__.core.invoke("read_cache_file", { filename: fname });
+              return await window.__ykbGetTauriInvoke()("read_cache_file", { filename: fname });
             }
             if (isCapacitorNative() && window.Capacitor.Plugins && window.Capacitor.Plugins.Filesystem) {
               const res = await window.Capacitor.Plugins.Filesystem.readFile({
@@ -84,7 +95,7 @@
           const payload = typeof content === "string" ? content : JSON.stringify(content);
           try {
             if (isTauri()) {
-              await window.__TAURI__.core.invoke("write_cache_file", { filename: fname, content: payload });
+              await window.__ykbGetTauriInvoke()("write_cache_file", { filename: fname, content: payload });
               return true;
             }
             if (isCapacitorNative() && window.Capacitor.Plugins && window.Capacitor.Plugins.Filesystem) {
@@ -1061,8 +1072,9 @@
       const t = String(title || "鸭考帮提醒");
       const b = String(body || "");
       try {
-        if (window.__TAURI__?.core?.invoke) {
-          await window.__TAURI__.core.invoke("send_windows_notification", { title: t, body: b });
+        const _inv = window.__ykbGetTauriInvoke?.();
+        if (_inv) {
+          await _inv("send_windows_notification", { title: t, body: b });
           return true;
         }
       } catch {}
@@ -1929,7 +1941,7 @@
         try {
           window.Capacitor?.Plugins?.LocalNotifier?.syncAlarms?.({ alarms: [] }).catch(() => {});
           window.Capacitor?.Plugins?.FocusGuard?.stopFocusGuard?.().catch(() => {});
-          window.__TAURI__?.core?.invoke?.("stop_windows_focus_guard").catch(() => {});
+          window.__ykbGetTauriInvoke?.()?.("stop_windows_focus_guard").catch(() => {});
           focusGuardActiveRef.current = false;
         } catch {}
 
@@ -5572,7 +5584,7 @@
       }, []);
 
       const isAndroidCap = !!(window.Capacitor?.isNativePlatform?.() && window.Capacitor?.getPlatform?.() === "android");
-      const getTauriInvoke = () => window.__TAURI__?.core?.invoke || window.__TAURI_INTERNALS__?.invoke || null;
+      const getTauriInvoke = () => window.__ykbGetTauriInvoke?.() || null;
       const isTauriWin = !!getTauriInvoke();
 
       const stopNativeFocusGuard = useCallback(() => {
@@ -7873,10 +7885,11 @@
                           }} className="bg-transparent text-white font-bold outline-none text-[11px]" />
                         </label>
                         <button onClick={async () => {
-                          if (window.__TAURI__?.core?.invoke) {
-                            try { await window.__TAURI__.core.invoke("toggle_floating_widget"); } catch (e) { showToast("悬浮窗启动失败：" + e, "error"); }
+                          const inv = window.__ykbGetTauriInvoke?.();
+                          if (inv) {
+                            try { await inv("toggle_floating_widget"); } catch (e) { showToast("悬浮窗启动失败：" + e, "error"); }
                           } else {
-                            showToast("桌面悬浮窗仅支持 Windows 桌面版应用使用", "info");
+                            showToast(`桌面悬浮窗仅支持 Windows 桌面版应用使用（当前：${location.origin || location.protocol}）`, "info");
                           }
                         }} className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 text-[11px] font-extrabold">📌 悬浮窗</button>
                         <button onClick={() => setShowNotifSettingsModal(true)} className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 text-[11px] font-extrabold">🔔 提醒</button>
@@ -10136,7 +10149,7 @@
                         setScheduleImportPreview(null);
                         try { window.Capacitor?.Plugins?.LocalNotifier?.syncAlarms?.({ alarms: [] }).catch(() => {}); } catch {}
                         try { window.Capacitor?.Plugins?.FocusGuard?.stopFocusGuard?.().catch(() => {}); } catch {}
-                        try { window.__TAURI__?.core?.invoke?.("stop_windows_focus_guard").catch(() => {}); } catch {}
+                        try { window.__ykbGetTauriInvoke?.()?.("stop_windows_focus_guard").catch(() => {}); } catch {}
                         focusGuardActiveRef.current = false;
                         syncAndroidWidgetSnapshot(true);
                         setUserToken("");
