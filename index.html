@@ -5572,11 +5572,12 @@
       }, []);
 
       const isAndroidCap = !!(window.Capacitor?.isNativePlatform?.() && window.Capacitor?.getPlatform?.() === "android");
-      const isTauriWin = !!(window.__TAURI__?.core?.invoke);
+      const getTauriInvoke = () => window.__TAURI__?.core?.invoke || window.__TAURI_INTERNALS__?.invoke || null;
+      const isTauriWin = !!getTauriInvoke();
 
       const stopNativeFocusGuard = useCallback(() => {
         try { window.Capacitor?.Plugins?.FocusGuard?.stopFocusGuard?.().catch(() => {}); } catch {}
-        try { window.__TAURI__?.core?.invoke?.("stop_windows_focus_guard").catch(() => {}); } catch {}
+        try { getTauriInvoke()?.("stop_windows_focus_guard").catch(() => {}); } catch {}
         focusGuardActiveRef.current = false;
       }, []);
 
@@ -5623,9 +5624,9 @@
                 subject: focusState.subject || "专注学习"
               }).catch(() => {});
               focusGuardActiveRef.current = true;
-            } else if (isTauriWin) {
+            } else if (getTauriInvoke()) {
               const allowedExes = allowedPkgs.map(p => p.toLowerCase().endsWith(".exe") ? p.toLowerCase() : `${p.toLowerCase()}.exe`);
-              window.__TAURI__.core.invoke("start_windows_focus_guard", {
+              getTauriInvoke()("start_windows_focus_guard", {
                 allowedExes,
                 allowedDomains
               }).catch(() => {});
@@ -5671,62 +5672,66 @@
       }, [updateActiveWlProfile]);
 
       const loadWinOpenWindows = useCallback(async () => {
-        if (!window.__TAURI__?.core?.invoke) return;
+        const inv = getTauriInvoke();
+        if (!inv) { showToast("请在 Windows 桌面版（EXE）中使用「扫描当前打开的软件」", "info"); return; }
         setWinLoading(true);
         try {
-          const raw = await window.__TAURI__.core.invoke("list_open_windows");
+          const raw = await inv("list_open_windows");
           const list = JSON.parse(raw || "[]");
           setWinOpenWindows(Array.isArray(list) ? list : []);
           showToast(`已扫描到 ${Array.isArray(list) ? list.length : 0} 个打开的窗口`, "info");
         } catch (e) {
-          showToast("扫描当前窗口失败", "error");
+          showToast(`扫描当前窗口失败：${e?.message || e}`, "error");
         } finally {
           setWinLoading(false);
         }
       }, []);
 
       const loadWinInstalledApps = useCallback(async () => {
-        if (!window.__TAURI__?.core?.invoke) return;
+        const inv = getTauriInvoke();
+        if (!inv) { showToast("请在 Windows 桌面版（EXE）中使用「本机已安装应用」", "info"); return; }
         setWinLoading(true);
         try {
-          const raw = await window.__TAURI__.core.invoke("list_installed_apps");
+          const raw = await inv("list_installed_apps");
           const list = JSON.parse(raw || "[]");
           setWinInstalledApps(Array.isArray(list) ? list : []);
           showToast(`已读取 ${Array.isArray(list) ? list.length : 0} 个本机应用`, "info");
         } catch (e) {
-          showToast("读取本机已安装应用失败", "error");
+          showToast(`读取本机已安装应用失败：${e?.message || e}`, "error");
         } finally {
           setWinLoading(false);
         }
       }, []);
 
       const grabActiveBrowserDomain = useCallback(async () => {
-        if (!window.__TAURI__?.core?.invoke) return;
+        const inv = getTauriInvoke();
+        if (!inv) { showToast("请在 Windows 桌面版（EXE）中使用「一键抓取当前浏览器网站」", "info"); return; }
         try {
-          const dom = await window.__TAURI__.core.invoke("get_active_browser_domain");
+          const dom = await inv("get_active_browser_domain");
           if (dom && dom.trim()) {
             addWlDomain(dom.trim(), dom.trim());
             showToast(`已抓取并添加域名：${dom.trim()}`, "success");
           } else {
             showToast("未检测到 Chrome/Edge 打开的网页域名", "info");
           }
-        } catch {
-          showToast("抓取浏览器域名失败", "error");
+        } catch (e) {
+          showToast(`抓取浏览器域名失败：${e?.message || e}`, "error");
         }
       }, [addWlDomain]);
 
       const pickWinAppFile = useCallback(async () => {
-        if (!window.__TAURI__?.core?.invoke) return;
+        const inv = getTauriInvoke();
+        if (!inv) { showToast("请在 Windows 桌面版（EXE）中使用「点选快捷方式 (.lnk/.exe)」", "info"); return; }
         try {
-          const raw = await window.__TAURI__.core.invoke("pick_app_file");
+          const raw = await inv("pick_app_file");
           if (!raw) return;
           const obj = JSON.parse(raw);
           if (obj && obj.exeName) {
             toggleWlApp({ name: obj.name || obj.exeName, identifier: obj.exeName });
             showToast(`已切换软件：${obj.name || obj.exeName}`, "success");
           }
-        } catch {
-          showToast("选择快捷方式失败", "error");
+        } catch (e) {
+          showToast(`选择快捷方式失败：${e?.message || e}`, "error");
         }
       }, [toggleWlApp]);
 
@@ -8924,9 +8929,14 @@
                             )}
 
                             {/* Windows Tauri 4 Humanized Selectors */}
-                            {isTauriWin && (
+                            {!isAndroidCap && (
                               <div className="bg-white rounded-2xl border border-sky-200 p-4 space-y-3">
-                                <div className="font-extrabold text-sm text-sky-900">🪟 Windows 桌面端快捷选择（4 种方式）</div>
+                                <div className="flex flex-wrap items-center justify-between gap-2">
+                                  <div className="font-extrabold text-sm text-sky-900">🪟 Windows 桌面端快捷选择（4 种方式）</div>
+                                  {!isTauriWin && (
+                                    <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">当前为网页端 · 需在 Windows 桌面版 EXE 中调用</span>
+                                  )}
+                                </div>
                                 <div className="flex flex-wrap gap-2">
                                   <button disabled={winLoading} onClick={loadWinOpenWindows} className="px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold">🔍 扫描当前打开的软件</button>
                                   <button disabled={winLoading} onClick={loadWinInstalledApps} className="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold">📦 本机已安装应用</button>
