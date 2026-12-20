@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>鸭考帮 · 今日安排</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%; width: 100%; overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #f8fafc; color: #0f172a;
+      user-select: none; -webkit-user-select: none;
+    }
+    .shell {
+      height: 100vh; width: 100vw;
+      display: flex; flex-direction: column;
+      border: 1px solid #cbd5e1; border-radius: 10px;
+      overflow: hidden; background: #f8fafc;
+    }
+    .topbar {
+      height: 54px; flex-shrink: 0;
+      background: #0f172a; color: #ffffff;
+      padding: 0 10px 0 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      cursor: move;
+    }
+    .top-info { min-width: 0; flex: 1; }
+    .top-title { font-size: 13px; font-weight: 800; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .top-sub { font-size: 10px; color: #cbd5e1; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mini-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    .mini-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mini-badge {
+      flex-shrink: 0; font-size: 10px; font-weight: 700;
+      padding: 2px 6px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.25); color: #bae6fd;
+    }
+    .top-btns { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .icon-btn {
+      width: 26px; height: 26px; border: none; border-radius: 6px;
+      background: #334155; color: #f8fafc; font-size: 12px;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+    .icon-btn:hover { background: #475569; }
+    .icon-btn.pinned { background: #fbbf24; color: #0f172a; }
+    .icon-btn.close { background: #e11d48; color: #fff; font-weight: 800; }
+    .icon-btn.close:hover { background: #f43f5e; }
+    .tabs {
+      display: flex; gap: 6px; padding: 6px 8px;
+      background: #ffffff; border-bottom: 1px solid #e2e8f0; flex-shrink: 0;
+    }
+    .tab-btn {
+      flex: 1; height: 28px; border: none; border-radius: 7px;
+      font-size: 11px; font-weight: 800; cursor: pointer;
+      background: #e2e8f0; color: #334155;
+    }
+    .tab-btn.active { background: #0f172a; color: #ffffff; }
+    .body {
+      flex: 1; display: flex; flex-direction: column; overflow: hidden; padding: 8px;
+    }
+    .scroll { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding-right: 2px; }
+    .card {
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px;
+      padding: 7px 9px; font-size: 12px;
+    }
+    .card.next { background: #f0f9ff; border-color: #38bdf8; }
+    .card-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .card-title { font-weight: 800; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .next-tag {
+      flex-shrink: 0; font-size: 9px; font-weight: 800; padding: 1px 5px;
+      border-radius: 4px; background: #0284c7; color: #fff;
+    }
+    .card-sub { font-size: 10px; color: #64748b; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .todo-add { display: flex; gap: 5px; margin-bottom: 6px; flex-shrink: 0; }
+    .todo-input {
+      flex: 1; height: 28px; padding: 0 8px; border-radius: 7px;
+      border: 1px solid #cbd5e1; background: #ffffff; font-size: 12px; outline: none;
+    }
+    .todo-input:focus { border-color: #0284c7; }
+    .todo-go {
+      height: 28px; padding: 0 10px; border: none; border-radius: 7px;
+      background: #0f172a; color: #ffffff; font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    .todo-item {
+      display: flex; align-items: flex-start; gap: 7px;
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px;
+      padding: 6px 8px; font-size: 12px; cursor: pointer;
+    }
+    .todo-item.done { background: #f1f5f9; }
+    .todo-item input { margin-top: 2px; accent-color: #059669; cursor: pointer; }
+    .todo-text { flex: 1; word-break: break-word; line-height: 1.35; }
+    .todo-item.done .todo-text { color: #94a3b8; text-decoration: line-through; }
+    .empty { text-align: center; color: #94a3b8; font-size: 12px; padding: 24px 8px; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="topbar" data-tauri-drag-region>
+      <div class="top-info" data-tauri-drag-region>
+        <div id="expandedHead" data-tauri-drag-region>
+          <div class="top-title" id="hdrTitle" data-tauri-drag-region>鸭考帮 · 今日安排</div>
+          <div class="top-sub" id="hdrSub" data-tauri-drag-region>正在同步主窗口数据...</div>
+        </div>
+        <div id="collapsedHead" class="mini-row hidden" data-tauri-drag-region>
+          <span class="mini-title" id="miniTitle" data-tauri-drag-region>今日无课</span>
+          <span class="mini-badge" id="miniBadge">待办 0/0</span>
+        </div>
+      </div>
+      <div class="top-btns">
+        <button class="icon-btn pinned" id="btnPin" title="置顶/取消置顶">📌</button>
+        <button class="icon-btn" id="btnFold" title="折叠/展开">🔽</button>
+        <button class="icon-btn close" id="btnClose" title="关闭悬浮窗">✕</button>
+      </div>
+    </div>
+
+    <div id="tabsBar" class="tabs">
+      <button class="tab-btn active" id="tabSch">📅 今日日程</button>
+      <button class="tab-btn" id="tabTodo">✅ 每日清单</button>
+    </div>
+
+    <div id="bodyWrap" class="body">
+      <div id="schPane" class="scroll"></div>
+      <div id="todoPane" class="hidden" style="flex:1;display:flex;flex-direction:column;overflow:hidden;">
+        <div class="todo-add">
+          <input class="todo-input" id="todoInput" type="text" placeholder="输入任务，回车添加..." />
+          <button class="todo-go" id="todoAddBtn">＋</button>
+        </div>
+        <div id="todoList" class="scroll"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const SNAP_KEY = "ykb_widget_snapshot_v1";
+      const OPS_KEY = "ykb_widget_pending_ops_v1";
+      const invoke = (cmd, args) => {
+        try {
+          if (window.__TAURI__ && window.__TAURI__.core && typeof window.__TAURI__.core.invoke === "function") {
+            return window.__TAURI__.core.invoke(cmd, args || {});
+          }
+        } catch {}
+        return Promise.resolve();
+      };
+
+      let pinned = true;
+      let collapsed = false;
+      let activeTab = "schedule";
+
+      const el = (id) => document.getElementById(id);
+
+      function loadSnap() {
+        try {
+          const raw = localStorage.getItem(SNAP_KEY);
+          if (!raw) return null;
+          return JSON.parse(raw);
+        } catch { return null; }
+      }
+
+      function saveSnap(snap) {
+        try { localStorage.setItem(SNAP_KEY, JSON.stringify(snap)); } catch {}
+      }
+
+      function pushOp(op) {
+        try {
+          const arr = JSON.parse(localStorage.getItem(OPS_KEY) || "[]");
+          arr.push(op);
+          localStorage.setItem(OPS_KEY, JSON.stringify(arr));
+          localStorage.setItem("ykb_widget_sync_ping", String(Date.now()));
+        } catch {}
+      }
+
+      function render() {
+        const snap = loadSnap() || {
+          headerTitle: "今日日程 · 鸭考帮",
+          todoSummary: "待办 0/0",
+          dateKey: "",
+          scheduleItems: [],
+          todoItems: []
+        };
+        const sItems = Array.isArray(snap.scheduleItems) ? snap.scheduleItems : [];
+        const tItems = Array.isArray(snap.todoItems) ? snap.todoItems : [];
+        const doneCnt = tItems.filter(t => t && t.done).length;
+        const nextIt = sItems.find(it => it && it.isNext) || sItems[0] || null;
+
+        el("hdrTitle").textContent = snap.headerTitle || "鸭考帮 · 今日安排";
+        el("hdrSub").textContent = snap.todoSummary || ("待办 " + doneCnt + "/" + tItems.length);
+        el("miniTitle").textContent = nextIt ? ((nextIt.time ? nextIt.time.split("-")[0] + " " : "") + nextIt.title) : "今日无课 ✨";
+        el("miniBadge").textContent = "待办 " + doneCnt + "/" + tItems.length;
+        el("tabTodo").textContent = "✅ 每日清单 (" + doneCnt + "/" + tItems.length + ")";
+
+        // Schedule pane
+        const schPane = el("schPane");
+        schPane.innerHTML = "";
+        if (sItems.length === 0) {
+          const emp = document.createElement("div");
+          emp.className = "empty";
+          emp.textContent = snap.loggedOut ? "请先在主窗口登录账号" : "今日无课，自由安排 ✨";
+          schPane.appendChild(emp);
+        } else {
+          sItems.forEach(it => {
+            const card = document.createElement("div");
+            card.className = "card" + (it.isNext ? " next" : "");
+            const row = document.createElement("div");
+            row.className = "card-row";
+            const ttl = document.createElement("div");
+            ttl.className = "card-title";
+            ttl.textContent = it.title || "";
+            row.appendChild(ttl);
+            if (it.isNext) {
+              const tag = document.createElement("span");
+              tag.className = "next-tag";
+              tag.textContent = "下一节";
+              row.appendChild(tag);
+            }
+            card.appendChild(row);
+            if (it.time || it.location) {
+              const sub = document.createElement("div");
+              sub.className = "card-sub";
+              sub.textContent = (it.time || "") + (it.location ? " · " + it.location : "");
+              card.appendChild(sub);
+            }
+            schPane.appendChild(card);
+          });
+        }
+
+        // Todo pane
+        const todoList = el("todoList");
+        todoList.innerHTML = "";
+        const sorted = tItems.slice().sort((a, b) => (Number(!!a.done) - Number(!!b.done)));
+        if (sorted.length === 0) {
+          const emp = document.createElement("div");
+          emp.className = "empty";
+          emp.textContent = snap.loggedOut ? "请先在主窗口登录账号" : "今日清单已全部完成 🎉";
+          todoList.appendChild(emp);
+        } else {
+          sorted.forEach(t => {
+            const item = document.createElement("div");
+            item.className = "todo-item" + (t.done ? " done" : "");
+            const cb = document.createElement("input");
+            cb.type = "checkbox";
+            cb.checked = !!t.done;
+            const txt = document.createElement("span");
+            txt.className = "todo-text";
+            txt.textContent = t.text || "";
+            item.appendChild(cb);
+            item.appendChild(txt);
+            item.onclick = () => {
+              const cur = loadSnap();
+              if (!cur || !Array.isArray(cur.todoItems)) return;
+              let newDone = false;
+              cur.todoItems = cur.todoItems.map(x => {
+                if (x && x.id === t.id) {
+                  newDone = !x.done;
+                  return Object.assign({}, x, { done: newDone });
+                }
+                return x;
+              });
+              const dc = cur.todoItems.filter(x => x && x.done).length;
+              cur.todoSummary = "待办 " + dc + "/" + cur.todoItems.length;
+              saveSnap(cur);
+              pushOp({ type: "toggle", dateKey: cur.dateKey, todoId: t.id, done: newDone, updatedAt: Date.now() });
+              render();
+            };
+            todoList.appendChild(item);
+          });
+        }
+
+        el("schPane").classList.toggle("hidden", activeTab !== "schedule");
+        el("todoPane").classList.toggle("hidden", activeTab !== "todo");
+        el("tabSch").classList.toggle("active", activeTab === "schedule");
+        el("tabTodo").classList.toggle("active", activeTab === "todo");
+      }
+
+      function addTodo() {
+        const input = el("todoInput");
+        const text = (input.value || "").trim();
+        if (!text) return;
+        const cur = loadSnap() || { headerTitle: "今日日程 · 鸭考帮", dateKey: "", scheduleItems: [], todoItems: [] };
+        if (!cur.dateKey) {
+          const d = new Date();
+          cur.dateKey = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+        }
+        const id = "td_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
+        const list = Array.isArray(cur.todoItems) ? cur.todoItems : [];
+        list.push({ id, text, done: false });
+        cur.todoItems = list;
+        const dc = list.filter(x => x && x.done).length;
+        cur.todoSummary = "待办 " + dc + "/" + list.length;
+        input.value = "";
+        saveSnap(cur);
+        pushOp({ type: "add", dateKey: cur.dateKey, item: { id, text, done: false, createdAt: Date.now(), doneAt: null } });
+        render();
+      }
+
+      el("tabSch").onclick = () => { activeTab = "schedule"; render(); };
+      el("tabTodo").onclick = () => { activeTab = "todo"; render(); };
+      el("todoAddBtn").onclick = addTodo;
+      el("todoInput").onkeydown = (e) => { if (e.key === "Enter") addTodo(); };
+
+      el("btnPin").onclick = () => {
+        pinned = !pinned;
+        el("btnPin").classList.toggle("pinned", pinned);
+        invoke("set_widget_always_on_top", { pinned });
+      };
+
+      const toggleFold = () => {
+        collapsed = !collapsed;
+        el("expandedHead").classList.toggle("hidden", collapsed);
+        el("collapsedHead").classList.toggle("hidden", !collapsed);
+        el("tabsBar").classList.toggle("hidden", collapsed);
+        el("bodyWrap").classList.toggle("hidden", collapsed);
+        el("btnFold").textContent = collapsed ? "🔼" : "🔽";
+        invoke("resize_floating_widget", collapsed ? { width: 320, height: 56 } : { width: 340, height: 460 });
+      };
+      el("btnFold").onclick = toggleFold;
+      el("collapsedHead").onclick = toggleFold;
+
+      el("btnClose").onclick = () => {
+        invoke("close_floating_widget").catch(() => { try { window.close(); } catch {} });
+      };
+
+      window.addEventListener("storage", (e) => {
+        if (e.key === SNAP_KEY) render();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

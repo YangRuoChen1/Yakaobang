@@ -112,7 +112,7 @@ $toast = [Windows.UI.Notifications.ToastNotification]::new($xml)
 }
 
 #[tauri::command]
-fn toggle_floating_widget(app: tauri::AppHandle) -> Result<bool, String> {
+async fn toggle_floating_widget(app: tauri::AppHandle) -> Result<bool, String> {
     use tauri::Manager;
     if let Some(win) = app.get_webview_window("floating_widget") {
         let visible = win.is_visible().unwrap_or(false);
@@ -128,9 +128,8 @@ fn toggle_floating_widget(app: tauri::AppHandle) -> Result<bool, String> {
     tauri::WebviewWindowBuilder::new(
         &app,
         "floating_widget",
-        tauri::WebviewUrl::App("index.html".into()),
+        tauri::WebviewUrl::App("widget.html".into()),
     )
-    .initialization_script("window.__YKB_IS_FLOATING_WIDGET__ = true;")
     .title("鸭考帮 · 今日安排")
     .inner_size(340.0, 460.0)
     .min_inner_size(260.0, 56.0)
@@ -175,6 +174,16 @@ fn close_floating_widget(app: tauri::AppHandle) -> Result<(), String> {
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
+        .on_window_event(|window, event| {
+            use tauri::Manager;
+            if window.label() == "main" {
+                if let tauri::WindowEvent::Destroyed = event {
+                    if let Some(w) = window.app_handle().get_webview_window("floating_widget") {
+                        let _ = w.destroy();
+                    }
+                }
+            }
+        })
         .invoke_handler(tauri::generate_handler![
             read_cache_file,
             write_cache_file,

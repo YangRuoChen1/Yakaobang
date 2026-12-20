@@ -116,7 +116,7 @@
       // =========================================================================
       // IN-APP AUTO UPDATE CHECK (GitHub Releases latest-build)
       // =========================================================================
-      window.__YAKAOBANG_APP_VERSION__ = "1.2.5";
+      window.__YAKAOBANG_APP_VERSION__ = "1.2.6";
       window.__YAKAOBANG_BUILD_TIME__ = "2026-12-09T17:04:05.221Z";
       try {
         const _initUpdater = window.Capacitor?.Plugins?.AppUpdater;
@@ -2031,21 +2031,25 @@
         return () => clearTimeout(timer);
       }, [idbReady, notifSettings, scheduleMeta, courseTable, customEvents, dailyTodos, getCoursesForDateAcrossSemesters]);
 
-      // Push snapshot to Android home-screen widget
+      // Push snapshot to Android home-screen widget AND Windows Tauri widget.html
       const syncAndroidWidgetSnapshot = useCallback((forceGuest = false) => {
         const capNotif = window.Capacitor?.Plugins?.LocalNotifier;
-        if (!capNotif || typeof capNotif.updateWidgetSnapshot !== "function") return;
         const normU = normalizeUserId(currentUser);
         if (forceGuest || !normU || normU === "guest") {
-          capNotif.updateWidgetSnapshot({
+          const guestSnap = {
             headerTitle: "今日日程 · 鸭考帮",
             todoSummary: "未登录",
             dateKey: "",
+            loggedOut: true,
             scheduleLines: ["请登录鸭考帮查看今日日程"],
             todoLines: [],
-            scheduleItems: [{ id: "guest_0", title: "请登录鸭考帮查看今日日程", time: "", location: "", isNext: false }],
+            scheduleItems: [],
             todoItems: []
-          }).catch(() => {});
+          };
+          try { localStorage.setItem("ykb_widget_snapshot_v1", JSON.stringify(guestSnap)); } catch {}
+          if (capNotif && typeof capNotif.updateWidgetSnapshot === "function") {
+            capNotif.updateWidgetSnapshot(guestSnap).catch(() => {});
+          }
           return;
         }
         const todayStr = getLocalDateStr();
@@ -2091,15 +2095,20 @@
         const doneCnt = dayTd.filter(t => t.done).length;
         const undoneLines = dayTd.filter(t => !t.done).slice(0, 3).map(t => t.text);
         const todoItems = dayTd.map(t => ({ id: t.id, text: t.text, done: !!t.done }));
-        capNotif.updateWidgetSnapshot({
+        const snap = {
           headerTitle,
           todoSummary: `待办 ${doneCnt}/${dayTd.length}`,
           dateKey: todayStr,
+          loggedOut: false,
           scheduleLines,
           todoLines: undoneLines,
           scheduleItems,
           todoItems
-        }).catch(() => {});
+        };
+        try { localStorage.setItem("ykb_widget_snapshot_v1", JSON.stringify(snap)); } catch {}
+        if (capNotif && typeof capNotif.updateWidgetSnapshot === "function") {
+          capNotif.updateWidgetSnapshot(snap).catch(() => {});
+        }
       }, [currentUser, getCoursesForDateAcrossSemesters]);
 
       useEffect(() => {
@@ -2119,16 +2128,40 @@
         return () => { delete window.__YKB_OPEN_SCHEDULE__; };
       }, []);
 
-      // Cross-window localStorage sync ping between main window and Tauri floating widget
+      // Cross-window localStorage sync for Tauri standalone widget.html
       useEffect(() => {
+        const drainDesktopOps = () => {
+          try {
+            const raw = localStorage.getItem("ykb_widget_pending_ops_v1");
+            if (!raw) return;
+            const ops = JSON.parse(raw);
+            if (!Array.isArray(ops) || ops.length === 0) return;
+            localStorage.setItem("ykb_widget_pending_ops_v1", "[]");
+            setDailyTodos(prev => {
+              const next = { ...(prev || {}) };
+              ops.forEach(op => {
+                if (!op || !op.dateKey) return;
+                const list = Array.isArray(next[op.dateKey]) ? next[op.dateKey] : [];
+                if (op.type === "toggle" && op.todoId) {
+                  next[op.dateKey] = list.map(t => t.id === op.todoId ? { ...t, done: !!op.done, doneAt: op.done ? (op.updatedAt || Date.now()) : null } : t);
+                } else if (op.type === "add" && op.item && op.item.id) {
+                  if (!list.some(t => t.id === op.item.id)) next[op.dateKey] = [...list, op.item];
+                }
+              });
+              dailyTodosRef.current = next;
+              return next;
+            });
+            markProgDirty();
+          } catch {}
+        };
         const onStorage = (e) => {
-          if (e.key === "ykb_widget_sync_ping") {
-            loadUserFromIDB(currentUser);
+          if (e.key === "ykb_widget_pending_ops_v1" || e.key === "ykb_widget_sync_ping") {
+            drainDesktopOps();
           }
         };
         window.addEventListener("storage", onStorage);
         return () => window.removeEventListener("storage", onStorage);
-      }, [currentUser, loadUserFromIDB]);
+      }, []);
 
       // Foreground 30s polling (Windows EXE / Web / Android foreground fallback)
       useEffect(() => {
@@ -4434,6 +4467,7 @@
                 ]);
               } catch {}
               allowTauriCloseRef.current = true;
+              try { await window.__TAURI__?.core?.invoke("close_floating_widget"); } catch {}
               try { await appWin.destroy(); } catch { try { await appWin.close(); } catch {} }
             });
             if (!mounted && typeof unlisten === "function") unlisten();
