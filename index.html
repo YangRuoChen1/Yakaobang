@@ -116,7 +116,7 @@
       // =========================================================================
       // IN-APP AUTO UPDATE CHECK (GitHub Releases latest-build)
       // =========================================================================
-      window.__YAKAOBANG_APP_VERSION__ = "1.2.2";
+      window.__YAKAOBANG_APP_VERSION__ = "1.2.3";
       window.__YAKAOBANG_BUILD_TIME__ = "2026-12-09T17:04:05.221Z";
       try {
         const _initUpdater = window.Capacitor?.Plugins?.AppUpdater;
@@ -1656,6 +1656,12 @@
       const [notifSettings, setNotifSettings] = useState(() => getNotifSettings(currentUser));
       const [showNotifSettingsModal, setShowNotifSettingsModal] = useState(false);
       const loadedUserRef = useRef("");
+      const isFloatingWidgetMode = useMemo(() => {
+        try { return new URLSearchParams(window.location.search).get("widget") === "1"; } catch { return false; }
+      }, []);
+      const [widgetPinned, setWidgetPinned] = useState(true);
+      const [widgetCollapsed, setWidgetCollapsed] = useState(false);
+      const [widgetTodoDraft, setWidgetTodoDraft] = useState("");
 
       // Dirty tracking for incremental sync & exit prompt
       const dirtyProgRef = useRef(false);
@@ -2007,6 +2013,82 @@
         }, 400);
         return () => clearTimeout(timer);
       }, [idbReady, notifSettings, scheduleMeta, courseTable, customEvents, dailyTodos, getCoursesForDateAcrossSemesters]);
+
+      // Push snapshot to Android home-screen widget
+      const syncAndroidWidgetSnapshot = useCallback((forceGuest = false) => {
+        const capNotif = window.Capacitor?.Plugins?.LocalNotifier;
+        if (!capNotif || typeof capNotif.updateWidgetSnapshot !== "function") return;
+        const normU = normalizeUserId(currentUser);
+        if (forceGuest || !normU || normU === "guest") {
+          capNotif.updateWidgetSnapshot({
+            headerTitle: "今日日程 · 鸭考帮",
+            todoSummary: "未登录",
+            scheduleLines: ["请登录鸭考帮查看今日日程"],
+            todoLines: []
+          }).catch(() => {});
+          return;
+        }
+        const todayStr = getLocalDateStr();
+        const dt = parseDateYMD(todayStr);
+        const dayNames = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
+        const activeSemName = scheduleMetaRef.current?.activeSemester || Object.keys(scheduleMetaRef.current?.semesters || {})[0] || "2026学年度第一学期";
+        const activeSemStart = scheduleMetaRef.current?.semesters?.[activeSemName]?.startDate || scheduleMetaRef.current?.termStartMonday || "2026-09-07";
+        const tw = getTeachingWeekNum(todayStr, activeSemStart);
+        const headerTitle = `今日日程 · ${tw && tw >= 1 ? `第${tw}周 ` : ""}${dayNames[dt.getDay()]}`;
+
+        const nowMin = new Date().getHours() * 60 + new Date().getMinutes();
+        const dayCourses = getCoursesForDateAcrossSemesters(todayStr, scheduleMetaRef.current, courseTableRef.current).map(c => ({
+          sortMin: timeToMinutes(c.startTime),
+          endMin: timeToMinutes(c.endTime),
+          text: `${c.startTime} ${c.title}${c.location ? " · " + c.location : ""}`
+        }));
+        const dayEvents = (customEventsRef.current || []).filter(ev => ev && ev.date === todayStr).map(ev => ({
+          sortMin: timeToMinutes(ev.startTime),
+          endMin: timeToMinutes(ev.endTime),
+          text: `${ev.startTime} ${ev.title}${ev.location ? " · " + ev.location : ""}`
+        }));
+        const combined = [...dayCourses, ...dayEvents].sort((a, b) => a.sortMin - b.sortMin);
+        const upcoming = combined.filter(it => (it.endMin || it.sortMin) >= nowMin - 15);
+        const scheduleLines = (upcoming.length > 0 ? upcoming : combined).slice(0, 4).map(it => it.text);
+
+        const dayTd = Array.isArray((dailyTodosRef.current || {})[todayStr]) ? (dailyTodosRef.current || {})[todayStr] : [];
+        const doneCnt = dayTd.filter(t => t.done).length;
+        const undoneLines = dayTd.filter(t => !t.done).slice(0, 3).map(t => t.text);
+        capNotif.updateWidgetSnapshot({
+          headerTitle,
+          todoSummary: `待办 ${doneCnt}/${dayTd.length}`,
+          scheduleLines,
+          todoLines: undoneLines
+        }).catch(() => {});
+      }, [currentUser, getCoursesForDateAcrossSemesters]);
+
+      useEffect(() => {
+        if (!idbReady) return;
+        const t = setTimeout(() => syncAndroidWidgetSnapshot(currentUser === "guest"), 300);
+        return () => clearTimeout(t);
+      }, [idbReady, currentUser, scheduleMeta, courseTable, customEvents, dailyTodos, syncAndroidWidgetSnapshot]);
+
+      // Expose deep-link handler for Android home screen widget & #schedule hash
+      useEffect(() => {
+        window.__YKB_OPEN_SCHEDULE__ = () => {
+          setView("SCHEDULE");
+        };
+        if (window.location.hash === "#schedule") {
+          setView("SCHEDULE");
+        }
+        return () => { delete window.__YKB_OPEN_SCHEDULE__; };
+      }, []);
+
+      // Cross-window localStorage sync ping between main window and Tauri floating widget
+      useEffect(() => {
+        const onStorage = (e) => {
+          if (e.key === "ykb_widget_sync_ping") {
+            loadUserFromIDB(currentUser);
+          }
+        };
+        window.addEventListener("storage", onStorage);
+        return () => window.removeEventListener("storage", onStorage);
+      }, [currentUser, loadUserFromIDB]);
 
       // Foreground 30s polling (Windows EXE / Web / Android foreground fallback)
       useEffect(() => {
@@ -4897,6 +4979,142 @@
       // =========================================================================
       // 10. RENDER
       // =========================================================================
+      if (isFloatingWidgetMode) {
+        const todayStr = getLocalDateStr();
+        const dt = parseDateYMD(todayStr);
+        const dayNames = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
+        const activeSemName = scheduleMeta?.activeSemester || Object.keys(scheduleMeta?.semesters || {})[0] || "2026学年度第一学期";
+        const activeSemStart = scheduleMeta?.semesters?.[activeSemName]?.startDate || scheduleMeta?.termStartMonday || "2026-09-07";
+        const tw = getTeachingWeekNum(todayStr, activeSemStart);
+        const nowMin = new Date().getHours() * 60 + new Date().getMinutes();
+        const wCourses = getCoursesForDateAcrossSemesters(todayStr, scheduleMeta, courseTable).map(c => ({
+          id: c.id, title: c.title, startTime: c.startTime, endTime: c.endTime, location: c.location || "", kind: "course",
+          startMin: timeToMinutes(c.startTime), endMin: timeToMinutes(c.endTime)
+        }));
+        const wEvents = (customEvents || []).filter(ev => ev && ev.date === todayStr).map(ev => ({
+          id: ev.id, title: ev.title, startTime: ev.startTime, endTime: ev.endTime, location: ev.location || "", kind: "event",
+          startMin: timeToMinutes(ev.startTime), endMin: timeToMinutes(ev.endTime)
+        }));
+        const wSchedule = [...wCourses, ...wEvents].sort((a, b) => a.startMin - b.startMin);
+        const nextItem = wSchedule.find(it => it.endMin >= nowMin) || wSchedule[0] || null;
+        const wTodos = Array.isArray(dailyTodos[todayStr]) ? dailyTodos[todayStr] : [];
+        const wSortedTodos = [...wTodos].sort((a, b) => (Number(!!a.done) - Number(!!b.done)) || ((a.createdAt || 0) - (b.createdAt || 0)));
+        const wDoneCnt = wTodos.filter(t => t.done).length;
+
+        const notifyMainWindow = () => {
+          try { localStorage.setItem("ykb_widget_sync_ping", String(Date.now())); } catch {}
+        };
+        const toggleWidgetPin = async () => {
+          const next = !widgetPinned;
+          setWidgetPinned(next);
+          try { await window.__TAURI__?.core?.invoke("set_widget_always_on_top", { pinned: next }); } catch {}
+        };
+        const toggleWidgetCollapse = async () => {
+          const next = !widgetCollapsed;
+          setWidgetCollapsed(next);
+          try {
+            await window.__TAURI__?.core?.invoke("resize_floating_widget", next ? { width: 320, height: 56 } : { width: 340, height: 460 });
+          } catch {}
+        };
+        const closeWidget = async () => {
+          try { await window.__TAURI__?.core?.invoke("close_floating_widget"); } catch { window.close(); }
+        };
+        const wAddTodo = () => {
+          const txt = widgetTodoDraft.trim();
+          if (!txt) return;
+          const item = { id: `td_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`, text: txt, done: false, createdAt: Date.now(), doneAt: null };
+          setDailyTodos(prev => ({ ...prev, [todayStr]: [...(prev[todayStr] || []), item] }));
+          setWidgetTodoDraft("");
+          markProgDirty();
+          notifyMainWindow();
+        };
+        const wToggleTodo = (todoId) => {
+          setDailyTodos(prev => {
+            const list = Array.isArray(prev[todayStr]) ? prev[todayStr] : [];
+            return { ...prev, [todayStr]: list.map(t => t.id === todoId ? { ...t, done: !t.done, doneAt: !t.done ? Date.now() : null } : t) };
+          });
+          markProgDirty();
+          notifyMainWindow();
+        };
+
+        return (
+          <div className="h-screen w-screen bg-slate-50 text-slate-900 flex flex-col overflow-hidden select-none border border-slate-300 shadow-xl">
+            <div data-tauri-drag-region className="h-14 shrink-0 bg-slate-900 text-white px-3 flex items-center justify-between gap-2 cursor-move">
+              <div data-tauri-drag-region className="min-w-0 flex-1">
+                {widgetCollapsed ? (
+                  <div data-tauri-drag-region className="flex items-center justify-between gap-2 text-xs font-extrabold" onClick={toggleWidgetCollapse}>
+                    <span className="truncate">{nextItem ? `${nextItem.startTime} ${nextItem.title}` : "今日无课 ✨"}</span>
+                    <span className="px-1.5 py-0.5 rounded bg-sky-500/30 text-sky-200 text-[10px] shrink-0">待办 {wDoneCnt}/{wTodos.length}</span>
+                  </div>
+                ) : (
+                  <div data-tauri-drag-region className="truncate">
+                    <div data-tauri-drag-region className="text-xs font-extrabold leading-tight">鸭考帮 · 今日安排</div>
+                    <div data-tauri-drag-region className="text-[10px] text-slate-300">{todayStr} {dayNames[dt.getDay()]}{tw && tw >= 1 ? ` · 第${tw}周` : ""}</div>
+                  </div>
+                )}
+              </div>
+              <div className="flex items-center gap-1 shrink-0">
+                <button type="button" onClick={toggleWidgetPin} className={`w-6 h-6 rounded text-xs flex items-center justify-center ${widgetPinned ? "bg-amber-400 text-slate-950" : "bg-slate-700 text-slate-300"}`} title={widgetPinned ? "取消置顶" : "置顶窗口"}>📌</button>
+                <button type="button" onClick={toggleWidgetCollapse} className="w-6 h-6 rounded bg-slate-700 hover:bg-slate-600 text-xs flex items-center justify-center" title={widgetCollapsed ? "展开" : "折叠成小条"}>{widgetCollapsed ? "🔼" : "🔽"}</button>
+                <button type="button" onClick={closeWidget} className="w-6 h-6 rounded bg-rose-600/80 hover:bg-rose-500 text-xs font-bold flex items-center justify-center" title="关闭悬浮窗">✕</button>
+              </div>
+            </div>
+
+            {!widgetCollapsed && (
+              <div className="flex-1 flex flex-col overflow-hidden">
+                <div className="p-2.5 border-b border-slate-200 bg-white max-h-[48%] overflow-y-auto space-y-1.5">
+                  <div className="text-[11px] font-extrabold text-slate-500">今日课表与日程 ({wSchedule.length})</div>
+                  {currentUser === "guest" ? (
+                    <div className="text-xs text-slate-400 py-3 text-center">请先在主窗口登录账号</div>
+                  ) : wSchedule.length === 0 ? (
+                    <div className="text-xs text-slate-400 py-3 text-center">今日无课，自由安排 ✨</div>
+                  ) : wSchedule.map(it => {
+                    const isNext = nextItem && nextItem.id === it.id;
+                    return (
+                      <div key={it.id} className={`p-2 rounded-lg border text-xs ${isNext ? "bg-sky-50 border-sky-400" : "bg-slate-50 border-slate-200"}`}>
+                        <div className="flex items-center justify-between gap-1">
+                          <span className="font-extrabold text-slate-800 truncate">{it.title}</span>
+                          {isNext && <span className="px-1 py-0.2 rounded bg-sky-600 text-white text-[9px] font-bold shrink-0">下一节</span>}
+                        </div>
+                        <div className="text-[10px] text-slate-500 truncate">{it.startTime}-{it.endTime}{it.location ? ` · ${it.location}` : ""}</div>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                <div className="flex-1 flex flex-col overflow-hidden p-2.5 space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[11px] font-extrabold text-slate-500">✅ 每日清单</span>
+                    <span className="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-1.5 py-0.5 rounded-full">{wDoneCnt}/{wTodos.length}</span>
+                  </div>
+                  <div className="flex gap-1">
+                    <input
+                      type="text"
+                      value={widgetTodoDraft}
+                      onChange={(e) => setWidgetTodoDraft(e.target.value)}
+                      onKeyDown={(e) => { if (e.key === "Enter") wAddTodo(); }}
+                      placeholder="快速添加今日任务..."
+                      className="flex-1 px-2.5 py-1 rounded-lg border border-slate-300 bg-white text-xs outline-none focus:border-sky-500"
+                    />
+                    <button type="button" onClick={wAddTodo} className="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold">＋</button>
+                  </div>
+                  <div className="flex-1 overflow-y-auto space-y-1.5">
+                    {wSortedTodos.length === 0 ? (
+                      <div className="text-[11px] text-slate-400 text-center py-4">今日清单已全部完成 🎉</div>
+                    ) : wSortedTodos.map(t => (
+                      <div key={t.id} onClick={() => wToggleTodo(t.id)} className={`flex items-start gap-2 p-1.5 rounded-lg border text-xs cursor-pointer ${t.done ? "bg-slate-100 border-slate-200" : "bg-white border-slate-200"}`}>
+                        <input type="checkbox" checked={!!t.done} readOnly className="mt-0.5 w-3.5 h-3.5 accent-emerald-600" />
+                        <span className={`flex-1 break-words ${t.done ? "text-slate-400 line-through" : "text-slate-800"}`}>{t.text}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        );
+      }
+
       return (
         <div className={`min-h-screen flex flex-col ${darkMode && view === "PRACTICE" ? "bg-slate-950 text-slate-100" : "bg-slate-100 text-slate-900"}`}>
           {syncProgress && (
@@ -6822,6 +7040,13 @@
                             markProgDirty();
                           }} className="bg-transparent text-white font-bold outline-none text-[11px]" />
                         </label>
+                        <button onClick={async () => {
+                          if (window.__TAURI__?.core?.invoke) {
+                            try { await window.__TAURI__.core.invoke("toggle_floating_widget"); } catch (e) { showToast("悬浮窗启动失败：" + e, "error"); }
+                          } else {
+                            showToast("桌面悬浮窗仅支持 Windows 桌面版应用使用", "info");
+                          }
+                        }} className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 text-xs font-extrabold">📌 桌面悬浮窗</button>
                         <button onClick={() => setShowNotifSettingsModal(true)} className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 text-xs font-extrabold">🔔 提醒设置</button>
                         <input ref={scheduleDocInputRef} type="file" accept=".doc,.xml" onChange={handleDocUpload} className="hidden" />
                         <button onClick={() => scheduleDocInputRef.current?.click()} className="px-3 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-extrabold shadow">📥 导入课表 (.doc)</button>
@@ -8367,6 +8592,7 @@
                         setScheduleEventModal(null);
                         setScheduleImportPreview(null);
                         try { window.Capacitor?.Plugins?.LocalNotifier?.syncAlarms?.({ alarms: [] }).catch(() => {}); } catch {}
+                        syncAndroidWidgetSnapshot(true);
                         setUserToken("");
                         setRefreshToken("");
                         setCurrentUser("guest");

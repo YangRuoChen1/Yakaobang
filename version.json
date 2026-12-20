@@ -1,7 +1,7 @@
 {
-  "version": "1.2.2",
+  "version": "1.2.3",
   "updatedAt": "2026-12-20",
-  "notes": "升级知识点掌握状态按账号持久化与大小板块联动同步、全站搜索上下文片段高亮与精准直达、题目荧光笔单处擦除/橡皮擦模式/清空及多端防回弹同步",
+  "notes": "新增 Android 原生桌面小组件（今日课表 + 每日清单）与 Windows Tauri EXE 置顶可拖动/可折叠迷你悬浮窗，支持双端实时同步与账号隔离",
   "downloadUrl": "https://github.com/YangRuoChen1/Yakaobang/releases/tag/latest-build",
   "apkUrl": "https://github.com/YangRuoChen1/Yakaobang/releases/download/latest-build/YaKaoBang-Android.apk"
 }

@@ -3,6 +3,8 @@ package com.yakaobang.app;
 import android.Manifest;
 import android.app.AlarmManager;
 import android.app.PendingIntent;
+import android.appwidget.AppWidgetManager;
+import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -159,5 +161,40 @@ public class LocalNotifierPlugin extends Plugin {
         JSObject ret = new JSObject();
         ret.put("scheduled", scheduled);
         call.resolve(ret);
+    }
+
+    @PluginMethod
+    public void updateWidgetSnapshot(PluginCall call) {
+        Context ctx = getContext();
+        try {
+            String headerTitle = call.getString("headerTitle", "今日日程 · 鸭考帮");
+            String todoSummary = call.getString("todoSummary", "待办 0/0");
+            JSArray scheduleLines = call.getArray("scheduleLines");
+            JSArray todoLines = call.getArray("todoLines");
+
+            JSONObject snap = new JSONObject();
+            snap.put("headerTitle", headerTitle);
+            snap.put("todoSummary", todoSummary);
+            snap.put("scheduleLines", scheduleLines != null ? scheduleLines : new JSArray());
+            snap.put("todoLines", todoLines != null ? todoLines : new JSArray());
+
+            SharedPreferences prefs = ctx.getSharedPreferences(ScheduleWidgetProvider.PREFS_NAME, Context.MODE_PRIVATE);
+            prefs.edit().putString(ScheduleWidgetProvider.KEY_SNAPSHOT, snap.toString()).apply();
+
+            AppWidgetManager awm = AppWidgetManager.getInstance(ctx);
+            int[] ids = awm.getAppWidgetIds(new ComponentName(ctx, ScheduleWidgetProvider.class));
+            if (ids != null && ids.length > 0) {
+                Intent updateIntent = new Intent(ctx, ScheduleWidgetProvider.class);
+                updateIntent.setAction(AppWidgetManager.ACTION_APPWIDGET_UPDATE);
+                updateIntent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, ids);
+                ctx.sendBroadcast(updateIntent);
+            }
+            JSObject ret = new JSObject();
+            ret.put("ok", true);
+            ret.put("count", ids != null ? ids.length : 0);
+            call.resolve(ret);
+        } catch (Exception e) {
+            call.reject("Failed to update widget snapshot: " + e.getMessage());
+        }
     }
 }
