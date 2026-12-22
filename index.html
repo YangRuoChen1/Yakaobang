@@ -127,7 +127,7 @@
       // =========================================================================
       // IN-APP AUTO UPDATE CHECK (GitHub Releases latest-build)
       // =========================================================================
-      window.__YAKAOBANG_APP_VERSION__ = "1.3.1";
+      window.__YAKAOBANG_APP_VERSION__ = "1.3.2";
       window.__YAKAOBANG_BUILD_TIME__ = "2026-12-09T17:04:05.221Z";
       try {
         const _initUpdater = window.Capacitor?.Plugins?.AppUpdater;
@@ -730,9 +730,25 @@
       return Array.from(map.values());
     }
 
+    function getTodoItemTs(t) {
+      if (!t || typeof t !== "object") return 0;
+      return Math.max(
+        Number(t.updatedAt || 0),
+        Number(t.deletedAt || 0),
+        Number(t.doneAt || 0),
+        Number(t.createdAt || 0)
+      );
+    }
+
+    function getActiveTodos(todosMap, dateKey) {
+      const list = Array.isArray(todosMap?.[dateKey]) ? todosMap[dateKey] : [];
+      return list.filter(t => t && t.id && !t.deletedAt);
+    }
+
     function mergeDailyTodos(localTodos, cloudTodos) {
       const merged = {};
       const allDates = new Set([...Object.keys(localTodos || {}), ...Object.keys(cloudTodos || {})]);
+      const tombstoneCutoff = Date.now() - 30 * 24 * 60 * 60 * 1000;
       allDates.forEach(dk => {
         const listA = Array.isArray(cloudTodos?.[dk]) ? cloudTodos[dk] : [];
         const listB = Array.isArray(localTodos?.[dk]) ? localTodos[dk] : [];
@@ -741,11 +757,16 @@
           if (!t || !t.id) return;
           const old = map.get(t.id);
           if (!old) { map.set(t.id, t); return; }
-          const tTime = Number(t.doneAt || t.createdAt || 0);
-          const oTime = Number(old.doneAt || old.createdAt || 0);
-          if (tTime > oTime || (tTime === oTime && t.done && !old.done)) map.set(t.id, t);
+          const tTime = getTodoItemTs(t);
+          const oTime = getTodoItemTs(old);
+          if (tTime > oTime) {
+            map.set(t.id, t);
+          } else if (tTime === oTime) {
+            if (!!t.deletedAt && !old.deletedAt) map.set(t.id, t);
+            else if (!!t.done && !old.done && !old.deletedAt) map.set(t.id, t);
+          }
         });
-        const arr = Array.from(map.values());
+        const arr = Array.from(map.values()).filter(t => !t.deletedAt || Number(t.deletedAt) > tombstoneCutoff);
         if (arr.length > 0) merged[dk] = arr;
       });
       return merged;
@@ -2102,7 +2123,7 @@
           if ((dirtyProgRef.current || dirtyNotesRef.current) && !isSyncingRef.current) {
             syncUserProgress("push", true);
           }
-        }, 2500);
+        }, 1200);
       };
       const markProgDirty = () => { dirtyProgRef.current = true; setHasUnsynced(true); scheduleSilentPush(); };
       const markNotesDirty = () => { dirtyNotesRef.current = true; setHasUnsynced(true); scheduleSilentPush(); };
@@ -2240,7 +2261,7 @@
               }
             });
             if (notifSettings.todoReminderEnabled) {
-              const undone = (Array.isArray(dailyTodos[ymd]) ? dailyTodos[ymd] : []).filter(t => !t.done);
+              const undone = getActiveTodos(dailyTodos, ymd).filter(t => !t.done);
               if (undone.length > 0) {
                 const [th, tm] = String(notifSettings.todoReminderTime || "23:00").split(":").map(Number);
                 const dt = parseDateYMD(ymd);
@@ -2343,7 +2364,7 @@
         const upcoming = combined.filter(it => (it.endMin || it.sortMin) >= nowMin - 15);
         const scheduleLines = (upcoming.length > 0 ? upcoming : combined).slice(0, 4).map(it => it.text);
 
-        const dayTd = Array.isArray((dailyTodosRef.current || {})[todayStr]) ? (dailyTodosRef.current || {})[todayStr] : [];
+        const dayTd = getActiveTodos(dailyTodosRef.current, todayStr);
         const doneCnt = dayTd.filter(t => t.done).length;
         const undoneLines = dayTd.filter(t => !t.done).slice(0, 3).map(t => t.text);
         const todoItems = dayTd.map(t => ({ id: t.id, text: t.text, done: !!t.done }));
@@ -2395,9 +2416,10 @@
                 if (!op || !op.dateKey) return;
                 const list = Array.isArray(next[op.dateKey]) ? next[op.dateKey] : [];
                 if (op.type === "toggle" && op.todoId) {
-                  next[op.dateKey] = list.map(t => t.id === op.todoId ? { ...t, done: !!op.done, doneAt: op.done ? (op.updatedAt || Date.now()) : null } : t);
+                  const ts = Number(op.updatedAt || Date.now());
+                  next[op.dateKey] = list.map(t => t.id === op.todoId ? { ...t, done: !!op.done, doneAt: op.done ? ts : null, updatedAt: ts } : t);
                 } else if (op.type === "add" && op.item && op.item.id) {
-                  if (!list.some(t => t.id === op.item.id)) next[op.dateKey] = [...list, op.item];
+                  if (!list.some(t => t.id === op.item.id)) next[op.dateKey] = [...list, { ...op.item, updatedAt: Number(op.item.updatedAt || op.item.createdAt || Date.now()) }];
                 }
               });
               dailyTodosRef.current = next;
@@ -2468,7 +2490,7 @@
             const todoTrigMin = (isNaN(th) ? 23 : th) * 60 + (isNaN(tm) ? 0 : tm);
             const todoKey = `todo_${todayStr}_${todoTrigMin}`;
             if (nowMin >= todoTrigMin && nowMin < 24 * 60 && !notifiedMap[todoKey]) {
-              const undone = (Array.isArray((dailyTodosRef.current || {})[todayStr]) ? (dailyTodosRef.current || {})[todayStr] : []).filter(t => !t.done);
+              const undone = getActiveTodos(dailyTodosRef.current, todayStr).filter(t => !t.done);
               if (undone.length > 0) {
                 notifiedMap[todoKey] = todayStr;
                 mapChanged = true;
@@ -5815,7 +5837,7 @@
         }));
         const wSchedule = [...wCourses, ...wEvents].sort((a, b) => a.startMin - b.startMin);
         const nextItem = wSchedule.find(it => it.endMin >= nowMin) || wSchedule[0] || null;
-        const wTodos = Array.isArray(dailyTodos[todayStr]) ? dailyTodos[todayStr] : [];
+        const wTodos = getActiveTodos(dailyTodos, todayStr);
         const wSortedTodos = [...wTodos].sort((a, b) => (Number(!!a.done) - Number(!!b.done)) || ((a.createdAt || 0) - (b.createdAt || 0)));
         const wDoneCnt = wTodos.filter(t => t.done).length;
 
@@ -5840,17 +5862,22 @@
         const wAddTodo = () => {
           const txt = widgetTodoDraft.trim();
           if (!txt) return;
-          const item = { id: `td_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`, text: txt, done: false, createdAt: Date.now(), doneAt: null };
-          setDailyTodos(prev => ({ ...prev, [todayStr]: [...(prev[todayStr] || []), item] }));
+          const now = Date.now();
+          const item = { id: `td_${now}_${Math.random().toString(36).slice(2, 6)}`, text: txt, done: false, createdAt: now, updatedAt: now, doneAt: null };
+          const next = { ...(dailyTodosRef.current || {}), [todayStr]: [...(Array.isArray((dailyTodosRef.current || {})[todayStr]) ? dailyTodosRef.current[todayStr] : []), item] };
+          dailyTodosRef.current = next;
+          setDailyTodos(next);
           setWidgetTodoDraft("");
           markProgDirty();
           notifyMainWindow();
         };
         const wToggleTodo = (todoId) => {
-          setDailyTodos(prev => {
-            const list = Array.isArray(prev[todayStr]) ? prev[todayStr] : [];
-            return { ...prev, [todayStr]: list.map(t => t.id === todoId ? { ...t, done: !t.done, doneAt: !t.done ? Date.now() : null } : t) };
-          });
+          const now = Date.now();
+          const prev = dailyTodosRef.current || {};
+          const list = Array.isArray(prev[todayStr]) ? prev[todayStr] : [];
+          const next = { ...prev, [todayStr]: list.map(t => t.id === todoId ? { ...t, done: !t.done, doneAt: !t.done ? now : null, updatedAt: now } : t) };
+          dailyTodosRef.current = next;
+          setDailyTodos(next);
           markProgDirty();
           notifyMainWindow();
         };
@@ -7803,47 +7830,65 @@
                   }
                 };
 
-                // Daily Todo Helpers
-                const selTodos = Array.isArray(dailyTodos[selectedScheduleDate]) ? dailyTodos[selectedScheduleDate] : [];
+                // Daily Todo Helpers (with updatedAt + deletedAt tombstones + sync ref update)
+                const selTodos = getActiveTodos(dailyTodos, selectedScheduleDate);
                 const sortedTodos = [...selTodos].sort((a, b) => (Number(!!a.done) - Number(!!b.done)) || ((a.createdAt || 0) - (b.createdAt || 0)));
                 const doneTodoCnt = selTodos.filter(t => t.done).length;
                 const handleAddTodo = () => {
                   const txt = newTodoText.trim();
                   if (!txt) return;
-                  const item = { id: `td_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`, text: txt, done: false, createdAt: Date.now(), doneAt: null };
-                  setDailyTodos(prev => ({
+                  const now = Date.now();
+                  const item = { id: `td_${now}_${Math.random().toString(36).slice(2, 6)}`, text: txt, done: false, createdAt: now, updatedAt: now, doneAt: null };
+                  const prev = dailyTodosRef.current || {};
+                  const next = {
                     ...prev,
-                    [selectedScheduleDate]: [...(prev[selectedScheduleDate] || []), item]
-                  }));
+                    [selectedScheduleDate]: [...(Array.isArray(prev[selectedScheduleDate]) ? prev[selectedScheduleDate] : []), item]
+                  };
+                  dailyTodosRef.current = next;
+                  setDailyTodos(next);
                   setNewTodoText("");
                   markProgDirty();
                 };
                 const toggleTodoDone = (todoId) => {
-                  setDailyTodos(prev => {
-                    const list = Array.isArray(prev[selectedScheduleDate]) ? prev[selectedScheduleDate] : [];
-                    return {
-                      ...prev,
-                      [selectedScheduleDate]: list.map(t => t.id === todoId ? { ...t, done: !t.done, doneAt: !t.done ? Date.now() : null } : t)
-                    };
-                  });
+                  const now = Date.now();
+                  const prev = dailyTodosRef.current || {};
+                  const list = Array.isArray(prev[selectedScheduleDate]) ? prev[selectedScheduleDate] : [];
+                  const next = {
+                    ...prev,
+                    [selectedScheduleDate]: list.map(t => t.id === todoId ? { ...t, done: !t.done, doneAt: !t.done ? now : null, updatedAt: now } : t)
+                  };
+                  dailyTodosRef.current = next;
+                  setDailyTodos(next);
                   markProgDirty();
                 };
                 const deleteTodoItem = (todoId) => {
-                  setDailyTodos(prev => {
-                    const list = Array.isArray(prev[selectedScheduleDate]) ? prev[selectedScheduleDate] : [];
-                    return { ...prev, [selectedScheduleDate]: list.filter(t => t.id !== todoId) };
-                  });
+                  const now = Date.now();
+                  const prev = dailyTodosRef.current || {};
+                  const list = Array.isArray(prev[selectedScheduleDate]) ? prev[selectedScheduleDate] : [];
+                  const next = {
+                    ...prev,
+                    [selectedScheduleDate]: list.map(t => t.id === todoId ? { ...t, deletedAt: now, updatedAt: now } : t)
+                  };
+                  dailyTodosRef.current = next;
+                  setDailyTodos(next);
                   markProgDirty();
                 };
                 const postponeUndoneTodos = () => {
                   const undone = selTodos.filter(t => !t.done);
                   if (undone.length === 0) { showToast("当天没有未完成任务可顺延", "info"); return; }
+                  const now = Date.now();
                   const tomorrow = addDaysYMD(selectedScheduleDate, 1);
-                  setDailyTodos(prev => ({
+                  const prev = dailyTodosRef.current || {};
+                  const prevToday = Array.isArray(prev[selectedScheduleDate]) ? prev[selectedScheduleDate] : [];
+                  const prevTomorrow = Array.isArray(prev[tomorrow]) ? prev[tomorrow] : [];
+                  const movedIds = new Set(undone.map(t => t.id));
+                  const next = {
                     ...prev,
-                    [selectedScheduleDate]: (prev[selectedScheduleDate] || []).filter(t => t.done),
-                    [tomorrow]: [...(prev[tomorrow] || []), ...undone.map(t => ({ ...t, createdAt: Date.now() }))]
-                  }));
+                    [selectedScheduleDate]: prevToday.map(t => movedIds.has(t.id) ? { ...t, deletedAt: now, updatedAt: now } : t),
+                    [tomorrow]: [...prevTomorrow, ...undone.map(t => ({ ...t, id: `td_${now}_${Math.random().toString(36).slice(2, 6)}`, createdAt: now, updatedAt: now, doneAt: null, deletedAt: null }))]
+                  };
+                  dailyTodosRef.current = next;
+                  setDailyTodos(next);
                   markProgDirty();
                   showToast(`已将 ${undone.length} 项未完成任务顺延至 ${tomorrow}`, "success");
                 };
@@ -8091,7 +8136,7 @@
                                   const dayC = getCoursesForDate(ymd);
                                   const dayE = (customEvents || []).filter(ev => ev && ev.date === ymd);
                                   const dayEx = (exams || []).filter(ex => ex && ex.date === ymd);
-                                  const dayTd = Array.isArray(dailyTodos[ymd]) ? dailyTodos[ymd] : [];
+                                  const dayTd = getActiveTodos(dailyTodos, ymd);
                                   const tdDone = dayTd.filter(t => t.done).length;
                                   return (
                                     <div
