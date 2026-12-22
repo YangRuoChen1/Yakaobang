@@ -1,7 +1,7 @@
 {
-  "version": "1.3.2",
+  "version": "1.3.4",
   "updatedAt": "2026-12-22",
-  "notes": "修复每日任务（Daily Todo）实时同步问题：新增 updatedAt 与 deletedAt 墓碑合并机制（彻底解决取消勾选回弹、删除/顺延后复活），同步更新 dailyTodosRef 消除推送竞态，并将静默上传防抖缩短至 1.2 秒",
+  "notes": "1. 安卓应用内更新新增多条国内加速镜像自动切换（ghfast.top / gh-proxy.com / ghproxy.net / GitHub 直连），不开梯子也能快速下载安装包；2. 修复电脑版看切片时滚轮同时带动左右两侧滚动的问题（左侧改用非 passive 原生 wheel 缩放隔离，右侧独立滚动且锁定视口高度）",
   "downloadUrl": "https://github.com/YangRuoChen1/Yakaobang/releases/tag/latest-build",
   "apkUrl": "https://github.com/YangRuoChen1/Yakaobang/releases/download/latest-build/YaKaoBang-Android.apk"
 }
