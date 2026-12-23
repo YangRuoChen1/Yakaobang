@@ -127,7 +127,7 @@
       // =========================================================================
       // IN-APP AUTO UPDATE CHECK (GitHub Releases latest-build)
       // =========================================================================
-      window.__YAKAOBANG_APP_VERSION__ = "1.3.4";
+      window.__YAKAOBANG_APP_VERSION__ = "1.3.5";
       window.__YAKAOBANG_BUILD_TIME__ = "2026-12-09T17:04:05.221Z";
       try {
         const _initUpdater = window.Capacitor?.Plugins?.AppUpdater;
@@ -2598,23 +2598,116 @@
       const slideDragStartRef = useRef({ x: 0, y: 0, panX: 0, panY: 0 });
       const slideViewportRef = useRef(null);
       const slideImgRef = useRef(null);
+      const slideZoomRef = useRef(1);
+      const slidePanRef = useRef({ x: 0, y: 0 });
+      const slideDraggingRef = useRef(false);
+      const slidePinchRef = useRef(null);
       const [activeAnnId, setActiveAnnId] = useState(null);
       const [showAllAnns, setShowAllAnns] = useState(true);
 
-      // Use non-passive native wheel listener on slide image viewport so wheel zooms ONLY the image
-      // and never scrolls the right-hand text panel or outer page.
+      useEffect(() => { slideZoomRef.current = slideZoom; }, [slideZoom]);
+      useEffect(() => { slidePanRef.current = slidePan; }, [slidePan]);
+
+      // Native non-passive wheel + touch (single-finger pan & two-finger pinch-to-zoom) on slide viewport
+      // so image interaction is 100% isolated from the right/bottom text panel on PC, tablet, and phone.
       useEffect(() => {
         if (view !== "SLIDE_DETAIL") return;
         const el = slideViewportRef.current;
         if (!el) return;
+        const getTouchDist = (t0, t1) => Math.hypot(t1.clientX - t0.clientX, t1.clientY - t0.clientY);
+        const getTouchMid = (t0, t1) => ({ x: (t0.clientX + t1.clientX) / 2, y: (t0.clientY + t1.clientY) / 2 });
+
         const handleWheel = (e) => {
           e.preventDefault();
           e.stopPropagation();
           const delta = e.deltaY < 0 ? 0.2 : -0.2;
           setSlideZoom(z => Math.min(5, Math.max(0.5, Number((z + delta).toFixed(2)))));
         };
+        const handleTouchStart = (e) => {
+          e.stopPropagation();
+          if (e.touches.length === 2) {
+            e.preventDefault();
+            slideDraggingRef.current = false;
+            setSlideDragging(true);
+            const dist = Math.max(10, getTouchDist(e.touches[0], e.touches[1]));
+            const mid = getTouchMid(e.touches[0], e.touches[1]);
+            slidePinchRef.current = {
+              startDist: dist,
+              startZoom: slideZoomRef.current || 1,
+              startMidX: mid.x,
+              startMidY: mid.y,
+              startPanX: slidePanRef.current?.x || 0,
+              startPanY: slidePanRef.current?.y || 0
+            };
+          } else if (e.touches.length === 1) {
+            slidePinchRef.current = null;
+            slideDraggingRef.current = true;
+            setSlideDragging(true);
+            slideDragStartRef.current = {
+              x: e.touches[0].clientX,
+              y: e.touches[0].clientY,
+              panX: slidePanRef.current?.x || 0,
+              panY: slidePanRef.current?.y || 0
+            };
+          }
+        };
+        const handleTouchMove = (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          if (e.touches.length === 2 && slidePinchRef.current) {
+            const p = slidePinchRef.current;
+            const dist = Math.max(10, getTouchDist(e.touches[0], e.touches[1]));
+            const mid = getTouchMid(e.touches[0], e.touches[1]);
+            const nextZoom = Math.min(5, Math.max(0.5, Number((p.startZoom * (dist / p.startDist)).toFixed(3))));
+            const nextPan = {
+              x: p.startPanX + (mid.x - p.startMidX),
+              y: p.startPanY + (mid.y - p.startMidY)
+            };
+            slideZoomRef.current = nextZoom;
+            slidePanRef.current = nextPan;
+            setSlideZoom(nextZoom);
+            setSlidePan(nextPan);
+          } else if (e.touches.length === 1 && slideDraggingRef.current) {
+            const st = slideDragStartRef.current;
+            const nextPan = {
+              x: st.panX + (e.touches[0].clientX - st.x),
+              y: st.panY + (e.touches[0].clientY - st.y)
+            };
+            slidePanRef.current = nextPan;
+            setSlidePan(nextPan);
+          }
+        };
+        const handleTouchEnd = (e) => {
+          e.stopPropagation();
+          if (e.touches.length === 1) {
+            // Smooth handoff from 2-finger pinch back to 1-finger pan
+            slidePinchRef.current = null;
+            slideDraggingRef.current = true;
+            slideDragStartRef.current = {
+              x: e.touches[0].clientX,
+              y: e.touches[0].clientY,
+              panX: slidePanRef.current?.x || 0,
+              panY: slidePanRef.current?.y || 0
+            };
+          } else if (e.touches.length === 0) {
+            slidePinchRef.current = null;
+            slideDraggingRef.current = false;
+            setSlideDragging(false);
+          }
+        };
+
         el.addEventListener("wheel", handleWheel, { passive: false });
-        return () => el.removeEventListener("wheel", handleWheel);
+        el.addEventListener("touchstart", handleTouchStart, { passive: false });
+        el.addEventListener("touchmove", handleTouchMove, { passive: false });
+        el.addEventListener("touchend", handleTouchEnd, { passive: false });
+        el.addEventListener("touchcancel", handleTouchEnd, { passive: false });
+        return () => {
+          el.removeEventListener("wheel", handleWheel);
+          el.removeEventListener("touchstart", handleTouchStart);
+          el.removeEventListener("touchmove", handleTouchMove);
+          el.removeEventListener("touchend", handleTouchEnd);
+          el.removeEventListener("touchcancel", handleTouchEnd);
+        };
       }, [view]);
 
       // Admin Slide Editor & JSON Import States
@@ -7052,10 +7145,33 @@
                   : slides.filter(sl => (sl.sectionId || "sec_diag") === activeSlideSectionId);
                 const cats = ["ALL", ...Array.from(new Set(sectionSlides.map(sl => sl.category).filter(Boolean)))];
                 const kw = slideSearch.trim().toLowerCase();
+                const findSlideMatch = (sl, query) => {
+                  const q = String(query || "").trim();
+                  if (!q) return null;
+                  const annsText = Array.isArray(sl.annotations)
+                    ? sl.annotations.map(a => [a.id, a.label, a.desc, a.note, a.text].filter(Boolean).join(" ")).join("；")
+                    : "";
+                  const fields = [
+                    { label: "核心特征", text: sl.features || "" },
+                    { label: "易混淆", text: sl.confusing || "" },
+                    { label: "口诀/意义", text: sl.tips || "" },
+                    { label: "结构标注", text: annsText },
+                    { label: "切片名", text: sl.name || "" },
+                    { label: "分类", text: sl.category || "" }
+                  ];
+                  for (const f of fields) {
+                    if (f.text && f.text.toLowerCase().includes(q.toLowerCase())) {
+                      const snip = extractMatchSnippet(f.text, q, 24);
+                      if (snip) return { source: f.label, snippet: snip };
+                    }
+                  }
+                  return null;
+                };
                 const filtered = sectionSlides.filter(sl =>
                   (slideCatFilter === "ALL" || sl.category === slideCatFilter) &&
-                  (!kw || (sl.name || "").toLowerCase().includes(kw) || (sl.category || "").toLowerCase().includes(kw) || (sl.features || "").toLowerCase().includes(kw) || (sl.confusing || "").toLowerCase().includes(kw))
+                  (!kw || !!findSlideMatch(sl, kw))
                 );
+                const searchHits = kw ? filtered.map((sl, idx) => ({ sl, idx, hit: findSlideMatch(sl, slideSearch.trim()) })) : [];
 
                 const openSlide = (slList, idx, mode) => {
                   setSlideMode(mode);
@@ -7106,10 +7222,48 @@
 
                       <div className="bg-white rounded-2xl border shadow-sm p-4 space-y-3">
                         <div className="flex flex-wrap items-center justify-between gap-3">
-                          <div className="flex items-center gap-2 border rounded-xl px-3 py-2 bg-slate-50 flex-1 min-w-[220px]">
-                            <Icon name="search" className="w-4 h-4 text-slate-400" />
-                            <input type="text" value={slideSearch} onChange={(e) => setSlideSearch(e.target.value)} placeholder="搜索切片名称、特征、易混淆点..." className="w-full text-xs sm:text-sm bg-transparent outline-none" />
-                            {slideSearch && <button onClick={() => setSlideSearch("")} className="text-xs text-slate-400">清空</button>}
+                          <div className="relative flex-1 min-w-[220px]">
+                            <div className="flex items-center gap-2 border rounded-xl px-3 py-2 bg-slate-50 focus-within:border-blue-500 focus-within:bg-white transition">
+                              <Icon name="search" className="w-4 h-4 text-slate-400 shrink-0" />
+                              <input type="text" value={slideSearch} onChange={(e) => setSlideSearch(e.target.value)} placeholder="搜索切片名称、特征、易混淆点、口诀或标注..." className="w-full text-xs sm:text-sm bg-transparent outline-none" />
+                              {slideSearch && <button onClick={() => setSlideSearch("")} className="text-xs text-slate-400 hover:text-slate-700 shrink-0">清空</button>}
+                            </div>
+                            {kw && (
+                              <div className="absolute left-0 right-0 top-full mt-1.5 z-40 bg-white rounded-2xl border border-slate-200 shadow-2xl max-h-80 overflow-y-auto overscroll-contain divide-y divide-slate-100">
+                                <div className="px-3.5 py-2 text-[11px] font-bold text-slate-500 bg-slate-50 sticky top-0 flex items-center justify-between">
+                                  <span>匹配到 {searchHits.length} 张切片（点击直达）</span>
+                                  <span className="text-slate-400">可一眼区分「主图」与「文中提及」</span>
+                                </div>
+                                {searchHits.length === 0 ? (
+                                  <div className="px-4 py-6 text-center text-xs text-slate-400">未找到包含「{slideSearch.trim()}」的切片</div>
+                                ) : searchHits.slice(0, 30).map(({ sl, idx, hit }) => (
+                                  <button
+                                    key={sl.id}
+                                    onClick={() => openSlide(filtered, idx, "normal")}
+                                    className="w-full px-3.5 py-2.5 flex items-start gap-3 hover:bg-blue-50/70 transition text-left"
+                                  >
+                                    <img src={sl.image} alt={sl.name} className="w-14 h-11 rounded-lg object-cover bg-slate-900 shrink-0 border border-slate-200" />
+                                    <div className="min-w-0 flex-1 space-y-1">
+                                      <div className="flex flex-wrap items-center gap-1.5">
+                                        <span className="font-extrabold text-xs text-slate-900 truncate max-w-[200px]">{sl.name}</span>
+                                        <span className="px-1.5 py-0.5 rounded bg-cyan-50 text-cyan-800 text-[10px] font-bold shrink-0">{secMap.get(sl.sectionId || "sec_diag")?.name || "切片"}</span>
+                                        {hit?.source && <span className="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold shrink-0">命中：{hit.source}</span>}
+                                      </div>
+                                      {hit?.snippet && (
+                                        <div className="text-[11px] text-slate-600 leading-snug line-clamp-2">
+                                          {hit.snippet.before}
+                                          {hit.snippet.match && <mark className="bg-yellow-200 text-slate-950 font-bold rounded px-0.5">{hit.snippet.match}</mark>}
+                                          {hit.snippet.after}
+                                        </div>
+                                      )}
+                                    </div>
+                                  </button>
+                                ))}
+                                {searchHits.length > 30 && (
+                                  <div className="px-3.5 py-2 text-[11px] text-center text-slate-400">仅预览前 30 条，其余请继续往下浏览卡片或缩小关键词</div>
+                                )}
+                              </div>
+                            )}
                           </div>
                           <button disabled={filtered.length === 0} onClick={() => {
                             const shuffled = [...filtered].sort(() => Math.random() - 0.5);
@@ -7131,25 +7285,38 @@
                         <div className="bg-white rounded-2xl border p-12 text-center text-sm text-slate-400">该板块下暂无匹配切片</div>
                       ) : (
                         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5">
-                          {filtered.map((sl, idx) => (
-                            <div key={sl.id} onClick={() => openSlide(filtered, idx, "normal")} className="bg-white rounded-2xl border border-slate-200 hover:border-blue-500 hover:shadow-md cursor-pointer overflow-hidden transition flex flex-col">
-                              <div className="aspect-[4/3] bg-slate-900 flex items-center justify-center overflow-hidden">
-                                <img src={sl.image} alt={sl.name} className="w-full h-full object-contain" />
-                              </div>
-                              <div className="p-3 space-y-1 flex-1 flex flex-col justify-between">
-                                <div className="font-bold text-xs sm:text-sm text-slate-900 line-clamp-2">{sl.name}</div>
-                                <div className="flex flex-wrap items-center justify-between gap-1 text-[10px] text-slate-400">
-                                  <div className="flex flex-wrap gap-1">
-                                    {activeSlideSectionId === "ALL" && (
-                                      <span className="px-1.5 py-0.5 rounded bg-cyan-50 text-cyan-800 font-semibold">{secMap.get(sl.sectionId || "sec_diag")?.name || "诊断切片"}</span>
+                          {filtered.map((sl, idx) => {
+                            const cardHit = kw ? findSlideMatch(sl, slideSearch.trim()) : null;
+                            return (
+                              <div key={sl.id} onClick={() => openSlide(filtered, idx, "normal")} className="bg-white rounded-2xl border border-slate-200 hover:border-blue-500 hover:shadow-md cursor-pointer overflow-hidden transition flex flex-col">
+                                <div className="aspect-[4/3] bg-slate-900 flex items-center justify-center overflow-hidden">
+                                  <img src={sl.image} alt={sl.name} className="w-full h-full object-contain" />
+                                </div>
+                                <div className="p-3 space-y-1 flex-1 flex flex-col justify-between">
+                                  <div className="space-y-1">
+                                    <div className="font-bold text-xs sm:text-sm text-slate-900 line-clamp-2">{sl.name}</div>
+                                    {cardHit?.snippet && (
+                                      <div className="text-[10px] text-slate-600 bg-amber-50/80 border border-amber-200/70 rounded-lg px-2 py-1 leading-snug line-clamp-2">
+                                        <span className="font-bold text-amber-800 mr-1">[{cardHit.source}]</span>
+                                        {cardHit.snippet.before}
+                                        {cardHit.snippet.match && <mark className="bg-yellow-200 text-slate-950 font-bold rounded px-0.5">{cardHit.snippet.match}</mark>}
+                                        {cardHit.snippet.after}
+                                      </div>
                                     )}
-                                    <span className="px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 font-semibold">{sl.category || "切片"}</span>
                                   </div>
-                                  {Array.isArray(sl.annotations) && sl.annotations.length > 0 && <span>🎯 {sl.annotations.length}标注</span>}
+                                  <div className="flex flex-wrap items-center justify-between gap-1 text-[10px] text-slate-400">
+                                    <div className="flex flex-wrap gap-1">
+                                      {activeSlideSectionId === "ALL" && (
+                                        <span className="px-1.5 py-0.5 rounded bg-cyan-50 text-cyan-800 font-semibold">{secMap.get(sl.sectionId || "sec_diag")?.name || "诊断切片"}</span>
+                                      )}
+                                      <span className="px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 font-semibold">{sl.category || "切片"}</span>
+                                    </div>
+                                    {Array.isArray(sl.annotations) && sl.annotations.length > 0 && <span>🎯 {sl.annotations.length}标注</span>}
+                                  </div>
                                 </div>
                               </div>
-                            </div>
-                          ))}
+                            );
+                          })}
                         </div>
                       )}
                     </main>
@@ -7213,37 +7380,30 @@
                       </div>
                     </header>
 
-                    <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 overflow-hidden">
+                    <div className="flex-1 min-h-0 flex flex-col lg:grid lg:grid-cols-12 overflow-hidden">
                       {/* Left/Main Zoom & Pan Viewport */}
                       <div
                         ref={slideViewportRef}
                         onMouseDown={(e) => {
+                          slideDraggingRef.current = true;
                           setSlideDragging(true);
-                          slideDragStartRef.current = { x: e.clientX, y: e.clientY, panX: slidePan.x, panY: slidePan.y };
+                          slideDragStartRef.current = { x: e.clientX, y: e.clientY, panX: slidePanRef.current?.x || slidePan.x, panY: slidePanRef.current?.y || slidePan.y };
                         }}
                         onMouseMove={(e) => {
-                          if (!slideDragging) return;
-                          setSlidePan({ x: slideDragStartRef.current.panX + (e.clientX - slideDragStartRef.current.x), y: slideDragStartRef.current.panY + (e.clientY - slideDragStartRef.current.y) });
+                          if (!slideDraggingRef.current) return;
+                          const nextPan = { x: slideDragStartRef.current.panX + (e.clientX - slideDragStartRef.current.x), y: slideDragStartRef.current.panY + (e.clientY - slideDragStartRef.current.y) };
+                          slidePanRef.current = nextPan;
+                          setSlidePan(nextPan);
                         }}
-                        onMouseUp={() => setSlideDragging(false)}
-                        onMouseLeave={() => setSlideDragging(false)}
-                        onTouchStart={(e) => {
-                          if (e.touches.length !== 1) return;
-                          setSlideDragging(true);
-                          slideDragStartRef.current = { x: e.touches[0].clientX, y: e.touches[0].clientY, panX: slidePan.x, panY: slidePan.y };
-                        }}
-                        onTouchMove={(e) => {
-                          if (!slideDragging || e.touches.length !== 1) return;
-                          setSlidePan({ x: slideDragStartRef.current.panX + (e.touches[0].clientX - slideDragStartRef.current.x), y: slideDragStartRef.current.panY + (e.touches[0].clientY - slideDragStartRef.current.y) });
-                        }}
-                        onTouchEnd={() => setSlideDragging(false)}
-                        className={`${isBlindFront ? "lg:col-span-12" : "lg:col-span-7"} relative h-full min-h-0 overflow-hidden overscroll-none bg-slate-950 flex items-center justify-center select-none cursor-grab active:cursor-grabbing`}
+                        onMouseUp={() => { slideDraggingRef.current = false; setSlideDragging(false); }}
+                        onMouseLeave={() => { slideDraggingRef.current = false; setSlideDragging(false); }}
+                        className={`${isBlindFront ? "flex-1 lg:col-span-12" : "h-[46%] shrink-0 lg:h-full lg:col-span-7"} relative min-h-0 overflow-hidden overscroll-none touch-none bg-slate-950 flex items-center justify-center select-none cursor-grab active:cursor-grabbing`}
                       >
                         <div
                           style={{ transform: `translate(${slidePan.x}px, ${slidePan.y}px) scale(${slideZoom})`, transformOrigin: "center center" }}
-                          className={`relative inline-block ${slideDragging ? "" : "transition-transform duration-300 ease-out"}`}
+                          className={`relative inline-flex items-center justify-center max-h-full max-w-full ${slideDragging ? "" : "transition-transform duration-300 ease-out"}`}
                         >
-                          <img ref={slideImgRef} src={sl.image} alt="" draggable={false} className="max-h-[75vh] max-w-full object-contain pointer-events-none" />
+                          <img ref={slideImgRef} src={sl.image} alt="" draggable={false} className="max-h-[42vh] lg:max-h-[75vh] max-w-full object-contain pointer-events-none" />
                           {!isBlindFront && showAllAnns && (sl.annotations || []).map(ann => {
                             const isActive = activeAnnId === ann.id;
                             return (
@@ -7257,12 +7417,17 @@
                             );
                           })}
                         </div>
-                        <div className="absolute bottom-3 left-3 px-2.5 py-1 rounded bg-black/60 text-[11px] text-slate-300 pointer-events-none">滚轮缩放 · 按住拖拽平移</div>
+                        <div className="absolute bottom-3 left-3 px-2.5 py-1 rounded bg-black/60 text-[11px] text-slate-300 pointer-events-none">滚轮 / 双指缩放 · 单指拖拽平移</div>
                       </div>
 
                       {/* Right Info & Annotation Controls (or Flip Button in Random Front) */}
                       {!isBlindFront ? (
-                        <div onWheel={(e) => e.stopPropagation()} className="lg:col-span-5 h-full min-h-0 bg-white text-slate-900 overflow-y-auto overscroll-contain p-5 space-y-4 border-l border-slate-800">
+                        <div
+                          onWheel={(e) => e.stopPropagation()}
+                          onTouchStart={(e) => e.stopPropagation()}
+                          onTouchMove={(e) => e.stopPropagation()}
+                          className="flex-1 min-h-0 lg:h-full lg:col-span-5 bg-white text-slate-900 overflow-y-auto overscroll-contain touch-pan-y p-5 space-y-4 border-t lg:border-t-0 lg:border-l border-slate-800"
+                        >
                           <div className="border-b pb-3">
                             <span className="px-2 py-0.5 rounded bg-blue-100 text-blue-800 text-[11px] font-bold">{sl.category || "镜检切片"}</span>
                             <h3 className="text-xl font-extrabold text-slate-900 mt-1">{sl.name}</h3>
