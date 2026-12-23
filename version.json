@@ -1,7 +1,7 @@
 {
-  "version": "1.3.5",
+  "version": "1.3.6",
   "updatedAt": "2026-12-23",
-  "notes": "1. 切片板块搜索升级：输入关键词弹出含缩略小图、切片名称、板块/命中位置标签与高亮上下文片段的结果列表（卡片内同步展示命中片段）；2. 手机/平板端切片详情支持原生双指捏合缩放与单指平移，且图片区与文字区彻底独立滚动/触控互不干扰",
+  "notes": "新增独立的「⭐ 收藏」功能（支持题目与切片，按账号隔离并多端实时同步，不冲突原有标记/错题/板块逻辑）：章节总览与切片主页新增可叠加的「只看收藏」筛选条件，做题页、切片详情页与切片卡片均支持一键收藏/取消",
   "downloadUrl": "https://github.com/YangRuoChen1/Yakaobang/releases/tag/latest-build",
   "apkUrl": "https://github.com/YangRuoChen1/Yakaobang/releases/download/latest-build/YaKaoBang-Android.apk"
 }

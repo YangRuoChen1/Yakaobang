@@ -127,7 +127,7 @@
       // =========================================================================
       // IN-APP AUTO UPDATE CHECK (GitHub Releases latest-build)
       // =========================================================================
-      window.__YAKAOBANG_APP_VERSION__ = "1.3.5";
+      window.__YAKAOBANG_APP_VERSION__ = "1.3.6";
       window.__YAKAOBANG_BUILD_TIME__ = "2026-12-09T17:04:05.221Z";
       try {
         const _initUpdater = window.Capacitor?.Plugins?.AppUpdater;
@@ -1545,6 +1545,29 @@
       return merged;
     }
 
+    const DEFAULT_FAVORITE_MAP = { q: {}, s: {} };
+    function mergeFavoriteMap(localMap, cloudMap) {
+      const mergeBucket = (a, b) => {
+        const out = {};
+        const keys = new Set([...Object.keys(a || {}), ...Object.keys(b || {})]);
+        keys.forEach(k => {
+          const va = a?.[k];
+          const vb = b?.[k];
+          if (!va && !vb) return;
+          const ta = Number(va?.updatedAt || 0);
+          const tb = Number(vb?.updatedAt || 0);
+          if (va && !vb) out[k] = va;
+          else if (!va && vb) out[k] = vb;
+          else out[k] = tb >= ta ? vb : va;
+        });
+        return out;
+      };
+      return {
+        q: mergeBucket(localMap?.q, cloudMap?.q),
+        s: mergeBucket(localMap?.s, cloudMap?.s)
+      };
+    }
+
     function extractMatchSnippet(text, query, radius = 26) {
       const q = String(query || "").trim();
       const plain = String(text || "")
@@ -1829,6 +1852,9 @@
       const [attemptedMap, setAttemptedMap] = useState({});
       const [mistakes, setMistakes] = useState([]);
       const [markedIds, setMarkedIds] = useState([]);
+      const [favoriteMap, setFavoriteMap] = useState(DEFAULT_FAVORITE_MAP);
+      const [qFavOnly, setQFavOnly] = useState(false);
+      const [slideFavOnly, setSlideFavOnly] = useState(false);
       const [notesMap, setNotesMap] = useState({}); // { qid: { text, images, updatedAt } }
       const [highlightsMap, setHighlightsMap] = useState({});
       const [dailyLogs, setDailyLogs] = useState({});
@@ -1908,6 +1934,8 @@
       useEffect(() => { mistakesRef.current = mistakes; }, [mistakes]);
       const markedIdsRef = useRef(markedIds);
       useEffect(() => { markedIdsRef.current = markedIds; }, [markedIds]);
+      const favoriteMapRef = useRef(favoriteMap);
+      useEffect(() => { favoriteMapRef.current = favoriteMap; }, [favoriteMap]);
       const notesMapRef = useRef(notesMap);
       useEffect(() => { notesMapRef.current = notesMap; }, [notesMap]);
       const highlightsMapRef = useRef(highlightsMap);
@@ -1946,6 +1974,7 @@
         setCustomEvents([]);
         setDailyTodos({});
         setKnowledgeMasteredMap({});
+        setFavoriteMap(DEFAULT_FAVORITE_MAP);
         setFocusPresets([]);
         setFocusLogs([]);
         setFocusWhitelist(DEFAULT_FOCUS_WHITELIST);
@@ -1958,6 +1987,7 @@
         customEventsRef.current = [];
         dailyTodosRef.current = {};
         knowledgeMasteredMapRef.current = {};
+        favoriteMapRef.current = DEFAULT_FAVORITE_MAP;
         focusPresetsRef.current = [];
         focusLogsRef.current = [];
         focusWhitelistRef.current = DEFAULT_FOCUS_WHITELIST;
@@ -1971,7 +2001,7 @@
           focusGuardActiveRef.current = false;
         } catch {}
 
-        const [gCur, gQs, gSlides, gSlideSecs, gSlidesOn, gExams, gKn, uAtt, uMis, uMrk, uNot, uHl, uLog, uPos, uRooms, uSchMeta, uCourses, uEvents, uTodos, uKnMastered, uFocusPresets, uFocusLogs, uFocusWl] = await Promise.all([
+        const [gCur, gQs, gSlides, gSlideSecs, gSlidesOn, gExams, gKn, uAtt, uMis, uMrk, uNot, uHl, uLog, uPos, uRooms, uSchMeta, uCourses, uEvents, uTodos, uKnMastered, uFocusPresets, uFocusLogs, uFocusWl, uFavMap] = await Promise.all([
           idbGet("ykb_global_curriculum_v1", DEFAULT_CURRICULUM),
           idbGet("ykb_global_questions_v1", SAMPLE_QUESTIONS),
           idbGet("ykb_global_slides_v1", SAMPLE_SLIDES),
@@ -1994,7 +2024,8 @@
           idbGet(getUserKey(uname, "knowledgeMastered"), {}),
           idbGet(getUserKey(uname, "focusPresets"), []),
           idbGet(getUserKey(uname, "focusLogs"), []),
-          idbGet(getUserKey(uname, "focusWhitelist"), DEFAULT_FOCUS_WHITELIST)
+          idbGet(getUserKey(uname, "focusWhitelist"), DEFAULT_FOCUS_WHITELIST),
+          idbGet(getUserKey(uname, "favorites"), DEFAULT_FAVORITE_MAP)
         ]);
         setCurriculum(gCur || DEFAULT_CURRICULUM);
         setQuestions(Array.isArray(gQs) ? gQs : SAMPLE_QUESTIONS);
@@ -2047,6 +2078,11 @@
         const loadedFP = Array.isArray(uFocusPresets) ? uFocusPresets : [];
         const loadedFL = Array.isArray(uFocusLogs) ? uFocusLogs : [];
         const loadedFW = normalizeFocusWhitelist(uFocusWl);
+        const loadedFav = (uFavMap && typeof uFavMap === "object")
+          ? { q: uFavMap.q && typeof uFavMap.q === "object" ? uFavMap.q : {}, s: uFavMap.s && typeof uFavMap.s === "object" ? uFavMap.s : {} }
+          : DEFAULT_FAVORITE_MAP;
+        setFavoriteMap(loadedFav);
+        favoriteMapRef.current = loadedFav;
         setKnowledgeMasteredMap(loadedKnM);
         setFocusPresets(loadedFP);
         setFocusLogs(loadedFL);
@@ -2069,6 +2105,30 @@
 
       useEffect(() => { loadUserFromIDB(currentUser); }, [currentUser, loadUserFromIDB]);
       useEffect(() => { if (idbReady && loadedUserRef.current === normalizeUserId(currentUser)) idbSet(getUserKey(currentUser, "knowledgeMastered"), knowledgeMasteredMap); }, [knowledgeMasteredMap, currentUser, idbReady]);
+      useEffect(() => { if (idbReady && loadedUserRef.current === normalizeUserId(currentUser)) idbSet(getUserKey(currentUser, "favorites"), favoriteMap); }, [favoriteMap, currentUser, idbReady]);
+
+      const isFavQ = useCallback((qid) => !!(qid && favoriteMap?.q?.[qid]?.fav), [favoriteMap]);
+      const isFavSlide = useCallback((sid) => !!(sid && favoriteMap?.s?.[sid]?.fav), [favoriteMap]);
+      const toggleFavQ = useCallback((qid) => {
+        if (!qid) return;
+        const now = Date.now();
+        const prev = favoriteMapRef.current || DEFAULT_FAVORITE_MAP;
+        const nextFav = !(prev.q?.[qid]?.fav);
+        const next = { q: { ...(prev.q || {}), [qid]: { fav: nextFav, updatedAt: now } }, s: { ...(prev.s || {}) } };
+        favoriteMapRef.current = next;
+        setFavoriteMap(next);
+        markProgDirty();
+      }, []);
+      const toggleFavSlide = useCallback((sid) => {
+        if (!sid) return;
+        const now = Date.now();
+        const prev = favoriteMapRef.current || DEFAULT_FAVORITE_MAP;
+        const nextFav = !(prev.s?.[sid]?.fav);
+        const next = { q: { ...(prev.q || {}) }, s: { ...(prev.s || {}), [sid]: { fav: nextFav, updatedAt: now } } };
+        favoriteMapRef.current = next;
+        setFavoriteMap(next);
+        markProgDirty();
+      }, []);
       const slidesLazyLoadedRef = useRef(false);
       const knowledgeLazyLoadedRef = useRef(false);
       /* 启动同步已统一由 runStartupForcedSync 强同步门禁接管 */
@@ -4223,6 +4283,11 @@
                     knowledgeMasteredMapRef.current = nextKnM;
                     setKnowledgeMasteredMap(nextKnM);
                   }
+                  if (pd.favoriteMap && typeof pd.favoriteMap === "object") {
+                    const nextFav = mergeFavoriteMap(favoriteMapRef.current, pd.favoriteMap);
+                    favoriteMapRef.current = nextFav;
+                    setFavoriteMap(nextFav);
+                  }
                   if (Array.isArray(pd.focusPresets)) {
                     const nextFP = mergeFocusPresets(focusPresetsRef.current, pd.focusPresets);
                     focusPresetsRef.current = nextFP;
@@ -4341,6 +4406,7 @@
             const curEvents = customEventsRef.current || customEvents;
             const curTodos = dailyTodosRef.current || dailyTodos;
             const curKnMastered = knowledgeMasteredMapRef.current || knowledgeMasteredMap;
+            const curFav = favoriteMapRef.current || favoriteMap;
             const curFP = focusPresetsRef.current || focusPresets;
             const curFL = focusLogsRef.current || focusLogs;
             const curFW = focusWhitelistRef.current || focusWhitelist;
@@ -4348,7 +4414,7 @@
             if (dirtyProgRef.current || !useKeepalive) {
               const pr = await fetch(`${baseUrl}/rest/v1/${TABLE_NAME}`, {
                 method: "POST", headers: hdrs, keepalive: useKeepalive,
-                body: JSON.stringify({ username: uProgKey, data: { attemptedMap: curAtt, mistakes: curMis, markedIds: curMrk, highlightsMap: curHl, dailyLogs: curLogs, lastPosMap: curPos, examRoomsMap: curRooms, scheduleMeta: curSchMeta, courseTable: curCourses, customEvents: curEvents, dailyTodos: curTodos, knowledgeMasteredMap: curKnMastered, focusPresets: curFP, focusLogs: curFL, focusWhitelist: curFW } })
+                body: JSON.stringify({ username: uProgKey, data: { attemptedMap: curAtt, mistakes: curMis, markedIds: curMrk, highlightsMap: curHl, dailyLogs: curLogs, lastPosMap: curPos, examRoomsMap: curRooms, scheduleMeta: curSchMeta, courseTable: curCourses, customEvents: curEvents, dailyTodos: curTodos, knowledgeMasteredMap: curKnMastered, favoriteMap: curFav, focusPresets: curFP, focusLogs: curFL, focusWhitelist: curFW } })
               });
               if (pr.ok) dirtyProgRef.current = false;
             }
@@ -6680,7 +6746,9 @@
                   typeCountMap.set(t, (typeCountMap.get(t) || 0) + 1);
                 });
                 const availTypes = Array.from(typeCountMap.entries());
-                const chQs = selectedQTypes.length === 0 ? allChQs : allChQs.filter(q => selectedQTypes.includes(getQuestionTypeTag(q)));
+                const chTypeFiltered = selectedQTypes.length === 0 ? allChQs : allChQs.filter(q => selectedQTypes.includes(getQuestionTypeTag(q)));
+                const chFavCnt = chTypeFiltered.filter(q => isFavQ(q.id)).length;
+                const chQs = qFavOnly ? chTypeFiltered.filter(q => isFavQ(q.id)) : chTypeFiltered;
                 const toggleQType = (t) => setSelectedQTypes(prev => prev.includes(t) ? prev.filter(x => x !== t) : [...prev, t]);
                 const kw = chapterSearchQuery.trim().toLowerCase();
                 const matchedIndices = chQs.map((q, idx) => ({ q, idx })).filter(({ q }) => !kw || (q.stem || "").toLowerCase().includes(kw) || (q.explanation || "").toLowerCase().includes(kw) || (q.keyPoint || "").toLowerCase().includes(kw));
@@ -6736,6 +6804,12 @@
                               </button>
                             );
                           })}
+                          <button
+                            onClick={() => setQFavOnly(v => !v)}
+                            className={`px-3 py-1.5 rounded-xl text-xs font-extrabold border transition ${qFavOnly ? "bg-amber-500 text-white border-amber-500 shadow-sm" : "bg-amber-50 text-amber-800 border-amber-200 hover:border-amber-400"}`}
+                          >
+                            {qFavOnly ? "★ " : "☆ "}只看收藏 ({chFavCnt})
+                          </button>
                         </div>
                       </div>
 
@@ -6792,7 +6866,9 @@
                               const tip = st.count > 0 ? `第 ${idx + 1} 题 · 累计做过 ${st.count} 次 · 正确率 ${st.acc}% (${st.correctCount}/${st.count})` : `第 ${idx + 1} 题 · 未作答`;
                               return (
                                 <button key={q.id} title={tip} onClick={() => startChapterSession(activeChapter.id, selectedPracticeMode, "all", q.id)} className={`relative py-2 rounded-lg border text-xs font-bold transition ${cls}`}>
-                                  {idx + 1}{isM && <span className="absolute top-0.5 right-0.5 w-1.5 h-1.5 rounded-full bg-amber-500" />}
+                                  {idx + 1}
+                                  {isM && <span className="absolute top-0.5 right-0.5 w-1.5 h-1.5 rounded-full bg-rose-500" />}
+                                  {isFavQ(q.id) && <span className="absolute top-0 left-0.5 text-[9px] text-amber-500 leading-none">★</span>}
                                 </button>
                               );
                             })}
@@ -6839,6 +6915,14 @@
                         </div>
                         <button onClick={() => { setMarkedIds(p => p.includes(q.id) ? p.filter(i => i !== q.id) : [...p, q.id]); markProgDirty(); }} className={`px-2 py-1 rounded border text-xs font-semibold flex items-center gap-1 ${isMarked ? "bg-rose-600 border-rose-400" : "bg-blue-800/70 border-blue-500"}`}>
                           <Icon name="flag" className="w-3.5 h-3.5" />
+                        </button>
+                        <button
+                          onClick={() => toggleFavQ(q.id)}
+                          title={isFavQ(q.id) ? "取消收藏" : "收藏本题"}
+                          className={`px-2 py-1 rounded border text-xs font-bold flex items-center gap-1 transition ${isFavQ(q.id) ? "bg-amber-400 text-slate-950 border-amber-300" : "bg-blue-800/70 text-amber-100 border-blue-500 hover:bg-blue-700"}`}
+                        >
+                          <span>{isFavQ(q.id) ? "★" : "☆"}</span>
+                          <span className="hidden sm:inline">{isFavQ(q.id) ? "已收藏" : "收藏"}</span>
                         </button>
                       </div>
                       <div className="flex items-center gap-1.5">
@@ -7167,8 +7251,10 @@
                   }
                   return null;
                 };
+                const secFavCnt = sectionSlides.filter(sl => isFavSlide(sl.id)).length;
                 const filtered = sectionSlides.filter(sl =>
                   (slideCatFilter === "ALL" || sl.category === slideCatFilter) &&
+                  (!slideFavOnly || isFavSlide(sl.id)) &&
                   (!kw || !!findSlideMatch(sl, kw))
                 );
                 const searchHits = kw ? filtered.map((sl, idx) => ({ sl, idx, hit: findSlideMatch(sl, slideSearch.trim()) })) : [];
@@ -7278,6 +7364,12 @@
                               {c === "ALL" ? `全部分类 (${sectionSlides.length})` : c}
                             </button>
                           ))}
+                          <button
+                            onClick={() => setSlideFavOnly(v => !v)}
+                            className={`px-3 py-1 rounded-full font-extrabold border transition ${slideFavOnly ? "bg-amber-500 text-white border-amber-500 shadow-sm" : "bg-amber-50 text-amber-800 border-amber-200 hover:border-amber-400"}`}
+                          >
+                            {slideFavOnly ? "★ " : "☆ "}只看收藏 ({secFavCnt})
+                          </button>
                         </div>
                       </div>
 
@@ -7289,8 +7381,15 @@
                             const cardHit = kw ? findSlideMatch(sl, slideSearch.trim()) : null;
                             return (
                               <div key={sl.id} onClick={() => openSlide(filtered, idx, "normal")} className="bg-white rounded-2xl border border-slate-200 hover:border-blue-500 hover:shadow-md cursor-pointer overflow-hidden transition flex flex-col">
-                                <div className="aspect-[4/3] bg-slate-900 flex items-center justify-center overflow-hidden">
+                                <div className="relative aspect-[4/3] bg-slate-900 flex items-center justify-center overflow-hidden">
                                   <img src={sl.image} alt={sl.name} className="w-full h-full object-contain" />
+                                  <button
+                                    onClick={(e) => { e.stopPropagation(); toggleFavSlide(sl.id); }}
+                                    title={isFavSlide(sl.id) ? "取消收藏" : "收藏切片"}
+                                    className={`absolute top-1.5 right-1.5 w-7 h-7 rounded-full flex items-center justify-center text-sm font-bold shadow transition ${isFavSlide(sl.id) ? "bg-amber-400 text-slate-950" : "bg-black/55 text-white hover:bg-black/75"}`}
+                                  >
+                                    {isFavSlide(sl.id) ? "★" : "☆"}
+                                  </button>
                                 </div>
                                 <div className="p-3 space-y-1 flex-1 flex flex-col justify-between">
                                   <div className="space-y-1">
@@ -7373,6 +7472,13 @@
                         </div>
                       </div>
                       <div className="flex items-center gap-1.5 text-xs">
+                        <button
+                          onClick={() => toggleFavSlide(sl.id)}
+                          title={isFavSlide(sl.id) ? "取消收藏" : "收藏本切片"}
+                          className={`px-2.5 py-1 rounded font-bold border transition ${isFavSlide(sl.id) ? "bg-amber-400 text-slate-950 border-amber-300" : "bg-slate-800 text-amber-200 border-slate-700 hover:bg-slate-700"}`}
+                        >
+                          {isFavSlide(sl.id) ? "★ 已收藏" : "☆ 收藏"}
+                        </button>
                         <button onClick={() => setSlideZoom(z => Math.max(0.5, Number((z - 0.3).toFixed(2))))} className="px-2.5 py-1 rounded bg-slate-800 font-bold">缩小 -</button>
                         <span className="px-2 font-mono">{Math.round(slideZoom * 100)}%</span>
                         <button onClick={() => setSlideZoom(z => Math.min(5, Number((z + 0.3).toFixed(2))))} className="px-2.5 py-1 rounded bg-slate-800 font-bold">放大 +</button>
@@ -10366,6 +10472,9 @@
                         setCustomEvents([]);
                         setDailyTodos({});
                         setKnowledgeMasteredMap({});
+                        setFavoriteMap(DEFAULT_FAVORITE_MAP);
+                        setQFavOnly(false);
+                        setSlideFavOnly(false);
                         setFocusPresets([]);
                         setFocusLogs([]);
                         setFocusWhitelist(DEFAULT_FOCUS_WHITELIST);
@@ -10377,6 +10486,7 @@
                         customEventsRef.current = [];
                         dailyTodosRef.current = {};
                         knowledgeMasteredMapRef.current = {};
+                        favoriteMapRef.current = DEFAULT_FAVORITE_MAP;
                         focusPresetsRef.current = [];
                         focusLogsRef.current = [];
                         focusWhitelistRef.current = DEFAULT_FOCUS_WHITELIST;
