@@ -127,7 +127,7 @@
       // =========================================================================
       // IN-APP AUTO UPDATE CHECK (GitHub Releases latest-build)
       // =========================================================================
-      window.__YAKAOBANG_APP_VERSION__ = "1.3.7";
+      window.__YAKAOBANG_APP_VERSION__ = "1.3.9";
       window.__YAKAOBANG_BUILD_TIME__ = "2026-12-09T17:04:05.221Z";
       try {
         const _initUpdater = window.Capacitor?.Plugins?.AppUpdater;
@@ -3129,7 +3129,29 @@
       };
       const parseSlideFileContent = (rawText) => parseSlideFilePayload(rawText).slides;
 
-      const fetchWithRetry = async (url, { timeoutMs = 25000, retries = 2, responseType = "json", retryDelayMs = 1000, cacheBust = false, versionTag = "" } = {}) => {
+      const formatBytes = (bytes) => {
+        const b = Number(bytes || 0);
+        if (b <= 0) return "0 B";
+        if (b < 1024) return `${b} B`;
+        if (b < 1048576) return `${(b / 1024).toFixed(0)} KB`;
+        return `${(b / 1048576).toFixed(2)} MB`;
+      };
+      const formatSpeed = (bps) => {
+        const s = Number(bps || 0);
+        if (s <= 0) return "";
+        if (s < 1024) return `${Math.round(s)} B/s`;
+        if (s < 1048576) return `${(s / 1024).toFixed(0)} KB/s`;
+        return `${(s / 1048576).toFixed(2)} MB/s`;
+      };
+      const getMirrorLabel = (targetUrl) => {
+        if (targetUrl.includes("cdn.jsdelivr.net")) return "jsDelivr CDN";
+        if (targetUrl.includes("fastly.jsdelivr.net")) return "Fastly CDN";
+        if (targetUrl.includes("raw.githubusercontent.com")) return "GitHub Raw";
+        if (targetUrl.includes("yangruochen1.github.io")) return "GitHub Pages";
+        return "直连";
+      };
+
+      const fetchWithRetry = async (url, { timeoutMs = 25000, retries = 2, responseType = "json", retryDelayMs = 1000, cacheBust = false, versionTag = "", onProgress = null } = {}) => {
         const GH_PAGES_PREFIX = "https://yangruochen1.github.io/Yakaobang/";
         const CDN_MIRRORS = [
           "https://cdn.jsdelivr.net/gh/YangRuoChen1/Yakaobang@main/",
@@ -3164,17 +3186,69 @@
         let lastErr = null;
         for (let uIdx = 0; uIdx < urls.length; uIdx++) {
           const targetUrl = urls[uIdx];
+          const sourceLabel = getMirrorLabel(targetUrl);
           const maxAttempts = uIdx === 0 ? (retries + 1) : 1;
           for (let attempt = 0; attempt < maxAttempts; attempt++) {
             const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
-            const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
-            try {
-              const res = await fetch(targetUrl, ctrl ? { signal: ctrl.signal } : undefined);
+            let timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
+            const resetTimer = () => {
+              if (!ctrl) return;
               if (timer) clearTimeout(timer);
+              timer = setTimeout(() => ctrl.abort(), timeoutMs);
+            };
+            try {
+              if (onProgress) onProgress({ loaded: 0, total: 0, pct: 0, speedBps: 0, source: sourceLabel });
+              const res = await fetch(targetUrl, ctrl ? { signal: ctrl.signal } : undefined);
               if (!res.ok) throw new Error(`HTTP ${res.status}`);
-              if (responseType === "text") return await res.text();
-              if (responseType === "json") return await res.json();
-              return res;
+              if (responseType !== "text" && responseType !== "json") {
+                if (timer) clearTimeout(timer);
+                return res;
+              }
+              let text = "";
+              if (onProgress && res.body && typeof res.body.getReader === "function") {
+                const totalHeader = Number(res.headers.get("content-length") || 0);
+                const total = Number.isFinite(totalHeader) && totalHeader > 0 ? totalHeader : 0;
+                const reader = res.body.getReader();
+                const chunks = [];
+                let loaded = 0;
+                const startMs = Date.now();
+                let lastEmitMs = startMs;
+                let lastLoaded = 0;
+                let smoothSpeed = 0;
+                while (true) {
+                  const { done, value } = await reader.read();
+                  if (done) break;
+                  resetTimer();
+                  if (value && value.byteLength) {
+                    chunks.push(value);
+                    loaded += value.byteLength;
+                    const nowMs = Date.now();
+                    if (nowMs - lastEmitMs >= 120) {
+                      const dt = (nowMs - lastEmitMs) / 1000;
+                      const inst = dt > 0 ? (loaded - lastLoaded) / dt : 0;
+                      smoothSpeed = smoothSpeed > 0 ? (smoothSpeed * 0.65 + inst * 0.35) : inst;
+                      lastEmitMs = nowMs;
+                      lastLoaded = loaded;
+                      const pct = total > 0 ? Math.min(99, Math.round((loaded / total) * 100)) : -1;
+                      onProgress({ loaded, total, pct, speedBps: smoothSpeed, source: sourceLabel });
+                    }
+                  }
+                }
+                const elapsed = Math.max(0.05, (Date.now() - startMs) / 1000);
+                onProgress({ loaded, total: total || loaded, pct: 100, speedBps: loaded / elapsed, source: sourceLabel });
+                const merged = new Uint8Array(loaded);
+                let offset = 0;
+                for (let k = 0; k < chunks.length; k++) {
+                  merged.set(chunks[k], offset);
+                  offset += chunks[k].byteLength;
+                }
+                text = new TextDecoder("utf-8").decode(merged);
+              } else {
+                text = await res.text();
+              }
+              if (timer) clearTimeout(timer);
+              if (responseType === "json") return JSON.parse(text);
+              return text;
             } catch (err) {
               if (timer) clearTimeout(timer);
               lastErr = err;
@@ -3187,7 +3261,7 @@
         throw lastErr || new Error("网络请求失败");
       };
 
-      const pullStaticManifestSlides = useCallback(async (silent = true) => {
+      const pullStaticManifestSlides = useCallback(async (silent = true, forceRefresh = false) => {
         const staticBase = window.__YaKaoBangFS?.getStaticBase?.() || ".";
         if (staticBase === "." && window.location.protocol === "file:") {
           if (!silent) showToast("本地 file:// 协议无法 fetch ./slides/manifest.json，请在 GitHub Pages 或 HTTP 环境下检测，或使用下方文件选择器", "info");
@@ -3264,7 +3338,6 @@
             });
           }
 
-          const forceRefresh = !silent;
           const fetchTasks = [];
           let alreadySyncedCount = 0;
           allTasks.forEach(t => {
@@ -3293,10 +3366,30 @@
 
           for (let i = 0; i < fetchTasks.length; i++) {
             const { sec, secId, fname, tag } = fetchTasks[i];
-            if (!silent) setSyncProgress({ label: `正在载入切片板块：${sec.name || secId}`, pct: Math.min(90, 20 + Math.round(((i + 1) / fetchTasks.length) * 70)), detail: `${alreadySyncedCount + i + 1}/${allTasks.length}` });
+            const basePct = ((alreadySyncedCount + i) / allTasks.length) * 100;
+            const stepPct = (1 / allTasks.length) * 100;
+            if (!silent) setSyncProgress({ label: `正在载入切片板块：${sec.name || secId}`, pct: Math.min(99, Math.round(basePct)), detail: `${alreadySyncedCount + i + 1}/${allTasks.length}`, bytesText: "连接中...", speedText: "", source: "" });
             const url = fname.startsWith("http") ? fname : `${staticBase}/slides/${encodePathSegments(fname.replace(/^\.?\/?slides\//, ""))}`;
             try {
-              const raw = await fetchWithRetry(url, { timeoutMs: 60000, retries: 1, responseType: "text", cacheBust: forceRefresh, versionTag: tag });
+              const raw = await fetchWithRetry(url, {
+                timeoutMs: 60000,
+                retries: 1,
+                responseType: "text",
+                cacheBust: forceRefresh,
+                versionTag: tag,
+                onProgress: !silent ? ({ loaded, total, pct, speedBps, source }) => {
+                  const fileRatio = pct >= 0 ? (pct / 100) : 0.3;
+                  const overallPct = Math.min(99, Math.round(basePct + stepPct * fileRatio));
+                  setSyncProgress({
+                    label: `正在下载切片：${sec.name || secId}`,
+                    pct: overallPct,
+                    detail: `${alreadySyncedCount + i + 1}/${allTasks.length}`,
+                    bytesText: total > 0 ? `${formatBytes(loaded)} / ${formatBytes(total)}` : `已下载 ${formatBytes(loaded)}`,
+                    speedText: formatSpeed(speedBps),
+                    source
+                  });
+                } : null
+              });
               const arr = parseSlideFileContent(raw);
               arr.forEach((x, idx) => {
                 if (x && x.name) {
@@ -3647,10 +3740,28 @@
             const semId = ent.semesterId || "sem_3b";
             const subId = ent.subjectId || `sub_t_${origIdx}`;
 
-            if (!silent) setSyncProgress({ label: `载入静态题库：${ent.subjectName || ""} · ${ent.chapterName || ent.file}`, pct: Math.min(90, 20 + Math.round(((i + 1) / fetchList.length) * 70)), detail: `${alreadySyncedCount + i + 1}/${entries.length}` });
+            const basePct = ((alreadySyncedCount + i) / entries.length) * 100;
+            const stepPct = (1 / entries.length) * 100;
+            if (!silent) setSyncProgress({ label: `载入静态题库：${ent.subjectName || ""} · ${ent.chapterName || ent.file}`, pct: Math.min(99, Math.round(basePct)), detail: `${alreadySyncedCount + i + 1}/${entries.length}`, bytesText: "连接中...", speedText: "", source: "" });
             const url = ent.file.startsWith("http") ? ent.file : `${staticBase}/test/${encodePathSegments(ent.file.replace(/^\.?\/?test\//, ""))}`;
             try {
-              const parsed = await fetchWithRetry(url, { timeoutMs: 25000, retries: 1, responseType: "json" });
+              const parsed = await fetchWithRetry(url, {
+                timeoutMs: 25000,
+                retries: 1,
+                responseType: "json",
+                versionTag: tag,
+                onProgress: !silent ? ({ loaded, total, pct, speedBps, source }) => {
+                  const fileRatio = pct >= 0 ? (pct / 100) : 0.4;
+                  setSyncProgress({
+                    label: `下载题库：${ent.subjectName || ""} · ${ent.chapterName || ent.file}`,
+                    pct: Math.min(99, Math.round(basePct + stepPct * fileRatio)),
+                    detail: `${alreadySyncedCount + i + 1}/${entries.length}`,
+                    bytesText: total > 0 ? `${formatBytes(loaded)} / ${formatBytes(total)}` : `已下载 ${formatBytes(loaded)}`,
+                    speedText: formatSpeed(speedBps),
+                    source
+                  });
+                } : null
+              });
               const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.questions) ? parsed.questions : []);
               arr.forEach((q, qIdx) => {
                 if (!q || !q.stem) return;
@@ -3837,10 +3948,28 @@
 
           for (let i = 0; i < fetchList.length; i++) {
             const { ent, i: origIdx, tag } = fetchList[i];
-            if (!silent) setSyncProgress({ label: `载入知识点：${ent.subjectName || ""} · ${ent.chapterName || ent.file}`, pct: Math.min(90, 20 + Math.round(((i + 1) / fetchList.length) * 70)), detail: `${alreadySyncedCount + i + 1}/${entries.length}` });
+            const basePct = ((alreadySyncedCount + i) / entries.length) * 100;
+            const stepPct = (1 / entries.length) * 100;
+            if (!silent) setSyncProgress({ label: `载入知识点：${ent.subjectName || ""} · ${ent.chapterName || ent.file}`, pct: Math.min(99, Math.round(basePct)), detail: `${alreadySyncedCount + i + 1}/${entries.length}`, bytesText: "连接中...", speedText: "", source: "" });
             const url = ent.file.startsWith("http") ? ent.file : `${staticBase}/knowledge/${encodePathSegments(ent.file.replace(/^\.?\/?knowledge\//, ""))}`;
             try {
-              const data = await fetchWithRetry(url, { timeoutMs: 25000, retries: 1, responseType: "json" });
+              const data = await fetchWithRetry(url, {
+                timeoutMs: 25000,
+                retries: 1,
+                responseType: "json",
+                versionTag: tag,
+                onProgress: !silent ? ({ loaded, total, pct, speedBps, source }) => {
+                  const fileRatio = pct >= 0 ? (pct / 100) : 0.4;
+                  setSyncProgress({
+                    label: `下载知识点：${ent.subjectName || ""} · ${ent.chapterName || ent.file}`,
+                    pct: Math.min(99, Math.round(basePct + stepPct * fileRatio)),
+                    detail: `${alreadySyncedCount + i + 1}/${entries.length}`,
+                    bytesText: total > 0 ? `${formatBytes(loaded)} / ${formatBytes(total)}` : `已下载 ${formatBytes(loaded)}`,
+                    speedText: formatSpeed(speedBps),
+                    source
+                  });
+                } : null
+              });
               const chList = Array.isArray(data) ? data : [data];
               chList.forEach((ch, cIdx) => {
                 if (!ch || typeof ch !== "object") return;
@@ -4401,7 +4530,7 @@
             const hdrs = getAuthHeaders(true);
             isSyncingRef.current = true;
             setIsSyncing(true);
-            if (!useKeepalive) setSyncProgress({ label: "正在上传个人做题进度...", pct: 30, detail: "增量上传中" });
+            if (!silent && !useKeepalive) setSyncProgress({ label: "正在上传个人做题进度...", pct: 30, detail: "增量上传中" });
 
             const curAtt = attemptedMapRef.current || attemptedMap;
             const curMis = mistakesRef.current || mistakes;
@@ -4428,7 +4557,7 @@
               });
               if (pr.ok) dirtyProgRef.current = false;
             }
-            if (!useKeepalive) setSyncProgress({ label: "正在上传个人笔记...", pct: 65, detail: "增量上传中" });
+            if (!silent && !useKeepalive) setSyncProgress({ label: "正在上传个人笔记...", pct: 65, detail: "增量上传中" });
             if (dirtyNotesRef.current || !useKeepalive) {
               const nr = await fetch(`${baseUrl}/rest/v1/${TABLE_NAME}`, {
                 method: "POST", headers: hdrs, keepalive: useKeepalive,
@@ -4436,7 +4565,7 @@
               });
               if (nr.ok) dirtyNotesRef.current = false;
             }
-            if (!useKeepalive) setSyncProgress({ label: "正在写入云端同步时间戳...", pct: 90, detail: "即将完成" });
+            if (!silent && !useKeepalive) setSyncProgress({ label: "正在写入云端同步时间戳...", pct: 90, detail: "即将完成" });
             const mr = await fetch(`${baseUrl}/rest/v1/${TABLE_NAME}`, {
               method: "POST", headers: hdrs, keepalive: useKeepalive,
               body: JSON.stringify({
@@ -4458,14 +4587,14 @@
             safeSetLS(getUserKey(currentUser, "lastSyncAt"), nowMs);
             setLastSyncAtState(nowMs);
             setHasUnsynced(dirtyProgRef.current || dirtyNotesRef.current);
-            if (!useKeepalive) {
+            if (!silent && !useKeepalive) {
               setSyncProgress({ label: "同步完成", pct: 100, detail: "已同步" });
               setTimeout(() => setSyncProgress(null), 1200);
             }
             if (!silent) showToast("已将更改的部分增量同步至云端！", "success");
           }
         } catch {
-          setSyncProgress(null);
+          if (!silent) setSyncProgress(null);
           if (!silent) showToast("个人进度同步失败，请检查网络", "error");
         } finally {
           isSyncingRef.current = false;
@@ -6159,14 +6288,20 @@
       return (
         <div className={`min-h-screen flex flex-col ${darkMode && view === "PRACTICE" ? "bg-slate-950 text-slate-100" : "bg-slate-100 text-slate-900"}`}>
           {syncProgress && (
-            <div className="fixed top-2 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md bg-white/95 backdrop-blur rounded-2xl border-2 border-blue-400 shadow-2xl p-3 space-y-1.5 text-xs">
-              <div className="flex justify-between items-center font-bold text-blue-900">
+            <div className="fixed top-2 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-md bg-white/95 backdrop-blur rounded-2xl border-2 border-blue-400 shadow-2xl p-3 space-y-1.5 text-xs">
+              <div className="flex justify-between items-center font-bold text-blue-900 gap-2">
                 <span className="truncate">{syncProgress.label}</span>
-                <span className="font-mono text-blue-700 shrink-0 ml-2">{syncProgress.pct ?? 0}% {syncProgress.detail ? `· ${syncProgress.detail}` : ""}</span>
+                <span className="font-mono text-blue-700 shrink-0">{syncProgress.detail ? `${syncProgress.detail} · ` : ""}{syncProgress.pct ?? 0}%</span>
               </div>
-              <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
-                <div className="h-full bg-gradient-to-r from-blue-600 to-emerald-500 transition-all duration-300" style={{ width: `${Math.min(100, Math.max(0, syncProgress.pct ?? 0))}%` }} />
+              <div className="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                <div className="h-full bg-gradient-to-r from-blue-600 via-cyan-500 to-emerald-500 transition-all duration-150" style={{ width: `${Math.min(100, Math.max(2, syncProgress.pct ?? 0))}%` }} />
               </div>
+              {(syncProgress.bytesText || syncProgress.speedText || syncProgress.source) && (
+                <div className="flex items-center justify-between text-[10px] font-mono text-slate-500 gap-2">
+                  <span className="truncate">{syncProgress.source ? `[${syncProgress.source}] ` : ""}{syncProgress.bytesText || ""}</span>
+                  {syncProgress.speedText && <span className="font-bold text-emerald-700 shrink-0">⚡ {syncProgress.speedText}</span>}
+                </div>
+              )}
             </div>
           )}
 
@@ -6288,6 +6423,12 @@
                           <span className={`w-2 h-2 rounded-full ${isSyncing ? "bg-sky-400 animate-ping" : hasUnsynced ? "bg-amber-400" : realtimeStatus === "live" ? "bg-emerald-400" : "bg-emerald-500/70"}`} />
                           <span>{isSyncing ? "同步中" : hasUnsynced ? "待上传" : realtimeStatus === "live" ? "实时同步" : "自动同步"}</span>
                         </button>
+                        <span
+                          title={`当前客户端来源：${typeof location !== "undefined" ? (location.origin || location.protocol) : ""}`}
+                          className="px-2 py-1 rounded-full bg-white/10 border border-white/20 text-[10px] font-mono font-bold text-blue-100 shrink-0"
+                        >
+                          v{String(window.__YAKAOBANG_APP_VERSION__ || "1.0.0")} · {isAndroidCap ? "移动端" : isTauriWin ? "桌面端" : "网页端"}
+                        </span>
                         {isAdmin && (
                           <button onClick={() => setShowAdminModal(true)} className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow flex items-center gap-1">
                             <Icon name="settings" className="w-3.5 h-3.5" /><span>管理后台</span>
@@ -10469,6 +10610,10 @@
                 <div className="fixed inset-0 z-50 bg-slate-950/70 flex items-center justify-center p-4">
                   <div className="w-full max-w-md bg-white rounded-2xl p-5 space-y-4 text-xs">
                     <div className="flex justify-between font-bold text-base"><span>账号、增量同步与本地保底备份</span><button onClick={() => setShowAuthModal(false)}><Icon name="x" className="w-5 h-5" /></button></div>
+                    <div className="px-3 py-2 bg-blue-50 rounded-xl border border-blue-200 flex flex-wrap items-center justify-between gap-2 text-[11px] text-blue-900">
+                      <span className="font-bold">客户端：v{String(window.__YAKAOBANG_APP_VERSION__ || "1.0.0")} · {isAndroidCap ? "Android 移动端" : isTauriWin ? "Windows 桌面端" : "网页端 (Web)"}</span>
+                      <span className="font-mono text-[10px] text-blue-700 truncate max-w-[200px]" title={typeof location !== "undefined" ? (location.origin || location.protocol) : ""}>{typeof location !== "undefined" ? (location.origin || location.protocol) : ""}</span>
+                    </div>
                     <div className="p-3 bg-slate-50 rounded-xl border flex justify-between items-center">
                       <span>当前账号: <strong>{currentUser}</strong> {isAdmin && <span className="ml-1 px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">管理员</span>}</span>
                       <button onClick={async () => {

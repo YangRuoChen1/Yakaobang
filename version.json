@@ -1,7 +1,7 @@
 {
-  "version": "1.3.7",
-  "updatedAt": "2026-12-26",
-  "notes": "大幅优化手机端与平板端启动速度：1. 新增原生首屏品牌启动页（消除 Babel 编译期间的纯白屏等待）；2. 启动同步改为「本地缓存秒开 + 云端并行静默同步」，不再串联阻塞进入首页",
+  "version": "1.3.9",
+  "updatedAt": "2026-12-28",
+  "notes": "1. 修复做题/更新数据触发自动静默同步时仍弹出顶部进度条的干扰问题（静默推送完全在后台无感完成，仅手动刷新/同步时展示详细进度条与网速）；2. 顶栏与账号弹窗新增当前版本号与运行端标识（移动端 / 桌面端 / 网页端）及来源地址",
   "downloadUrl": "https://github.com/YangRuoChen1/Yakaobang/releases/tag/latest-build",
   "apkUrl": "https://github.com/YangRuoChen1/Yakaobang/releases/download/latest-build/YaKaoBang-Android.apk"
 }
