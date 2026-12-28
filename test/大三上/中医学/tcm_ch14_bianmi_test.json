@@ -1,0 +1,163 @@
+{
+  "semesterId": "sem_3a",
+  "semesterName": "大三上",
+  "subjectId": "sub_tcm",
+  "subjectName": "中医学",
+  "chapterId": "ch_tcm_14",
+  "chapterName": "常见病证：便秘",
+  "order": 14,
+  "questions": [
+    {
+      "id": "tcm_ch14_q001",
+      "chapterId": "ch_tcm_14",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "便秘的基本病机是：",
+      "options": [
+        "A. 脾虚湿盛",
+        "B. 胃失和降",
+        "C. 大肠传导功能失常",
+        "D. 肝失疏泄",
+        "E. 肺失宣肃"
+      ],
+      "answer": "C",
+      "explanation": "便秘病位在大肠，涉肝、肺、脾、肾，基本病机为大肠传导功能失常。",
+      "keyPoint": "便秘基本病机"
+    },
+    {
+      "id": "tcm_ch14_q002",
+      "chapterId": "ch_tcm_14",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "大便或干或不干，虽有便意，但临厕努挣乏力，汗出气短，便后神疲，舌淡嫩苔白，脉弱。辨证为：",
+      "options": [
+        "A. 热结便秘",
+        "B. 气滞便秘",
+        "C. 气虚便秘",
+        "D. 血虚便秘",
+        "E. 阳虚便秘"
+      ],
+      "answer": "C",
+      "explanation": "努挣乏力、汗出气短、便后神疲、舌淡脉弱为气虚便秘典型表现。",
+      "keyPoint": "气虚便秘辨证"
+    },
+    {
+      "id": "tcm_ch14_q003",
+      "chapterId": "ch_tcm_14",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "大便秘结欲便不得，嗳气频作，胸胁痞满，腹中胀痛肠鸣矢气，苔薄腻，脉弦。治法为：",
+      "options": [
+        "A. 清热润肠通便",
+        "B. 顺气行滞通便",
+        "C. 益气健脾通便",
+        "D. 养血润燥通便",
+        "E. 温阳益肾通便"
+      ],
+      "answer": "B",
+      "explanation": "嗳气、胸胁痞满、矢气、脉弦属气滞便秘，治以顺气行滞通便。",
+      "keyPoint": "气滞便秘治法"
+    },
+    {
+      "id": "tcm_ch14_q004",
+      "chapterId": "ch_tcm_14",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "大便干结，面红身热，口干口臭，心烦饮冷，尿短赤，舌红苔黄燥，脉滑数。辨证为：",
+      "options": [
+        "A. 热结便秘",
+        "B. 阴虚便秘",
+        "C. 气滞便秘",
+        "D. 血虚便秘",
+        "E. 阳虚便秘"
+      ],
+      "answer": "A",
+      "explanation": "面红身热、口臭饮冷、苔黄燥、脉滑数属实热（热结便秘）。",
+      "keyPoint": "热结便秘辨证"
+    },
+    {
+      "id": "tcm_ch14_q005",
+      "chapterId": "ch_tcm_14",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "大便干涩排出难，小便清长，面色㿠白，腹中冷痛喜热畏寒，四肢不温，舌淡苔白，脉沉迟。治法为：",
+      "options": [
+        "A. 滋阴补肾通便",
+        "B. 益气健脾通便",
+        "C. 温阳益肾通便",
+        "D. 养血润燥通便",
+        "E. 清热润肠通便"
+      ],
+      "answer": "C",
+      "explanation": "腹中冷痛、畏寒肢冷、小便清长、脉沉迟属阳虚便秘，治以温阳益肾通便。",
+      "keyPoint": "阳虚便秘治法"
+    },
+    {
+      "id": "tcm_ch14_q006",
+      "chapterId": "ch_tcm_14",
+      "type": "choice",
+      "isMultiple": true,
+      "stem": "下列关于便秘的古籍名称，属于《金匮要略》的有：",
+      "options": [
+        "A. 阳结",
+        "B. 阴结",
+        "C. 脾约",
+        "D. 后不利",
+        "E. 滞下"
+      ],
+      "answer": [
+        "A",
+        "B",
+        "C"
+      ],
+      "explanation": "《内经》称「后不利」「大便难」；《金匮》称「阳结」「阴结」「脾约」；「滞下」为痢疾别名。",
+      "keyPoint": "便秘古称"
+    },
+    {
+      "id": "tcm_ch14_q007",
+      "chapterId": "ch_tcm_14",
+      "type": "blank",
+      "stem": "【总论速背】便秘病位在____，总治则以____为原则。",
+      "blanks": [
+        "大肠",
+        "通"
+      ],
+      "explanation": "便秘病位在大肠，治以「通」为原则，须辨虚实。",
+      "keyPoint": "便秘病位与治则"
+    },
+    {
+      "id": "tcm_ch14_q008",
+      "chapterId": "ch_tcm_14",
+      "type": "case",
+      "stem": "【中医病例分析】黄某，女，74岁。排便困难3年。大便并不十分干硬，但虽有便意，每次临厕努挣乏力，汗出气短，便后疲惫不堪。舌淡嫩，苔白，脉弱。",
+      "subQuestions": [
+        {
+          "stem": "（1）辨证分型：",
+          "options": [
+            "A. 便秘·气虚便秘",
+            "B. 便秘·血虚便秘",
+            "C. 便秘·阴虚便秘",
+            "D. 便秘·阳虚便秘",
+            "E. 便秘·热结便秘"
+          ],
+          "answer": "A",
+          "explanation": "有便意而努挣乏力、汗出气短、舌淡嫩脉弱，属气虚便秘。"
+        },
+        {
+          "stem": "（2）治法：",
+          "options": [
+            "A. 益气健脾通便",
+            "B. 清热润肠通便",
+            "C. 温阳益肾通便",
+            "D. 顺气行滞通便",
+            "E. 养血润燥通便"
+          ],
+          "answer": "A",
+          "explanation": "气虚便秘治以益气健脾通便（参考方：黄芪汤）。"
+        }
+      ],
+      "explanation": "【参考答案】\n1. 辨证分型：便秘·气虚便秘。\n2. 治法：益气健脾通便（参考方：黄芪汤）。\n3. 证候分析（八年制必答 / 五年制选答参考）：老年肺脾气虚，大肠传导无力，故虽有便意而努挣难出；气虚肌表不固、宗气不足故汗出气短、便后神疲；舌淡嫩、脉弱均为气虚之象。",
+      "keyPoint": "气虚便秘病例分析"
+    }
+  ]
+}

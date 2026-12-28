@@ -1,0 +1,1118 @@
+{
+  "semesterId": "sem_3a",
+  "semesterName": "大三上",
+  "subjectId": "sub_genetics",
+  "subjectName": "医学遗传学",
+  "chapterId": "ch_gen_19_counseling",
+  "chapterName": "遗传病的预防与遗传咨询（第20章）",
+  "order": 19,
+  "questions": [
+    {
+      "id": "gen_ch19_q001",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "我国每年出生的先天畸形儿中，肉眼可见者约 20–30 万，加上出生后数年才显现的畸形，合计先天残疾儿童每年约为",
+      "options": {
+        "A": "20–30 万",
+        "B": "40–50 万",
+        "C": "60–70 万",
+        "D": "80–120 万",
+        "E": "150–200 万"
+      },
+      "answer": "D",
+      "explanation": "课件数据显示我国每年肉眼可见先天畸形儿约 20–30 万，合计先天残疾儿童约 80–120 万，凸显遗传咨询与预防的重要性。",
+      "keyPoint": "我国每年先天残疾儿童合计约 80–120 万"
+    },
+    {
+      "id": "gen_ch19_q002",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列哪项不是遗传咨询（遗传商谈）的五个主要步骤之一",
+      "options": {
+        "A": "准确诊断",
+        "B": "确定遗传方式",
+        "C": "对再发风险的估计",
+        "D": "提出对策和措施",
+        "E": "强制终止妊娠"
+      },
+      "answer": "E",
+      "explanation": "遗传咨询 5 个主要步骤为：①准确诊断、②确定遗传方式、③估计再发风险、④提出对策和措施、⑤随访和扩大咨询。遗传咨询遵循自主原则，绝无“强制终止妊娠”。",
+      "keyPoint": "遗传咨询 5 大步骤不含强制终止妊娠"
+    },
+    {
+      "id": "gen_ch19_q003",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "在遗传咨询中，随访和扩大咨询除了观察效果、证实信息可靠性外，还具有的关键预防意义是",
+      "options": {
+        "A": "查明家族中的携带者以降低发病率",
+        "B": "代替产前诊断",
+        "C": "免除知情同意",
+        "D": "直接修改胚胎基因",
+        "E": "向保险公司上报基因数据"
+      },
+      "answer": "A",
+      "explanation": "通过追溯患者家庭成员的患病情况查明携带者，可将预防关口前移，降低人群发病率。",
+      "keyPoint": "随访和扩大咨询的核心目的：查明携带者"
+    },
+    {
+      "id": "gen_ch19_q004",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "对于存在“表型模拟”或“遗传异质性”的遗传病，遗传咨询中确定遗传方式必须依赖",
+      "options": {
+        "A": "仅凭患者外貌",
+        "B": "仅查血常规",
+        "C": "家系调查与系谱分析",
+        "D": "患者经济状况",
+        "E": "当地平均气温"
+      },
+      "answer": "C",
+      "explanation": "已知单一遗传方式疾病确诊即知遗传方式，但有表型模拟和遗传异质性的疾病必须通过家系调查分析确定遗传方式。",
+      "keyPoint": "表型模拟/遗传异质性疾病须靠家系调查确定遗传方式"
+    },
+    {
+      "id": "gen_ch19_q005",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "“曾生育过遗传病患儿，再妊娠是否会生育同样患儿（再发风险）”属于哪一类遗传咨询",
+      "options": {
+        "A": "婚前咨询",
+        "B": "产前咨询",
+        "C": "法律咨询",
+        "D": "营养咨询",
+        "E": "保险咨询"
+      },
+      "answer": "B",
+      "explanation": "曾生育过遗传病患儿再妊娠风险评估、双方或家属患病生育子女患病几率及孕期致畸接触评估均属产前咨询核心内容。",
+      "keyPoint": "再发风险评估属于产前咨询"
+    },
+    {
+      "id": "gen_ch19_q006",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "在提出对策和措施时，适用于“冒险再次生育”的情形是",
+      "options": {
+        "A": "高风险、症状严重",
+        "B": "低风险、症状不严重",
+        "C": "确认 100% 致死",
+        "D": "男女双方均为同一种严重 AR 病患者",
+        "E": "已确诊 21 三体胎儿"
+      },
+      "answer": "B",
+      "explanation": "低风险且症状不严重时可考虑冒险再次生育；高风险且症状严重时则倾向产前诊断/PGD 或不再生育。",
+      "keyPoint": "低风险+症状轻→可冒险再次生育"
+    },
+    {
+      "id": "gen_ch19_q007",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "遗传咨询医师在提出“使用捐卵或捐精”作为生殖对策时，必须首先提醒并核实的事项是",
+      "options": {
+        "A": "是否能立即免检",
+        "B": "是否符合国家法律法规（合法性）",
+        "C": "是否能选择胎儿性别",
+        "D": "是否必须对亲属保密病史",
+        "E": "是否能保证 100% 无任何基因突变"
+      },
+      "answer": "B",
+      "explanation": "课件明确提示：在“用捐卵或者捐精”对策旁特别标注“注意是否合法”。",
+      "keyPoint": "捐卵/捐精对策须特别注意合法性"
+    },
+    {
+      "id": "gen_ch19_q008",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列哪项属于遗传咨询医师须掌握的群体遗传学资料",
+      "options": {
+        "A": "群体发病率、基因频率、携带者频率与突变率",
+        "B": "医院床位使用率",
+        "C": "当地房产价格",
+        "D": "患者学历背景",
+        "E": "门诊挂号人数"
+      },
+      "answer": "A",
+      "explanation": "医师需掌握特定遗传病的群体发病率、基因频率、携带者频率和突变率，才能准确估计再发风险。",
+      "keyPoint": "咨询医师须掌握 4 项群体资料"
+    },
+    {
+      "id": "gen_ch19_q009",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "核型为 45,XY,-14,-21,+t(14q21q) 的罗伯逊易位携带者，理论产生的 6 种合子中能够存活下来的核型包括",
+      "options": {
+        "A": "14 三体、14 单体、21 单体",
+        "B": "正常核型、平衡易位携带者、易位型 21 三体",
+        "C": "仅正常核型 1 种",
+        "D": "全部 6 种均可正常存活",
+        "E": "21 单体、14 三体、平衡易位携带者"
+      },
+      "answer": "B",
+      "explanation": "14 三体、14 单体、21 单体均致死，理论上仅正常、平衡易位携带者与易位型 Down 综合征（21 三体）3 种可存活。",
+      "keyPoint": "14q21q 易位可存活 3 种核型：正常/平衡/易位 21 三体"
+    },
+    {
+      "id": "gen_ch19_q010",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "对于 14/21 罗伯逊平衡易位携带者而言，以下关于子代再发风险的说法正确的是",
+      "options": {
+        "A": "父亲是携带者时子代风险高于母亲",
+        "B": "母亲是携带者时子代风险高于父亲",
+        "C": "父母性别对风险毫无影响",
+        "D": "子代绝不可能为正常核型",
+        "E": "子代 100% 为 14 单体"
+      },
+      "answer": "B",
+      "explanation": "课件明确强调：母亲是平衡易位携带者时，子代发生易位型 Down 综合征的实际风险高于父亲是平衡易位携带者。",
+      "keyPoint": "母亲平衡易位携带者子代风险 > 父亲"
+    },
+    {
+      "id": "gen_ch19_q011",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "大多数染色体三体综合征（如 21 三体）的再发风险与下列哪项因素呈显著正相关",
+      "options": {
+        "A": "孕妇身高",
+        "B": "母亲生育年龄",
+        "C": "胎儿性别",
+        "D": "妊娠季节",
+        "E": "血型类型"
+      },
+      "answer": "B",
+      "explanation": "随着母龄增大，减数分裂不分离概率急剧升高，21 三体风险可从 20 岁的约 1/1,667 升至 49 岁的约 1/11。",
+      "keyPoint": "三体综合征再发风险与母龄正相关"
+    },
+    {
+      "id": "gen_ch19_q012",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "某常染色体显性（AD）遗传病的外显率为 90%，一名杂合子患者与正常人婚配，其子女的再发风险率是",
+      "options": {
+        "A": "90%",
+        "B": "50%",
+        "C": "45%",
+        "D": "25%",
+        "E": "10%"
+      },
+      "answer": "C",
+      "explanation": "AD 杂合子子女遗传致病基因概率为 50%，实际发病再发风险 = 50% × 外显率 = 50% × 90% = 45%。",
+      "keyPoint": "AD 再发风险 = 50% × 外显率"
+    },
+    {
+      "id": "gen_ch19_q013",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "若一对表型正常的夫妇生育了一个经确认属于“新发突变（de novo mutation）”的 AD 遗传病患儿，则他们再生育时该患儿弟妹的再发风险",
+      "options": {
+        "A": "为 50%",
+        "B": "为 25%",
+        "C": "为 75%",
+        "D": "不高于群体一般发病率",
+        "E": "为 100%"
+      },
+      "answer": "D",
+      "explanation": "若确属新发突变（且排除生殖腺嵌合体），患儿弟妹的再发风险并不高于群体中一般发病率。",
+      "keyPoint": "新发突变者弟妹再发风险不高于群体发病率"
+    },
+    {
+      "id": "gen_ch19_q014",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "一对表型正常但均为某 AR 遗传病携带者的夫妇，已经生育了一个患儿，他们再生育下一个孩子患病的概率是",
+      "options": {
+        "A": "0%",
+        "B": "12.5%",
+        "C": "25%",
+        "D": "50%",
+        "E": "75%"
+      },
+      "answer": "C",
+      "explanation": "每次妊娠均为独立事件，AR 携带者夫妇每次生育子女患病的概率仍为 25%（1/4）。",
+      "keyPoint": "AR 携带者夫妇每次生育患病风险仍为 25%"
+    },
+    {
+      "id": "gen_ch19_q015",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "近亲婚配中，一级表兄妹结婚所生子女的近婚系数（F）为",
+      "options": {
+        "A": "1/4",
+        "B": "1/8",
+        "C": "1/16",
+        "D": "1/32",
+        "E": "1/64"
+      },
+      "answer": "C",
+      "explanation": "表兄妹有 2 位共同祖先（共 4 个不同等位基因），每个等位基因传至子女纯合概率为 (1/8)×(1/8)=1/64，合计 F = 4×(1/64) = 1/16。",
+      "keyPoint": "一级表兄妹近婚系数 F = 1/16"
+    },
+    {
+      "id": "gen_ch19_q016",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "对 X 连锁隐性遗传病（XR，如血友病、DMD）预防具有重要意义的核心环节是检出",
+      "options": {
+        "A": "女性杂合子（携带者）",
+        "B": "男性纯合子",
+        "C": "所有正常男性",
+        "D": "母龄大于 40 岁者",
+        "E": "多指畸形者"
+      },
+      "answer": "A",
+      "explanation": "XR 患者的致病基因主要来源于女性杂合子（携带者），故携带者筛查对预防 XR 疾病意义重大。",
+      "keyPoint": "XR 致病基因主要来源：女性杂合子"
+    },
+    {
+      "id": "gen_ch19_q017",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列关于 X 连锁显性遗传病（XD）再发风险的描述，正确的是",
+      "options": {
+        "A": "男性患者与正常女性所生女孩全部发病，男孩均正常",
+        "B": "男性患者与正常女性所生男孩全部发病",
+        "C": "女性杂合子患者所生子女全部发病",
+        "D": "发病率男性远高于女性",
+        "E": "女性患者症状通常重于男性"
+      },
+      "answer": "A",
+      "explanation": "XD 遗传病女性发病率高于男性但症状较轻；男患传女不传男（女孩全病、男孩全正）；女杂合子患者子女各 1/2 患病。",
+      "keyPoint": "XD：男患女孩全病/男孩全正，女患各 1/2"
+    },
+    {
+      "id": "gen_ch19_q018",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "多基因遗传病的再发风险率估计一般采用",
+      "options": {
+        "A": "50% × 外显率",
+        "B": "固定 25%",
+        "C": "经验再发风险（empirical recurrence risk）",
+        "D": "仅看母龄",
+        "E": "直接用近婚系数替代"
+      },
+      "answer": "C",
+      "explanation": "多基因病无简单孟德尔比例，一般通过群体发病率和遗传度结合家系资料估计经验再发风险。",
+      "keyPoint": "多基因病使用经验再发风险"
+    },
+    {
+      "id": "gen_ch19_q019",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "在课件 HHT（遗传性出血性毛细血管扩张症）家系研究中，母亲（I-2）外周血未检出 ENG c.1311+1 G>A 突变，但后来在她的哪种组织细胞中检出了该突变",
+      "options": {
+        "A": "红细胞",
+        "B": "发根细胞",
+        "C": "成熟血小板",
+        "D": "尿液蛋白",
+        "E": "头发角质"
+      },
+      "answer": "B",
+      "explanation": "母亲外周血测序阴性，但在发根细胞中检出 ENG c.1311+1 G>A，说明存在体细胞嵌合现象，提示临床不能仅凭外周血阴性草率下“新发突变”结论。",
+      "keyPoint": "体细胞嵌合体提示外周血阴性不完全排除遗传风险"
+    },
+    {
+      "id": "gen_ch19_q020",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "已知 DMD（XR 遗传）家系中 II-1 为携带者的前概率为 1/2，若她已生育 1 个表型正常的男孩，则按 Bayes 定理计算她仍为携带者的后概率为",
+      "options": {
+        "A": "1/2",
+        "B": "1/3",
+        "C": "1/4",
+        "D": "1/5",
+        "E": "1/8"
+      },
+      "answer": "B",
+      "explanation": "假说1（携带者）联合概率 = (1/2)×(1/2)=1/4；假说2（非携带者）联合概率 = (1/2)×1=1/2；后概率 = (1/4)/(1/4+1/2) = 1/3。",
+      "keyPoint": "DMD 生 1 个正常男孩后概率：1/3"
+    },
+    {
+      "id": "gen_ch19_q021",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "新生儿筛查（neonatal screening）一般采用的采样方式是",
+      "options": {
+        "A": "腰椎穿刺脑脊液",
+        "B": "羊水穿刺",
+        "C": "足跟采血制作血斑滤纸",
+        "D": "骨髓穿刺",
+        "E": "肝脏活检"
+      },
+      "answer": "C",
+      "explanation": "新生儿筛查是对已出生新生儿进行的症状前诊断，一般采集足跟血滴于滤纸制作血斑进行检测。",
+      "keyPoint": "新生儿筛查采样：足跟采血制血斑滤纸"
+    },
+    {
+      "id": "gen_ch19_q022",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列哪项不是我国课件列出的常规新生儿筛查病种",
+      "options": {
+        "A": "苯丙酮尿症（PKU）",
+        "B": "G-6-PD 缺乏症（蚕豆病）",
+        "C": "先天性甲状腺功能低下",
+        "D": "先天性肾上腺皮质增生症",
+        "E": "晚发型 Huntington 病"
+      },
+      "answer": "E",
+      "explanation": "常规新生儿筛查包括 PKU、G6PD 缺乏症、听力障碍、甲减、先天性肾上腺皮质增生症等早发可防可治疾病。",
+      "keyPoint": "常规新筛病种不含晚发型 Huntington 病"
+    },
+    {
+      "id": "gen_ch19_q023",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "在经典新生儿筛查方法中，“细菌抑制法”用于筛查",
+      "options": {
+        "A": "半乳糖血症",
+        "B": "苯丙酮尿症（PKU）",
+        "C": "家族性甲状腺肿",
+        "D": "先天性耳聋",
+        "E": "血友病"
+      },
+      "answer": "B",
+      "explanation": "细菌抑制法（Guthrie 法）通过增殖环大小反映苯丙氨酸/苯丙酮酸/苯乙酸含量高低以筛查 PKU；嗜菌体抗性法筛查半乳糖血症。",
+      "keyPoint": "细菌抑制法筛查 PKU"
+    },
+    {
+      "id": "gen_ch19_q024",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "“嗜菌体抗性检测法”主要用于筛查下列哪种遗传性代谢病",
+      "options": {
+        "A": "苯丙酮尿症",
+        "B": "半乳糖血症",
+        "C": "甲基丙二酸血症",
+        "D": "地中海贫血",
+        "E": "肝豆状核变性"
+      },
+      "answer": "B",
+      "explanation": "嗜菌体抗性检测法中增殖环大小与半乳糖含量高低相对应，用于筛查半乳糖血症。",
+      "keyPoint": "嗜菌体抗性检测法筛查半乳糖血症"
+    },
+    {
+      "id": "gen_ch19_q025",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "以下哪项是新生儿串联质谱（MS/MS）筛查的临床适应证",
+      "options": {
+        "A": "不明原因新生儿拒乳、呕吐腹泻、肝肾功能异常、肌张力增大",
+        "B": "仅限于成年人常规体检",
+        "C": "仅用于确诊 21 三体",
+        "D": "仅用于排查色盲",
+        "E": "不能检测有机酸血症"
+      },
+      "answer": "A",
+      "explanation": "串联质谱可高通量筛查几十种先天性代谢病（IEM），适用于不明原因拒乳、呕吐腹泻、肝肾功能异常及肌张力增大者，且已夭折婴儿的足跟血滤纸也可检测。",
+      "keyPoint": "MS/MS 筛查适应证与已夭折婴儿滤纸可用"
+    },
+    {
+      "id": "gen_ch19_q026",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "在串联质谱（MS/MS）筛查指标配对中，C3 与 C3/C2 升高主要提示",
+      "options": {
+        "A": "枫糖尿病",
+        "B": "高苯丙氨酸血症",
+        "C": "甲基丙二酸血症 / 丙酸血症",
+        "D": "异戊酸血症",
+        "E": "肉碱转运障碍"
+      },
+      "answer": "C",
+      "explanation": "甲基丙二酸血症和丙酸血症对应 C3、C3/C2；异戊酸血症对应 C5、C5/C2；枫糖尿病对应 Leu、Val；肉碱转运障碍表现为 C0 降低。",
+      "keyPoint": "C3、C3/C2 → 甲基丙二酸血症/丙酸血症"
+    },
+    {
+      "id": "gen_ch19_q027",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "串联质谱筛查发现肉碱（C0）显著降低，最提示",
+      "options": {
+        "A": "肉碱转运障碍",
+        "B": "高苯丙氨酸血症",
+        "C": "酪氨酸血症 I 型",
+        "D": "瓜氨酸血症 I 型",
+        "E": "异戊酸血症"
+      },
+      "answer": "A",
+      "explanation": "脂肪酸氧化缺陷病中的肉碱转运障碍表现为 C0 显著降低。",
+      "keyPoint": "C0 降低提示肉碱转运障碍"
+    },
+    {
+      "id": "gen_ch19_q028",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列哪类个体不属于杂合子（携带者）筛查的常规目标人群",
+      "options": {
+        "A": "带有隐性致病基因的个体",
+        "B": "带有平衡易位染色体的个体",
+        "C": "带有倒位染色体的个体",
+        "D": "带有显性致病基因的个体",
+        "E": "纯合正常且无家族史的健康人群"
+      },
+      "answer": "E",
+      "explanation": "杂合子筛查针对隐性致病基因携带者、平衡易位/倒位染色体携带者及带有显性致病基因者。",
+      "keyPoint": "杂合子筛查的 3 类目标个体"
+    },
+    {
+      "id": "gen_ch19_q029",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "产前母体血清生化三联筛查中，Down 综合征（21 三体）的典型变化模式是",
+      "options": {
+        "A": "AFP 升高、E3 正常、hCG 正常",
+        "B": "AFP 降低、E3 降低、hCG 升高",
+        "C": "AFP 不变、E3 降低、hCG 显著降低",
+        "D": "AFP 升高、E3 升高、hCG 降低",
+        "E": "三项均正常"
+      },
+      "answer": "B",
+      "explanation": "Down 综合征典型血清三联：AFP↓、E3↓、hCG↑（“下下高”）。",
+      "keyPoint": "21 三体血清三联：AFP↓、E3↓、hCG↑"
+    },
+    {
+      "id": "gen_ch19_q030",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "产前母体血清生化三联筛查中，Edwards 综合征（18 三体）的典型变化模式是",
+      "options": {
+        "A": "AFP 不变、E3 降低、hCG 显著降低",
+        "B": "AFP 降低、E3 降低、hCG 显著升高",
+        "C": "AFP 升高、E3 正常、hCG 正常",
+        "D": "AFP 降低、E3 升高、hCG 升高",
+        "E": "三项均显著升高"
+      },
+      "answer": "A",
+      "explanation": "Edwards 综合征（18 三体）：AFP 不变（Unchanged）、E3↓、hCG↓↓（Very low）。",
+      "keyPoint": "18 三体血清三联：AFP 不变、E3↓、hCG↓↓"
+    },
+    {
+      "id": "gen_ch19_q031",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "产前母体血清生化三联筛查中，Patau 综合征（13 三体）的特征性变化是",
+      "options": {
+        "A": "AFP 升高、E3 正常、hCG 正常",
+        "B": "AFP 降低、E3 降低、hCG 升高",
+        "C": "AFP 降低、E3 降低、hCG 极高",
+        "D": "AFP 不变、E3 降低、hCG 极低",
+        "E": "仅 hCG 极低"
+      },
+      "answer": "A",
+      "explanation": "课件表格示 Patau 综合征（13 三体）：AFP 升高（Increased）、E3 正常、hCG 正常。",
+      "keyPoint": "13 三体血清三联：AFP↑、E3/hCG 正常"
+    },
+    {
+      "id": "gen_ch19_q032",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "产前血清生化三联筛查显示 AFP 降低、E3 降低、hCG 显著升高（Very high），最提示",
+      "options": {
+        "A": "Turner 综合征（X 单体）",
+        "B": "Edwards 综合征（18 三体）",
+        "C": "Patau 综合征（13 三体）",
+        "D": "苯丙酮尿症",
+        "E": "血友病"
+      },
+      "answer": "A",
+      "explanation": "Turner 综合征（X 单体）表现为 AFP↓、E3↓、hCG 显著升高（Very high）。",
+      "keyPoint": "Turner 综合征血清三联：AFP↓、E3↓、hCG 极高"
+    },
+    {
+      "id": "gen_ch19_q033",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "医学伦理学应遵循的 4 项基本原则是",
+      "options": {
+        "A": "自主权、有利、无害、公平",
+        "B": "保密、营利、强制、高效",
+        "C": "自愿、盈利、免责、公开",
+        "D": "隐瞒、控制、拒绝、替代",
+        "E": "快捷、低价、普及、强制"
+      },
+      "answer": "A",
+      "explanation": "四大基本伦理原则：尊重个体自主权（respect for autonomy）、有利（beneficence）、无害（non-maleficence）、公平（justice）。",
+      "keyPoint": "医学伦理学 4 项基本原则"
+    },
+    {
+      "id": "gen_ch19_q034",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "在医学伦理四大原则中，推荐以 NIPT（无创产前检测）避免不必要的有创操作流产风险，主要体现了",
+      "options": {
+        "A": "营利原则",
+        "B": "无害原则（non-maleficence）",
+        "C": "强制原则",
+        "D": "隐瞒原则",
+        "E": "商业保密原则"
+      },
+      "answer": "B",
+      "explanation": "课件在“无害原则（non-maleficence）”旁直接标注了“NIPT”作为代表例证。",
+      "keyPoint": "NIPT 体现无害原则"
+    },
+    {
+      "id": "gen_ch19_q035",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "我国产前遗传检测除了遵循“病人利益第一”和“尊重病人自主选择”外，法律与伦理明确禁止的是",
+      "options": {
+        "A": "检测胎儿染色体",
+        "B": "非医学需要告知胎儿性别",
+        "C": "进行超声 NT 筛查",
+        "D": "开展 NIPT",
+        "E": "签署知情同意书"
+      },
+      "answer": "B",
+      "explanation": "我国严格禁止非医学需要的胎儿性别鉴定与告知，以维护性别比例平衡与伦理底线。",
+      "keyPoint": "产前检测禁止非医学需要告知胎儿性别"
+    },
+    {
+      "id": "gen_ch19_q036",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "在 Samantha（BRCA1 突变携带者）案例中，IVF/PGD 后唯一存活的男胚也携带 BRCA1 突变，若夫妇坚持要求移植试孕，医生应",
+      "options": {
+        "A": "直接销毁该胚胎",
+        "B": "充分告知高患癌风险；若病人坚持则协助移植试孕，并鼓励在男孩懂事后告知",
+        "C": "隐瞒检测结果直接移植",
+        "D": "向媒体曝光夫妇隐私",
+        "E": "强制改做捐精"
+      },
+      "answer": "B",
+      "explanation": "在充分知情告知（乳腺癌、前列腺癌、胰腺癌高风险）后，应尊重患者自主选择权并鼓励未来告知子女。",
+      "keyPoint": "Samantha BRCA1 案例标准伦理处理"
+    },
+    {
+      "id": "gen_ch19_q037",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于无症状儿童的遗传检测，下列说法符合伦理原则的是",
+      "options": {
+        "A": "任何儿童都严禁做一切基因检测",
+        "B": "有可治疗或预防的遗传病的儿童的无症状兄弟姐妹，通常需要检测",
+        "C": "只要家长好奇，一律推荐检测所有成人晚发不可治病",
+        "D": "无需遵守有益原则",
+        "E": "无需保护儿童隐私"
+      },
+      "answer": "B",
+      "explanation": "遵循尊重个体自主权和有益原则：若遗传病可治疗或预防，患病儿童的无症状同胞通常需要检测以便早期干预。",
+      "keyPoint": "可防可治遗传病患儿的无症状同胞通常需检测"
+    },
+    {
+      "id": "gen_ch19_q038",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "在全外显子组测序（WES）或全基因组测序（WGS）中，通过生物信息学分析偶然发现的致病基因突变称为",
+      "options": {
+        "A": "主见突变（Primary finding）",
+        "B": "次见突变（Secondary finding）",
+        "C": "静态突变",
+        "D": "同义突变",
+        "E": "表型模拟"
+      },
+      "answer": "B",
+      "explanation": "主见突变可解释患者当前临床表型；次见突变则是在测序分析中偶然发现的其他致病基因突变。",
+      "keyPoint": "WES/WGS 次见突变定义"
+    },
+    {
+      "id": "gen_ch19_q039",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "新生儿疾病筛查应遵循的三项伦理原则不包括",
+      "options": {
+        "A": "自愿和知情选择原则",
+        "B": "保护患儿隐私，遵循医疗保密原则",
+        "C": "追踪随访原则",
+        "D": "强制全面采样且无限期挪作商业用途",
+        "E": "上述前三项均正确"
+      },
+      "answer": "D",
+      "explanation": "新生儿筛查严禁未经授权将样本/DNA 用于其他商业或非筛查目的，应遵循自愿知情、保护隐私与追踪随访三原则。",
+      "keyPoint": "新生儿筛查 3 项伦理原则"
+    },
+    {
+      "id": "gen_ch19_q040",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列哪项不属于“遗传信息隐私权”的三项基本内容",
+      "options": {
+        "A": "个体有权对自己的遗传信息进行隐瞒",
+        "B": "个体有权合理利用自己的遗传信息",
+        "C": "个体有权按自己意愿支配遗传信息",
+        "D": "雇主有权随意查阅员工基因组信息",
+        "E": "非自愿情况下不为他人知晓"
+      },
+      "answer": "D",
+      "explanation": "遗传信息隐私权基本内容包括隐瞒权、合理利用权和自主支配权；雇主和保险公司不得滥用或歧视。",
+      "keyPoint": "遗传信息隐私权 3 项基本内容"
+    },
+    {
+      "id": "gen_ch19_q041",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "在 Donna Safer 案例中，父亲死于结肠癌而医生 Dr. Pack 未告知女儿遗传风险，女儿 36 岁确诊结肠癌后起诉医生专业忽视。该案例说明",
+      "options": {
+        "A": "医生无论何时均不得提及家族病史",
+        "B": "当确定家族对严重、不可避免的疾病易感时，医生有发出预告的职责（应当告知）",
+        "C": "结肠癌绝无遗传风险",
+        "D": "女儿无权起诉医生",
+        "E": "只能通过报纸发布预告"
+      },
+      "answer": "B",
+      "explanation": "Donna Safer 案是“发出预告的职责”经典案例，强调在严重且可防可治的家族风险下医生应当告知。",
+      "keyPoint": "Donna Safer 案：严重家族风险下医生应当告知"
+    },
+    {
+      "id": "gen_ch19_q042",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "在 Mrs. Durham 与 Mrs. Weir（同为 Dr. Bartlett 病人）BRCA1 案例中，姐姐确诊乳腺癌但不愿告知妹妹，医生最合乎伦理的首选做法是",
+      "options": {
+        "A": "对姐姐进行道德劝说，请她主动告知妹妹并建议妹妹来院检测",
+        "B": "当晚立即把姐姐病历群发给所有亲戚",
+        "C": "完全置之不理，不作任何劝说",
+        "D": "假借体检名义偷偷给妹妹做 BRCA1 检测不告知本人",
+        "E": "拒绝继续为姐姐治疗"
+      },
+      "answer": "A",
+      "explanation": "当个人隐私权与发出预告职责矛盾时，优先道德劝说患者本人主动告知亲属，兼顾自主权与亲属获益。",
+      "keyPoint": "Durham/Weir 案首选：道德劝说患者主动告知"
+    },
+    {
+      "id": "gen_ch19_q043",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "2008 年美国为保护公民不因遗传特征差异而在就业、保险等领域遭受歧视而通过的法律是",
+      "options": {
+        "A": "《反遗传信息歧视法》",
+        "B": "《人胚胎干细胞指导原则》",
+        "C": "《遗传咨询师法》",
+        "D": "《强制新筛法》",
+        "E": "《人类克隆许可法》"
+      },
+      "answer": "A",
+      "explanation": "2008 年美国通过《反遗传信息歧视法》（GINA），禁止雇主和保险公司在就业、参保与保费中实施遗传歧视。",
+      "keyPoint": "2008 年美国《反遗传信息歧视法》"
+    },
+    {
+      "id": "gen_ch19_q044",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "根据课件所述，目前法律对保险公司使用被保险人基因信息的规定是",
+      "options": {
+        "A": "可强制要求所有投保人测 WGS",
+        "B": "不得询问被保险人基因状况，只能基于一般健康资料确定保费",
+        "C": "发现携带隐性致病基因即可拒保",
+        "D": "可公开出售投保人基因报告",
+        "E": "可按家族姓氏加收保费"
+      },
+      "answer": "B",
+      "explanation": "法律规定保险公司不得询问被保险人基因状况，只能基于一般健康资料确定保费。",
+      "keyPoint": "保险公司不得询问被保险人基因状况"
+    },
+    {
+      "id": "gen_ch19_q045",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "在消费级易感性基因检测（如 23andMe）中，下列哪项最能体现对个体自主性的尊重",
+      "options": {
+        "A": "用户自主决定样本保留或丢弃、看哪些报告、与谁共享及随时删除账户数据",
+        "B": "默认将所有用户数据公开到互联网",
+        "C": "强制用户参加所有商业研究且不可退出",
+        "D": "不提供隐私政策说明",
+        "E": "禁止用户删除账户"
+      },
+      "answer": "A",
+      "explanation": "尊重个体自主权和医疗保密是疾病易感性检测的核心原则，用户应拥有对自己样本与数据的完全控制权。",
+      "keyPoint": "易感性检测自主权体现：样本/报告/共享/删户可控"
+    },
+    {
+      "id": "gen_ch19_q046",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "已知某地群体携带地中海贫血（AR）等位基因比例为 1/10。I-2 为确定携带者，与表型正常的新配偶 I-3 生了 1 个正常孩子，按 Bayes 定理计算 I-3 是携带者的后概率约为",
+      "options": {
+        "A": "0.500",
+        "B": "0.250",
+        "C": "0.100",
+        "D": "0.077（1/13）",
+        "E": "0.010"
+      },
+      "answer": "D",
+      "explanation": "假说1（携带者）联合 = (1/10)×(3/4)=3/40；假说2（非携带者）联合 = (9/10)×1=9/10=36/40；后概率 = 3/(3+36) = 3/39 = 1/13 ≈ 0.077。",
+      "keyPoint": "地贫 AR Bayes 后概率计算（1/13 ≈ 0.077）"
+    },
+    {
+      "id": "gen_ch19_q047",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "紧接上题，若 I-2 与 I-3 生育了 2 个表型正常的孩子，则 I-3 是携带者的后概率进一步降至约",
+      "options": {
+        "A": "0.250",
+        "B": "0.100",
+        "C": "0.077",
+        "D": "0.059（1/17）",
+        "E": "0.001"
+      },
+      "answer": "D",
+      "explanation": "条件概率 (3/4)²=9/16 → 假说1联合 = 9/160；假说2联合 = 9/10 = 144/160；后概率 = 9/(9+144) = 1/17 ≈ 0.059。",
+      "keyPoint": "多生正常子女后概率下降（1/17 ≈ 0.059）"
+    },
+    {
+      "id": "gen_ch19_q048",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列哪项最能体现“遗传咨询临床基础”中的“辅助性工作基础”",
+      "options": {
+        "A": "病案登记与绘制系谱图、绒毛/羊水/胎血采集配合、避孕/流产等处理手段",
+        "B": "只做网络在线答题",
+        "C": "无需记录婚姻与生育史",
+        "D": "无需任何实验室合作",
+        "E": "取消所有随访档案"
+      },
+      "answer": "A",
+      "explanation": "辅助性工作基础包括：①病案登记（特别是婚姻史、生育史、家族史和系谱图）；②产前诊断采样配合；③处理阶段的避孕、流产、绝育、人工授精等手段。",
+      "keyPoint": "遗传咨询三大临床辅助性工作基础"
+    },
+    {
+      "id": "gen_ch19_q049",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "blank",
+      "stem": "【高频名解】遗传咨询又称“ ______ ”，是指在权衡对个人、家庭、社会的利弊基础上，给予婚姻、 ______ 、防治、预防等方面的医学指导。",
+      "blanks": [
+        "遗传商谈",
+        "生育"
+      ],
+      "explanation": "目的为确定患者和携带者、预测后代患病危险率，减少患儿出生、提高人口质量。",
+      "keyPoint": "遗传咨询定义"
+    },
+    {
+      "id": "gen_ch19_q050",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "blank",
+      "stem": "【指征/要点速背】遗传咨询的 5 个主要步骤依次为：准确诊断、确定 ______ 、估计 ______ 、提出对策和措施、 ______ 。",
+      "blanks": [
+        "遗传方式",
+        "再发风险",
+        "随访和扩大咨询"
+      ],
+      "explanation": "随访和扩大咨询有助于查明家族中的携带者。",
+      "keyPoint": "遗传咨询 5 大步骤"
+    },
+    {
+      "id": "gen_ch19_q051",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "blank",
+      "stem": "【指征/要点速背】遗传咨询提出对策和措施的 6 种方式包括：产前诊断、 ______ 、不再生育、过继或认领、 ______ 以及用捐卵或捐精（注意是否合法）。",
+      "blanks": [
+        "冒险再次生育",
+        "人工授精"
+      ],
+      "explanation": "低风险且症状轻可冒险再次生育；高风险症状重考虑产前诊断或不再生育。",
+      "keyPoint": "遗传咨询 6 种对策"
+    },
+    {
+      "id": "gen_ch19_q052",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "blank",
+      "stem": "【高频名解】近婚系数是指有亲缘关系的配偶，从 ______ 遗传到同一等位基因，又将该等位基因同时传递给子女使之成为 ______ 的概率。",
+      "blanks": [
+        "共同祖先",
+        "纯合子"
+      ],
+      "explanation": "一级表兄妹婚配的近婚系数为 1/16。",
+      "keyPoint": "近婚系数定义"
+    },
+    {
+      "id": "gen_ch19_q053",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "blank",
+      "stem": "【指征/要点速背】AD 遗传病估计再发风险时除按杂合子 50% 计算外，还须考虑 ______ （计算公式为 50% × 外显率）和 ______ （其弟妹再发风险不高于群体发病率）。",
+      "blanks": [
+        "外显率",
+        "新发突变"
+      ],
+      "explanation": "同时须警惕体细胞/生殖腺嵌合体可能。",
+      "keyPoint": "AD 再发风险修正两要素"
+    },
+    {
+      "id": "gen_ch19_q054",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "blank",
+      "stem": "【指征/要点速背】染色体平衡易位携带者中，母亲是携带者时子代再发风险 ______ （高于/低于）父亲；大多数三体综合征发生与 ______ 呈正相关。",
+      "blanks": [
+        "高于",
+        "母龄"
+      ],
+      "explanation": "20 岁时 21 三体约 1/1,667，49 岁时可高达约 1/11。",
+      "keyPoint": "染色体病再发风险规律"
+    },
+    {
+      "id": "gen_ch19_q055",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "blank",
+      "stem": "【指征/要点速背】AR 遗传病父母均为携带者时，即使已生育过 1 个患儿，再发风险仍为 ______ %；多基因病一般采用 ______ 再发风险进行估计。",
+      "blanks": [
+        "25",
+        "经验"
+      ],
+      "explanation": "XR 病的致病基因主要来源于女性杂合子。",
+      "keyPoint": "AR 与多基因病再发风险"
+    },
+    {
+      "id": "gen_ch19_q056",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "blank",
+      "stem": "【指征/要点速背】Bayes 定理又称 ______ 定律，其中联合概率 = ______ × 条件概率。",
+      "blanks": [
+        "逆概率",
+        "前概率"
+      ],
+      "explanation": "后概率 = 单项联合概率 / ∑(所有联合概率)。",
+      "keyPoint": "Bayes 定理核心公式"
+    },
+    {
+      "id": "gen_ch19_q057",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "blank",
+      "stem": "【高频名解】新生儿筛查是对已出生的新生儿进行某些遗传病的 ______ 诊断，一般采用 ______ 采血制作血斑滤纸。",
+      "blanks": [
+        "症状前",
+        "足跟"
+      ],
+      "explanation": "是出生后预防和治疗某些遗传病的有效方法。",
+      "keyPoint": "新生儿筛查定义与采样"
+    },
+    {
+      "id": "gen_ch19_q058",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "blank",
+      "stem": "【指征/要点速背】新生儿筛查常用方法中，细菌抑制法用于筛查 ______ ，嗜菌体抗性检测法用于筛查 ______ ，ELISA 法用于筛查家族性甲状腺肿/甲减。",
+      "blanks": [
+        "苯丙酮尿症（PKU）",
+        "半乳糖血症"
+      ],
+      "explanation": "串联质谱（MS/MS）可同时筛查几十种先天性代谢病。",
+      "keyPoint": "新生儿筛查传统方法配对"
+    },
+    {
+      "id": "gen_ch19_q059",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "blank",
+      "stem": "【指征/要点速背】串联质谱（MS/MS）参数中，异戊酸血症对应 ______ ；枫糖尿病对应 ______ ；肉碱转运障碍表现为 ______ 。",
+      "blanks": [
+        "C5、C5/C2",
+        "Leu、Val",
+        "C0 降低"
+      ],
+      "explanation": "高苯丙氨酸血症对应 Phe、Phe/Tyr；甲基丙二酸血症与丙酸血症对应 C3、C3/C2。",
+      "keyPoint": "串联质谱核心指标配对"
+    },
+    {
+      "id": "gen_ch19_q060",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "blank",
+      "stem": "【指征/要点速背】产前母体血清生化三联指标为 ______ 、 ______ 和 β-HCG；其中 Down 综合征（21 三体）表现为 AFP 降低、E3 降低、hCG ______ 。",
+      "blanks": [
+        "AFP（甲胎蛋白）",
+        "E3（雌三醇）",
+        "升高"
+      ],
+      "explanation": "Turner 综合征 hCG 显著升高；18 三体 AFP 不变、E3 降低、hCG 显著降低；13 三体 AFP 升高、其余正常。",
+      "keyPoint": "产前血清生化三联"
+    },
+    {
+      "id": "gen_ch19_q061",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "blank",
+      "stem": "【指征/要点速背】医学伦理学应遵循的 4 项基本原则是：尊重个体自主权原则、 ______ 原则、 ______ 原则和公平原则。",
+      "blanks": [
+        "有利",
+        "无害"
+      ],
+      "explanation": "NIPT 是无害原则的典型临床体现。",
+      "keyPoint": "医学伦理学 4 大原则"
+    },
+    {
+      "id": "gen_ch19_q062",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "blank",
+      "stem": "【指征/要点速背】在 WES/WGS 检测中，可导致患者临床表型的突变称为 ______ ；生物信息学分析偶然发现的致病基因突变称为 ______ 。",
+      "blanks": [
+        "主见突变",
+        "次见突变"
+      ],
+      "explanation": "Primary finding vs Secondary finding。",
+      "keyPoint": "主见突变与次见突变"
+    },
+    {
+      "id": "gen_ch19_q063",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "blank",
+      "stem": "【指征/要点速背】新生儿疾病筛查应遵循的三项伦理原则为：自愿和知情选择原则、 ______ 原则和 ______ 原则。",
+      "blanks": [
+        "保护患儿隐私（医疗保密）",
+        "追踪随访"
+      ],
+      "explanation": "同时须严格管理新生儿血斑样本与基因组 DNA，防止挪作他用。",
+      "keyPoint": "新生儿筛查 3 项伦理原则"
+    },
+    {
+      "id": "gen_ch19_q064",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "blank",
+      "stem": "【高频名解】遗传信息的隐私权是指个人对其自身的遗传信息享有在 ______ 情况下不为他人知晓的权利，其基本内容包括隐瞒权、 ______ 权和自主支配权。",
+      "blanks": [
+        "非自愿",
+        "合理利用"
+      ],
+      "explanation": "雇主与保险业不得进行遗传信息歧视（如 2008 年美国《反遗传信息歧视法》）。",
+      "keyPoint": "遗传信息隐私权定义与 3 内容"
+    },
+    {
+      "id": "gen_ch19_q065",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "case",
+      "stem": "【高频简答/论述】请简述遗传咨询的五个主要步骤，并列出提出对策与措施阶段可供选择的六种方式。",
+      "subQuestions": [
+        "1. 按顺序列出遗传咨询 5 大步骤及每步的核心工作内容。",
+        "2. 列出 6 种对策措施并指出适用条件与法律注意事项。"
+      ],
+      "explanation": "一、遗传咨询 5 个主要步骤：\n1. 准确诊断：病史/家族史与系谱图、临床诊断、实验室诊断（核型/生化/基因）、辅助器械检查；\n2. 确定遗传方式：已知方式病确诊即知；有表型模拟和遗传异质性的疾病须通过家系调查分析；\n3. 对再发风险的估计；\n4. 提出对策和措施；\n5. 随访和扩大咨询：证实信息可靠性、观察效果、追溯家族成员查明携带者。\n二、6 种对策和措施：\n① 产前诊断（含 PGD/ICSI）；② 冒险再次生育（低风险、症状不严重）；③ 不再生育（高风险、症状严重）；④ 过继或认领；⑤ 人工授精；⑥ 用捐卵或捐精（注意是否合法）。",
+      "keyPoint": "遗传咨询 5 步骤 + 6 对策"
+    },
+    {
+      "id": "gen_ch19_q066",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "case",
+      "stem": "【遗传计算与系谱分析】一对一级表兄妹婚配（共同祖先为外祖父母/祖父母 I-1 与 I-2，基因型分别为 A1A2 与 A3A4），请写出计算其子女近婚系数（F）的完整推导过程。",
+      "subQuestions": [
+        "1. 写出近婚系数的标准定义。",
+        "2. 逐步计算每个等位基因在子女处形成纯合子的概率及总近婚系数 F。"
+      ],
+      "explanation": "1. 近婚系数定义：有亲缘关系的配偶，从共同祖先遗传到同一等位基因，又将该等位基因同时传递给子女使之成为纯合子的概率。\n2. 计算步骤：\n   - 共同祖先 I-1（A1A2）和 I-2（A3A4）共有 4 个等位基因（A1、A2、A3、A4）；\n   - 任一特定等位基因（如 A1）经 3 代传给配偶 III-3 的概率为 (1/2)² = 1/4，再传给 IV 代子女的概率为 1/2，总计 1/8；\n   - 同理传给 III-4 并再传给 IV 代子女的概率也为 1/8；\n   - 子女为 A1A1 纯合子的概率 = (1/8) × (1/8) = 1/64；\n   - 4 个等位基因同理相加：F = 4 × (1/64) = 1/16。",
+      "keyPoint": "表兄妹近婚系数推导（F = 1/16）"
+    },
+    {
+      "id": "gen_ch19_q067",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "case",
+      "stem": "【遗传计算与系谱分析】一核型为 45,XY,-14,-21,+t(14q21q) 的男性与正常女性婚配，请分析理论产生的 6 种合子类型及存活结局；并比较若为女性携带者风险有何不同。",
+      "subQuestions": [
+        "1. 列出 6 种理论合子及其存活情况。",
+        "2. 说明携带者性别与母龄对再发风险的影响。"
+      ],
+      "explanation": "1. 6 种理论合子：\n   - ① 14 三体（致死）；\n   - ② 正常核型（存活，正常）；\n   - ③ 易位型 21 三体 / Down 综合征（存活，患病）；\n   - ④ 14 单体（致死）；\n   - ⑤ 21 单体（致死）；\n   - ⑥ 平衡易位携带者（存活，表型正常）。\n2. 性别与母龄规律：母亲是平衡易位携带者时，子代发生易位型 Down 综合征的实际风险高于父亲是携带者；同时大多数三体综合征的发生与母龄呈显著正相关（20 岁 21 三体约 1/1,667 → 49 岁约 1/11）。",
+      "keyPoint": "14q21q 罗伯逊易位 6 种合子分析"
+    },
+    {
+      "id": "gen_ch19_q068",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "case",
+      "stem": "【遗传计算与系谱分析】某 DMD（XR 遗传）家系中，先证者 II-2 为男性患者，其舅舅 I-2 也患 DMD，其姐姐 II-1 表型正常。求 II-1 在以下两种情况下仍是携带者的概率。",
+      "subQuestions": [
+        "1. II-1 尚未生育时，她是携带者的概率。",
+        "2. II-1 已生育 1 个正常男孩或 2 个正常男孩后，按 Bayes 定理计算她仍为携带者的后概率。"
+      ],
+      "explanation": "1. I-2 与 II-2 均患病，故母亲 I-1 必为携带者（杂合子），II-1 的前概率：携带者 = 1/2，非携带者 = 1/2。\n2. 已生 1 个正常男孩：携带者条件概率 1/2 → 联合概率 1/4；非携带者条件概率 1 → 联合概率 1/2；后概率 = (1/4)/(1/4+1/2) = 1/3。\n3. 已生 2 个正常男孩：携带者条件概率 (1/2)² = 1/4 → 联合概率 1/8；非携带者联合概率 1/2；后概率 = (1/8)/(1/8+1/2) = 1/5。\n规律：每多生 1 个正常男孩，II-1 为携带者的后概率持续下降。",
+      "keyPoint": "DMD Bayes 概率更新（1/2 → 1/3 → 1/5）"
+    },
+    {
+      "id": "gen_ch19_q069",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "case",
+      "stem": "【高频简答/论述】请列表比较 Down 综合征（21 三体）、Turner 综合征（X 单体）、Edwards 综合征（18 三体）和 Patau 综合征（13 三体）的产前母血生化三联筛查指标（AFP、Estriol、hCG）变化。",
+      "subQuestions": [
+        "1. 准确写出 4 种染色体病对应的三项指标变化趋势。",
+        "2. 指出常用早孕期超声筛查及无创/有创检查手段。"
+      ],
+      "explanation": "1. 血清生化三联变化：\n   - Down 综合征（21 三体）：AFP 降低、E3 降低、hCG 升高；\n   - Turner 综合征（X 单体）：AFP 降低、E3 降低、hCG 显著升高（Very high）；\n   - Edwards 综合征（18 三体）：AFP 不变、E3 降低、hCG 显著降低（Very low）；\n   - Patau 综合征（13 三体）：AFP 升高、E3 正常、hCG 正常。\n2. 结合手段：NT（颈项透明层）超声筛查、NIPT（无创产前检测）及羊水穿刺核型/基因确诊。",
+      "keyPoint": "产前生化三联四病对比"
+    },
+    {
+      "id": "gen_ch19_q070",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "case",
+      "stem": "【高频简答/论述】请简述新生儿疾病筛查的定义、常见筛查病种、四大检测方法（含串联质谱优势）及应遵循的 3 项伦理原则。",
+      "subQuestions": [
+        "1. 写出新生儿筛查定义、采样方法、5 种常见筛查病种及 4 类检测技术。",
+        "2. 写出新生儿筛查的 3 项伦理原则。"
+      ],
+      "explanation": "1. 定义与采样：对已出生新生儿进行某些遗传病的症状前诊断；通常足跟采血制血斑滤纸。\n2. 常见筛查病种：PKU、G-6-PD 缺乏症（蚕豆病）、听力障碍、先天性甲状腺功能低下、先天性肾上腺皮质增生症。\n3. 四大检测方法：① 细菌抑制法（PKU）；② 嗜菌体抗性检测法（半乳糖血症）；③ ELISA 法（甲状腺肿/甲减）；④ 串联质谱 MS/MS（可一次筛查几十种氨基酸/有机酸/脂肪酸氧化 IEM，且已夭折婴儿血斑滤纸也可检）。\n4. 三项伦理原则：① 自愿和知情选择原则；② 保护患儿隐私、遵循医疗保密原则；③ 追踪随访原则。",
+      "keyPoint": "新生儿筛查全维度采分点"
+    },
+    {
+      "id": "gen_ch19_q071",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "case",
+      "stem": "【高频简答/论述】请简述医学伦理学应遵循的 4 项基本原则，以及遗传信息隐私权的定义、3 项基本内容与“发出预告职责”的触发条件。",
+      "subQuestions": [
+        "1. 完整列出医学伦理学 4 项基本原则并举例。",
+        "2. 阐明遗传信息隐私权 3 项内容及发出预告职责的适用条件。"
+      ],
+      "explanation": "1. 医学伦理学 4 项基本原则：尊重个体自主权（respect for autonomy）、有利（beneficence）、无害（non-maleficence，如采用 NIPT）、公平（justice）。\n2. 遗传信息隐私权定义：个人对其自身遗传信息享有非自愿情况下不为他人知晓的权利。\n   基本内容：① 隐瞒权（不为他人知晓）；② 合理利用权（满足精神和物质需要）；③ 自主支配权。\n3. 发出预告的职责和许可：当医学上确定患者家族对某种疾病具有易感性，且会出现严重的、不可避免的疾病时，应解除保密告知当事家族（如 Donna Safer 案例）。",
+      "keyPoint": "伦理 4 原则 + 隐私权与预告职责"
+    },
+    {
+      "id": "gen_ch19_q072",
+      "chapterId": "ch_gen_19_counseling",
+      "type": "case",
+      "stem": "【伦理案例分析】Mrs. Durham 确诊乳腺癌并检出 BRCA1 突变，她和妹妹 Mrs. Weir 同为 Dr. Bartlett 的病人，但姐妹关系不好，姐姐拒绝将患癌和突变隐私告知妹妹。请分析医生面临的伦理冲突及最佳处理方案。",
+      "subQuestions": [
+        "1. 指出本案中存在哪两项核心伦理义务的冲突。",
+        "2. 说明为什么不能直接泄密也不应彻底放任，并给出最佳处理步骤。"
+      ],
+      "explanation": "1. 核心冲突：Mrs. Durham 的“遗传信息隐私权/医疗保密义务” 与 医生对高危亲属 Mrs. Weir 的“发出预告职责/有利原则”。\n2. 最佳处理方案：\n   - 首选对 Mrs. Durham 进行道德劝说，解释 BRCA1 突变对妹妹乳腺癌/卵巢癌早筛与预防的重大意义，请她主动告知妹妹并建议妹妹来院进行 BRCA1 检测；\n   - 避免未作沟通便直接将姐姐确诊隐私全盘泄露，同时也不应完全放弃对高危妹妹的保护（对比 Donna Safer 案的教训）。",
+      "keyPoint": "Durham/Weir 案隐私与预告权衡"
+    }
+  ]
+}

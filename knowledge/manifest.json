@@ -1,6 +1,6 @@
 {
-  "version": 1797692223626,
-  "generatedAt": "2026-12-19T14:57:03.626Z",
+  "version": 1798445941848,
+  "generatedAt": "2026-12-28T08:19:01.848Z",
   "chapters": [
     {
       "id": "kn_tcm_ch01",
@@ -11,14 +11,6 @@
       "order": 1
     },
     {
-      "id": "kn_tcm_ch03",
-      "file": "大三上/中医学/tcm_ch03_bingyinbingji_knowledge.json",
-      "subjectName": "中医学",
-      "chapterName": "第三章 病因病机",
-      "testChapterId": "ch_tcm_03",
-      "order": 3
-    },
-    {
       "id": "kn_tcm_ch02",
       "file": "大三上/中医学/tcm_ch02_zangxiang_knowledge.json",
       "subjectName": "中医学",
@@ -27,20 +19,12 @@
       "order": 2
     },
     {
-      "id": "kn_tcm_ch09",
-      "file": "大三上/中医学/tcm_ch09_zhenjiu_knowledge.json",
+      "id": "kn_tcm_ch03",
+      "file": "大三上/中医学/tcm_ch03_bingyinbingji_knowledge.json",
       "subjectName": "中医学",
-      "chapterName": "第九章 针灸学基础",
-      "testChapterId": "ch_tcm_09",
-      "order": 9
-    },
-    {
-      "id": "kn_tcm_ch06",
-      "file": "大三上/中医学/tcm_ch06_fangzhi_knowledge.json",
-      "subjectName": "中医学",
-      "chapterName": "第六章 防治原则与治法",
-      "testChapterId": "ch_tcm_06",
-      "order": 6
+      "chapterName": "第三章 病因病机",
+      "testChapterId": "ch_tcm_03",
+      "order": 3
     },
     {
       "id": "kn_tcm_ch04",
@@ -59,12 +43,124 @@
       "order": 5
     },
     {
+      "id": "kn_tcm_ch06",
+      "file": "大三上/中医学/tcm_ch06_fangzhi_knowledge.json",
+      "subjectName": "中医学",
+      "chapterName": "第六章 防治原则与治法",
+      "testChapterId": "ch_tcm_06",
+      "order": 6
+    },
+    {
+      "id": "kn_tcm_ch07",
+      "file": "大三上/中医学/tcm_ch07_zhongyao_knowledge.json",
+      "subjectName": "中医学",
+      "chapterName": "第七章 中药",
+      "testChapterId": "ch_tcm_07",
+      "order": 7
+    },
+    {
+      "id": "kn_tcm_ch08",
+      "file": "大三上/中医学/tcm_ch08_fangji_knowledge.json",
+      "subjectName": "中医学",
+      "chapterName": "第八章 方剂",
+      "testChapterId": "ch_tcm_08",
+      "order": 8
+    },
+    {
+      "id": "kn_tcm_ch09",
+      "file": "大三上/中医学/tcm_ch09_zhenjiu_knowledge.json",
+      "subjectName": "中医学",
+      "chapterName": "第九章 针灸学基础",
+      "testChapterId": "ch_tcm_09",
+      "order": 9
+    },
+    {
+      "id": "kn_tcm_ch10",
+      "file": "大三上/中医学/tcm_ch10_ganmao_knowledge.json",
+      "subjectName": "中医学",
+      "chapterName": "常见病证：感冒",
+      "testChapterId": "ch_tcm_10",
+      "order": 10
+    },
+    {
+      "id": "kn_tcm_ch11",
+      "file": "大三上/中医学/tcm_ch11_kesou_knowledge.json",
+      "subjectName": "中医学",
+      "chapterName": "常见病证：咳嗽",
+      "testChapterId": "ch_tcm_11",
+      "order": 11
+    },
+    {
+      "id": "kn_tcm_ch12",
+      "file": "大三上/中医学/tcm_ch12_weitong_knowledge.json",
+      "subjectName": "中医学",
+      "chapterName": "常见病证：胃痛",
+      "testChapterId": "ch_tcm_12",
+      "order": 12
+    },
+    {
+      "id": "kn_tcm_ch13",
+      "file": "大三上/中医学/tcm_ch13_xiexie_knowledge.json",
+      "subjectName": "中医学",
+      "chapterName": "常见病证：泄泻",
+      "testChapterId": "ch_tcm_13",
+      "order": 13
+    },
+    {
+      "id": "kn_tcm_ch14",
+      "file": "大三上/中医学/tcm_ch14_bianmi_knowledge.json",
+      "subjectName": "中医学",
+      "chapterName": "常见病证：便秘",
+      "testChapterId": "ch_tcm_14",
+      "order": 14
+    },
+    {
+      "id": "kn_tcm_ch15",
+      "file": "大三上/中医学/tcm_ch15_xiaoke_knowledge.json",
+      "subjectName": "中医学",
+      "chapterName": "常见病证：消渴",
+      "testChapterId": "ch_tcm_15",
+      "order": 15
+    },
+    {
+      "id": "kn_tcm_ch16",
+      "file": "大三上/中医学/tcm_ch16_zhongfeng_knowledge.json",
+      "subjectName": "中医学",
+      "chapterName": "常见病证：中风",
+      "testChapterId": "ch_tcm_16",
+      "order": 16
+    },
+    {
+      "id": "kn_tcm_ch17",
+      "file": "大三上/中医学/tcm_ch17_yuejing_knowledge.json",
+      "subjectName": "中医学",
+      "chapterName": "常见病证：月经不调",
+      "testChapterId": "ch_tcm_17",
+      "order": 17
+    },
+    {
       "id": "kn_parasit_ch01_07",
       "file": "大三上/寄生虫学/knowledge_par_ch01_07_general.json",
       "subjectName": "寄生虫学",
       "chapterName": "第一篇 总论（第1–7章）",
       "testChapterId": "ch_parasit_01_07",
       "order": 1
+    },
+    {
+      "id": "kn_parasit_ch08_11",
+      "file": "大三上/寄生虫学/knowledge_par_ch08_11_protozoa.json",
+      "subjectName": "寄生虫学",
+      "chapterName": "第二篇 医学原虫学（全篇完整版 第8–11章）",
+      "testChapterId": "ch_parasit_08_11",
+      "order": 5
+    },
+    {
+      "id": "kn_parasit_ch13",
+      "file": "大三上/寄生虫学/knowledge_par_ch13_trematodes.json",
+      "subjectName": "寄生虫学",
+      "chapterName": "第三篇 第十三章 吸虫",
+      "testChapterId": "ch_parasit_13",
+      "order": 2
     },
     {
       "id": "kn_parasit_ch14",
@@ -83,20 +179,20 @@
       "order": 4
     },
     {
-      "id": "kn_parasit_ch13",
-      "file": "大三上/寄生虫学/knowledge_par_ch13_trematodes.json",
+      "id": "kn_parasit_ch17_19",
+      "file": "大三上/寄生虫学/knowledge_par_ch17_19_arthropods.json",
       "subjectName": "寄生虫学",
-      "chapterName": "第三篇 第十三章 吸虫",
-      "testChapterId": "ch_parasit_13",
-      "order": 2
+      "chapterName": "第四篇 医学节肢动物学（第17–19章 + 实验七）",
+      "testChapterId": "ch_parasit_17_19",
+      "order": 6
     },
     {
-      "id": "kn_parasit_ch08_09",
-      "file": "大三上/寄生虫学/knowledge_par_ch08_09_protozoa_amoeba.json",
-      "subjectName": "寄生虫学",
-      "chapterName": "第二篇 第八章 医学原虫概论 与 第九章 叶足虫",
-      "testChapterId": "ch_parasit_08_09",
-      "order": 5
+      "id": "kn_ana_ch01",
+      "file": "大三上/局部解剖学/knowledge_ana_ch01_lower_limb.json",
+      "subjectName": "局部解剖学",
+      "chapterName": "第一章 下肢",
+      "testChapterId": "ch_ana_01",
+      "order": 1
     },
     {
       "id": "kn_ana_ch02",
@@ -115,14 +211,6 @@
       "order": 3
     },
     {
-      "id": "kn_ana_ch01",
-      "file": "大三上/局部解剖学/knowledge_ana_ch01_lower_limb.json",
-      "subjectName": "局部解剖学",
-      "chapterName": "第一章 下肢",
-      "testChapterId": "ch_ana_01",
-      "order": 1
-    },
-    {
       "id": "kn_ana_ch04",
       "file": "大三上/局部解剖学/knowledge_ana_ch04_head_face.json",
       "subjectName": "局部解剖学",
@@ -139,14 +227,6 @@
       "order": 5
     },
     {
-      "id": "kn_ana_ch08",
-      "file": "大三上/局部解剖学/knowledge_ana_ch08_pelvis_perineum.json",
-      "subjectName": "局部解剖学",
-      "chapterName": "第八章 盆部和会阴",
-      "testChapterId": "ch_ana_08",
-      "order": 8
-    },
-    {
       "id": "kn_ana_ch06",
       "file": "大三上/局部解剖学/knowledge_ana_ch06_thorax.json",
       "subjectName": "局部解剖学",
@@ -161,6 +241,14 @@
       "chapterName": "第七章 腹部",
       "testChapterId": "ch_ana_07",
       "order": 7
+    },
+    {
+      "id": "kn_ana_ch08",
+      "file": "大三上/局部解剖学/knowledge_ana_ch08_pelvis_perineum.json",
+      "subjectName": "局部解剖学",
+      "chapterName": "第八章 盆部和会阴",
+      "testChapterId": "ch_ana_08",
+      "order": 8
     },
     {
       "id": "kn_pathophys_ch01_02",
@@ -187,14 +275,6 @@
       "order": 3
     },
     {
-      "id": "kn_pathophys_ch08",
-      "file": "大三上/病理生理学/pp_ch08_acid_base_knowledge.json",
-      "subjectName": "病理生理学",
-      "chapterName": "第8章 酸碱平衡紊乱",
-      "testChapterId": "ch_pathophys_08",
-      "order": 5
-    },
-    {
       "id": "kn_pathophys_ch07",
       "file": "大三上/病理生理学/pp_ch07_water_electrolyte_knowledge.json",
       "subjectName": "病理生理学",
@@ -203,20 +283,12 @@
       "order": 4
     },
     {
-      "id": "kn_pathophys_ch11",
-      "file": "大三上/病理生理学/pp_ch11_fever_knowledge.json",
+      "id": "kn_pathophys_ch08",
+      "file": "大三上/病理生理学/pp_ch08_acid_base_knowledge.json",
       "subjectName": "病理生理学",
-      "chapterName": "第11章 发热",
-      "testChapterId": "ch_pathophys_11",
-      "order": 8
-    },
-    {
-      "id": "kn_pathophys_ch12",
-      "file": "大三上/病理生理学/pp_ch12_iri_knowledge.json",
-      "subjectName": "病理生理学",
-      "chapterName": "第12章 缺血-再灌注损伤",
-      "testChapterId": "ch_pathophys_12",
-      "order": 9
+      "chapterName": "第8章 酸碱平衡紊乱",
+      "testChapterId": "ch_pathophys_08",
+      "order": 5
     },
     {
       "id": "kn_pathophys_ch09",
@@ -235,28 +307,28 @@
       "order": 7
     },
     {
+      "id": "kn_pathophys_ch11",
+      "file": "大三上/病理生理学/pp_ch11_fever_knowledge.json",
+      "subjectName": "病理生理学",
+      "chapterName": "第11章 发热",
+      "testChapterId": "ch_pathophys_11",
+      "order": 8
+    },
+    {
+      "id": "kn_pathophys_ch12",
+      "file": "大三上/病理生理学/pp_ch12_iri_knowledge.json",
+      "subjectName": "病理生理学",
+      "chapterName": "第12章 缺血-再灌注损伤",
+      "testChapterId": "ch_pathophys_12",
+      "order": 9
+    },
+    {
       "id": "kn_pathophys_ch13",
       "file": "大三上/病理生理学/pp_ch13_shock_knowledge.json",
       "subjectName": "病理生理学",
       "chapterName": "第13章 休克",
       "testChapterId": "ch_pathophys_13",
       "order": 10
-    },
-    {
-      "id": "kn_pathophys_ch15",
-      "file": "大三上/病理生理学/pp_ch15_cardiac_insufficiency_knowledge.json",
-      "subjectName": "病理生理学",
-      "chapterName": "第15章 心功能不全",
-      "testChapterId": "ch_pathophys_15",
-      "order": 12
-    },
-    {
-      "id": "kn_pathophys_ch17",
-      "file": "大三上/病理生理学/pp_ch17_hepatic_insufficiency_knowledge.json",
-      "subjectName": "病理生理学",
-      "chapterName": "第17章 肝功能不全",
-      "testChapterId": "ch_pathophys_17",
-      "order": 13
     },
     {
       "id": "kn_pathophys_ch14",
@@ -267,12 +339,60 @@
       "order": 11
     },
     {
+      "id": "kn_pathophys_ch15",
+      "file": "大三上/病理生理学/pp_ch15_cardiac_insufficiency_knowledge.json",
+      "subjectName": "病理生理学",
+      "chapterName": "第15章 心功能不全",
+      "testChapterId": "ch_pathophys_15",
+      "order": 12
+    },
+    {
+      "id": "kn_pathophys_ch16",
+      "file": "大三上/病理生理学/pp_ch16_pulmonary_insufficiency_knowledge.json",
+      "subjectName": "病理生理学",
+      "chapterName": "第十六章 肺功能不全",
+      "testChapterId": "ch_pathophys_16",
+      "order": 14
+    },
+    {
+      "id": "kn_pathophys_ch17",
+      "file": "大三上/病理生理学/pp_ch17_hepatic_insufficiency_knowledge.json",
+      "subjectName": "病理生理学",
+      "chapterName": "第17章 肝功能不全",
+      "testChapterId": "ch_pathophys_17",
+      "order": 13
+    },
+    {
+      "id": "kn_pathophys_ch18",
+      "file": "大三上/病理生理学/pp_ch18_renal_insufficiency_knowledge.json",
+      "subjectName": "病理生理学",
+      "chapterName": "第十八章 肾功能不全",
+      "testChapterId": "ch_pathophys_18",
+      "order": 15
+    },
+    {
+      "id": "kn_pathophys_ch20",
+      "file": "大三上/病理生理学/pp_ch20_mods_knowledge.json",
+      "subjectName": "病理生理学",
+      "chapterName": "第二十章 多器官功能障碍",
+      "testChapterId": "ch_pathophys_20",
+      "order": 16
+    },
+    {
       "id": "kn_pharma_ch01",
       "file": "大三上/药理学/ph_ch01_introduction_knowledge.json",
       "subjectName": "药理学",
       "chapterName": "第1章 绪论",
       "testChapterId": "ch_pharm_01",
       "order": 1
+    },
+    {
+      "id": "kn_pharma_ch02",
+      "file": "大三上/药理学/ph_ch02_pharmacodynamics_knowledge.json",
+      "subjectName": "药理学",
+      "chapterName": "第2章 药物效应动力学（药效学）",
+      "testChapterId": "ch_pharm_02",
+      "order": 2
     },
     {
       "id": "kn_pharma_ch03",
@@ -291,14 +411,6 @@
       "order": 4
     },
     {
-      "id": "kn_pharma_ch02",
-      "file": "大三上/药理学/ph_ch02_pharmacodynamics_knowledge.json",
-      "subjectName": "药理学",
-      "chapterName": "第2章 药物效应动力学（药效学）",
-      "testChapterId": "ch_pharm_02",
-      "order": 2
-    },
-    {
       "id": "kn_pharma_ch06_07",
       "file": "大三上/药理学/ph_ch06_07_efferent_cholinoceptor_agonists_knowledge.json",
       "subjectName": "药理学",
@@ -313,6 +425,14 @@
       "chapterName": "第8章 乙酰胆碱酯酶抑制药（抗胆碱酯酶药）",
       "testChapterId": "ch_pharm_08",
       "order": 8
+    },
+    {
+      "id": "kn_pharma_ch09",
+      "file": "大三上/药理学/ph_ch09_cholinoceptor_blockers_knowledge.json",
+      "subjectName": "药理学",
+      "chapterName": "第9章 胆碱受体阻断药与胆碱酯酶复活药",
+      "testChapterId": "ch_pharm_09",
+      "order": 9
     },
     {
       "id": "kn_pharma_ch10",
@@ -331,14 +451,6 @@
       "order": 11
     },
     {
-      "id": "kn_pharma_ch09",
-      "file": "大三上/药理学/ph_ch09_cholinoceptor_blockers_knowledge.json",
-      "subjectName": "药理学",
-      "chapterName": "第9章 胆碱受体阻断药与胆碱酯酶复活药",
-      "testChapterId": "ch_pharm_09",
-      "order": 9
-    },
-    {
       "id": "kn_pharma_ch12",
       "file": "大三上/药理学/ph_ch12_local_anesthetics_knowledge.json",
       "subjectName": "药理学",
@@ -355,12 +467,12 @@
       "order": 13
     },
     {
-      "id": "kn_pharma_ch16",
-      "file": "大三上/药理学/ph_ch16_antiepileptics_anticonvulsants_knowledge.json",
+      "id": "kn_pharma_ch14",
+      "file": "大三上/药理学/ph_ch14_general_anesthetics_knowledge.json",
       "subjectName": "药理学",
-      "chapterName": "第16章 抗癫痫药和抗惊厥药",
-      "testChapterId": "ch_pharm_16",
-      "order": 16
+      "chapterName": "第14章 全身麻醉药",
+      "testChapterId": "ch_pharm_14",
+      "order": 14
     },
     {
       "id": "kn_pharma_ch15",
@@ -371,12 +483,12 @@
       "order": 15
     },
     {
-      "id": "kn_pharma_ch19",
-      "file": "大三上/药理学/ph_ch19_antidepressants_antimanics_knowledge.json",
+      "id": "kn_pharma_ch16",
+      "file": "大三上/药理学/ph_ch16_antiepileptics_anticonvulsants_knowledge.json",
       "subjectName": "药理学",
-      "chapterName": "第19章 治疗抑郁症和躁狂症药",
-      "testChapterId": "ch_pharm_19",
-      "order": 19
+      "chapterName": "第16章 抗癫痫药和抗惊厥药",
+      "testChapterId": "ch_pharm_16",
+      "order": 16
     },
     {
       "id": "kn_pharma_ch17",
@@ -393,6 +505,14 @@
       "chapterName": "第18章 治疗精神病药（抗精神分裂症药）",
       "testChapterId": "ch_pharm_18",
       "order": 18
+    },
+    {
+      "id": "kn_pharma_ch19",
+      "file": "大三上/药理学/ph_ch19_antidepressants_antimanics_knowledge.json",
+      "subjectName": "药理学",
+      "chapterName": "第19章 治疗抑郁症和躁狂症药",
+      "testChapterId": "ch_pharm_19",
+      "order": 19
     },
     {
       "id": "kn_pharma_ch20",
@@ -419,20 +539,20 @@
       "order": 22
     },
     {
-      "id": "kn_pharma_ch24",
-      "file": "大三上/药理学/ph_ch24_antihypertensives_knowledge.json",
-      "subjectName": "药理学",
-      "chapterName": "第24章 抗高血压药",
-      "testChapterId": "ch_pharm_24",
-      "order": 24
-    },
-    {
       "id": "kn_pharma_ch23",
       "file": "大三上/药理学/ph_ch23_ras_inhibitors_knowledge.json",
       "subjectName": "药理学",
       "chapterName": "第23章 肾素-血管紧张素系统抑制药",
       "testChapterId": "ch_pharm_23",
       "order": 23
+    },
+    {
+      "id": "kn_pharma_ch24",
+      "file": "大三上/药理学/ph_ch24_antihypertensives_knowledge.json",
+      "subjectName": "药理学",
+      "chapterName": "第24章 抗高血压药",
+      "testChapterId": "ch_pharm_24",
+      "order": 24
     },
     {
       "id": "kn_pharma_ch25",
@@ -443,14 +563,6 @@
       "order": 25
     },
     {
-      "id": "kn_pharma_ch27",
-      "file": "大三上/药理学/ph_ch27_antianginals_knowledge.json",
-      "subjectName": "药理学",
-      "chapterName": "第27章 抗心绞痛药",
-      "testChapterId": "ch_pharm_27",
-      "order": 27
-    },
-    {
       "id": "kn_pharma_ch26",
       "file": "大三上/药理学/ph_ch26_chf_knowledge.json",
       "subjectName": "药理学",
@@ -459,12 +571,12 @@
       "order": 26
     },
     {
-      "id": "kn_pharma_ch29",
-      "file": "大三上/药理学/ph_ch29_diuretics_knowledge.json",
+      "id": "kn_pharma_ch27",
+      "file": "大三上/药理学/ph_ch27_antianginals_knowledge.json",
       "subjectName": "药理学",
-      "chapterName": "第29章 利尿药",
-      "testChapterId": "ch_pharm_29",
-      "order": 29
+      "chapterName": "第27章 抗心绞痛药",
+      "testChapterId": "ch_pharm_27",
+      "order": 27
     },
     {
       "id": "kn_pharma_ch28",
@@ -473,6 +585,14 @@
       "chapterName": "第28章 抗动脉粥样硬化药",
       "testChapterId": "ch_pharm_28",
       "order": 28
+    },
+    {
+      "id": "kn_pharma_ch29",
+      "file": "大三上/药理学/ph_ch29_diuretics_knowledge.json",
+      "subjectName": "药理学",
+      "chapterName": "第29章 利尿药",
+      "testChapterId": "ch_pharm_29",
+      "order": 29
     },
     {
       "id": "kn_pharma_ch30",
@@ -507,14 +627,6 @@
       "order": 33
     },
     {
-      "id": "kn_pharma_ch36",
-      "file": "大三上/药理学/ph_ch36_bph_ed_knowledge.json",
-      "subjectName": "药理学",
-      "chapterName": "第36章 治疗前列腺增生和勃起功能障碍的药物",
-      "testChapterId": "ch_pharm_36",
-      "order": 36
-    },
-    {
       "id": "kn_pharma_ch34",
       "file": "大三上/药理学/ph_ch34_antihistamines_knowledge.json",
       "subjectName": "药理学",
@@ -523,12 +635,28 @@
       "order": 34
     },
     {
+      "id": "kn_pharma_ch36",
+      "file": "大三上/药理学/ph_ch36_bph_ed_knowledge.json",
+      "subjectName": "药理学",
+      "chapterName": "第36章 治疗前列腺增生和勃起功能障碍的药物",
+      "testChapterId": "ch_pharm_36",
+      "order": 36
+    },
+    {
       "id": "kn_pharma_ch37",
       "file": "大三上/药理学/ph_ch37_corticosteroids_knowledge.json",
       "subjectName": "药理学",
       "chapterName": "第37章 肾上腺皮质激素类药物",
       "testChapterId": "ch_pharm_37",
       "order": 37
+    },
+    {
+      "id": "kn_pharma_ch38",
+      "file": "大三上/药理学/ph_ch38_thyroid_knowledge.json",
+      "subjectName": "药理学",
+      "chapterName": "第38章 甲状腺激素和抗甲状腺药",
+      "testChapterId": "ch_pharm_38",
+      "order": 38
     },
     {
       "id": "kn_pharma_ch39",
@@ -545,14 +673,6 @@
       "chapterName": "第40章 抗骨质疏松药",
       "testChapterId": "ch_pharm_40",
       "order": 40
-    },
-    {
-      "id": "kn_pharma_ch38",
-      "file": "大三上/药理学/ph_ch38_thyroid_knowledge.json",
-      "subjectName": "药理学",
-      "chapterName": "第38章 甲状腺激素和抗甲状腺药",
-      "testChapterId": "ch_pharm_38",
-      "order": 38
     },
     {
       "id": "kn_pharma_ch41",
@@ -619,6 +739,38 @@
       "order": 48
     },
     {
+      "id": "kn_pharma_ch49",
+      "file": "大三上/药理学/ph_ch49_antivirals_knowledge.json",
+      "subjectName": "药理学",
+      "chapterName": "第49章 抗病毒药",
+      "testChapterId": "ch_pharm_49",
+      "order": 49
+    },
+    {
+      "id": "kn_pharma_ch50",
+      "file": "大三上/药理学/ph_ch50_antiparasitics_knowledge.json",
+      "subjectName": "药理学",
+      "chapterName": "第50章 抗寄生虫药",
+      "testChapterId": "ch_pharm_50",
+      "order": 50
+    },
+    {
+      "id": "kn_pharma_ch51",
+      "file": "大三上/药理学/ph_ch51_antineoplastic_knowledge.json",
+      "subjectName": "药理学",
+      "chapterName": "第51章 抗恶性肿瘤药物",
+      "testChapterId": "ch_pharm_51",
+      "order": 51
+    },
+    {
+      "id": "kn_pharma_ch52",
+      "file": "大三上/药理学/ph_ch52_immunomodulators_knowledge.json",
+      "subjectName": "药理学",
+      "chapterName": "第52章 影响免疫功能的药物",
+      "testChapterId": "ch_pharm_52",
+      "order": 52
+    },
+    {
       "id": "kn_diag_ch01",
       "file": "大三上/诊断学/dg_ch01_symptoms_knowledge.json",
       "subjectName": "诊断学",
@@ -633,6 +785,14 @@
       "chapterName": "第三篇 第一至四章 基本检查方法、一般检查与头颈部检查",
       "testChapterId": "ch_diag_02",
       "order": 2
+    },
+    {
+      "id": "kn_diag_ch03",
+      "file": "大三上/诊断学/dg_ch03_lung_pleura_knowledge.json",
+      "subjectName": "诊断学",
+      "chapterName": "第三篇 第五章 胸部检查（肺与胸膜）",
+      "testChapterId": "ch_diag_03",
+      "order": 3
     },
     {
       "id": "kn_diag_ch04",
@@ -683,12 +843,12 @@
       "order": 9
     },
     {
-      "id": "kn_diag_ch03",
-      "file": "大三上/诊断学/dg_ch03_lung_pleura_knowledge.json",
+      "id": "kn_diag_ch10",
+      "file": "大三上/诊断学/dg_ch10_bone_marrow_knowledge.json",
       "subjectName": "诊断学",
-      "chapterName": "第三篇 第五章 胸部检查（肺与胸膜）",
-      "testChapterId": "ch_diag_03",
-      "order": 3
+      "chapterName": "第四篇 第二章 临床血液学检测（二）骨髓细胞学检测",
+      "testChapterId": "ch_diag_10",
+      "order": 10
     },
     {
       "id": "kn_diag_ch11",
@@ -699,12 +859,12 @@
       "order": 11
     },
     {
-      "id": "kn_diag_ch10",
-      "file": "大三上/诊断学/dg_ch10_bone_marrow_knowledge.json",
+      "id": "kn_diag_ch12",
+      "file": "大三上/诊断学/dg_ch12_hemostasis_knowledge.json",
       "subjectName": "诊断学",
-      "chapterName": "第四篇 第二章 临床血液学检测（二）骨髓细胞学检测",
-      "testChapterId": "ch_diag_10",
-      "order": 10
+      "chapterName": "第四篇 第三章 血栓与止血检测",
+      "testChapterId": "ch_diag_12",
+      "order": 12
     },
     {
       "id": "kn_diag_ch13",
@@ -715,14 +875,6 @@
       "order": 13
     },
     {
-      "id": "kn_diag_ch12",
-      "file": "大三上/诊断学/dg_ch12_hemostasis_knowledge.json",
-      "subjectName": "诊断学",
-      "chapterName": "第四篇 第三章 血栓与止血检测",
-      "testChapterId": "ch_diag_12",
-      "order": 12
-    },
-    {
       "id": "kn_diag_ch14",
       "file": "大三上/诊断学/dg_ch14_csf_effusion_knowledge.json",
       "subjectName": "诊断学",
@@ -731,20 +883,20 @@
       "order": 14
     },
     {
-      "id": "kn_diag_ch16",
-      "file": "大三上/诊断学/dg_ch16_liver_function_knowledge.json",
-      "subjectName": "诊断学",
-      "chapterName": "第四篇 第六章 肝病常用的实验室检测",
-      "testChapterId": "ch_diag_16",
-      "order": 16
-    },
-    {
       "id": "kn_diag_ch15",
       "file": "大三上/诊断学/dg_ch15_renal_function_knowledge.json",
       "subjectName": "诊断学",
       "chapterName": "第四篇 第五章 常用肾脏功能实验室检测",
       "testChapterId": "ch_diag_15",
       "order": 15
+    },
+    {
+      "id": "kn_diag_ch16",
+      "file": "大三上/诊断学/dg_ch16_liver_function_knowledge.json",
+      "subjectName": "诊断学",
+      "chapterName": "第四篇 第六章 肝病常用的实验室检测",
+      "testChapterId": "ch_diag_16",
+      "order": 16
     },
     {
       "id": "kn_diag_ch17",
@@ -779,20 +931,20 @@
       "order": 20
     },
     {
-      "id": "kn_diag_ch22",
-      "file": "大三上/诊断学/dg_ch22_clinical_reasoning_knowledge.json",
-      "subjectName": "诊断学",
-      "chapterName": "第七篇 诊断疾病的步骤和临床思维方法",
-      "testChapterId": "ch_diag_22",
-      "order": 22
-    },
-    {
       "id": "kn_diag_ch21",
       "file": "大三上/诊断学/dg_ch21_pft_abg_knowledge.json",
       "subjectName": "诊断学",
       "chapterName": "第五篇 第三章 肺功能检查与血气分析",
       "testChapterId": "ch_diag_21",
       "order": 21
+    },
+    {
+      "id": "kn_diag_ch22",
+      "file": "大三上/诊断学/dg_ch22_clinical_reasoning_knowledge.json",
+      "subjectName": "诊断学",
+      "chapterName": "第七篇 诊断疾病的步骤和临床思维方法",
+      "testChapterId": "ch_diag_22",
+      "order": 22
     },
     {
       "id": "kn_diag_ecg01",
@@ -811,20 +963,20 @@
       "order": 2
     },
     {
-      "id": "kn_diag_ecg04",
-      "file": "大三上/诊断学/kn_dg_ecg04_tachyarrhythmia.json",
-      "subjectName": "诊断学",
-      "chapterName": "心电图（四）：快速型心律失常与预激综合征",
-      "testChapterId": "ch_diag_ecg04",
-      "order": 4
-    },
-    {
       "id": "kn_diag_ecg03",
       "file": "大三上/诊断学/kn_dg_ecg03_ischemia_mi.json",
       "subjectName": "诊断学",
       "chapterName": "心电图专题③：心肌缺血与急性/陈旧性心肌梗死",
       "testChapterId": "ch_diag_ecg03",
       "order": 3
+    },
+    {
+      "id": "kn_diag_ecg04",
+      "file": "大三上/诊断学/kn_dg_ecg04_tachyarrhythmia.json",
+      "subjectName": "诊断学",
+      "chapterName": "心电图（四）：快速型心律失常与预激综合征",
+      "testChapterId": "ch_diag_ecg04",
+      "order": 4
     },
     {
       "id": "kn_diag_ecg05",
@@ -848,15 +1000,7 @@
       "subjectName": "遗传学",
       "chapterName": "绪论（含人类基因与基因组基础）",
       "testChapterId": "ch_gen_00",
-      "order": 106
-    },
-    {
-      "id": "know_gen_03_single_gene",
-      "file": "大三上/遗传学/gen_ch03_single_gene.json",
-      "subjectName": "遗传学",
-      "chapterName": "单基因遗传（第3章）",
-      "testChapterId": "ch_gen_03_single_gene",
-      "order": 9
+      "order": 125
     },
     {
       "id": "kn_gen_ch02",
@@ -873,6 +1017,14 @@
       "chapterName": "第三章 基因突变的分子效应",
       "testChapterId": "ch_gen_03",
       "order": 3
+    },
+    {
+      "id": "know_gen_03_single_gene",
+      "file": "大三上/遗传学/gen_ch03_single_gene.json",
+      "subjectName": "遗传学",
+      "chapterName": "单基因遗传（第3章）",
+      "testChapterId": "ch_gen_03_single_gene",
+      "order": 9
     },
     {
       "id": "know_gen_04_10_polygenic",
@@ -923,20 +1075,20 @@
       "order": 8
     },
     {
-      "id": "kn_gen_ch16_epigenetics",
-      "file": "大三上/遗传学/gen_ch16_epigenetics.json",
-      "subjectName": "遗传学",
-      "chapterName": "表观遗传与表观遗传病（第16章）",
-      "testChapterId": "ch_gen_16_epigenetics",
-      "order": 15
-    },
-    {
       "id": "kn_gen_ch14_birth_defects",
       "file": "大三上/遗传学/gen_ch14_birth_defects.json",
       "subjectName": "遗传学",
       "chapterName": "出生缺陷（第14章）",
       "testChapterId": "ch_gen_14_birth_defects",
       "order": 16
+    },
+    {
+      "id": "kn_gen_ch16_epigenetics",
+      "file": "大三上/遗传学/gen_ch16_epigenetics.json",
+      "subjectName": "遗传学",
+      "chapterName": "表观遗传与表观遗传病（第16章）",
+      "testChapterId": "ch_gen_16_epigenetics",
+      "order": 15
     },
     {
       "id": "know_gen_16_tumor",
@@ -953,6 +1105,22 @@
       "chapterName": "遗传病的诊断（第17章）",
       "testChapterId": "ch_gen_17_diagnosis",
       "order": 17
+    },
+    {
+      "id": "kn_gen_ch18_therapy",
+      "file": "大三上/遗传学/gen_ch18_therapy.json",
+      "subjectName": "遗传学",
+      "chapterName": "遗传病的治疗（第18章）",
+      "testChapterId": "ch_gen_18_therapy",
+      "order": 18
+    },
+    {
+      "id": "kn_gen_ch19_counseling",
+      "file": "大三上/遗传学/gen_ch19_counseling.json",
+      "subjectName": "遗传学",
+      "chapterName": "遗传病的预防与遗传咨询（第20章）",
+      "testChapterId": "ch_gen_19_counseling",
+      "order": 19
     }
   ]
 }

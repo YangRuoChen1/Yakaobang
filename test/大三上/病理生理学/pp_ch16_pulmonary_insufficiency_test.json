@@ -1,0 +1,2165 @@
+{
+  "semesterId": "sem_3a",
+  "semesterName": "大三上",
+  "subjectId": "sub_pathophys",
+  "subjectName": "病理生理学",
+  "chapterId": "ch_pathophys_16",
+  "chapterName": "第十六章 肺功能不全",
+  "order": 14,
+  "questions": [
+    {
+      "id": "pp_ch16_q001",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "诊断呼吸衰竭时，必须排除下列哪项原因所致的低氧血症？",
+      "options": {
+        "A": "肺泡表面活性物质减少",
+        "B": "支气管哮喘",
+        "C": "心内解剖分流或原发性心排血量降低",
+        "D": "胸腔大量积液",
+        "E": "肺动脉栓塞"
+      },
+      "answer": "C",
+      "explanation": "呼吸衰竭的定义限定于外呼吸（肺通气/换气）功能严重障碍。心内解剖分流（如法洛四联症）和原发性心排血量降低属于非外呼吸因素，必须排除。",
+      "keyPoint": "呼衰诊断需排除心内解剖分流与原发性心排血量降低"
+    },
+    {
+      "id": "pp_ch16_q002",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "某人在海平面、静息状态、吸入空气时的动脉血气如下，其中可诊断为Ⅱ型呼吸衰竭的是？",
+      "options": {
+        "A": "PaO2 55 mmHg，PaCO2 32 mmHg",
+        "B": "PaO2 62 mmHg，PaCO2 55 mmHg",
+        "C": "PaO2 58 mmHg，PaCO2 52 mmHg",
+        "D": "PaO2 70 mmHg，PaCO2 40 mmHg",
+        "E": "PaO2 50 mmHg，PaCO2 45 mmHg"
+      },
+      "answer": "C",
+      "explanation": "Ⅱ型呼吸衰竭标准为 PaO2 < 60 mmHg **且** PaCO2 > 50 mmHg。A、E 均为Ⅰ型呼衰；B 项 PaO2 未低于 60 mmHg，不符合呼衰诊断标准；D 为正常范围。",
+      "keyPoint": "Ⅱ型呼衰标准：PaO2<60 mmHg 且 PaCO2>50 mmHg"
+    },
+    {
+      "id": "pp_ch16_q003",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "某登山队员在海拔 5000 米高原静息呼吸空气（假设大气压 400 mmHg，吸入气氧浓度按 0.21 折算相当低氧），此时判断其是否发生呼吸衰竭最适宜的指标是？",
+      "options": {
+        "A": "PaO2 < 60 mmHg",
+        "B": "PaCO2 > 50 mmHg",
+        "C": "RFI = PaO2 / FiO2 ≤ 300",
+        "D": "SaO2 < 90%",
+        "E": "pH < 7.35"
+      },
+      "answer": "C",
+      "explanation": "当 FiO2 不足 20% 或≠20%（如高原环境或正在吸氧治疗）时，需改用呼吸衰竭指数 RFI = PaO2 / FiO2 ≤ 300 作为诊断标准。",
+      "keyPoint": "FiO2≠20%或高原时采用 RFI=PaO2/FiO2≤300"
+    },
+    {
+      "id": "pp_ch16_q004",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "一位电影中的高原气象观测员在高原测得 PaO2 为 30 mmHg，当时 FiO2 折算为 0.20，其 RFI 及判断是否达到呼衰标准分别为？",
+      "options": {
+        "A": "RFI = 150，达到呼衰标准",
+        "B": "RFI = 150，未达到呼衰标准",
+        "C": "RFI = 600，未达到呼衰标准",
+        "D": "RFI = 300，临界未达标",
+        "E": "RFI = 100，达到呼衰标准"
+      },
+      "answer": "A",
+      "explanation": "根据 RFI = PaO2 / FiO2 = 30 / 0.20 = 150 ≤ 300，符合呼吸衰竭诊断标准（取材郭海燕课件《攀登者》徐缨高原肺水肿案例）。",
+      "keyPoint": "RFI 计算：30/0.20=150≤300"
+    },
+    {
+      "id": "pp_ch16_q005",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "根据人卫第10版《病理生理学》教材，正常成人 PaO2 随年龄变化的回归公式是？",
+      "options": {
+        "A": "[(100 - 0.32 × 年龄) ± 4.97] mmHg",
+        "B": "[(100 - 0.50 × 年龄) ± 5.0] mmHg",
+        "C": "[(110 - 0.32 × 年龄) ± 3.0] mmHg",
+        "D": "[(95 - 0.25 × 年龄) ± 4.97] mmHg",
+        "E": "[(100 - 0.10 × 年龄) ± 5.0] mmHg"
+      },
+      "answer": "A",
+      "explanation": "第10版教材原文给出 PaO2 正常值随年龄变化为 [(100 - 0.32 × 年龄) ± 4.97] mmHg，而 PaCO2 极少受年龄影响，维持在 (40 ± 5) mmHg。",
+      "keyPoint": "成人 PaO2 与年龄公式及 PaCO2 恒定性"
+    },
+    {
+      "id": "pp_ch16_q006",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于动脉血 PaCO2 的叙述，下列哪项正确？",
+      "options": {
+        "A": "随年龄增长而明显升高",
+        "B": "正常范围约为 40 ± 5 mmHg",
+        "C": "是反映弥散功能障碍的最佳指标",
+        "D": "单纯肺泡膜增厚必然使其显著升高",
+        "E": "主要受肺血管阻力影响"
+      },
+      "answer": "B",
+      "explanation": "PaCO2 极少受年龄影响，正常范围 40±5 mmHg；它是反映总肺泡通气量变化的最佳指标（PaCO2=0.863×VCO2/VA）。",
+      "keyPoint": "PaCO2 正常值及反映总肺泡通气量的意义"
+    },
+    {
+      "id": "pp_ch16_q007",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "在海平面 37℃ 正常人体内，湿润的气管内吸入气氧分压（PiO2）约为？",
+      "options": {
+        "A": "100 mmHg",
+        "B": "105 mmHg",
+        "C": "120 mmHg",
+        "D": "150 mmHg",
+        "E": "159 mmHg"
+      },
+      "answer": "D",
+      "explanation": "扣减 37℃ 饱和水蒸气压 47 mmHg 后，PiO2 = (760 - 47) × 0.21 ≈ 150 mmHg。159 mmHg 为干燥空气数值（部分课件标注，答题时注意湿润/干燥限定词）。",
+      "keyPoint": "湿润气管内气 PiO2≈150 mmHg vs 干燥空气 159 mmHg"
+    },
+    {
+      "id": "pp_ch16_q008",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于Ⅰ型与Ⅱ型呼吸衰竭的分类及常见原因，下列匹配正确的是？",
+      "options": {
+        "A": "Ⅰ型：COPD——通气障碍为主",
+        "B": "Ⅰ型：ARDS 早期——换气障碍为主",
+        "C": "Ⅱ型：肺纤维化早期——弥散障碍为主",
+        "D": "Ⅱ型：肺栓塞早期——无效腔样通气为主",
+        "E": "Ⅰ型：安眠药过量——中枢抑制为主"
+      },
+      "answer": "B",
+      "explanation": "ARDS 早期以肺换气功能障碍（V/Q 失调为主）引发Ⅰ型呼衰；COPD、安眠药过量均以通气不足致Ⅱ型呼衰；肺纤维化、肺栓塞早期多为Ⅰ型呼衰。",
+      "keyPoint": "Ⅰ型（换气为主）与Ⅱ型（通气为主）代表疾病"
+    },
+    {
+      "id": "pp_ch16_q009",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "按病变部位分类，下列属于中枢性呼吸衰竭原因的是？",
+      "options": {
+        "A": "重症肌无力",
+        "B": "有机磷中毒致呼吸肌麻痹",
+        "C": "脑干损伤及镇静麻醉药中毒",
+        "D": "严重胸廓畸形",
+        "E": "支气管哮喘"
+      },
+      "answer": "C",
+      "explanation": "脑干损伤、脑外伤、镇静安眠麻醉药抑制呼吸中枢属于中枢性呼衰；A、B、D、E 均属外周性病变。",
+      "keyPoint": "中枢性 vs 外周性呼衰病因鉴别"
+    },
+    {
+      "id": "pp_ch16_q010",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "某患者 PaO2 48 mmHg，PaCO2 42 mmHg，同时肺泡气-动脉血氧分压差明显增大。下列哪种说法最准确？",
+      "options": {
+        "A": "属于Ⅱ型呼吸衰竭",
+        "B": "不符合呼吸衰竭标准",
+        "C": "属于低氧血症型呼吸衰竭",
+        "D": "提示存在纯呼吸性酸中毒",
+        "E": "主要由呼吸中枢抑制引起"
+      },
+      "answer": "C",
+      "explanation": "PaO2 < 60 mmHg 且 PaCO2 正常（42 mmHg）符合Ⅰ型（低氧血症型）呼吸衰竭。",
+      "keyPoint": "Ⅰ型呼衰血气判读"
+    },
+    {
+      "id": "pp_ch16_q011",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": true,
+      "stem": "多选：下列关于呼吸衰竭指数（RFI）的描述正确的是？",
+      "options": {
+        "A": "计算公式为 RFI = PaO2 / FiO2",
+        "B": "当 FiO2 ≠ 20%（如吸氧或高原）时适用",
+        "C": "RFI ≤ 300 提示呼吸衰竭",
+        "D": "正常人海平面呼吸空气时 RFI 约 400–500",
+        "E": "RFI 只用于诊断Ⅱ型呼吸衰竭"
+      },
+      "answer": "ABCD",
+      "explanation": "RFI = PaO2 / FiO2 ≤ 300 适用于 FiO2 不足 20% 或≠20% 时；正常人海平面约 80–100 / 0.21 ≈ 380–476（常称 400–500）。RFI 对Ⅰ型和Ⅱ型呼衰均适用。",
+      "keyPoint": "RFI 定义、适用条件与正常范围"
+    },
+    {
+      "id": "pp_ch16_q012",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "正常成人静息状态下，肺泡无效腔气量约占每分总通气量的百分比，及肺泡通气量（VA）约占？",
+      "options": {
+        "A": "10%；90%",
+        "B": "20%；80%",
+        "C": "30%；70%",
+        "D": "50%；50%",
+        "E": "70%；30%"
+      },
+      "answer": "C",
+      "explanation": "正常生理无效腔（VD）约占潮气量/总通气量的 30%，有效通气量（肺泡通气量 VA）约占 70%（约 4 L/min）。",
+      "keyPoint": "生理无效腔 30% 与有效通气量 70%"
+    },
+    {
+      "id": "pp_ch16_q013",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列哪项**不是**限制性通气不足的原因？",
+      "options": {
+        "A": "肺泡表面活性物质减少",
+        "B": "大量胸腔积液或气胸",
+        "C": "渐冻症（肌萎缩侧索硬化）累及呼吸肌",
+        "D": "气管分叉以上胸外段声带麻痹",
+        "E": "严重肺纤维化与胸廓畸形"
+      },
+      "answer": "D",
+      "explanation": "声带麻痹引起胸外中央气道狭窄，属于**阻塞性通气不足**（吸气性呼吸困难）。其余四项均使吸气时肺泡扩张受限，属限制性通气不足。",
+      "keyPoint": "限制性 vs 阻塞性通气不足病因鉴别"
+    },
+    {
+      "id": "pp_ch16_q014",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "决定肺静态顺应性的主要因素是？",
+      "options": {
+        "A": "气道阻力",
+        "B": "肺弹性回缩力（肺弹性）",
+        "C": "血液黏度",
+        "D": "呼吸频率",
+        "E": "潮气量大小"
+      },
+      "answer": "B",
+      "explanation": "静态肺顺应性主要反映肺组织的弹性（弹性阻力）；动态顺应性则同时受肺弹性和气道阻力双重影响。",
+      "keyPoint": "静态顺应性 vs 动态顺应性"
+    },
+    {
+      "id": "pp_ch16_q015",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于正常人气道阻力的分布，下列说法正确的是？",
+      "options": {
+        "A": "正常气道阻力约为 0.75–2.25 mmHg·s/L，吸气高于呼气",
+        "B": "内径 >2 mm 的大气道占总阻力 >80%",
+        "C": "内径 <2 mm 的小气道占总阻力 >80%",
+        "D": "气道阻力最主要受气道长度影响",
+        "E": "外周小气道有完整软骨环支撑"
+      },
+      "answer": "B",
+      "explanation": "成人气道阻力正常 0.75–2.25 mmHg·s/L，**呼气略高于吸气**；>2 mm 大气道占总阻力 >80%，<2 mm 小气道无软骨支撑且总截面积大、占阻力 <20%。影响阻力的最主要因素是气道内径。",
+      "keyPoint": "气道阻力正常值及大/小气道占比"
+    },
+    {
+      "id": "pp_ch16_q016",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "某儿童误吸花生米卡在喉部（气管分叉以上胸外段），查体可见胸骨上窝、锁骨上窝和肋间隙凹陷（三凹征）伴吸气性喉鸣，其机制是？",
+      "options": {
+        "A": "呼气时胸膜腔内压大于气道内压",
+        "B": "吸气时气道内压低于大气压",
+        "C": "用力呼气时等压点上移至小气道",
+        "D": "肺泡表面活性物质大量破坏",
+        "E": "肺顺应性显著升高"
+      },
+      "answer": "B",
+      "explanation": "中央气道胸外段阻塞时，吸气相气道内压低于大气压（Ptr < Patm），阻塞处气道被进一步压扁，表现为吸气性呼吸困难与三凹征。",
+      "keyPoint": "胸外中央气道阻塞→吸气性呼吸困难机制"
+    },
+    {
+      "id": "pp_ch16_q017",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "讲义总结的鉴别小技巧：“只要阻塞气道位于胸膜腔以内，多表现为______；只要位于胸外（脖子以上），多表现为______。”",
+      "options": {
+        "A": "吸气性呼吸困难；呼气性呼吸困难",
+        "B": "呼气性呼吸困难；吸气性呼吸困难",
+        "C": "潮式呼吸；间歇呼吸",
+        "D": "浅快呼吸；深慢呼吸",
+        "E": "混合性呼吸困难；吸气性呼吸困难"
+      },
+      "answer": "B",
+      "explanation": "胸内中央气道及外周小气道受呼气时增高的胸膜腔内压压迫，均表现为呼气性呼吸困难；胸外段（声带、喉头等）吸气时受大气压压迫，表现为吸气性呼吸困难。",
+      "keyPoint": "胸内呼气性、胸外吸气性秒记规律"
+    },
+    {
+      "id": "pp_ch16_q018",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "正常人用力呼气时，“等压点（equal pressure point）”位于？",
+      "options": {
+        "A": "呼吸性细支气管",
+        "B": "终末细支气管",
+        "C": "有软骨环支撑的大气道",
+        "D": "肺泡囊开口处",
+        "E": "肺泡壁"
+      },
+      "answer": "C",
+      "explanation": "正常人用力呼气时，等压点位于有软骨环支撑的大气道，不易发生塌陷闭合；慢性支气管炎或肺气肿时，等压点上移至无软骨支撑的小气道而导致闭合。",
+      "keyPoint": "等压点正常位置与病理性上移"
+    },
+    {
+      "id": "pp_ch16_q019",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "肺气肿患者用力呼气时等压点上移至小气道的核心原因包括？",
+      "options": {
+        "A": "弹性纤维降解致肺回缩力下降、胸内压升高压迫小气道",
+        "B": "肺泡扩大数量减少致肺泡附着点减少、牵拉力降低",
+        "C": "抗蛋白酶活性过度增强",
+        "D": "A 和 B 均正确",
+        "E": "A 和 C 均正确"
+      },
+      "answer": "D",
+      "explanation": "肺气肿是蛋白酶↑/抗蛋白酶↓导致弹性纤维降解，肺泡弹性回缩力↓、胸膜腔内压↑压迫小气道；同时肺泡扩大数量↓，细支气管壁肺泡附着点减少、牵拉力下降。",
+      "keyPoint": "肺气肿等压点上移两大机制"
+    },
+    {
+      "id": "pp_ch16_q020",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "慢性支气管炎患者发生呼气性呼吸困难的机制，下列哪项**错误**？",
+      "options": {
+        "A": "黏液腺增生与管壁炎性充血水肿致管腔狭窄",
+        "B": "气道高反应性与炎性介质引起支气管痉挛",
+        "C": "气道炎症使肺泡表面活性物质增加",
+        "D": "周围组织增生纤维化压迫小气道",
+        "E": "黏痰堵塞及等压点上移至无软骨小气道"
+      },
+      "answer": "C",
+      "explanation": "气道炎症会使表面活性物质**减少**，表面张力增加，加重小气道缩小阻塞，而非增加。",
+      "keyPoint": "慢性支气管炎导致小气道阻塞的5大机制"
+    },
+    {
+      "id": "pp_ch16_q021",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "已知某患者安静时每分钟产 CO2 量（VCO2）为 200 mL/min，有效肺泡通气量（VA）由正常的 4 L/min 降至 2 L/min（呼吸商 R=0.8），其 PaCO2 理论值约为？",
+      "options": {
+        "A": "43.2 mmHg",
+        "B": "60.0 mmHg",
+        "C": "86.3 mmHg",
+        "D": "100.0 mmHg",
+        "E": "50.0 mmHg"
+      },
+      "answer": "C",
+      "explanation": "代入公式 PaCO2 = 0.863 × VCO2 / VA = 0.863 × 200 / 2 = 86.3 mmHg。肺泡通气量减半，PaCO2 翻倍（>80 mmHg，可致 CO2 麻醉）。",
+      "keyPoint": "PaCO2 = 0.863×VCO2/VA 计算"
+    },
+    {
+      "id": "pp_ch16_q022",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "单纯肺泡通气不足时，动脉血 PaCO2 的增值（ΔPaCO2↑）与 PaO2 的降值（ΔPaO2↓）之比约等于？",
+      "options": {
+        "A": "0.5",
+        "B": "呼吸商 R（约 0.8）",
+        "C": "1.2",
+        "D": "20",
+        "E": "24"
+      },
+      "answer": "B",
+      "explanation": "由肺泡气公式 PAO2 = PiO2 - PACO2/R 可推知 ΔPaCO2↑ / ΔPaO2↓ ≈ R（呼吸商，约 0.8）。两者成比例/平行变化。",
+      "keyPoint": "单纯通气不足血气变化比例=呼吸商R"
+    },
+    {
+      "id": "pp_ch16_q023",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "某患者海平面吸入空气（PiO2 = 150 mmHg），呼吸商 R = 0.8，若测得其肺泡气 PACO2 = 64 mmHg，则其肺泡气 PAO2 约为？",
+      "options": {
+        "A": "50 mmHg",
+        "B": "60 mmHg",
+        "C": "70 mmHg",
+        "D": "86 mmHg",
+        "E": "102 mmHg"
+      },
+      "answer": "C",
+      "explanation": "PAO2 = PiO2 - PACO2 / R = 150 - 64 / 0.8 = 150 - 80 = 70 mmHg。",
+      "keyPoint": "肺泡气公式 PAO2 = PiO2 - PACO2/R 计算"
+    },
+    {
+      "id": "pp_ch16_q024",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "在肺通气功能评价指标中，最适宜用于早期评价**小气道（<2 mm）功能**的指标是？",
+      "options": {
+        "A": "每分通气量（VE）",
+        "B": "用力肺活量（FVC）",
+        "C": "最大呼气中段流量（MMEF 25%–75%）",
+        "D": "第一秒用力呼气容积（FEV1）",
+        "E": "潮气量（VT）"
+      },
+      "answer": "C",
+      "explanation": "李志刚 2026 课件明确强调：MMEF 25%–75% 是评价小气道功能的最佳指标；FEV1% = FEV1/FVC×100% 反映气道阻力。",
+      "keyPoint": "MMEF 25%-75% 为评价小气道功能最佳指标"
+    },
+    {
+      "id": "pp_ch16_q025",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "某患者出现严重低钾血症合并重度酸中毒导致呼吸肌无力，进而发生呼吸衰竭。其最可能的通气障碍类型与血气特征是？",
+      "options": {
+        "A": "阻塞性通气不足；PaO2↓，PaCO2↓",
+        "B": "限制性通气不足；PaO2↓，PaCO2↑",
+        "C": "弥散障碍；PaO2↓，PaCO2 正常",
+        "D": "无效腔样通气；PaO2↓，PaCO2↓",
+        "E": "真性分流；PaO2↓，PaCO2 正常"
+      },
+      "answer": "B",
+      "explanation": "低钾、酸中毒引起呼吸肌无力，属于限制性通气不足，导致肺泡总通气量下降，表现为 PaO2↓ 且 PaCO2↑（Ⅱ型呼衰）。",
+      "keyPoint": "呼吸肌无力→限制性通气不足→Ⅱ型呼衰"
+    },
+    {
+      "id": "pp_ch16_q026",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": true,
+      "stem": "多选：下列因素中，哪些会导致限制性通气不足？",
+      "options": {
+        "A": "安眠药/麻醉药抑制呼吸中枢",
+        "B": "连枷胸（多发肋骨骨折）",
+        "C": "胸膜广泛纤维化",
+        "D": "张力性气胸",
+        "E": "肺泡表面活性物质减少"
+      },
+      "answer": "ABCDE",
+      "explanation": "以上五项分别通过呼吸肌活动障碍（A）、胸廓顺应性降低（B、C）、胸腔压迫（D）、肺顺应性降低（E）导致吸气时肺泡扩张受限。",
+      "keyPoint": "限制性通气不足 4 大类原因"
+    },
+    {
+      "id": "pp_ch16_q027",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "呼吸膜上 CO2 的弥散能力约是 O2 的多少倍？其在水中的溶解度约是 O2 的多少倍？",
+      "options": {
+        "A": "20 倍；24 倍",
+        "B": "24 倍；20 倍",
+        "C": "10 倍；12 倍",
+        "D": "5 倍；8 倍",
+        "E": "15 倍；20 倍"
+      },
+      "answer": "A",
+      "explanation": "CO2 在水中溶解度约是 O2 的 24 倍，综合分子量平方根比值（√32/√44）后，弥散速率常数 DC(CO2):DC(O2) ≈ 20:1。",
+      "keyPoint": "CO2 与 O2 溶解度(24:1)与弥散能力(20:1)差异"
+    },
+    {
+      "id": "pp_ch16_q028",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "成人肺泡总面积约为 80 m²，平静呼吸时参与换气的面积约为？通常需减少多少以上才会出现换气功能障碍？",
+      "options": {
+        "A": "20 m²；30%",
+        "B": "35–40 m²；50%（一半以上）",
+        "C": "60 m²；25%",
+        "D": "70 m²；10%",
+        "E": "10 m²；80%"
+      },
+      "answer": "B",
+      "explanation": "教材第10版原文：正常成人肺泡总面积约 80 m²，静息时参与换气面积 35–40 m²，由于储备量大，减少一半以上才会发生换气功能障碍。",
+      "keyPoint": "肺泡面积储备量与弥散障碍阈值"
+    },
+    {
+      "id": "pp_ch16_q029",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "正常静息状态下，肺毛细血管血液流经肺泡的接触时间及完成气体交换所需时间分别为？",
+      "options": {
+        "A": "0.25 s；0.75 s",
+        "B": "0.75 s；0.25 s",
+        "C": "1.50 s；0.50 s",
+        "D": "0.50 s；0.50 s",
+        "E": "2.00 s；0.75 s"
+      },
+      "answer": "B",
+      "explanation": "静息时血流通过肺毛细血管需 0.75 s，完成气体交换仅需 0.25 s，故弥散时间储备充足；仅在运动/心排血量↑使血流加快缩短接触时间时才易暴露低氧血症。",
+      "keyPoint": "弥散接触时间 0.75 s vs 交换完成 0.25 s"
+    },
+    {
+      "id": "pp_ch16_q030",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "单纯弥散障碍（如肺间质纤维化早期）患者的典型血气变化是？",
+      "options": {
+        "A": "PaO2↓，PaCO2↑",
+        "B": "PaO2↓，PaCO2 正常或↓",
+        "C": "PaO2 正常，PaCO2↑",
+        "D": "PaO2↑，PaCO2↓",
+        "E": "PaO2 与 PaCO2 均明显升高"
+      },
+      "answer": "B",
+      "explanation": "因 CO2 弥散速度远快于 O2（约 20 倍），只要肺泡通气量正常即可维持 PaCO2 正常；若因缺氧代偿性过度通气，PaCO2 反而降低。",
+      "keyPoint": "弥散障碍仅致 PaO2↓，不致 PaCO2↑"
+    },
+    {
+      "id": "pp_ch16_q031",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列哪项是肺换气功能障碍导致呼吸衰竭**最常见、最重要**的机制？",
+      "options": {
+        "A": "单纯弥散障碍",
+        "B": "肺泡通气/血流比例失调",
+        "C": "解剖分流增加",
+        "D": "呼吸膜面积减少",
+        "E": "弥散时间缩短"
+      },
+      "answer": "B",
+      "explanation": "教材与课件均明确强调：肺泡通气/血流比例（V/Q）失调是肺换气障碍（也是 ARDS 等疾病）中最常见、最重要的机制。",
+      "keyPoint": "V/Q 失调是最常见最重要的换气障碍机制"
+    },
+    {
+      "id": "pp_ch16_q032",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "正常人直立体位时，由于重力影响，肺尖、中肺、肺底的通气/血流比值（VA/Q）大约分别是？",
+      "options": {
+        "A": "肺尖 0.6；中肺 1.0；肺底 3.0",
+        "B": "肺尖 3.0；中肺 1.0；肺底 0.6",
+        "C": "肺尖 1.0；中肺 0.8；肺底 0.6",
+        "D": "肺尖 2.0；中肺 1.0；肺底 1.0",
+        "E": "全肺均匀均为 0.8"
+      },
+      "answer": "B",
+      "explanation": "直立体位下肺尖胸内负压大（<-10 cmH2O）、扩张大、血流极少，VA/Q=0.6/0.2=3.0；中肺 1.0/1.0=1.0；肺底负压小（>-2.5 cmH2O）、顺应性高，VA/Q=2.4/3.8≈0.6。",
+      "keyPoint": "直立体位重力分布使 VA/Q 自肺尖至肺底递减"
+    },
+    {
+      "id": "pp_ch16_q033",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "“功能性分流（静脉血掺杂）”指的是下列哪种病理生理变化？",
+      "options": {
+        "A": "VA/Q > 0.8，部分肺泡血流不足",
+        "B": "VA/Q < 0.8，部分肺泡通气不足",
+        "C": "静脉血直接经支气管静脉流入肺静脉",
+        "D": "吸入纯氧后 PaO2 毫无升高",
+        "E": "生理无效腔高达 60%–70%"
+      },
+      "answer": "B",
+      "explanation": "部分肺泡通气不足使 VA/Q < 0.8（甚至 <0.1），流经的静脉血未充分氧合即掺入动脉血，类似动静脉短路，称功能性分流。正常占肺血流 3%，严重 COPD 可达 30%–50%。",
+      "keyPoint": "功能性分流 = 部分肺泡通气不足 (VA/Q<0.8)"
+    },
+    {
+      "id": "pp_ch16_q034",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列哪种疾病主要引起“无效腔样通气”（VA/Q 显著增大）？",
+      "options": {
+        "A": "肺动脉栓塞与 DIC",
+        "B": "支气管哮喘急性发作",
+        "C": "肺泡水肿",
+        "D": "肺叶切除",
+        "E": "支气管扩张症"
+      },
+      "answer": "A",
+      "explanation": "肺动脉栓塞、DIC、肺动脉炎、肺血管收缩引起部分肺泡血流不足，使该区 VA/Q > 0.8，肺泡通气不能被充分利用，称为无效腔样通气。",
+      "keyPoint": "无效腔样通气代表病因：肺栓塞/DIC"
+    },
+    {
+      "id": "pp_ch16_q035",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "V/Q 失调时，健肺代偿性过度通气能够代偿排出多余 CO2，却不能代偿提高动脉血氧含量，其根本原因是？",
+      "options": {
+        "A": "CO2 分子量小于 O2",
+        "B": "氧离曲线有平台期（HbO2 饱和度封顶），而 CO2 解离曲线陡直无饱和限制",
+        "C": "健肺没有血流灌注",
+        "D": "血红蛋白对 CO2 亲和力大于 O2",
+        "E": "O2 在水中溶解度大于 CO2"
+      },
+      "answer": "B",
+      "explanation": "每 100 mL 血从静脉→动脉可释放约 8 mL CO2（曲线陡直无平台），而结合 O2 仅约 3–5 mL 且受 HbO2 饱和度封顶平台限制，故健肺无法“多带氧”来弥补病肺缺氧。",
+      "keyPoint": "O2 vs CO2 解离曲线形态差异解释 V/Q 失调血气"
+    },
+    {
+      "id": "pp_ch16_q036",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "某肺不张患者血气结果为 PAO2 = 102 mmHg，PaO2 = 60 mmHg，PaCO2 = 40 mmHg。为鉴别其是否存在**真性（解剖）分流**与**功能性分流**，最可靠的床旁试验是？",
+      "options": {
+        "A": "观察是否有三凹征",
+        "B": "吸入纯氧（15 min）观察 PaO2 是否明显升高",
+        "C": "静脉滴注碳酸氢钠",
+        "D": "测定血清钾和氯",
+        "E": "让患者剧烈咳嗽"
+      },
+      "answer": "B",
+      "explanation": "吸入纯氧后，功能性分流患者的 PaO2 会**明显升高**（通气虽差但肺泡内 PO2 大幅提高）；而真性/解剖分流患者的血流完全绕开通气肺泡，PaO2 **升高不明显/不被纠正**。",
+      "keyPoint": "吸纯氧试验鉴别功能性分流与真性分流"
+    },
+    {
+      "id": "pp_ch16_q037",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列哪种情况属于“解剖分流（真性分流）增加”？",
+      "options": {
+        "A": "支气管哮喘",
+        "B": "支气管扩张症及完全无通气但有血流的肺实变/肺不张",
+        "C": "肺动脉主干栓塞",
+        "D": "肺间质纤维化",
+        "E": "肺血管痉挛"
+      },
+      "answer": "B",
+      "explanation": "正常解剖分流占心输出量 2%–3%（支气管静脉和肺内动静脉吻合支）。支气管扩张症时吻合支开放，肺实变/肺不张时病肺完全无通气但仍有血流，均致真性分流增加。",
+      "keyPoint": "真性分流（解剖分流）常见疾病"
+    },
+    {
+      "id": "pp_ch16_q038",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": true,
+      "stem": "多选：关于部分肺泡血流不足（无效腔样通气）的叙述，正确的有？",
+      "options": {
+        "A": "常见于肺动脉栓塞、肺内 DIC、肺动脉炎",
+        "B": "病变区 VA/Q > 0.8，甚至可高达 10 以上",
+        "C": "疾病时功能性无效腔 VD/VT 可从正常 30% 增至 60%–70%",
+        "D": "混合后动脉血必然表现为 PaO2↓，PaCO2 取决于健肺代偿",
+        "E": "病变区肺泡气 PO2 降低、PCO2 升高"
+      },
+      "answer": "ABCD",
+      "explanation": "部分肺泡血流不足时，该区肺泡气几乎不与静脉血交换，故病变区肺泡气 PO2 接近吸入气（**升高**）、PCO2 接近吸入气（**降低**），E 项说反了！",
+      "keyPoint": "无效腔样通气特点与常见误区（E项方向）"
+    },
+    {
+      "id": "pp_ch16_q039",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "在肺泡通气/血流比值失调中，如果**总肺泡通气量**严重下降或代偿失调（如严重功能性分流），患者血气可演变为？",
+      "options": {
+        "A": "PaO2 正常，PaCO2 正常",
+        "B": "PaO2↓，PaCO2↓",
+        "C": "PaO2↓，PaCO2↑（Ⅱ型呼衰）",
+        "D": "PaO2↑，PaCO2↑",
+        "E": "PaO2 正常，PaCO2↓"
+      },
+      "answer": "C",
+      "explanation": "轻中度 V/Q 失调靠健肺代偿常为Ⅰ型呼衰（PaCO2 正常或降低）；但严重分流或代偿衰竭致总通气不足时，PaCO2 也会升高，表现为Ⅱ型呼衰。",
+      "keyPoint": "严重 V/Q 失调可致 PaCO2 升高"
+    },
+    {
+      "id": "pp_ch16_q040",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "ARDS（急性呼吸窘迫综合征）的特征性病理改变**不包括**？",
+      "options": {
+        "A": "肺泡上皮与血管内皮损伤",
+        "B": "肺泡膜通透性增加",
+        "C": "大量中性粒细胞浸润",
+        "D": "肺泡内透明膜形成",
+        "E": "肺血管床平滑肌普遍萎缩变薄"
+      },
+      "answer": "E",
+      "explanation": "ARDS 病理核心是急性弥漫性肺泡损伤（DAD）：上皮/内皮损伤、通透性↑、大量 PMN 浸润、肺透明膜形成。并非血管平滑肌萎缩。",
+      "keyPoint": "ARDS 特征性病理改变"
+    },
+    {
+      "id": "pp_ch16_q041",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "ARDS 导致呼吸衰竭的**最主要发病机制**是？",
+      "options": {
+        "A": "肺泡透明膜致单纯弥散障碍",
+        "B": "肺泡通气血流比例（V/Q）失调",
+        "C": "气道等压点上移",
+        "D": "呼吸中枢抑制",
+        "E": "解剖分流单独作用"
+      },
+      "answer": "B",
+      "explanation": "教材第10版明确指出：在 ARDS 致呼衰的四大机制（弥散、功能分流、真性分流、无效腔样通气）中，**肺泡通气血流比例失调是最主要发病机制**。",
+      "keyPoint": "ARDS 致呼衰最主要机制=V/Q 失调"
+    },
+    {
+      "id": "pp_ch16_q042",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "ARDS 早期患者常表现为明显呼吸窘迫、呼吸加深加快及 PaCO2 降低（Ⅰ型呼衰），其主要神经反射机制是？",
+      "options": {
+        "A": "肺牵张感受器受到抑制",
+        "B": "低氧刺激外周化学感受器 + 肺充血水肿刺激肺毛细血管旁感受器（J 感受器）",
+        "C": "高碳酸血症直接兴奋中枢化学感受器",
+        "D": "脑干呼吸中枢直接受炎症破坏",
+        "E": "膈肌麻痹"
+      },
+      "answer": "B",
+      "explanation": "低氧（PaO2↓）刺激颈动脉体/主动脉体化学感受器，以及肺充血水肿刺激 J 感受器，反射性引起呼吸加深加快，导致呼吸窘迫与 PaCO2↓。",
+      "keyPoint": "ARDS 早期 J 感受器刺激致Ⅰ型呼衰"
+    },
+    {
+      "id": "pp_ch16_q043",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列关于 ARDS 晚期/极端严重病例血气变化的说法，正确的是？",
+      "options": {
+        "A": "永远保持Ⅰ型呼衰，不会出现 CO2 潴留",
+        "B": "可因病变广泛致肺总通气量减少，加重为Ⅱ型呼衰",
+        "C": "PaO2 会自行恢复正常",
+        "D": "只表现为单纯呼碱",
+        "E": "不会并发酸碱失衡"
+      },
+      "answer": "B",
+      "explanation": "极端严重 ARDS 患者由于肺部病变广泛、呼吸肌疲劳，总肺泡通气量减少，可从Ⅰ型呼衰加重演变为Ⅱ型呼衰（PaCO2↑）。",
+      "keyPoint": "ARDS 极重期Ⅰ型→Ⅱ型演变"
+    },
+    {
+      "id": "pp_ch16_q044",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "COPD（慢性阻塞性肺疾病）的共同病理特征是？",
+      "options": {
+        "A": "肺泡内透明膜形成",
+        "B": "直径 <2 mm 的小气道阻塞和阻力增高",
+        "C": "气管软骨环先天缺失",
+        "D": "肺毛细血管床广泛扩张",
+        "E": "单纯肺间质肉芽肿"
+      },
+      "answer": "B",
+      "explanation": "COPD 由慢性支气管炎和肺气肿引起，其共同特征是管径 <2 mm 的小气道阻塞和阻力增高，也是引起慢性呼吸衰竭最常见的原因。",
+      "keyPoint": "COPD 共同特征：<2 mm 小气道阻塞"
+    },
+    {
+      "id": "pp_ch16_q045",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "2018 年我国肺部疾病流行病学调查显示，我国 20 岁及以上、40 岁及以上成人 COPD 患病率分别约为？",
+      "options": {
+        "A": "2.1%；5.4%",
+        "B": "8.6%；13.7%",
+        "C": "15.2%；25.0%",
+        "D": "4.0%；8.0%",
+        "E": "10.0%；20.0%"
+      },
+      "answer": "B",
+      "explanation": "人卫第10版教材原文数据：我国 COPD 患者接近 1 亿，20 岁及以上患病率 8.6%，40 岁以上高达 13.7%。",
+      "keyPoint": "我国 COPD 流行病学数据（第10版）"
+    },
+    {
+      "id": "pp_ch16_q046",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": true,
+      "stem": "多选：下列哪些因素属于 ARDS 的间接损伤核心机制（口诀“激氧栓通”）？",
+      "options": {
+        "A": "激活单核-巨噬细胞、中性粒细胞与血小板",
+        "B": "PMN 释放氧自由基、蛋白酶及炎症介质",
+        "C": "促凝活性增强导致肺内微血栓形成",
+        "D": "肺泡-毛细血管膜通透性增高、肺水肿",
+        "E": "肺血管弹性纤维完全正常"
+      },
+      "answer": "ABCD",
+      "explanation": "“激氧栓通”概括了 ARDS 肺内炎症失控与微血栓致毛细血管膜通透性增高的核心链条。",
+      "keyPoint": "ARDS 炎症失控机制（激氧栓通）"
+    },
+    {
+      "id": "pp_ch16_q047",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": true,
+      "stem": "多选：COPD 导致慢性呼吸衰竭的发病机制包括下列哪几项？",
+      "options": {
+        "A": "阻塞性通气障碍（管壁肿胀、痉挛、堵塞、等压点上移）",
+        "B": "限制性通气障碍（表面活性物质↓、呼吸肌疲劳衰竭）",
+        "C": "弥散功能障碍（肺泡壁破坏面积减少、炎性增厚）",
+        "D": "肺泡通气与血流比例失调（低通气与低血流并存）",
+        "E": "单纯呼吸中枢抑制"
+      },
+      "answer": "ABCD",
+      "explanation": "COPD 致呼衰是阻、限、弥、V/Q 四大机制共同作用的结果。",
+      "keyPoint": "COPD 致呼衰四大机制"
+    },
+    {
+      "id": "pp_ch16_q048",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": true,
+      "stem": "多选：下列属于 COPD 发生发展的核心机制的是？",
+      "options": {
+        "A": "炎症反应（杯状细胞化生与黏液高分泌）",
+        "B": "氧化应激（ROS/NO 等氧化物增加）",
+        "C": "蛋白酶-抗蛋白酶失衡",
+        "D": "营养不良、自主神经失调及气温变化等其他因素",
+        "E": "先天性肺动静脉瘘"
+      },
+      "answer": "ABCD",
+      "explanation": "教材总结 COPD 发生机制包括炎症反应、氧化应激、蛋白酶-抗蛋白酶失衡及其他机制（营养不良、自主神经失调、气温变化）。",
+      "keyPoint": "COPD 发生发展的 4 大机制"
+    },
+    {
+      "id": "pp_ch16_q049",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "呼吸衰竭患者临床上**最多见**的酸碱平衡紊乱类型是？",
+      "options": {
+        "A": "单纯代谢性碱中毒",
+        "B": "单纯呼吸性酸中毒",
+        "C": "混合性酸碱平衡紊乱",
+        "D": "单纯代谢性酸中毒",
+        "E": "单纯呼吸性碱中毒"
+      },
+      "answer": "C",
+      "explanation": "呼衰常同时合并缺氧（代酸）、通气障碍（呼酸/呼碱）或医源性干预（代碱/呼碱），因此混合性酸碱平衡紊乱最多见。",
+      "keyPoint": "呼衰以混合性酸碱紊乱最多见"
+    },
+    {
+      "id": "pp_ch16_q050",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "Ⅱ型呼吸衰竭患者最典型的混合性酸碱失衡组合是？",
+      "options": {
+        "A": "呼酸 + 代酸",
+        "B": "呼碱 + 代碱",
+        "C": "呼碱 + 代酸",
+        "D": "呼酸 + 呼碱",
+        "E": "高氯性代碱 + 呼碱"
+      },
+      "answer": "A",
+      "explanation": "Ⅱ型呼衰存在 CO2 潴留（呼酸），且常因严重缺氧无氧酵解（乳酸↑）或肾功障碍出现代酸，故典型组合为呼酸 + 代酸。",
+      "keyPoint": "Ⅱ型呼衰典型紊乱=呼酸+代酸"
+    },
+    {
+      "id": "pp_ch16_q051",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "呼吸性酸中毒患者发生低氯血症（血 [Cl⁻]↓）的两大机制是？",
+      "options": {
+        "A": "红细胞 HCO3⁻/Cl⁻ 交换使 Cl⁻ 入胞；肾产 NH3↑，尿排 NH4Cl/NaCl↑",
+        "B": "胃酸大量分泌；皮肤出汗增多",
+        "C": "肠道 Cl⁻ 吸收障碍；ADH 分泌减少",
+        "D": "红细胞 Cl⁻ 大量出胞；肾排 Cl⁻ 减少",
+        "E": "血浆白蛋白稀释效应"
+      },
+      "answer": "A",
+      "explanation": "CO2 入 RBC 生成 HCO3⁻ 后与 Cl⁻ 交换入胞（氯转移）；同时肾代偿产 NH3 增加、重吸收 NaHCO3 增加，尿中排出 NH4Cl 和 NaCl 增多，双重导致血 Cl⁻↓。",
+      "keyPoint": "呼酸致低氯血症的两大机制"
+    },
+    {
+      "id": "pp_ch16_q052",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "某Ⅱ型呼衰患者同时存在**呼吸性酸中毒合并代谢性酸中毒**，其血氯（[Cl⁻]）浓度最可能表现为？",
+      "options": {
+        "A": "必然显著升高",
+        "B": "必然显著降低",
+        "C": "可能处于正常范围",
+        "D": "必然为零",
+        "E": "仅与血钠成正比"
+      },
+      "answer": "C",
+      "explanation": "呼酸使血 Cl⁻ 降低，而高氯性代酸使血 Cl⁻ 升高，两者作用方向相反相互抵消，故血 Cl⁻ 可表现为正常（高频选择题陷阱）。",
+      "keyPoint": "呼酸+代酸时血 Cl⁻ 可正常"
+    },
+    {
+      "id": "pp_ch16_q053",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "Ⅰ型呼吸衰竭早期（如 ARDS 早期）因缺氧过度通气引起呼吸性碱中毒时，其电解质变化趋势为？",
+      "options": {
+        "A": "血 K⁺↑，血 Cl⁻↓",
+        "B": "血 K⁺↓，血 Cl⁻↑",
+        "C": "血 K⁺↑，血 Cl⁻↑",
+        "D": "血 K⁺↓，血 Cl⁻↓",
+        "E": "血 K⁺ 正常，血 Cl⁻ 正常"
+      },
+      "answer": "B",
+      "explanation": "呼碱时细胞内 H⁺ 出胞、K⁺ 入胞致低钾血症；HCO3⁻/Cl⁻ 交换与肾代偿方向与呼酸相反，致高氯血症（血 Cl⁻↑）。（注：《病生讲义》p.61 误印为 Cl⁻↓，考试以机制为准。）",
+      "keyPoint": "呼碱电解质变化：K⁺↓、Cl⁻↑"
+    },
+    {
+      "id": "pp_ch16_q054",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "某慢性呼衰患者给予过度机械通气及大量呋塞米利尿后，最容易诱发哪种医源性酸碱紊乱？",
+      "options": {
+        "A": "呼酸 + 代酸",
+        "B": "呼碱 + 代碱",
+        "C": "单纯高氯性代酸",
+        "D": "单纯呼酸",
+        "E": "乳酸酸中毒"
+      },
+      "answer": "B",
+      "explanation": "人工呼吸机过度通气排 CO2 过多致医源性呼碱；过量排钾利尿剂及 NaHCO3 治疗易诱发医源性代碱。",
+      "keyPoint": "医源性呼碱与代碱诱因"
+    },
+    {
+      "id": "pp_ch16_q055",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "低氧血症（PaO2↓）与高碳酸血症（PaCO2↑）分别在超过下列哪个阈值时会由**兴奋**转为**直接抑制**呼吸中枢？",
+      "options": {
+        "A": "PaO2 < 60 mmHg；PaCO2 > 50 mmHg",
+        "B": "PaO2 < 30 mmHg；PaCO2 > 80 mmHg",
+        "C": "PaO2 < 45 mmHg；PaCO2 > 60 mmHg",
+        "D": "PaO2 < 50 mmHg；PaCO2 > 100 mmHg",
+        "E": "PaO2 < 20 mmHg；PaCO2 > 50 mmHg"
+      },
+      "answer": "B",
+      "explanation": "PaO2 30–60 mmHg 经外周化感器兴奋呼吸，**<30 mmHg** 直接抑制中枢；PaCO2 50–80 mmHg 经中枢化感器兴奋呼吸，**>80 mmHg** 直接抑制中枢（CO2 麻醉）。",
+      "keyPoint": "呼吸中枢双向作用阈值：PaO2<30 / PaCO2>80"
+    },
+    {
+      "id": "pp_ch16_q056",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "中枢性呼吸衰竭患者最常见的节律紊乱类型是？",
+      "options": {
+        "A": "叹气样呼吸",
+        "B": "抽泣样呼吸",
+        "C": "潮式呼吸（Cheyne-Stokes 呼吸）",
+        "D": "浅快呼吸",
+        "E": "端坐呼吸"
+      },
+      "answer": "C",
+      "explanation": "教材指出，中枢性病变常引起浅慢呼吸及节律紊乱，其中以**潮式呼吸**最为常见。",
+      "keyPoint": "中枢性呼衰最常见潮式呼吸"
+    },
+    {
+      "id": "pp_ch16_q057",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列哪项**不是**呼吸衰竭导致肺源性心脏病（右心衰竭）的机制（口诀“动结血红舒胸”）？",
+      "options": {
+        "A": "缺氧和 H⁺ 升高引起肺小动脉收缩（功能性）",
+        "B": "长期缺氧引起肺血管平滑肌增殖重塑（结构性）",
+        "C": "慢性缺氧促红细胞增多导致血液黏度增高",
+        "D": "用力吸气时胸膜腔内压异常增高，限制心脏舒张",
+        "E": "肺小动脉炎、肺毛细血管床破坏与肺栓塞"
+      },
+      "answer": "D",
+      "explanation": "注意方向！**用力呼气**使胸膜腔内压异常增高，压迫心脏限制舒张；**用力吸气**使胸膜腔内压异常降低（负压增大），增加右心收缩后负荷。",
+      "keyPoint": "用力呼气限舒张 vs 用力吸气增右心收缩负荷"
+    },
+    {
+      "id": "pp_ch16_q058",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于呼吸衰竭累及左心功能的说法，下列错误的是？",
+      "options": {
+        "A": "目前倾向于肺部疾病及呼衰可累及左心",
+        "B": "失代偿肺心病患者半数肺毛细血管楔压增高",
+        "C": "右心扩大推室间隔向左移位可降低左心室顺应性",
+        "D": "低氧和酸中毒仅损伤右心，完全不影响左心室肌",
+        "E": "ARDS 死亡病例中约半数发生左心衰竭"
+      },
+      "answer": "D",
+      "explanation": "低氧血症和酸中毒同样会降低左心室肌的收缩性，且胸膜腔内压变化也影响左心舒缩。",
+      "keyPoint": "呼衰累及左心的 3 大机制"
+    },
+    {
+      "id": "pp_ch16_q059",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "肺源性心脏病患者出现颈静脉怒张、肝大、双下肢凹陷性水肿，其根本始动环节是？",
+      "options": {
+        "A": "体循环静脉回流减少",
+        "B": "缺氧与高碳酸血症致肺动脉高压、右心后负荷增加",
+        "C": "左心室肥大",
+        "D": "门静脉高压",
+        "E": "低蛋白血症单独作用"
+      },
+      "answer": "B",
+      "explanation": "呼衰致肺动脉高压（右心后负荷↑）→ 右心肥大 → 右心衰竭 → 体循环淤血（颈静脉怒张、肝大、双下肢水肿）。",
+      "keyPoint": "肺心病→右心衰→体循环淤血因果链"
+    },
+    {
+      "id": "pp_ch16_q060",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": true,
+      "stem": "多选：下列因素中，能够直接或间接促使肺小动脉收缩、引起肺动脉高压的是？",
+      "options": {
+        "A": "肺泡缺氧（PaO2↓）",
+        "B": "H⁺ 浓度升高（酸中毒）",
+        "C": "白三烯、TXA2 等血管活性物质增多",
+        "D": "长期缺氧致肺血管平滑肌增殖肥大",
+        "E": "一氧化氮（NO）生成过度增多"
+      },
+      "answer": "ABCD",
+      "explanation": "NO 是强效肺血管舒张因子，其减少（而非增多）才加重肺动脉高压。A–D 分别为功能性收缩与结构性重塑因素。",
+      "keyPoint": "肺动脉高压形成机制"
+    },
+    {
+      "id": "pp_ch16_q061",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "呼吸衰竭引起脑血管扩张充血时，PaCO2 每升高 10 mmHg，脑血流量大约增加？",
+      "options": {
+        "A": "10%",
+        "B": "25%",
+        "C": "50%",
+        "D": "80%",
+        "E": "100%"
+      },
+      "answer": "C",
+      "explanation": "教材第10版明确指出：酸中毒和缺氧扩张脑血管，PaCO2 升高 10 mmHg 约可使脑血流量增加 50%。",
+      "keyPoint": "PaCO2↑10 mmHg → 脑血流量↑约50%"
+    },
+    {
+      "id": "pp_ch16_q062",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列关于 **CO₂ 麻醉** 与 **脑型氧中毒** 的鉴别，正确的是？",
+      "options": {
+        "A": "CO₂ 麻醉先抽搐后昏迷；脑型氧中毒先昏迷后抽搐",
+        "B": "CO₂ 麻醉先昏迷后抽搐；脑型氧中毒清醒时先抽搐后昏迷",
+        "C": "两者均只在常压吸纯氧时发生",
+        "D": "脑型氧中毒由 PaCO2 > 80 mmHg 引起",
+        "E": "CO₂ 麻醉患者不会出现扑翼样震颤"
+      },
+      "answer": "B",
+      "explanation": "这是病理生理学期末高频陷阱题：CO₂ 麻醉/缺氧性脑病 = **先昏迷后抽搐**；脑型氧中毒（高压氧 2–3 ATA）= **清醒时先抽搐后昏迷**。",
+      "keyPoint": "CO2麻醉(先昏迷后抽搐) vs 脑型氧中毒(先抽搐后昏迷)"
+    },
+    {
+      "id": "pp_ch16_q063",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "肺型氧中毒通常发生在下列哪种条件下？",
+      "options": {
+        "A": "高压氧 2–3 ATA 吸入数分钟",
+        "B": "常压（1 ATA）吸入纯氧 >8 小时",
+        "C": "低流量 1–2 L/min 吸氧",
+        "D": "海拔 5000 米高原",
+        "E": "PaCO2 > 80 mmHg"
+      },
+      "answer": "B",
+      "explanation": "课件鉴别补充：肺型氧中毒见于 1 ATA 纯氧吸入 >8 小时；脑型氧中毒见于高压氧 2–3 ATA。",
+      "keyPoint": "肺型氧中毒与脑型氧中毒诱因"
+    },
+    {
+      "id": "pp_ch16_q064",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "肺性脑病患者脑脊液 pH 下降比动脉血更为明显，当脑脊液 pH 低于多少时脑电波变慢？低于多少时脑电活动完全停止？",
+      "options": {
+        "A": "7.35；7.00",
+        "B": "7.25；6.80",
+        "C": "7.10；6.50",
+        "D": "7.20；7.00",
+        "E": "7.00；6.50"
+      },
+      "answer": "B",
+      "explanation": "教材第10版与讲义原话：脑脊液 pH < 7.25 时脑电波变慢，pH < 6.8 时脑电活动完全停止。",
+      "keyPoint": "脑脊液 pH<7.25 脑电变慢、<6.8 停止"
+    },
+    {
+      "id": "pp_ch16_q065",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "神经细胞内酸中毒引起中枢抑制与细胞损伤的两大关键酶变化是？",
+      "options": {
+        "A": "谷氨酸脱羧酶活性↑（GABA↑）；磷脂酶活性↑（溶酶体酶释放）",
+        "B": "酪氨酸羟化酶↑；过氧化氢酶↑",
+        "C": "碳酸酐酶↓；乳酸脱氢酶↓",
+        "D": "乙酰胆碱酯酶↓；ATP 合酶↑",
+        "E": "单胺氧化酶↓；蛋白激酶↑"
+      },
+      "answer": "A",
+      "explanation": "胞内酸中毒：①增强谷氨酸脱羧酶活性 → γ-氨基丁酸（GABA）生成↑ → 中枢抑制；②增强磷脂酶活性 → 促进溶酶体释放水解酶 → 神经细胞和组织损伤。",
+      "keyPoint": "脑细胞内酸中毒两大酶机制"
+    },
+    {
+      "id": "pp_ch16_q066",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "为什么呼吸衰竭时脑脊液的 pH 变化比动脉血更为明显？",
+      "options": {
+        "A": "脑脊液缓冲能力弱，且 HCO3⁻/H⁺ 不易通过血脑屏障而 CO2 易通过",
+        "B": "CO2 不能通过血脑屏障",
+        "C": "脑脊液蛋白含量远高于血浆",
+        "D": "脑脊液完全没有碳酸酐酶",
+        "E": "脑脊液流速快于动脉血"
+      },
+      "answer": "A",
+      "explanation": "正常脑脊液缓冲作用弱、pH 较低、PCO2 较高，且血液中 HCO3⁻ 和 H⁺ 不易通过血脑屏障进行酸碱调节，而脂溶性 CO2 极易弥散进入。",
+      "keyPoint": "脑脊液酸碱变化更明显的血脑屏障机制"
+    },
+    {
+      "id": "pp_ch16_q067",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "肺性脑病形成“颅内压升高恶性循环”的直接环节是？",
+      "options": {
+        "A": "脑血管扩张充血 + 脑间质水肿 + 脑细胞水肿 → 颅内压↑压迫脑血管 → 脑缺氧进一步加重",
+        "B": "脑血流量急剧减少致脑萎缩",
+        "C": "红细胞增多直接堵塞蛛网膜颗粒",
+        "D": "低钾血症引起脑干出血",
+        "E": "胃酸分泌增多"
+      },
+      "answer": "A",
+      "explanation": "缺氧/酸中毒致脑血管扩张（充血）、内皮通透性↑（间质水肿）、ATP↓钠泵障碍（细胞水肿）三者叠加升高颅内压，压迫脑血管反过来加重脑缺氧。",
+      "keyPoint": "肺性脑病脑水肿与颅内压恶性循环"
+    },
+    {
+      "id": "pp_ch16_q068",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "重症呼吸衰竭患者出现少尿、氮质血症及代酸，但肾组织结构无明显改变，其发生机制主要是？",
+      "options": {
+        "A": "急性肾小球肾炎",
+        "B": "缺氧和高碳酸血症兴奋交感神经 → 肾血管收缩、肾血流量严重减少",
+        "C": "药物直接毒性致肾小管坏死",
+        "D": "输尿管结石梗阻",
+        "E": "免疫复合物沉积"
+      },
+      "answer": "B",
+      "explanation": "此为**功能性急性肾衰竭**，肾脏结构并无明显改变，主要由交感神经兴奋引起肾血管强烈收缩、肾血流减少所致。",
+      "keyPoint": "呼衰合并功能性急性肾衰机制"
+    },
+    {
+      "id": "pp_ch16_q069",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "呼吸衰竭患者易并发胃肠黏膜糜烂、出血与应激性溃疡，其中与 **CO₂ 潴留** 直接相关的机制是？",
+      "options": {
+        "A": "抑制胃泌素分泌",
+        "B": "增强胃壁细胞碳酸酐酶活性，使胃酸分泌增多",
+        "C": "促进胃黏液屏障合成",
+        "D": "增强胃壁血流灌注",
+        "E": "碱化胃腔"
+      },
+      "answer": "B",
+      "explanation": "严重缺氧使胃壁血管收缩（黏膜屏障↓）；而 CO₂ 潴留可增强胃壁细胞**碳酸酐酶**活性，促使胃酸分泌增多；加之可能合并 DIC/休克，极易形成溃疡出血。",
+      "keyPoint": "呼衰并发胃肠溃疡的 CO2 潴留-碳酸酐酶机制"
+    },
+    {
+      "id": "pp_ch16_q070",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": true,
+      "stem": "多选：关于不同程度缺氧对中枢神经系统（CNS）的影响，正确的是？",
+      "options": {
+        "A": "PaO2 < 60 mmHg 时可出现智力和视力轻度减退",
+        "B": "PaO2 迅速降至 50 mmHg 以下可出现头痛、定向与记忆障碍、嗜睡",
+        "C": "PaO2 < 20–30 mmHg 时可致脑细胞不可逆损伤",
+        "D": "PaO2 > 80 mmHg 一定会发生脑水肿",
+        "E": "扑翼样震颤绝不可能出现在肺性脑病中"
+      },
+      "answer": "ABC",
+      "explanation": "D 项 80 mmHg 为正常范围；E 项错，扑翼样震颤也是 CO2 麻醉/肺性脑病的典型体征之一。",
+      "keyPoint": "缺氧对 CNS 分级影响"
+    },
+    {
+      "id": "pp_ch16_q071",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "Ⅰ型呼吸衰竭患者氧疗时，一般可吸入的最高氧浓度原则上不超过？",
+      "options": {
+        "A": "25%",
+        "B": "30%",
+        "C": "50%",
+        "D": "80%",
+        "E": "100% 持续 24 小时"
+      },
+      "answer": "C",
+      "explanation": "Ⅰ型呼衰只有缺氧而无 CO₂ 潴留，可吸入较高浓度氧，教材规定一般不超过 50%。",
+      "keyPoint": "Ⅰ型呼衰氧疗浓度 ≤50%"
+    },
+    {
+      "id": "pp_ch16_q072",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "Ⅱ型呼吸衰竭患者进行控制性氧疗时，吸氧浓度与目标 PaO2 分别是？",
+      "options": {
+        "A": "≤50%；目标 80–100 mmHg",
+        "B": "≤30%（低流量）；目标 50–60 mmHg",
+        "C": "100%；目标 >100 mmHg",
+        "D": "40%–60%；目标 70–80 mmHg",
+        "E": "严禁任何形式吸氧"
+      },
+      "answer": "B",
+      "explanation": "Ⅱ型呼衰须低浓度（≤30%）、低流量（1–2 L/min）控制性吸氧，目标 PaO2 50–60 mmHg，以免完全纠正缺氧后解除外周化学感受器对呼吸中枢的驱动而加重 CO₂ 潴留。",
+      "keyPoint": "Ⅱ型呼衰控制性氧疗：≤30%，目标50-60 mmHg"
+    },
+    {
+      "id": "pp_ch16_q073",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "为什么一般慢性Ⅱ型呼吸衰竭患者**不推荐常规使用**呼吸中枢兴奋剂（如尼可刹米）？",
+      "options": {
+        "A": "会直接导致肺栓塞",
+        "B": "增加肺通气的同时增加呼吸肌耗氧量并加重呼吸肌疲劳",
+        "C": "会引起急性高氯血症",
+        "D": "会消除外周化学感受器驱动",
+        "E": "会导致脑血管剧烈收缩"
+      },
+      "answer": "B",
+      "explanation": "中枢兴奋剂仅适用于原发于呼吸中枢抑制的限制性通气障碍；对慢性呼衰患者反而增加呼吸肌耗氧量、加重呼吸肌疲劳，得不偿失。",
+      "keyPoint": "慢性呼衰慎用呼吸兴奋剂的原因"
+    },
+    {
+      "id": "pp_ch16_q074",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于呼吸肌疲劳在Ⅱ型呼吸衰竭发病中的地位，正确的是？",
+      "options": {
+        "A": "只在 PaCO2 > 100 mmHg 后才出现",
+        "B": "主要由呼吸肌过度负荷引起，常出现在 PaCO2 升高之前",
+        "C": "主要累及肋间内肌而非膈肌",
+        "D": "只能用抗生素治疗",
+        "E": "与营养不良无关"
+      },
+      "answer": "B",
+      "explanation": "教材第10版原文：呼吸肌疲劳主要由过度负荷引起（主要是膈肌衰竭），**往往出现在 PaCO2 升高之前**，是Ⅱ型呼衰的重要发病因素。治疗主要靠人工辅助通气让呼吸肌休息，并补充营养。",
+      "keyPoint": "呼吸肌疲劳（膈肌）常出现在 PaCO2↑ 之前"
+    },
+    {
+      "id": "pp_ch16_q075",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "针对高原缺氧环境与海拔高度的关系，郭海燕课件引用的数据显示，海拔从 3500–4000 m 升至 7000 m 时，高原肺水肿（HAPE）发生率的变化趋势是？",
+      "options": {
+        "A": "从 28.3% 升至 100%",
+        "B": "从 5% 降至 1%",
+        "C": "始终保持 50%",
+        "D": "仅在 7000 m 以下发生",
+        "E": "与海拔无关"
+      },
+      "answer": "A",
+      "explanation": "郭海燕课件高原肺水肿发生率参考：3500–4000 m 约 28.3%，4500–5100 m 约 37.3%，7000 m 可达 100%。",
+      "keyPoint": "高原海拔与高原肺水肿发生率"
+    },
+    {
+      "id": "pp_ch16_q076",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于体外膜式氧合（ECMO）的临床定位，下列说法正确的是？",
+      "options": {
+        "A": "是Ⅰ型呼衰的常规一线氧疗方式",
+        "B": "主要用于为重症心肺衰竭患者提供持续的体外呼吸与循环支持",
+        "C": "通过口服给药改善肺顺应性",
+        "D": "仅用于治疗单纯高钾血症",
+        "E": "替代抗生素治疗肺部感染"
+      },
+      "answer": "B",
+      "explanation": "教材第10版新增/强调：ECMO 主要用于为重症心肺衰竭患者提供持续的体外呼吸与循环支持，以维持生命。",
+      "keyPoint": "ECMO 适应证与核心作用"
+    },
+    {
+      "id": "pp_ch16_q077",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列哪组疾病组合均主要引起**低氧血症型（Ⅰ型）**呼吸衰竭（早期）？",
+      "options": {
+        "A": "COPD 与重症肌无力",
+        "B": "ARDS 与肺动脉栓塞",
+        "C": "安眠药中毒与渐冻症",
+        "D": "喉头水肿与声带麻痹",
+        "E": "严重胸廓畸形与镇静剂过量"
+      },
+      "answer": "B",
+      "explanation": "ARDS（V/Q 失调+弥散+分流）和肺动脉栓塞（无效腔样通气）早期均以肺换气障碍为主，呈Ⅰ型呼衰；其余各组均为通气不足（Ⅱ型呼衰）。",
+      "keyPoint": "Ⅰ型 vs Ⅱ型呼衰常见疾病归类"
+    },
+    {
+      "id": "pp_ch16_q078",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "一位慢性支气管炎患者感冒后突然气促加重、口唇发绀，伴双下肢水肿。血气示 pH 7.25，PaO2 55 mmHg，PaCO2 75 mmHg，其最不可能出现的体征是？",
+      "options": {
+        "A": "颈静脉怒张",
+        "B": "扑翼样震颤",
+        "C": "肝肿大伴压痛",
+        "D": "清醒状态下先发生剧烈全身抽搐，随后才意识模糊",
+        "E": "嗜睡、言语不清"
+      },
+      "answer": "D",
+      "explanation": "D 项为**脑型氧中毒**的表现！该患者为 COPD 急性加重合并Ⅱ型呼衰与肺性脑病，中枢症状应为“先昏迷后抽搐”。",
+      "keyPoint": "综合鉴别：肺心病+肺性脑病 vs 脑型氧中毒"
+    },
+    {
+      "id": "pp_ch16_q079",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "某患者发生肺泡通气不足时，下列哪一项指标变化最**敏感、准确**地反映其总肺泡通气量下降？",
+      "options": {
+        "A": "动脉血 PaCO2 升高",
+        "B": "动脉血氧饱和度（SaO2）",
+        "C": "血红蛋白浓度",
+        "D": "潮气量",
+        "E": "每分总通气量（VE）"
+      },
+      "answer": "A",
+      "explanation": "由 PaCO2 = 0.863×VCO2/VA 可知，在产 CO2 相对恒定时，PaCO2 与有效肺泡通气量 VA 成反比，是反映总肺泡通气量变化的最佳指标。",
+      "keyPoint": "PaCO2 是反映总肺泡通气量最佳指标"
+    },
+    {
+      "id": "pp_ch16_q080",
+      "chapterId": "ch_pathophys_16",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列哪种情况下，肺泡膜弥散障碍患者在**静息时**通常不发生明显低氧血症，而在**剧烈运动**时迅速出现低氧血症？",
+      "options": {
+        "A": "肺泡膜面积减少 90%",
+        "B": "血液流经肺毛细血管时间缩短，从 0.75 s 缩短到接近或少于弥散平衡所需时间",
+        "C": "血红蛋白异常增多",
+        "D": "呼吸频率减慢",
+        "E": "吸入纯氧"
+      },
+      "answer": "B",
+      "explanation": "静息时接触时间 0.75 s（完成交换只需 0.25 s），有充足储备；运动时心输出量↑血流加快、接触时间缩短，加上膜增厚/减面积减慢交换速率，即暴露低氧血症。",
+      "keyPoint": "弥散障碍在运动时暴露的机制"
+    },
+    {
+      "id": "pp_ch16_q081",
+      "chapterId": "ch_pathophys_16",
+      "type": "blank",
+      "stem": "【英文名解】Respiratory failure",
+      "blanks": [
+        "外呼吸（肺通气和/或换气）",
+        "海平面、静息呼吸状态吸入空气",
+        "PaO2 < 60 mmHg",
+        "PaCO2 > 50 mmHg"
+      ],
+      "explanation": "呼吸衰竭（respiratory failure）：由各种原因引起肺通气和/或换气功能严重障碍，以致在海平面、静息呼吸状态吸入空气时，产生低氧血症（PaO2 < 60 mmHg），伴有或不伴有二氧化碳潴留（PaCO2 > 50 mmHg），且排除心内解剖分流与原发性心排血量降低等因素的病理过程。",
+      "keyPoint": "Respiratory failure 标准英文名解"
+    },
+    {
+      "id": "pp_ch16_q082",
+      "chapterId": "ch_pathophys_16",
+      "type": "blank",
+      "stem": "【英文名解】Respiratory failure index (RFI)",
+      "blanks": [
+        "PaO2 / FiO2",
+        "FiO2 不足 20% 或≠20%",
+        "≤ 300"
+      ],
+      "explanation": "呼吸衰竭指数（RFI）：当吸入气氧浓度分数（FiO2）不足 20% 或≠20%（如高原环境或吸氧时），用作呼吸衰竭诊断的指标，计算公式为 RFI = PaO2 / FiO2，RFI ≤ 300 可诊断为呼吸衰竭。",
+      "keyPoint": "RFI 英文名解与公式"
+    },
+    {
+      "id": "pp_ch16_q083",
+      "chapterId": "ch_pathophys_16",
+      "type": "blank",
+      "stem": "【英文名解】Hypoxemic respiratory failure",
+      "blanks": [
+        "Ⅰ型呼吸衰竭",
+        "PaO2 < 60 mmHg",
+        "PaCO2 降低或正常"
+      ],
+      "explanation": "低氧血症型呼吸衰竭（即Ⅰ型呼吸衰竭）：血气特点为 PaO2 < 60 mmHg，PaCO2 降低或正常，主要由肺换气功能障碍引起。",
+      "keyPoint": "Ⅰ型呼吸衰竭英文名解"
+    },
+    {
+      "id": "pp_ch16_q084",
+      "chapterId": "ch_pathophys_16",
+      "type": "blank",
+      "stem": "【英文名解】Hypercapnic respiratory failure",
+      "blanks": [
+        "Ⅱ型呼吸衰竭",
+        "PaO2 < 60 mmHg",
+        "PaCO2 > 50 mmHg"
+      ],
+      "explanation": "高碳酸血症型呼吸衰竭（即Ⅱ型呼吸衰竭）：血气特点为 PaO2 < 60 mmHg 同时伴有 PaCO2 > 50 mmHg，主要由肺泡通气不足引起。",
+      "keyPoint": "Ⅱ型呼吸衰竭英文名解"
+    },
+    {
+      "id": "pp_ch16_q085",
+      "chapterId": "ch_pathophys_16",
+      "type": "blank",
+      "stem": "【英文名解】Restrictive hypoventilation",
+      "blanks": [
+        "吸气时",
+        "肺泡扩张受限",
+        "肺泡通气不足"
+      ],
+      "explanation": "限制性通气不足（restrictive hypoventilation）：指由于吸气时肺泡扩张受限引起的肺泡通气不足（常见于呼吸肌活动障碍、胸廓/肺顺应性降低、胸腔积液或气胸）。",
+      "keyPoint": "限制性通气不足英文名解"
+    },
+    {
+      "id": "pp_ch16_q086",
+      "chapterId": "ch_pathophys_16",
+      "type": "blank",
+      "stem": "【英文名解】Obstructive hypoventilation",
+      "blanks": [
+        "气道狭窄或阻塞",
+        "通气障碍"
+      ],
+      "explanation": "阻塞性通气不足（obstructive hypoventilation）：指由气道狭窄或阻塞所致的通气障碍，分为中央性气道阻塞与外周性气道阻塞（<2 mm 小气道）。",
+      "keyPoint": "阻塞性通气不足英文名解"
+    },
+    {
+      "id": "pp_ch16_q087",
+      "chapterId": "ch_pathophys_16",
+      "type": "blank",
+      "stem": "【英文名解】Equal pressure point (EPP)",
+      "blanks": [
+        "气道内压",
+        "胸膜腔内压相等",
+        "有软骨环支撑的大气道"
+      ],
+      "explanation": "等压点（EPP）：用力呼气时气道内压从肺泡至中央气道逐渐下降，气道内压与胸膜腔内压相等的气道部位。正常位于有软骨环支撑的大气道；慢支/肺气肿时上移至无软骨支撑的小气道而导致呼气性闭合。",
+      "keyPoint": "等压点英文名解"
+    },
+    {
+      "id": "pp_ch16_q088",
+      "chapterId": "ch_pathophys_16",
+      "type": "blank",
+      "stem": "【英文名解】Diffusion disorder",
+      "blanks": [
+        "肺泡膜面积减少",
+        "肺泡膜异常增厚",
+        "弥散时间缩短"
+      ],
+      "explanation": "弥散障碍（diffusion disorder）：指由肺泡膜面积减少、肺泡膜异常增厚或弥散时间缩短引起的气体交换障碍。主要引起 PaO2↓，不引起 PaCO2↑。",
+      "keyPoint": "弥散障碍英文名解"
+    },
+    {
+      "id": "pp_ch16_q089",
+      "chapterId": "ch_pathophys_16",
+      "type": "blank",
+      "stem": "【英文名解】Functional shunt / Venous admixture",
+      "blanks": [
+        "部分肺泡通气不足",
+        "VA/Q < 0.8",
+        "静脉血掺杂"
+      ],
+      "explanation": "功能性分流（静脉血掺杂）：部分肺泡通气不足导致 VA/Q 降低（<0.8），流经该区的静脉血未充分氧合即掺入动脉血，类似动静脉短路。",
+      "keyPoint": "功能性分流英文名解"
+    },
+    {
+      "id": "pp_ch16_q090",
+      "chapterId": "ch_pathophys_16",
+      "type": "blank",
+      "stem": "【英文名解】Dead space ventilation",
+      "blanks": [
+        "部分肺泡血流不足",
+        "VA/Q > 0.8",
+        "肺泡通气不能被充分利用"
+      ],
+      "explanation": "无效腔样通气（dead space ventilation）：部分肺泡血流不足导致 VA/Q 增高（>0.8），使该部分肺泡通气不能充分利用，类似于无效腔增大。",
+      "keyPoint": "无效腔样通气英文名解"
+    },
+    {
+      "id": "pp_ch16_q091",
+      "chapterId": "ch_pathophys_16",
+      "type": "blank",
+      "stem": "【英文名解】Anatomic shunt / True shunt",
+      "blanks": [
+        "支气管静脉和肺内动静脉吻合支",
+        "完全未经气体交换",
+        "吸纯氧不易纠正"
+      ],
+      "explanation": "解剖分流/真性分流（anatomic / true shunt）：静脉血经支气管静脉、肺内动静脉吻合支或完全无通气的实变/不张肺泡直接流入肺静脉，完全未经气体交换过程。",
+      "keyPoint": "真性分流英文名解"
+    },
+    {
+      "id": "pp_ch16_q092",
+      "chapterId": "ch_pathophys_16",
+      "type": "blank",
+      "stem": "【英文名解】ARDS (Acute respiratory distress syndrome)",
+      "blanks": [
+        "急性弥漫性肺泡损伤（DAD）",
+        "肺透明膜形成",
+        "低氧血症和呼吸窘迫"
+      ],
+      "explanation": "急性呼吸窘迫综合征（ARDS）：由各种因素引起的急性弥漫性肺泡损伤（DAD）所致的急性呼吸衰竭。特征性病理改变包括肺泡上皮/血管内皮损伤、通透性增加、大量中性粒细胞浸润及肺透明膜形成，临床以顽固性低氧血症和呼吸窘迫为主要表现。",
+      "keyPoint": "ARDS 英文名解（最高频）"
+    },
+    {
+      "id": "pp_ch16_q093",
+      "chapterId": "ch_pathophys_16",
+      "type": "blank",
+      "stem": "【英文名解】COPD (Chronic obstructive pulmonary disease)",
+      "blanks": [
+        "慢性支气管炎和肺气肿",
+        "管径小于 2 mm 的小气道阻塞",
+        "慢性呼吸衰竭"
+      ],
+      "explanation": "慢性阻塞性肺疾病（COPD）：由慢性支气管炎和肺气肿引起的慢性气道阻塞，其共同特征是管径小于 2 mm 的小气道阻塞和阻力增高，是引起慢性呼吸衰竭最常见的原因。",
+      "keyPoint": "COPD 英文名解"
+    },
+    {
+      "id": "pp_ch16_q094",
+      "chapterId": "ch_pathophys_16",
+      "type": "blank",
+      "stem": "【英文名解】Carbon dioxide narcosis",
+      "blanks": [
+        "PaCO2 超过 80 mmHg",
+        "扑翼样震颤",
+        "呼吸抑制"
+      ],
+      "explanation": "CO2 麻醉（carbon dioxide narcosis）：当 PaCO2 超过 80 mmHg 时引起头痛、头晕、烦躁不安、言语不清、扑翼样震颤、精神错乱、嗜睡、抽搐、呼吸抑制等神经精神症状（先昏迷后抽搐）。",
+      "keyPoint": "CO2 麻醉英文名解"
+    },
+    {
+      "id": "pp_ch16_q095",
+      "chapterId": "ch_pathophys_16",
+      "type": "blank",
+      "stem": "【英文名解】Pulmonary encephalopathy",
+      "blanks": [
+        "呼吸衰竭",
+        "脑功能障碍",
+        "酸中毒和缺氧"
+      ],
+      "explanation": "肺性脑病（pulmonary encephalopathy）：由呼吸衰竭引起的脑功能障碍。Ⅱ型呼衰患者发病机制主要与高碳酸血症、酸中毒和缺氧对脑血管和脑细胞的损伤有关。",
+      "keyPoint": "肺性脑病英文名解（必背）"
+    },
+    {
+      "id": "pp_ch16_q096",
+      "chapterId": "ch_pathophys_16",
+      "type": "blank",
+      "stem": "【英文名解】ECMO (Extracorporeal membrane oxygenation)",
+      "blanks": [
+        "重症心肺衰竭",
+        "持续的体外呼吸与循环支持"
+      ],
+      "explanation": "体外膜式氧合（ECMO）：主要用于为重症心肺衰竭患者提供持续的体外呼吸与循环支持，以维持患者生命。",
+      "keyPoint": "ECMO 英文名解"
+    },
+    {
+      "id": "pp_ch16_q097",
+      "chapterId": "ch_pathophys_16",
+      "type": "blank",
+      "stem": "【英文名解】Inspiratory dyspnea / Expiratory dyspnea",
+      "blanks": [
+        "胸外段",
+        "吸气时 Ptr < Patm",
+        "胸内段或小气道"
+      ],
+      "explanation": "吸气性呼吸困难（inspiratory dyspnea）：见于中央气道胸外段阻塞，吸气时气道内压低于大气压（Ptr < Patm），表现为三凹征与吸气性喉鸣。呼气性呼吸困难（expiratory dyspnea）：见于胸内中央气道及外周小气道阻塞（呼气时胸内压压迫气道或等压点上移）。",
+      "keyPoint": "吸气性/呼气性呼吸困难英文名解"
+    },
+    {
+      "id": "pp_ch16_q098",
+      "chapterId": "ch_pathophys_16",
+      "type": "blank",
+      "stem": "正常成人静息状态下，肺泡通气量 VA 与肺血流量 Q 的比值（VA/Q）平均约为____；其中肺尖约为____，肺底约为____。",
+      "blanks": [
+        "0.8",
+        "3.0",
+        "0.6"
+      ],
+      "explanation": "静息 VA ≈ 4 L/min，Q ≈ 5 L/min，平均 VA/Q ≈ 0.8。直立体位重力分布使肺尖 VA/Q ≈ 3.0，中肺 1.0，肺底 ≈ 0.6。",
+      "keyPoint": "VA/Q 正常值与重力分布数值"
+    },
+    {
+      "id": "pp_ch16_q099",
+      "chapterId": "ch_pathophys_16",
+      "type": "blank",
+      "stem": "正常成人肺泡总面积约为____ m²，平静呼吸时参与换气的面积约为____ m²，肺泡膜面积减少____以上才会发生换气功能障碍。",
+      "blanks": [
+        "80",
+        "35–40",
+        "一半（50%）"
+      ],
+      "explanation": "正常肺泡膜面积储备量大（总 80 m²，静息 35–40 m²），因此减少一半以上才会引起换气障碍。",
+      "keyPoint": "肺泡面积正常值与储备阈值"
+    },
+    {
+      "id": "pp_ch16_q100",
+      "chapterId": "ch_pathophys_16",
+      "type": "blank",
+      "stem": "PaCO2 反映总肺泡通气量变化的定量公式为：PaCO2 = PACO2 = ____ × VCO2 / ____。",
+      "blanks": [
+        "0.863",
+        "VA（L/min）"
+      ],
+      "explanation": "PaCO2 = PACO2 = 0.863 × VCO2(mL/min) / VA(L/min)，故 PaCO2 是反映总肺泡通气量变化的最佳指标。",
+      "keyPoint": "PaCO2-VA 定量公式"
+    },
+    {
+      "id": "pp_ch16_q101",
+      "chapterId": "ch_pathophys_16",
+      "type": "blank",
+      "stem": "正常成人气道阻力约为____ mmHg·s/L，其中直径 >2 mm 的大气道占总阻力的____% 以上。",
+      "blanks": [
+        "0.75–2.25",
+        "80"
+      ],
+      "explanation": "成人正常气道阻力 0.75–2.25 mmHg·s/L（呼气略高于吸气）；>2 mm 大气道占 >80%，<2 mm 小气道占 <20%。",
+      "keyPoint": "气道阻力正常值与分布比例"
+    },
+    {
+      "id": "pp_ch16_q102",
+      "chapterId": "ch_pathophys_16",
+      "type": "blank",
+      "stem": "CO2 麻醉与脑型氧中毒的关键临床鉴别在于：前者表现为____，而后者表现为____。",
+      "blanks": [
+        "先昏迷后抽搐",
+        "先抽搐（清醒时）后昏迷"
+      ],
+      "explanation": "CO2 麻醉/缺氧性脑病患者先出现昏迷后抽搐；高压氧（2–3 ATA）所致的脑型氧中毒患者在清醒时先发生抽搐后昏迷。",
+      "keyPoint": "CO2 麻醉 vs 脑型氧中毒"
+    },
+    {
+      "id": "pp_ch16_q103",
+      "chapterId": "ch_pathophys_16",
+      "type": "blank",
+      "stem": "正常成人呼吸衰竭中，功能性分流（正常约占肺血流的____%）与解剖分流（正常约占心输出量的____%）可通过吸入____进行鉴别。",
+      "blanks": [
+        "3",
+        "2–3",
+        "纯氧（15 min）"
+      ],
+      "explanation": "吸入纯氧后 PaO2 明显升高者为功能性分流；PaO2 升高不明显/不被纠正者为真性（解剖）分流。",
+      "keyPoint": "分流正常占比与纯氧鉴别"
+    },
+    {
+      "id": "pp_ch16_q104",
+      "chapterId": "ch_pathophys_16",
+      "type": "blank",
+      "stem": "呼吸衰竭患者脑脊液 pH 低于____时脑电波变慢，低于____时脑电活动完全停止；PaCO2 每升高 10 mmHg，脑血流量增加约____%。",
+      "blanks": [
+        "7.25",
+        "6.8",
+        "50"
+      ],
+      "explanation": "教材第10版核心定量数据：脑脊液 pH<7.25 脑电变慢，<6.8 停止；PaCO2↑10 mmHg → CBF↑约50%。",
+      "keyPoint": "肺性脑病核心数值"
+    },
+    {
+      "id": "pp_ch16_q105",
+      "chapterId": "ch_pathophys_16",
+      "type": "blank",
+      "stem": "Ⅰ型呼吸衰竭患者氧疗吸入氧浓度一般不超过____%；Ⅱ型呼吸衰竭不超过____%，控制目标 PaO2 为____ mmHg。",
+      "blanks": [
+        "50",
+        "30",
+        "50–60"
+      ],
+      "explanation": "控制性氧疗原则：Ⅰ型呼衰可吸入较高浓度（一般 ≤50%）；Ⅱ型呼衰低浓度（≤30%）、低流量（1–2 L/min），使 PaO2 升至 50–60 mmHg 即可。",
+      "keyPoint": "Ⅰ/Ⅱ型呼衰氧疗参数"
+    },
+    {
+      "id": "pp_ch16_q106",
+      "chapterId": "ch_pathophys_16",
+      "type": "blank",
+      "stem": "正常人生理无效腔（VD）约占潮气量（VT）的____%，疾病导致无效腔样通气时 VD/VT 可高达____%。",
+      "blanks": [
+        "30",
+        "60–70"
+      ],
+      "explanation": "教材原文：正常 VD/VT ≈ 30%；严重肺栓塞、肺血管收缩等疾病时功能性无效腔可高达 60%–70%。",
+      "keyPoint": "生理与病理性无效腔比例"
+    },
+    {
+      "id": "pp_ch16_q107",
+      "chapterId": "ch_pathophys_16",
+      "type": "case",
+      "stem": "【简答机制】试述慢性阻塞性肺疾病（COPD）患者发生呼吸困难及呼吸衰竭的机制。（对应教材思考题1）",
+      "subQuestions": [
+        {
+          "type": "blank",
+          "stem": "COPD 导致呼吸衰竭的四大机制分别是：①____障碍；②____障碍；③____障碍；④____失调。",
+          "blanks": [
+            "阻塞性通气",
+            "限制性通气",
+            "弥散功能",
+            "肺泡通气与血流比例（V/Q）"
+          ]
+        },
+        {
+          "type": "blank",
+          "stem": "慢性支气管炎与肺气肿均导致用力呼气时“____”上移至无软骨支撑的小气道而引起小气道闭合。",
+          "blanks": [
+            "等压点（EPP）"
+          ]
+        },
+        {
+          "type": "blank",
+          "stem": "肺气肿时蛋白酶与抗蛋白酶失衡导致____降解、肺回缩力下降，同时肺泡扩大数量减少使细支气管壁____减少、牵拉力减弱。",
+          "blanks": [
+            "弹性纤维",
+            "肺泡附着点"
+          ]
+        }
+      ],
+      "explanation": "【完整踩分答案（按黑体字大标题）】\n1. **阻塞性通气障碍（核心）**：\n   - 慢性支气管炎：黏液腺增生与管壁充血水肿致管壁增厚；支气管痉挛；周围纤维化压迫；表面活性物质减少；黏痰堵塞 → 用力呼气时**等压点上移**至无软骨支撑的小气道，导致小气道提前闭合。\n   - 肺气肿：蛋白酶/抗蛋白酶失衡致弹性纤维降解（回缩力↓、胸膜腔内压↑压迫小气道）；肺泡扩大数量减少致**肺泡附着点减少**、牵拉力减弱 → 等压点上移至小气道。\n2. **限制性通气障碍**：肺泡表面活性物质减少；营养不良、缺氧、酸中毒及过度负荷致**呼吸肌疲劳与衰竭**。\n3. **弥散功能障碍**：肺泡壁破坏致肺泡弥散面积减少，肺泡膜炎性增厚。\n4. **肺泡通气与血流比例（V/Q）失调**：气道阻塞不均引起部分肺泡低通气（功能性分流）；微血栓形成引起部分肺泡低血流（无效腔样通气）。",
+      "keyPoint": "COPD 致呼吸困难与呼衰四大机制"
+    },
+    {
+      "id": "pp_ch16_q108",
+      "chapterId": "ch_pathophys_16",
+      "type": "case",
+      "stem": "【简答机制】试分析慢性肺源性心脏病（右心肥大与衰竭）的发病机制，并简述呼衰累及左心的可能机制。（对应教材思考题3）",
+      "subQuestions": [
+        {
+          "type": "blank",
+          "stem": "肺心病右心衰 6 大机制口诀“动结血红舒胸”中，“动”指____，“结”指____，“红”指____。",
+          "blanks": [
+            "肺小动脉功能性收缩",
+            "肺血管结构性重塑（管壁增厚）",
+            "红细胞增多致血液黏度增高"
+          ]
+        },
+        {
+          "type": "blank",
+          "stem": "用力呼气时胸膜腔内压异常____，限制心脏____功能；用力吸气时胸内负压异常增大，增加右心____负荷。",
+          "blanks": [
+            "增高",
+            "舒张",
+            "收缩"
+          ]
+        },
+        {
+          "type": "blank",
+          "stem": "右心扩大和右心室压增高可将____向左侧推移，降低左心室顺应性，导致左室____功能障碍。",
+          "blanks": [
+            "室间隔",
+            "舒张"
+          ]
+        }
+      ],
+      "explanation": "【完整踩分答案（按黑体字大标题）】\n一、**右心肥大与衰竭（肺源性心脏病）的 6 大机制**：\n1. **肺小动脉功能性收缩（动）**：缺氧与 H⁺↑ 直接或经血管活性物质收缩肺小动脉 → 肺动脉高压（右心后负荷↑）。\n2. **肺血管结构性重塑（结）**：长期缺氧促平滑肌增殖肥大、管壁增厚、管腔变窄。\n3. **肺部血管病变（血）**：肺小动脉炎、肺毛细血管床大量破坏、肺栓塞。\n4. **血液黏度增高（红）**：慢性缺氧促继发性红细胞增多 → 血液黏滞度与血流阻力↑。\n5. **心肌舒缩功能降低（舒）**：缺氧和酸中毒损伤心肌。\n6. **胸膜腔内压异常（胸）**：用力呼气胸内压↑↑压迫心脏限舒张；用力吸气胸内压↓↓（负压↑）增加右心收缩负荷。\n二、**呼衰累及左心的 3 大机制**：\n① 低氧血症和酸中毒同样降低左心室肌收缩性；② 胸膜腔内压异常同样影响左心舒缩；③ 右心扩大、压力增高将**室间隔向左推移**，降低左心室顺应性，致左室舒张功能障碍。",
+      "keyPoint": "肺源性心脏病 6 机制与累及左心 3 机制"
+    },
+    {
+      "id": "pp_ch16_q109",
+      "chapterId": "ch_pathophys_16",
+      "type": "case",
+      "stem": "【简答机制】试述Ⅱ型呼吸衰竭患者并发肺性脑病的发病机制。",
+      "subQuestions": [
+        {
+          "type": "blank",
+          "stem": "PaCO2 每升高 10 mmHg 可使脑血流量增加约____%；缺氧使细胞 ATP 减少、____泵障碍导致脑细胞水肿。",
+          "blanks": [
+            "50",
+            "Na+-K+"
+          ]
+        },
+        {
+          "type": "blank",
+          "stem": "神经细胞内酸中毒一方面增强____活性使 GABA 生成增多（中枢抑制），另一方面增强____活性促溶酶体水解酶释放。",
+          "blanks": [
+            "谷氨酸脱羧酶",
+            "磷脂酶"
+          ]
+        },
+        {
+          "type": "blank",
+          "stem": "脑脊液 pH 低于____时脑电波变慢，低于____时脑电活动完全停止。",
+          "blanks": [
+            "7.25",
+            "6.8"
+          ]
+        }
+      ],
+      "explanation": "【完整踩分答案（按黑体字大标题）】\n1. **酸中毒和缺氧对脑血管的作用**：\n   - 脑血管扩张充血（PaCO2 每升高 10 mmHg，脑血流量增加约 50%）。\n   - 血管内皮通透性增高 → **脑间质水肿**。\n   - 缺氧致 ATP↓ → Na⁺-K⁺ 泵功能障碍 → 胞内 Na⁺ 与水↑ → **脑细胞水肿**。\n   - 脑充血、水肿 → 颅内压↑压迫脑血管 → 加重脑缺氧（**恶性循环**），重者脑疝；内皮损伤亦可致血管内凝血。\n2. **酸中毒和缺氧对脑细胞的作用**：\n   - 脑脊液缓冲能力弱且 HCO₃⁻/H⁺ 不易通过血脑屏障，故脑脊液 pH 下降比血液更明显（pH<7.25 脑电波变慢，pH<6.8 脑电停止）。\n   - 胞内酸中毒激活**谷氨酸脱羧酶** → **GABA↑** → 中枢抑制。\n   - 胞内酸中毒激活**磷脂酶** → 溶酶体释放水解酶 → 神经细胞及组织损伤。",
+      "keyPoint": "肺性脑病双重损伤机制（脑血管+脑细胞）"
+    },
+    {
+      "id": "pp_ch16_q110",
+      "chapterId": "ch_pathophys_16",
+      "type": "case",
+      "stem": "【简答机制】分析严重急性呼吸道病毒感染者（如 ARDS）发生急性呼吸衰竭的机制。（对应教材思考题5）",
+      "subQuestions": [
+        {
+          "type": "blank",
+          "stem": "ARDS 病理特征为肺泡上皮与血管内皮损伤、通透性增加、大量____浸润及____形成。",
+          "blanks": [
+            "中性粒细胞（PMN）",
+            "肺透明膜"
+          ]
+        },
+        {
+          "type": "blank",
+          "stem": "在 ARDS 致呼衰的四大机制中，最主要的机制是____。",
+          "blanks": [
+            "肺泡通气血流比例（V/Q）失调"
+          ]
+        },
+        {
+          "type": "blank",
+          "stem": "ARDS 早期因低氧刺激外周化感器及肺充血水肿刺激____感受器，表现为呼吸窘迫和____型呼衰。",
+          "blanks": [
+            "肺毛细血管旁（J）",
+            "Ⅰ"
+          ]
+        }
+      ],
+      "explanation": "【完整踩分答案（按黑体字大标题）】\n1. **致病与病理基础**：病毒直接损伤或“激氧栓通”（激活白细胞/巨噬/血小板 → 释放氧自由基/蛋白酶/炎症介质 → 促凝微血栓 → 通透性增高），导致弥漫性肺泡损伤（DAD）与肺透明膜形成。\n2. **致呼衰 4 大环节**：①肺水肿与透明膜 → **弥散障碍**；②支气管痉挛、表面活性物质↓、肺水肿 → 通气障碍与**功能性分流**；③严重肺不张 → **解剖（真性）分流增加**；④微血栓与肺血管收缩 → **无效腔样通气**。\n3. **最主要机制与分型演变**：**V/Q 失调是最主要机制**。早期因低氧刺激外周化感器及肺充血水肿刺激 **J 感受器**，引起过度通气、呼吸窘迫、PaCO2↓ → **Ⅰ型呼衰**；极端严重后期广泛病变致总通气下降 → 演变为 **Ⅱ型呼衰**。",
+      "keyPoint": "ARDS 致急性呼衰完整机制"
+    },
+    {
+      "id": "pp_ch16_q111",
+      "chapterId": "ch_pathophys_16",
+      "type": "case",
+      "stem": "【简答机制】分析呼吸衰竭患者可能出现哪些类型的酸碱平衡紊乱及电解质改变？（对应教材思考题4）",
+      "subQuestions": [
+        {
+          "type": "blank",
+          "stem": "Ⅱ型呼衰典型混合酸碱紊乱是____；Ⅰ型呼衰常见____。",
+          "blanks": [
+            "呼酸 + 代酸",
+            "代酸 + 呼碱"
+          ]
+        },
+        {
+          "type": "blank",
+          "stem": "呼吸性酸中毒时血 K⁺____、血 Cl⁻____；呼酸合并代酸时血 Cl⁻ 可表现为____。",
+          "blanks": [
+            "升高",
+            "降低",
+            "正常"
+          ]
+        }
+      ],
+      "explanation": "【完整踩分答案（按黑体字大标题）】\n1. **酸碱平衡紊乱（混合性最多见）**：\n   - **代谢性酸中毒**：缺氧致无氧酵解乳酸↑、肾功能不全排酸减少。\n   - **呼吸性酸中毒**：Ⅱ型呼衰肺泡通气不足致 CO₂ 潴留。\n   - **呼吸性碱中毒**：Ⅰ型呼衰缺氧刺激过度通气或人工呼吸机通气过度。\n   - **混合性**：Ⅱ型呼衰最常见**呼酸 + 代酸**；Ⅰ型常见**代酸 + 呼碱**；医源性（过量利尿剂/NaHCO₃/过度通气）可致**呼碱 + 代碱**。\n2. **电解质紊乱**：\n   - 血 K⁺：酸中毒（呼酸/代酸）致**高钾血症**；碱中毒（呼碱/代碱）致**低钾血症**。\n   - 血 Cl⁻：呼酸时经 RBC HCO₃⁻/Cl⁻ 交换及肾排 NH₄Cl/NaCl↑ 致**低氯血症**；呼碱时相反致**高氯血症**；呼酸合并代酸时两者抵消，血 Cl⁻ 可**正常**。",
+      "keyPoint": "呼衰酸碱失衡类型与 K⁺/Cl⁻ 改变"
+    },
+    {
+      "id": "pp_ch16_q112",
+      "chapterId": "ch_pathophys_16",
+      "type": "case",
+      "stem": "【简答机制】试比较“功能性分流（VA/Q<0.8）”、“无效腔样通气（VA/Q>0.8）”与“解剖/真性分流”在病因、血气及纯氧试验上的异同。",
+      "subQuestions": [
+        {
+          "type": "blank",
+          "stem": "三种换气障碍中，吸入纯氧 15 min 后 PaO2 升高不明显的是____。",
+          "blanks": [
+            "解剖分流（真性分流）"
+          ]
+        },
+        {
+          "type": "blank",
+          "stem": "功能性分流主要因____所致（如哮喘、COPD），无效腔样通气主要因____所致（如肺栓塞、DIC）。",
+          "blanks": [
+            "部分肺泡通气不足",
+            "部分肺泡血流不足"
+          ]
+        }
+      ],
+      "explanation": "【完整踩分答案】\n1. **功能性分流（VA/Q < 0.8）**：部分肺泡通气不足（慢支、哮喘、肺气肿、肺水肿）；正常约占肺血流 3%；血气 PaO2↓、PaCO2 正常/↓（重度↑）；**吸纯氧后 PaO2 明显升高**。\n2. **无效腔样通气（VA/Q > 0.8）**：部分肺泡血流不足（肺动脉栓塞、DIC、肺血管收缩）；正常 VD/VT 30%，病时可达 60%–70%；血气 PaO2↓、PaCO2 正常/↓（重度↑）；吸纯氧 PaO2 可升高。\n3. **解剖/真性分流**：静脉血经支气管静脉/肺内动静脉吻合支或完全无通气的肺实变/肺不张直接入肺静脉；正常占心输出量 2%–3%；**完全未经气体交换，吸纯氧 PaO2 升高不明显**。",
+      "keyPoint": "三种分流/V/Q失调系统对比"
+    },
+    {
+      "id": "pp_ch16_q113",
+      "chapterId": "ch_pathophys_16",
+      "type": "case",
+      "stem": "【简答机制】简述单纯肺泡通气不足与弥散障碍在血气变化上的差异及其生理机制。",
+      "subQuestions": [
+        {
+          "type": "blank",
+          "stem": "单纯肺泡通气不足引发____型呼衰；单纯弥散障碍引发____型呼衰。",
+          "blanks": [
+            "Ⅱ",
+            "Ⅰ"
+          ]
+        },
+        {
+          "type": "blank",
+          "stem": "决定 CO2 弥散速率远高于 O2（约 20:1）的最关键理化参数是 CO2 在水中的____约是 O2 的 24 倍。",
+          "blanks": [
+            "溶解度"
+          ]
+        }
+      ],
+      "explanation": "【完整踩分答案】\n1. **单纯肺泡通气不足**：VA 下降导致 PAO2↓ 和 PACO2↑（PaCO2=0.863×VCO2/VA），动脉血 **PaO2↓ 且 PaCO2↑ 呈比例变化**（ΔPaCO2↑/ΔPaO2↓≈R），属 **Ⅱ型呼衰**。\n2. **单纯弥散障碍**：因 CO₂ 在水中的溶解度约为 O₂ 的 **24 倍**，综合分子量差异后弥散速度约为 O₂ 的 **20 倍**。因此只要肺泡通气量正常，CO₂ 仍能快速弥散达平衡，**仅引起 PaO2↓** 而 PaCO2 正常或代偿性降低，属 **Ⅰ型呼衰**。",
+      "keyPoint": "通气不足 vs 弥散障碍血气差异机制"
+    },
+    {
+      "id": "pp_ch16_q114",
+      "chapterId": "ch_pathophys_16",
+      "type": "case",
+      "stem": "【简答机制】简述为什么Ⅱ型呼吸衰竭患者必须采取“控制性低浓度、低流量吸氧”，而不能随意吸入高浓度纯氧？",
+      "subQuestions": [
+        {
+          "type": "blank",
+          "stem": "当 PaCO2 > ____ mmHg 抑制呼吸中枢时，患者的呼吸运动主要依赖____刺激外周化学感受器来维持。",
+          "blanks": [
+            "80",
+            "低氧（PaO2↓）"
+          ]
+        },
+        {
+          "type": "blank",
+          "stem": "Ⅱ型呼衰氧疗浓度应≤____%，目标 PaO2 控制在____ mmHg 即可。",
+          "blanks": [
+            "30",
+            "50–60"
+          ]
+        }
+      ],
+      "explanation": "【完整踩分答案】\nⅡ型呼衰患者长期严重高碳酸血症，尤其当 PaCO2 > 80 mmHg 时，呼吸中枢对 CO₂ 的刺激发生钝化乃至直接抑制（CO₂ 麻醉）。此时，维持患者自主呼吸的主要驱动力是**低氧（PaO2 30–60 mmHg）刺激颈动脉体和主动脉体外周化学感受器**的反射性兴奋。\n若盲目吸入高浓度氧完全纠正缺氧，反而消除了低氧呼吸驱动，导致呼吸进一步抑制、肺泡通气量骤降，CO₂ 潴留急剧加重并诱发严重肺性脑病乃至呼吸停止。因此必须**低浓度（≤30%）、低流量（1–2 L/min）控制性给氧，使 PaO2 升至 50–60 mmHg 即可**。",
+      "keyPoint": "Ⅱ型呼衰低浓度低流量吸氧机制"
+    },
+    {
+      "id": "pp_ch16_q115",
+      "chapterId": "ch_pathophys_16",
+      "type": "case",
+      "stem": "【病例分析】（取材郭海燕 2024 课件经典病例）患者，男，声音嘶哑 1 周，气促 2 天，突发心跳呼吸骤停行 CPR 术后 8 小时转入 ICU。呼吸机辅助通气下复查动脉血气：pH 7.25，PaO2 27 mmHg，PaCO2 65 mmHg，SaO2 48.8%。胸片示双肺弥漫性浸润影（白肺）。",
+      "subQuestions": [
+        {
+          "type": "choice",
+          "isMultiple": false,
+          "stem": "1. 该患者目前的呼吸衰竭分型与最可能诊断是？",
+          "options": {
+            "A": "Ⅰ型呼衰；单纯支气管哮喘",
+            "B": "Ⅱ型呼衰；重症 ARDS",
+            "C": "无呼衰；单纯呼碱",
+            "D": "Ⅰ型呼衰；肺栓塞",
+            "E": "正常血气"
+          },
+          "answer": "B",
+          "explanation": "PaO2 27 mmHg (<60) 且 PaCO2 65 mmHg (>50) 为Ⅱ型呼衰；CPR 术后双肺弥漫性浸润影（白肺）伴极重度顽固低氧，提示重症 ARDS 已演变为Ⅱ型呼衰。"
+        },
+        {
+          "type": "choice",
+          "isMultiple": false,
+          "stem": "2. 该患者 pH 7.25、PaCO2 65 mmHg，最可能存在哪种酸碱平衡紊乱？",
+          "options": {
+            "A": "呼酸合并代酸",
+            "B": "单纯呼碱",
+            "C": "单纯代碱",
+            "D": "呼碱合并代碱",
+            "E": "无酸碱紊乱"
+          },
+          "answer": "A",
+          "explanation": "PaCO2 明显升高（65 mmHg）提示存在呼吸性酸中毒；同时极重度低氧（PaO2 27 mmHg、SaO2 48.8%）及 CPR 术后循环低灌注必然产生大量乳酸，合并代谢性酸中毒。"
+        },
+        {
+          "type": "blank",
+          "stem": "3. 该患者 ARDS 致呼吸衰竭最主要的发病机制是____；病理特征包括肺泡内____形成。",
+          "blanks": [
+            "肺泡通气血流比例（V/Q）失调",
+            "透明膜"
+          ]
+        },
+        {
+          "type": "blank",
+          "stem": "4. 该患者为何早期 ARDS 多为Ⅰ型呼衰，而此时却发展为Ⅱ型呼衰？因为极端严重广泛病变导致____减少、CO2 潴留。",
+          "blanks": [
+            "肺总通气量（或肺泡通气量）"
+          ]
+        }
+      ],
+      "explanation": "【病例总解析】\n1. **诊断与分型**：重症 **ARDS** 并发 **Ⅱ型呼吸衰竭**（PaO2 27 mmHg, PaCO2 65 mmHg）。\n2. **演变机制**：ARDS 最主要机制为 **V/Q 比例失调**，兼有弥散障碍、功能性分流、解剖分流及无效腔样通气。早期因 J 感受器刺激过度通气呈Ⅰ型呼衰，但极重期（白肺、呼吸肌疲劳、CPR 术后）肺总通气量骤降，即恶化为Ⅱ型呼衰。\n3. **酸碱紊乱**：呼酸（CO₂ 潴留）+ 代酸（严重低氧/CPR 乳酸堆积），血 pH 显著降至 7.25，血 K⁺ 倾向升高。\n4. **急救原则**：机械通气保护肺（小潮气量/PEEP）、必要时考虑 **ECMO** 支持、纠正酸中毒及积极治疗原发病。",
+      "keyPoint": "重症 ARDS 并发Ⅱ型呼衰与呼酸+代酸分析"
+    },
+    {
+      "id": "pp_ch16_q116",
+      "chapterId": "ch_pathophys_16",
+      "type": "case",
+      "stem": "【病例分析】（取材郭海燕 2024 课件经典病例）患者，男，72 岁，反复咳嗽、咳痰 50 年，活动后气促 10 年，双下肢水肿 5 年，近期感冒后意识模糊、嗜睡、言语不清 5 天。查体：口唇发绀，颈静脉怒张，肝肋下 3 cm 压痛，双下肢凹陷性水肿，双手扑翼样震颤。血气：pH 7.25，PaO2 55 mmHg，PaCO2 75 mmHg。",
+      "subQuestions": [
+        {
+          "type": "choice",
+          "isMultiple": false,
+          "stem": "1. 该患者最完整的病理生理诊断是？",
+          "options": {
+            "A": "COPD + 肺心病（右心衰）+ Ⅱ型呼衰 + 肺性脑病",
+            "B": "支气管哮喘 + Ⅰ型呼衰",
+            "C": "ARDS + 左心衰",
+            "D": "单纯肝性脑病",
+            "E": "脑型氧中毒"
+          },
+          "answer": "A",
+          "explanation": "50 年慢支咳痰史为 COPD；颈静脉怒张、肝大、下肢水肿为肺心病右心衰；PaO2 55 (<60) 且 PaCO2 75 (>50) 为Ⅱ型呼衰；嗜睡、言语不清、扑翼样震颤为肺性脑病。"
+        },
+        {
+          "type": "blank",
+          "stem": "2. 本例患者发生肺心病（右心衰）的核心病理环节是长期缺氧与酸中毒引起的____高压（右心后负荷增加）以及____重塑。",
+          "blanks": [
+            "肺动脉",
+            "肺血管（肺小动脉）"
+          ]
+        },
+        {
+          "type": "blank",
+          "stem": "3. 该患者发生肺性脑病时，若测其脑脊液 pH 下降程度往往比动脉血____；当脑脊液 pH < ____时脑电波变慢。",
+          "blanks": [
+            "更明显",
+            "7.25"
+          ]
+        },
+        {
+          "type": "choice",
+          "isMultiple": false,
+          "stem": "4. 该患者当前的吸氧原则应为？",
+          "options": {
+            "A": "100% 高压氧",
+            "B": "高浓度（60%–80%）持续吸氧",
+            "C": "低浓度（≤30%）、低流量（1–2 L/min）控制性吸氧",
+            "D": "绝对禁氧",
+            "E": "目标 PaO2 必须 >100 mmHg"
+          },
+          "answer": "C",
+          "explanation": "慢性Ⅱ型呼衰合并严重高碳酸血症，必须低浓度（≤30%）、低流量持续控制性给氧，使 PaO2 维持在 50–60 mmHg，避免解除低氧对呼吸中枢的反射驱动。"
+        }
+      ],
+      "explanation": "【病例总解析】\n1. **完整诊断**：COPD 急性加重（感冒诱发）→ **Ⅱ型呼吸衰竭** → **慢性肺源性心脏病（右心衰竭、体循环淤血）** → **肺性脑病（呼酸+可能合并代酸）**。\n2. **鉴别提示**：扑翼样震颤可见于肝性脑病，也可见于 CO₂ 麻醉/肺性脑病；务必结合血气、肺部病史及肝功鉴别。\n3. **治疗原则**：抗感染控制诱因、支气管扩张剂/排痰、**低浓度低流量控制性氧疗（≤30%）**、必要时无创/有创辅助通气、纠正酸碱电解质紊乱及强心利尿控制右心衰。",
+      "keyPoint": "COPD→肺心病→Ⅱ型呼衰→肺性脑病全景病例"
+    },
+    {
+      "id": "pp_ch16_q117",
+      "chapterId": "ch_pathophys_16",
+      "type": "case",
+      "stem": "【病例分析】（取材教材思考题2）某长期肺功能障碍患者，近期感冒后反复咳嗽憋喘，出现头痛、头晕、定向与记忆障碍、烦躁不安，继而嗜睡。血气分析：PaO2 46 mmHg，PaCO2 86 mmHg，pH 7.21。",
+      "subQuestions": [
+        {
+          "type": "choice",
+          "isMultiple": false,
+          "stem": "1. 该患者 PaCO2 达 86 mmHg，出现了明显的神经精神症状，其最贴切的临床病理诊断是？",
+          "options": {
+            "A": "脑型氧中毒",
+            "B": "肺性脑病（CO2 麻醉）",
+            "C": "高渗性脑病",
+            "D": "单纯低血糖昏迷",
+            "E": "肺型氧中毒"
+          },
+          "answer": "B",
+          "explanation": "PaCO2 > 80 mmHg 伴缺氧（PaO2 46 mmHg）及酸中毒（pH 7.21），直接抑制呼吸中枢并引发脑水肿/神经元功能障碍，为典型的肺性脑病/CO2 麻醉。"
+        },
+        {
+          "type": "blank",
+          "stem": "2. 若患者随后发生抽搐，与高压氧导致的脑型氧中毒相比，本例患者症状先后顺序为____。",
+          "blanks": [
+            "先昏迷后抽搐"
+          ]
+        },
+        {
+          "type": "blank",
+          "stem": "3. 该患者大脑充血导致颅内压增高，除了脑血管扩张外，还包括内皮通透性↑引起的____水肿和 ATP↓致钠泵障碍引起的____水肿。",
+          "blanks": [
+            "脑间质",
+            "脑细胞"
+          ]
+        },
+        {
+          "type": "choice",
+          "isMultiple": false,
+          "stem": "4. 该患者如出现呼吸极度减弱并需使用兴奋剂，下列说法正确的是？",
+          "options": {
+            "A": "慢性呼衰首选大剂量尼可刹米",
+            "B": "单纯中枢兴奋剂可能增加呼吸肌耗氧与疲劳，必要时应果断行人工辅助通气",
+            "C": "立即 100% 纯氧面罩加压",
+            "D": "只需补充葡萄糖无需氧疗",
+            "E": "禁止通气支持"
+          },
+          "answer": "B",
+          "explanation": "人工辅助通气既维持有效肺泡通气降低 PaCO2，又让呼吸肌得以休息恢复，优于单纯呼吸中枢兴奋剂。"
+        }
+      ],
+      "explanation": "【病例总解析】\n1. **诊断**：慢性呼吸衰竭急性加重、Ⅱ型呼衰、**肺性脑病（CO₂ 麻醉）**、重度呼吸性酸中毒（可能合并代酸）。\n2. **机制**：高碳酸血症/酸中毒/缺氧导致：①脑血管扩张充血（PaCO₂↑10 mmHg → 脑血流↑50%）、脑间质水肿、脑细胞水肿 → 颅内压↑恶性循环；②脑脊液酸中毒更显著 → 谷氨酸脱羧酶活性↑（GABA↑中枢抑制）、磷脂酶活性↑（溶酶体酶损伤神经元）。\n3. **鉴别**：与“脑型氧中毒”鉴别——CO₂ 麻醉为先昏迷后抽搐；脑型氧中毒为清醒先抽搐后昏迷。",
+      "keyPoint": "CO2 麻醉与肺性脑病机制及鉴别"
+    },
+    {
+      "id": "pp_ch16_q118",
+      "chapterId": "ch_pathophys_16",
+      "type": "case",
+      "stem": "【病例分析】（取材郭海燕 2024 课件《攀登者》高原肺水肿情境）某登山者在海拔 5100 米（大气压约 400 mmHg）出现剧烈呼吸困难、咳粉红色泡沫痰。就地吸气折算 FiO2 ≈ 0.20 时测得 PaO2 30 mmHg，吸入纯氧 15 分钟后 PaO2 明显升至 210 mmHg。",
+      "subQuestions": [
+        {
+          "type": "blank",
+          "stem": "1. 该登山者在吸空气时的呼吸衰竭指数 RFI = ____，依据 RFI ≤ ____ 的标准可诊断为呼吸衰竭。",
+          "blanks": [
+            "150",
+            "300"
+          ]
+        },
+        {
+          "type": "choice",
+          "isMultiple": false,
+          "stem": "2. 吸入纯氧后 PaO2 显著升高（30→210 mmHg），说明其低氧血症的主要机制中包含？",
+          "options": {
+            "A": "纯粹的真性解剖分流",
+            "B": "功能性分流（VA/Q↓）与弥散障碍",
+            "C": "心内右向左分流",
+            "D": "一氧化碳中毒",
+            "E": "高铁血红蛋白血症"
+          },
+          "answer": "B",
+          "explanation": "吸纯氧可明显纠正弥散障碍与功能性分流（VA/Q 降低），而不能纠正真性/解剖分流。"
+        },
+        {
+          "type": "choice",
+          "isMultiple": false,
+          "stem": "3. 该患者咳粉红色泡沫痰（高原肺水肿）时，导致气体交换障碍的物理机制主要是？",
+          "options": {
+            "A": "肺泡膜厚度增加（弥散距离增宽）",
+            "B": "肺顺应性升高",
+            "C": "大气道完全阻塞",
+            "D": "CO2 弥散速率低于 O2",
+            "E": "呼吸中枢永久坏死"
+          },
+          "answer": "A",
+          "explanation": "肺水肿使肺泡膜间质及液体层显著增厚，弥散距离增加导致弥散障碍，同时伴 V/Q 比例失调。"
+        },
+        {
+          "type": "choice",
+          "isMultiple": false,
+          "stem": "4. 该患者早期高原肺水肿未合并呼吸肌疲劳时，最常见的血气分型及酸碱紊乱是？",
+          "options": {
+            "A": "Ⅰ型呼衰；呼碱",
+            "B": "Ⅱ型呼衰；呼酸",
+            "C": "正常血气",
+            "D": "单纯代碱",
+            "E": "高氯性代酸"
+          },
+          "answer": "A",
+          "explanation": "高原缺氧刺激外周化感器与 J 感受器引起过度通气，导致低氧血症（PaO2↓）伴 PaCO2↓，为Ⅰ型呼衰与呼吸性碱中毒。"
+        }
+      ],
+      "explanation": "【病例总解析】\n1. **高原诊断指标**：FiO2 ≠ 20% 或高原低气压环境须用 **RFI = PaO2 / FiO2 = 30 / 0.20 = 150 ≤ 300** 诊断呼衰。\n2. **发生机制**：肺水肿使肺泡膜厚度↑（弥散障碍）+ 部分肺泡充水通气↓（功能性分流）。吸纯氧后 PaO2 明显升高证实非纯真性分流。\n3. **分型与处置**：早期Ⅰ型呼衰伴呼碱，应立即下撤降海拔、高浓度氧疗（≤50%）及防治肺水肿。",
+      "keyPoint": "高原肺水肿 RFI 计算与纯氧试验综合病例"
+    }
+  ]
+}

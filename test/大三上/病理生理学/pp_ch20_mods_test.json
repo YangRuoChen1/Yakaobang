@@ -1,0 +1,2116 @@
+{
+  "semesterId": "sem_3a",
+  "semesterName": "大三上",
+  "subjectId": "sub_pathophys",
+  "subjectName": "病理生理学",
+  "chapterId": "ch_pathophys_20",
+  "chapterName": "第二十章 多器官功能障碍",
+  "order": 16,
+  "questions": [
+    {
+      "id": "pp_ch20_q001",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "1991 年 ACCP/SCCM 联合提出用 MODS 取代 MOF/MSOF，其最主要的考量是",
+      "options": {
+        "A": "MODS 发病率低于 MOF",
+        "B": "MOF/MSOF 过于强调终末衰竭阶段，不利于早期诊断和干预",
+        "C": "MODS 仅用于非感染性病因所致器官障碍",
+        "D": "MSOF 不包括肺和肾的损伤",
+        "E": "MODS 只能同时累及两个以上器官，不包括相继累及"
+      },
+      "answer": "B",
+      "explanation": "MOF/MSOF 过于强调器官衰竭的终末阶段，未能反映衰竭以前从轻度障碍到晚期衰竭的连续性、进行性动态变化过程，至诊断成立时已十分严重，不利于早期诊断与治疗。1991 年 ACCP/SCCM 以 MODS 取代之。",
+      "keyPoint": "MODS 取代 MOF/MSOF 的原因：反映连续动态过程，利于早诊早治"
+    },
+    {
+      "id": "pp_ch20_q002",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "以下哪项临床情况符合 MODS 的严格定义？",
+      "options": {
+        "A": "COPD 患者病程 15 年逐渐发展为肺源性心脏病与呼吸衰竭",
+        "B": "慢性乙肝肝硬化患者长期腹水后继发肝肾综合征",
+        "C": "既往健康青年严重多发伤大出血休克后 48 小时相继出现 ARDS 与急性肾衰竭",
+        "D": "原发性高血压 20 年导致左心室肥厚及慢性肾衰竭",
+        "E": "长期肺结核伴慢性肺性脑病"
+      },
+      "answer": "C",
+      "explanation": "MODS 强调“原无器官功能障碍的患者在短时间内同时或相继出现≥2个器官功能障碍，须靠临床干预维持内环境稳定”。A、B、D、E 均属于慢性病患者在原发器官障碍基础上继发其他器官障碍，不属于 MODS。",
+      "keyPoint": "慢性病继发多器官损害（肺心病/肺性脑病/肝肾综合征）不属于 MODS"
+    },
+    {
+      "id": "pp_ch20_q003",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "（课堂思考题）关于肺源性心脏病、慢性肺性脑病、慢性肝肾综合征与 MODS 的关系，正确的表述是",
+      "options": {
+        "A": "三者均属于单相速发型 MODS",
+        "B": "三者均属于双相迟发型 MODS",
+        "C": "只有肝肾综合征属于 MODS",
+        "D": "三者均不属于严格意义上的 MODS",
+        "E": "三者均属于感染性 MODS"
+      },
+      "answer": "D",
+      "explanation": "第10版教材明确指出：慢性病患者在原发器官功能障碍的基础上继发其他器官功能障碍，如肺源性心脏病、肺性脑病、肝肾综合征等，均不属于 MODS。",
+      "keyPoint": "肺心病/肺性脑病/慢性肝肾综合征均不属于 MODS"
+    },
+    {
+      "id": "pp_ch20_q004",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "MODS 患者中，衰竭器官数量为 2 个时病死率约为",
+      "options": {
+        "A": "5%–10%",
+        "B": "15%–30%",
+        "C": "45%–55%",
+        "D": "80%–90%",
+        "E": "100%"
+      },
+      "answer": "C",
+      "explanation": "根据课件流行病学数据：1 个器官衰竭病死率约 15%–30%，2 个约 45%–55%，3 个 >80%，4 个很少存活。",
+      "keyPoint": "MODS 2 个器官衰竭病死率约 45%–55%"
+    },
+    {
+      "id": "pp_ch20_q005",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "MODS 患者中，衰竭器官数量达到 3 个时病死率一般为",
+      "options": {
+        "A": "15%–30%",
+        "B": "30%–45%",
+        "C": "45%–55%",
+        "D": "60%–70%",
+        "E": ">80%"
+      },
+      "answer": "E",
+      "explanation": "课件数据：1 个 15%–30%，2 个 45%–55%，3 个 >80%，4 个极少存活。",
+      "keyPoint": "MODS 3 个器官衰竭病死率 >80%"
+    },
+    {
+      "id": "pp_ch20_q006",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "在影响 MODS 患者死亡率的各衰竭器官中，对死亡率影响相对较大的两个器官是",
+      "options": {
+        "A": "皮肤与骨骼肌",
+        "B": "肾衰竭与肝衰竭",
+        "C": "消化道与甲状腺",
+        "D": "脾与胰腺",
+        "E": "脑与肾上腺"
+      },
+      "answer": "B",
+      "explanation": "汪建成/李志刚课件指出，MODS 病死率随衰竭器官数增加而飙升，且肾功能衰竭与肝功能衰竭对死亡率的影响较大。",
+      "keyPoint": "肝衰与肾衰对 MODS 死亡率影响较大"
+    },
+    {
+      "id": "pp_ch20_q007",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "李志刚 2026 课件强调，临床上约有多少比例的 MODS 患者在入院时即有明显休克？",
+      "options": {
+        "A": "20%",
+        "B": "35%",
+        "C": "50%",
+        "D": "80%",
+        "E": "98%"
+      },
+      "answer": "D",
+      "explanation": "李志刚 2026 课件特别指出：约 80% 的 MODS 病人入院时有明显休克，强调尽早休克复苏是阻断 MODS 的关键。",
+      "keyPoint": "约 80% MODS 患者入院时有明显休克"
+    },
+    {
+      "id": "pp_ch20_q008",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "引起 MODS 的最常见病因是",
+      "options": {
+        "A": "自身免疫性疾病",
+        "B": "急性化学毒气中毒",
+        "C": "严重感染（占约 70%）",
+        "D": "长期禁食",
+        "E": "大剂量使用糖皮质激素"
+      },
+      "answer": "C",
+      "explanation": "第10版教材指出：约 70% 左右的 MODS 由感染引起，其中脓毒症（sepsis）是致死的主要原因。",
+      "keyPoint": "感染性因素占 MODS 病因约 70%"
+    },
+    {
+      "id": "pp_ch20_q009",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "临床上，老年患者发生 MODS 时最常见的原发感染部位是",
+      "options": {
+        "A": "腹腔脓肿",
+        "B": "肺部感染",
+        "C": "泌尿系感染",
+        "D": "皮肤软组织感染",
+        "E": "中枢神经系统感染"
+      },
+      "answer": "B",
+      "explanation": "教材指出：老年患者中以肺部感染作为原发病因者最为多见；青壮年患者在腹腔感染、脓肿或肺部侵袭性感染后 MODS 发病率增高。",
+      "keyPoint": "老年 MODS 最常见原发病因为肺部感染"
+    },
+    {
+      "id": "pp_ch20_q010",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "创伤后早期给予患者下列哪项处理是引起创伤后 MODS 的独立危险因素？",
+      "options": {
+        "A": "早期经口少量饮水",
+        "B": "输注大量储存时间较长的库存血",
+        "C": "常规低流量吸氧",
+        "D": "及时清创缝合",
+        "E": "应用预防性抗生素 1 剂"
+      },
+      "answer": "B",
+      "explanation": "教材明确指出：创伤后早期输注大量库存血是创伤后引起 MODS 的独立危险因素，因长期储存的库存血含 IL-6、TNF-α 等炎性介质，可直接引发高炎症反应。",
+      "keyPoint": "大量输注长期库存血是创伤后 MODS 的独立危险因素"
+    },
+    {
+      "id": "pp_ch20_q011",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "一名患者因严重车祸致骨盆粉碎性骨折、失血性休克，经抢救复苏后血压稳定 4 天，随后突然出现高热、腹腔感染、呼吸窘迫和少尿，血肌酐急剧升高。该患者属于",
+      "options": {
+        "A": "单相速发型 MODS",
+        "B": "原发型 MODS",
+        "C": "一次打击型 MODS",
+        "D": "双相迟发型 MODS",
+        "E": "慢性多器官衰竭"
+      },
+      "answer": "D",
+      "explanation": "患者经初次打击（创伤休克）后经复苏出现相对稳定的“缓解期”（4天），随后遭受感染的“二次打击”急剧恶化并累及多器官，呈现两个时相、两个高峰，为典型的双相迟发型（继发型/二次打击型）MODS。",
+      "keyPoint": "缓解期后继发感染→双相迟发型/二次打击型 MODS"
+    },
+    {
+      "id": "pp_ch20_q012",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于单相速发型 MODS 的特征，下列说法错误的是",
+      "options": {
+        "A": "又称原发型或一次打击型",
+        "B": "由原始损伤因子直接引起",
+        "C": "病变进程只有 1 个时相",
+        "D": "器官功能损伤出现 2 个高峰",
+        "E": "多见于严重创伤、失血、休克后迅速发生"
+      },
+      "answer": "D",
+      "explanation": "单相速发型只有 1 个时相、1 个高峰；出现 2 个时相、2 个高峰的是双相迟发型。",
+      "keyPoint": "单相速发型仅 1 时相 1 高峰"
+    },
+    {
+      "id": "pp_ch20_q013",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": true,
+      "stem": "（多选）下列属于引起 MODS 的非感染性因素的有",
+      "options": {
+        "A": "急性坏死性胰腺炎",
+        "B": "大面积烧伤与严重创伤",
+        "C": "休克及心肺复苏后缺血-再灌注损伤",
+        "D": "高浓度吸氧损伤肺泡表面活性物质",
+        "E": "大量输注长期库存血"
+      },
+      "answer": "ABCDE",
+      "explanation": "以上五项均在第10版教材 MODS 非感染性病因中明确列出（注意医源性因素如高浓度吸氧破坏肺泡表面活性物质及内皮细胞损伤）。",
+      "keyPoint": "MODS 非感染性因素全汇总"
+    },
+    {
+      "id": "pp_ch20_q014",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "目前临床上脓毒症最常见的致病菌类型是",
+      "options": {
+        "A": "革兰氏阴性菌（G⁻）",
+        "B": "厌氧菌",
+        "C": "支原体",
+        "D": "立克次体",
+        "E": "螺旋体"
+      },
+      "answer": "A",
+      "explanation": "临床上脓毒症多见于革兰氏阴性菌（G⁻）感染（内毒素 LPS 致病），但近年革兰氏阳性金黄色葡萄球菌和真菌感染发病率亦有逐年上升趋势。",
+      "keyPoint": "脓毒症最常见于 G⁻ 菌，G⁺ 金葡菌和真菌上升"
+    },
+    {
+      "id": "pp_ch20_q015",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "“患者血培养持续阴性，无活菌入血证据，但存在明显的发热、心动过速、高排低阻循环及多器官损伤表现”，此状态称为",
+      "options": {
+        "A": "菌血症",
+        "B": "非菌血症性临床脓毒症",
+        "C": "单相速发型 MODS",
+        "D": "原发性纤溶亢进",
+        "E": "高渗性脱水"
+      },
+      "answer": "B",
+      "explanation": "当肠道黏膜屏障受损，细菌毒素（如 LPS）吸收入血而无活菌入血时，可引起非菌血症性临床脓毒症（non-bacteremic clinical sepsis），同样可启动 SIRS 与 MODS。",
+      "keyPoint": "非菌血症性临床脓毒症"
+    },
+    {
+      "id": "pp_ch20_q016",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "过量输液诱发或加重 MODS 的机制不包括",
+      "options": {
+        "A": "增加心脏容量负荷引起急性左心衰竭",
+        "B": "引发肺水肿",
+        "C": "血液稀释致凝血功能紊乱、出血倾向",
+        "D": "直接激活细胞内 JAK/STAT 通路抑制呼吸",
+        "E": "加重组织水肿与氧弥散障碍"
+      },
+      "answer": "D",
+      "explanation": "过量输液主要通过容量负荷过重→急性左心衰/肺水肿，以及血液稀释→凝血紊乱出血倾向加重 MODS，并非直接激活 JAK/STAT 通路抑制呼吸。",
+      "keyPoint": "过量输液致 MODS 的机制"
+    },
+    {
+      "id": "pp_ch20_q017",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "根据 1991 年 ACCP/SCCM 标准，诊断全身炎症反应综合征（SIRS）需满足以下 4 项指标中的至少几项？",
+      "options": {
+        "A": "1 项",
+        "B": "2 项",
+        "C": "3 项",
+        "D": "4 项全部满足",
+        "E": "必须同时满足感染证据"
+      },
+      "answer": "B",
+      "explanation": "1991 年 ACCP/SCCM 规定，满足 4 项 SIRS 指标中的 ≥2 项即可诊断 SIRS（感染并非必需条件；感染+SIRS 才是 Sepsis 1.0）。",
+      "keyPoint": "SIRS 诊断需满足 4 项中的 ≥2 项"
+    },
+    {
+      "id": "pp_ch20_q018",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "以下哪项数值符合 1991 年 ACCP/SCCM 的 SIRS 诊断标准？",
+      "options": {
+        "A": "体温 37.8℃",
+        "B": "心率 86 次/分",
+        "C": "呼吸 22 次/分或 PaCO2 29 mmHg",
+        "D": "WBC 10.5×10⁹/L，未成熟粒细胞 5%",
+        "E": "收缩压 95 mmHg"
+      },
+      "answer": "C",
+      "explanation": "SIRS 4项标准：①体温 >38℃ 或 <36℃；②心率 >90次/分；③呼吸 >20次/分 或 PaCO2 <32 mmHg；④WBC >12×10⁹/L 或 <4.0×10⁹/L 或未成熟粒细胞 >10%。故仅 C 符合。",
+      "keyPoint": "SIRS 诊断 4 项精确阈值"
+    },
+    {
+      "id": "pp_ch20_q019",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "一名急性重症胰腺炎患者（血培养阴性）：体温 38.6℃，心率 104 次/分，呼吸 18 次/分，PaCO2 38 mmHg，WBC 11.2×10⁹/L（未成熟粒细胞 6%）。下列判断正确的是",
+      "options": {
+        "A": "不符合 SIRS",
+        "B": "符合 SIRS（满足 2 项），但因无感染证据暂不诊断 Sepsis",
+        "C": "符合 Sepsis 1.0",
+        "D": "直接诊断 MODS",
+        "E": "诊断 CARS"
+      },
+      "answer": "B",
+      "explanation": "患者体温 >38℃（满足）、心率 >90次/分（满足），呼吸与血象未达标，共满足 2 项，故符合 SIRS 诊断。因胰腺炎为无菌性炎症且血培养阴性，暂不诊断 Sepsis。",
+      "keyPoint": "SIRS 计算 + 无菌性胰腺炎可致 SIRS"
+    },
+    {
+      "id": "pp_ch20_q020",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列关于 Sepsis 1.0 诊断标准的局限性及 Sepsis 2.0 改进的说法，正确的是",
+      "options": {
+        "A": "Sepsis 1.0 特异性高、敏感性低",
+        "B": "Sepsis 1.0 敏感性高、特异性低",
+        "C": "Sepsis 2.0 删除了所有实验室炎症指标",
+        "D": "Sepsis 2.0 只保留体温和心率两项标准",
+        "E": "Sepsis 1.0 已包含 CRP 和 PCT"
+      },
+      "answer": "B",
+      "explanation": "Sepsis 1.0（感染+SIRS）敏感性高但特异性低；2001 年 Sepsis 2.0 补充了一般指标、炎症指标（如 CRP、PCT）、血流动力学（高排低阻/氧摄取↓）、器官障碍与组织灌注指标。",
+      "keyPoint": "Sepsis 1.0 敏感性高、特异性低 → Sepsis 2.0 扩充5类指标"
+    },
+    {
+      "id": "pp_ch20_q021",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "2016 年 ACCP/SCCM 提出使用 SOFA 评分评估脓毒症相关器官功能障碍，提示存在器官功能障碍的临界分值是",
+      "options": {
+        "A": "≥ 1 分",
+        "B": "≥ 2 分",
+        "C": "≥ 4 分",
+        "D": "≥ 6 分",
+        "E": "≥ 8 分"
+      },
+      "answer": "B",
+      "explanation": "第10版教材明确指出：当 SOFA 评分 ≥2 分时，即存在器官功能障碍。",
+      "keyPoint": "SOFA 评分 ≥2 分即存在器官功能障碍"
+    },
+    {
+      "id": "pp_ch20_q022",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "SOFA 评分表评估的 6 大器官系统不包括",
+      "options": {
+        "A": "呼吸系统",
+        "B": "凝血系统",
+        "C": "肝脏",
+        "D": "胃肠道",
+        "E": "中枢神经系统"
+      },
+      "answer": "D",
+      "explanation": "SOFA 评分 6 大系统为：呼吸（PaO2/FiO2）、凝血（Plt）、肝脏（胆红素）、心血管（MAP/升压药）、中枢神经（GCS）、肾脏（肌酐或尿量）。不包括胃肠道。",
+      "keyPoint": "SOFA 6 大系统：呼、凝、肝、心、脑、肾"
+    },
+    {
+      "id": "pp_ch20_q023",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "在 SOFA 评分表中，一位患者血小板计数为 42×10⁹/L，该项凝血评分应计",
+      "options": {
+        "A": "0 分",
+        "B": "1 分",
+        "C": "2 分",
+        "D": "3 分",
+        "E": "4 分"
+      },
+      "answer": "D",
+      "explanation": "SOFA 血小板（10³/μL 即 10⁹/L）：≥150 为 0 分，<150 为 1 分，<100 为 2 分，<50 为 3 分，<20 为 4 分。42 位于 20–49 区间，计 3 分。",
+      "keyPoint": "SOFA 血小板阈值：150/100/50/20"
+    },
+    {
+      "id": "pp_ch20_q024",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "在 SOFA 评分表中，肝脏与肾脏的 1 分起算区间（胆红素与血肌酐，mg/dL）分别是",
+      "options": {
+        "A": "均 1.2–1.9 mg/dL",
+        "B": "1.2–1.9 与 2.0–3.4 mg/dL",
+        "C": "2.0–5.9 与 1.2–1.9 mg/dL",
+        "D": "均 2.0–3.4 mg/dL",
+        "E": "1.0–1.5 与 1.5–2.5 mg/dL"
+      },
+      "answer": "A",
+      "explanation": "SOFA 评分巧妙对称：胆红素 1 分 = 1.2–1.9 mg/dL，肌酐 1 分 = 1.2–1.9 mg/dL。",
+      "keyPoint": "SOFA 胆红素与肌酐 1 分区间均为 1.2–1.9 mg/dL"
+    },
+    {
+      "id": "pp_ch20_q025",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "在 SOFA 评分表中，患者未使用呼吸支持，测得氧合指数 PaO2/FiO2 = 36 kPa（约 270 mmHg），该项呼吸评分计",
+      "options": {
+        "A": "0 分",
+        "B": "1 分",
+        "C": "2 分",
+        "D": "3 分",
+        "E": "4 分"
+      },
+      "answer": "C",
+      "explanation": "SOFA 呼吸 PaO2/FiO2（kPa）：≥53.3(0分)，<53.3(1分)，<40(2分)，<26.7 伴呼吸支持(3分)，<13.3 伴呼吸支持(4分)。36 kPa <40 kPa 且无呼吸支持，计 2 分。",
+      "keyPoint": "SOFA 呼吸评分 kPa 换算"
+    },
+    {
+      "id": "pp_ch20_q026",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "在 SOFA 评分表中，患者 24h 尿量 420 mL，血肌酐 2.8 mg/dL，肾脏项应计",
+      "options": {
+        "A": "1 分",
+        "B": "2 分",
+        "C": "3 分",
+        "D": "4 分",
+        "E": "0 分"
+      },
+      "answer": "C",
+      "explanation": "SOFA 肾脏项取肌酐或尿量中更差者计分：Scr 2.0–3.4 为 2 分，但尿量 <500 mL/d 即计 3 分，故取 3 分。",
+      "keyPoint": "SOFA 肾脏项尿量 <500 mL/d 即计 3 分"
+    },
+    {
+      "id": "pp_ch20_q027",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "在 SOFA 评分表中，GCS 评分 8 分对应中枢神经系统几分？",
+      "options": {
+        "A": "0 分",
+        "B": "1 分",
+        "C": "2 分",
+        "D": "3 分",
+        "E": "4 分"
+      },
+      "answer": "D",
+      "explanation": "SOFA 中枢 GCS：15(0分)、13–14(1分)、10–12(2分)、6–9(3分)、<6(4分)。GCS 8 分计 3 分。",
+      "keyPoint": "SOFA GCS 6–9 分计 3 分"
+    },
+    {
+      "id": "pp_ch20_q028",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "在 SOFA 评分表中，心血管项给予多巴胺 4 μg/(kg·min) 维持血压，计分为",
+      "options": {
+        "A": "0 分",
+        "B": "1 分",
+        "C": "2 分",
+        "D": "3 分",
+        "E": "4 分"
+      },
+      "answer": "C",
+      "explanation": "SOFA 心血管：MAP≥70(0分)、MAP<70(1分)、多巴胺<5 或任何剂量多巴酚丁胺(2分)、多巴胺 5.1–15 或 Adr/NA≤0.1(3分)、多巴胺>15 或 Adr/NA>0.1(4分)。",
+      "keyPoint": "SOFA 心血管多巴胺 <5 计 2 分"
+    },
+    {
+      "id": "pp_ch20_q029",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "SIRS 时，炎症细胞受刺激大量合成释放炎症介质，涉及的主要细胞内信号转导通路不包括",
+      "options": {
+        "A": "NF-κB 通路",
+        "B": "MAPK 通路",
+        "C": "JAK/STAT 通路",
+        "D": "尿素循环鸟氨酸通路",
+        "E": "转录因子核移位放大炎症基因表达"
+      },
+      "answer": "D",
+      "explanation": "教材与李志刚 2026 课件明确指出：SIRS 时激活的细胞内信号通路主要是 NF-κB、MAPK、JAK/STAT。",
+      "keyPoint": "SIRS 炎症三大信号通路：NF-κB、MAPK、JAK/STAT"
+    },
+    {
+      "id": "pp_ch20_q030",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "脓毒症休克时，在感染后 16–24 小时才明显升高、被称为“晚期炎症因子”的是",
+      "options": {
+        "A": "TNF-α",
+        "B": "IL-1",
+        "C": "HMGB1（高迁移率族蛋白 1）",
+        "D": "IL-8",
+        "E": "C3a"
+      },
+      "answer": "C",
+      "explanation": "血清 TNF-α 和 IL-1 快速上升为早期炎症因子；HMGB1 在感染后 16–24 小时才升高，称为晚期炎症因子。",
+      "keyPoint": "HMGB1 为感染后 16–24 h 升高的晚期炎症因子"
+    },
+    {
+      "id": "pp_ch20_q031",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "SIRS 时，在 TNF-α、IL-1 等细胞因子刺激下，血管内皮细胞表面哪两种黏附分子表达可分别增加约 30 倍和 100 倍？",
+      "options": {
+        "A": "ICAM-1 与 E-选择素",
+        "B": "L-选择素与 CD40",
+        "C": "整合素与纤维蛋白原",
+        "D": "VCAM-1 与 CD8",
+        "E": "P-选择素与 MHC-Ⅱ"
+      },
+      "answer": "A",
+      "explanation": "第10版教材精确数据：SIRS 时内皮细胞 ICAM-1 表达可增加 30 倍，E-选择素可增加 100 倍。",
+      "keyPoint": "SIRS 时 ICAM-1 增 30 倍，E-选择素增 100 倍"
+    },
+    {
+      "id": "pp_ch20_q032",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于 SIRS 时一氧化氮（NO·）作用的描述，最准确的是",
+      "options": {
+        "A": "纯属有害自由基，应尽早完全清除",
+        "B": "仅由中性粒细胞呼吸爆发产生",
+        "C": "具有双面性：适量有保护作用，过量致血管麻痹和难治性低血压",
+        "D": "促进白细胞与血小板牢固黏附于内皮",
+        "E": "破坏溶酶体膜加速细胞自溶"
+      },
+      "answer": "C",
+      "explanation": "教材特别提醒“不是所有的自由基都是有害的”：适量 NO· 稳定溶酶体膜、抗自由基、减少 WBC/Plt 黏附、舒张血管增加缺血器官灌流；但过量 NO· 会引起血管麻痹性扩张和难治性低血压。",
+      "keyPoint": "NO· 双面性：适量保护，过量致难治性低血压"
+    },
+    {
+      "id": "pp_ch20_q033",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列哪种介质主要通过强力趋化中性粒细胞并促使释放 CD11/CD18 加重组织损伤？",
+      "options": {
+        "A": "IL-8",
+        "B": "IL-10",
+        "C": "IL-4",
+        "D": "TGF-β",
+        "E": "膜联蛋白-1"
+      },
+      "answer": "A",
+      "explanation": "IL-8（及 C5a、LTB4）是强力趋化因子，可趋化中性粒细胞并促使黏附分子 CD11/CD18 释放。IL-4/10、TGF-β 和膜联蛋白-1 均为抗炎介质。",
+      "keyPoint": "IL-8 强力趋化粒细胞"
+    },
+    {
+      "id": "pp_ch20_q034",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": true,
+      "stem": "（多选）下列属于内源性抗炎介质（anti-inflammatory mediator）的有",
+      "options": {
+        "A": "IL-4、IL-10、IL-13",
+        "B": "IL-1 受体拮抗剂（IL-1ra）",
+        "C": "可溶性 TNF-α 受体（sTNF-αR）",
+        "D": "转化生长因子-β（TGF-β）",
+        "E": "脂氧素、膜联蛋白-1、糖皮质激素"
+      },
+      "answer": "ABCDE",
+      "explanation": "教材与李志刚 2026 课件汇总的抗炎介质包括：IL-4、IL-10、IL-11、IL-13、PGE2、PGI2、脂氧素、IL-1ra、sTNF-αR、TGF-β、NO、膜联蛋白-1、糖皮质激素。",
+      "keyPoint": "内源性抗炎介质全名单"
+    },
+    {
+      "id": "pp_ch20_q035",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "花生四烯酸（AA）分别在环加氧酶（COX）和脂氧合酶（LOX）作用下生成的产物组合是",
+      "options": {
+        "A": "COX→白三烯；LOX→前列腺素与血栓烷",
+        "B": "COX→前列腺素与血栓烷（PGE2/PGI2/TXA2）；LOX→白三烯（LTB4/LTC4/LTD4）",
+        "C": "COX→PAF；LOX→HMGB1",
+        "D": "两者均只生成 PAF",
+        "E": "COX→缓激肽；LOX→C3a"
+      },
+      "answer": "B",
+      "explanation": "AA 经环加氧酶生成 PGs（PGE2/PGI2）和 TXs（TXA2）；经脂氧合酶生成 LTs（LTB4/LTC4/LTD4）。PAF 是由膜磷脂经 PLA₂ 生成溶血 PAF 再经乙酰转移酶形成。",
+      "keyPoint": "AA 代谢双通路：COX→PG/TX，LOX→LT"
+    },
+    {
+      "id": "pp_ch20_q036",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于血小板活化因子（PAF）的生成与作用，错误的是",
+      "options": {
+        "A": "由 PLA₂ 裂解膜磷脂生成溶血 PAF 后经乙酰转移酶形成",
+        "B": "可活化血小板",
+        "C": "可增加血管通透性",
+        "D": "可促进白细胞聚集、黏附与趋化",
+        "E": "属于内源性强效抗炎细胞因子"
+      },
+      "answer": "E",
+      "explanation": "PAF 属于脂类促炎介质，能活化血小板、增血管通透性、促白细胞趋化黏附，而非抗炎因子。",
+      "keyPoint": "PAF 为脂类促炎介质"
+    },
+    {
+      "id": "pp_ch20_q037",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "SIRS 时被组织损伤和 FⅫ 活化相互激活、产生放大效应的四大血浆源性炎症介质系统是",
+      "options": {
+        "A": "补体、激肽、凝血、纤溶",
+        "B": "补体、交感、RAAS、纤溶",
+        "C": "凝血、抗凝、ADH、醛固酮",
+        "D": "激肽、胰岛素、甲状腺素、补体",
+        "E": "纤溶、尿素、酮体、凝血"
+      },
+      "answer": "A",
+      "explanation": "在 SIRS 发展过程中，补体（C3a/C5a）、激肽（缓激肽）、凝血（凝血酶）和纤溶（FDP）四个系统相互激活，产生瀑布式放大效应。",
+      "keyPoint": "四大血浆系统：补体、激肽、凝血、纤溶"
+    },
+    {
+      "id": "pp_ch20_q038",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "在 SIRS/DIC 过程中，纤溶酶降解纤维蛋白（原）产生的 F(g)DP 除了强力抗凝、抑制血小板聚集外，还具有什么作用？",
+      "options": {
+        "A": "促进组胺和激肽致炎作用",
+        "B": "保护血管内皮免受氧化损伤",
+        "C": "直接杀灭革兰氏阴性菌",
+        "D": "促进抗炎因子 IL-10 合成",
+        "E": "抑制补体 C3a/C5a 生成"
+      },
+      "answer": "A",
+      "explanation": "教材指出：F(g)DP 不仅具有强大的抗凝血和抑制血小板聚集作用，亦具有促进组胺和激肽致炎的作用。",
+      "keyPoint": "F(g)DP 既抗凝促出血又促组胺/激肽致炎"
+    },
+    {
+      "id": "pp_ch20_q039",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于 SIRS 与 CARS 对立统一平衡关系的说法，正确的是",
+      "options": {
+        "A": "SIRS 越弱越好，CARS 越强越好",
+        "B": "脓毒症 MODS 早中期常以 CARS 为主导",
+        "C": "平衡且受控则好转；SIRS 过强或 CARS 过强均可导致 MODS",
+        "D": "CARS 主导时表现为严重自身免疫亢进",
+        "E": "SIRS 与 CARS 绝不会在同一个患者身上并存"
+      },
+      "answer": "C",
+      "explanation": "SIRS 与 CARS 始终对立统一：平衡受控→好转；SIRS 过强（脓毒症早中期主导）→远隔器官炎症损伤→MODS；CARS 过强（中后期增强）→免疫抑制/全身感染扩散→MODS。",
+      "keyPoint": "SIRS/CARS 平衡天平：任何一端失控均可致 MODS"
+    },
+    {
+      "id": "pp_ch20_q040",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "“部分严重烧伤、创伤或出血患者在早期即缺乏强烈促炎反应，直接表现为广泛的免疫系统功能低下与感染易感性增加”，此现象称为",
+      "options": {
+        "A": "免疫麻痹（immune paralysis）",
+        "B": "炎症瀑布效应",
+        "C": "非菌血症性脓毒症",
+        "D": "超急性排斥反应",
+        "E": "自身免疫耐受"
+      },
+      "answer": "A",
+      "explanation": "免疫麻痹是指因抗炎介质产生过多或促炎与抗炎失衡引起的免疫抑制现象，在部分严重烧伤、创伤、出血患者甚至可出现在炎症反应早期。",
+      "keyPoint": "免疫麻痹（可出现在早期严重创伤/烧伤）"
+    },
+    {
+      "id": "pp_ch20_q041",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "凝血系统异常激活反过来加重炎症反应的典型分子桥梁是：活化的凝血酶结合血管内皮细胞表面的",
+      "options": {
+        "A": "蛋白酶激活受体（PAR）",
+        "B": "M 型胆碱能受体",
+        "C": "β1 肾上腺素能受体",
+        "D": "血管紧张素 AT1 受体",
+        "E": "胰岛素受体"
+      },
+      "answer": "A",
+      "explanation": "活化的凝血酶通过与 VEC 表面的蛋白酶激活受体（PAR）结合，促进内皮细胞表达多种黏附分子和炎症细胞因子，形成炎症-凝血恶性循环。",
+      "keyPoint": "凝血酶-PAR 轴：凝血放大炎症"
+    },
+    {
+      "id": "pp_ch20_q042",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": true,
+      "stem": "（多选）关于黏附分子的分类，教材指出的三个主要家族包括",
+      "options": {
+        "A": "整合素家族",
+        "B": "选择素家族",
+        "C": "免疫球蛋白超家族",
+        "D": "G 蛋白偶联受体家族",
+        "E": "钙通道家族"
+      },
+      "answer": "ABC",
+      "explanation": "介导中性粒细胞和血管内皮细胞黏附的黏附分子主要包括整合素、选择素和免疫球蛋白三个家族。",
+      "keyPoint": "黏附分子三大家族"
+    },
+    {
+      "id": "pp_ch20_q043",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "肠道细菌移位（bacterial translocation）主要发生在消化道的哪一部位？",
+      "options": {
+        "A": "胃",
+        "B": "小肠",
+        "C": "盲肠",
+        "D": "直肠",
+        "E": "食管"
+      },
+      "answer": "B",
+      "explanation": "授课课件（汪建成/李志刚）明确标注：肠道细菌移位主要发生在小肠。",
+      "keyPoint": "肠道细菌移位主要发生在小肠"
+    },
+    {
+      "id": "pp_ch20_q044",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "在正常生理条件下，充当防止肠源性感染“第二道防线”的关键细胞是",
+      "options": {
+        "A": "肺泡Ⅱ型上皮细胞",
+        "B": "肝脏 Kupffer 细胞（库普弗细胞）",
+        "C": "肾小球足细胞",
+        "D": "心肌细胞",
+        "E": "胃壁细胞"
+      },
+      "answer": "B",
+      "explanation": "第一道防线是肠黏膜机械屏障；第二道防线是肝脏 Kupffer 细胞（占全身巨噬细胞 85%），负责清除经门静脉进入的少量细菌与内毒素。",
+      "keyPoint": "肠源性感染第二道防线：肝 Kupffer 细胞"
+    },
+    {
+      "id": "pp_ch20_q045",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "肠道细菌或内毒素移位时，哪一条路径可以“绕过肝脏 Kupffer 细胞首关清除”而直接进入体循环？",
+      "options": {
+        "A": "肠系膜上静脉 → 门静脉 → 体循环",
+        "B": "肠系膜下静脉 → 脾静脉 → 门静脉",
+        "C": "肠淋巴管 / 肠系膜淋巴结 → 胸导管 → 体循环",
+        "D": "门静脉 → 肝窦 → 肝静脉",
+        "E": "胆总管 → 十二指肠"
+      },
+      "answer": "C",
+      "explanation": "移位有两条路径：①静脉路径经门静脉入肝（可被 Kupffer 细胞清除）；②淋巴路径经肠淋巴管/肠系膜淋巴结→胸导管→直接入体循环（左静脉角），绕过肝脏防线！",
+      "keyPoint": "淋巴-胸导管路径绕过肝脏首关清除"
+    },
+    {
+      "id": "pp_ch20_q046",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": true,
+      "stem": "（多选）导致肠源性内毒素血症“进入多、清除少”的常见原因和条件有",
+      "options": {
+        "A": "休克时肠黏膜长时间缺血缺氧",
+        "B": "肝功能及单核-巨噬细胞系统功能障碍",
+        "C": "危重病患者长期禁食 / 长期全胃肠外营养",
+        "D": "大剂量使用抗生素致菌群失调",
+        "E": "SIRS 炎症介质直接损伤肠黏膜上皮"
+      },
+      "answer": "ABCDE",
+      "explanation": "以上五项均为第10版教材明确列出的肠源性内毒素血症诱因与条件。",
+      "keyPoint": "肠源性内毒素血症 5 大常见条件"
+    },
+    {
+      "id": "pp_ch20_q047",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "危重病患者长期禁食（仅静脉高营养）容易诱发 MODS 的主要原因是",
+      "options": {
+        "A": "静脉营养直接毒害肺泡",
+        "B": "长期禁食致肠黏膜萎缩、屏障减弱，促进肠道细菌移位",
+        "C": "完全抑制了肾素-血管紧张素系统",
+        "D": "过度增强 Kupffer 细胞活性",
+        "E": "导致显著的低代谢状态"
+      },
+      "answer": "B",
+      "explanation": "长期禁食缺乏食糜对肠黏膜的刺激与局部营养，导致肠黏膜萎缩、通透性增高、屏障减弱，促进肠道细菌及内毒素移位。",
+      "keyPoint": "长期禁食→肠黏膜萎缩→细菌移位"
+    },
+    {
+      "id": "pp_ch20_q048",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "内毒素（LPS）引起 MODS 的两条核心通路是",
+      "options": {
+        "A": "仅引起低血糖和低体温",
+        "B": "①激活炎症细胞/内皮细胞及补体释放介质与蛋白酶；②直接损伤 VEC 致凝血纤溶异常与 DIC",
+        "C": "直接阻断神经-肌肉接头致呼吸肌麻痹",
+        "D": "直接抑制肾小管 HCO₃⁻ 重吸收",
+        "E": "促进抗炎因子 IL-10 过度释放引发代碱"
+      },
+      "answer": "B",
+      "explanation": "教材指出内毒素双重作用：一方面激活炎症细胞/VEC 及补体→TNF-α/PGs/LTs/蛋白酶大量释放；另一方面直接损伤 VEC→凝血纤溶激活→DIC 与微血栓→微循环障碍→MODS。",
+      "keyPoint": "内毒素致 MODS 双轴：炎症/补体 + VEC损伤/DIC"
+    },
+    {
+      "id": "pp_ch20_q049",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "严重感染致血管内皮细胞（VEC）损伤后，微循环内促凝血栓形成与哪一对活性物质的失衡密切相关？",
+      "options": {
+        "A": "TXA2 / PGI2 失衡",
+        "B": "ADH / 醛固酮失衡",
+        "C": "胰岛素 / 胰高血糖素失衡",
+        "D": "TSH / T4 失衡",
+        "E": "Na⁺ / K⁺ 失衡"
+      },
+      "answer": "A",
+      "explanation": "VEC 损伤使缩血管/促血小板聚集的 TXA2 相对占优、扩血管/抗聚集的 PGI2 减少，TXA2/PGI2 失衡促发微血栓形成和微循环障碍。",
+      "keyPoint": "TXA2/PGI2 失衡促发微血栓"
+    },
+    {
+      "id": "pp_ch20_q050",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "休克患者经输血、补液治疗后，虽然动脉血压可一度回升，但微循环灌流无明显改善、毛细血管中淤滞停止的血流仍不能恢复的现象称为",
+      "options": {
+        "A": "氧供依赖性氧耗",
+        "B": "无复流现象（no-reflow）",
+        "C": "高动力循环",
+        "D": "心肌顿抑",
+        "E": "代偿性抗炎反应"
+      },
+      "answer": "B",
+      "explanation": "讲义（p.45）与教材均强调“无复流现象”：休克复苏血压一度回升，但因 VEC 肿胀、WBC 堵塞与微血栓致微循环血流不能恢复，造成梗死→MODS。",
+      "keyPoint": "无复流现象（no-reflow）"
+    },
+    {
+      "id": "pp_ch20_q051",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "部分休克患者经积极体液复苏纠正缺血后，器官功能障碍反而呈进行性加剧，这最可能与以下哪项机制直接相关？",
+      "options": {
+        "A": "缺血-再灌注损伤（ROS、钙超载、炎症瀑布、WBC-VEC 作用）",
+        "B": "血容量恢复过多导致低代谢",
+        "C": "肝糖原合成过度",
+        "D": "补体系统彻底关闭",
+        "E": "抗利尿激素分泌骤停"
+      },
+      "answer": "A",
+      "explanation": "休克复苏后的再灌注会引发大量氧自由基产生、细胞内钙超载、炎症介质级联放大、WBC 与 VEC 相互作用及间质水肿，即缺血-再灌注损伤（IRI）。",
+      "keyPoint": "休克复苏后恶化→IRI 机制"
+    },
+    {
+      "id": "pp_ch20_q052",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于 MODS 发生发展中血管舒缩失调与缺血的关系，正确的是",
+      "options": {
+        "A": "只有血管强烈收缩才会导致缺血",
+        "B": "血管持续麻痹扩张也能导致有效灌流不足与远端组织缺血缺氧",
+        "C": "血管扩张总能改善氧供",
+        "D": "内环境紊乱会增强血管对缩血管药的敏感性",
+        "E": "交感神经在 MODS 早期处于完全抑制状态"
+      },
+      "answer": "B",
+      "explanation": "教材指出：无论是早期交感/RAAS 兴奋引起的强烈血管收缩，还是后期 NO/PGI₂/酸中毒导致的血管持续麻痹扩张，均可引起远端组织细胞缺血缺氧。",
+      "keyPoint": "强烈收缩或持续扩张均可致远端缺血缺氧"
+    },
+    {
+      "id": "pp_ch20_q053",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "MODS 患者高代谢状态时，基础代谢率（BMR）通常可增至正常人的",
+      "options": {
+        "A": "1.1 倍左右",
+        "B": "1.5 倍以上",
+        "C": "0.8 倍（代偿性降低）",
+        "D": "仅在活动时增高，静息正常",
+        "E": "不变"
+      },
+      "answer": "B",
+      "explanation": "MODS 高代谢特点：静息状态下 BMR 显著增高至正常的 1.5 倍以上，且不能通过减少活动量来降低。",
+      "keyPoint": "MODS 时 BMR 可增至正常 1.5 倍以上"
+    },
+    {
+      "id": "pp_ch20_q054",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于 MODS 患者三大营养物质代谢变化的描述，正确的是",
+      "options": {
+        "A": "蛋白质合成大于分解，呈正氮平衡",
+        "B": "脂肪利用自始至终持续下降",
+        "C": "脂肪早期利用增加、后期下降，蛋白质大量分解呈负氮平衡，糖异生增强伴高血糖",
+        "D": "外源性高热量营养可迅速完全逆转负氮平衡",
+        "E": "外周葡萄糖利用能力显著增强导致低血糖"
+      },
+      "answer": "C",
+      "explanation": "MODS 以分解代谢为主：①蛋白大量分解→负氮平衡；②脂肪早期利用↑、后期下降；③糖原分解/糖异生↑但葡萄糖利用能力↓→高血糖；④对外源营养反应差。",
+      "keyPoint": "MODS 代谢：蛋亏负氮、脂早增晚降、糖高利用差"
+    },
+    {
+      "id": "pp_ch20_q055",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "MODS 患者早中期常呈现的典型血流动力学特点是",
+      "options": {
+        "A": "高排高阻型",
+        "B": "高排低阻型（高动力循环）",
+        "C": "低排高阻型",
+        "D": "低排低阻型",
+        "E": "正常排血高阻型"
+      },
+      "answer": "B",
+      "explanation": "大多数 MODS 患者在早中期表现为“高排低阻型”高动力循环（CI 可高达 10 L/min·m²），后期因心力衰竭转为“低排低阻型”。",
+      "keyPoint": "MODS 早中期高排低阻 → 晚期低排低阻"
+    },
+    {
+      "id": "pp_ch20_q056",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于 MODS 患者早中期“高排低阻型”循环的心脏功能真相，正确的是",
+      "options": {
+        "A": "心肌收缩力显著增强，射血分数高于正常",
+        "B": "心排血量增高主要靠心率增快代偿，射血分数（EF）仍低于正常",
+        "C": "外周阻力增高引起高血压",
+        "D": "芳香族氨基酸潴留可增强血管对去甲肾上腺素的敏感性",
+        "E": "不存在任何心肌损伤"
+      },
+      "answer": "B",
+      "explanation": "高排是应激下心率增快所致，普遍存在心功能损害，射血分数（EF）仍低于正常。低阻则与炎性扩血管物质、肝灭活减少、芳香族氨基酸潴留干扰血管调节有关。",
+      "keyPoint": "高排低阻真相：靠心率↑维持，EF 仍低于正常"
+    },
+    {
+      "id": "pp_ch20_q057",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "以下哪项不是 MODS 早中期外周阻力降低（低阻）的原因？",
+      "options": {
+        "A": "炎性扩血管物质（NO、PGI₂、缓激肽等）大量释放",
+        "B": "肝功能受损致内源性扩血管物质灭活减少",
+        "C": "芳香族氨基酸过多潴留干扰神经对血管运动的调节",
+        "D": "肾素-血管紧张素Ⅱ强烈收缩外周微动脉",
+        "E": "过量 NO 致血管麻痹性扩张"
+      },
+      "answer": "D",
+      "explanation": "AngⅡ 收缩外周血管升高阻力，与低阻相反；A、B、C、E 均导致低阻。",
+      "keyPoint": "MODS 低阻三大原因"
+    },
+    {
+      "id": "pp_ch20_q058",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "MODS 患者出现“氧供依赖性氧耗（supply-dependent oxygen consumption）”的根本含义是",
+      "options": {
+        "A": "氧耗量完全不随氧供变化",
+        "B": "氧耗量被迫随氧供量的改变而增减（呈依赖关系）",
+        "C": "患者氧利用率显著高于正常人",
+        "D": "只要提高吸入氧浓度就能彻底恢复 ATP 合成",
+        "E": "氧供越多乳酸生成越多"
+      },
+      "answer": "B",
+      "explanation": "正常人静息氧耗由代谢需求决定，不随轻微氧供波动改变；MODS 时微循环障碍 + 线粒体受损氧利用障碍 + 高代谢氧债激增，氧耗被迫随氧供增减而增减，伴乳酸性酸中毒。",
+      "keyPoint": "氧供依赖性氧耗定义"
+    },
+    {
+      "id": "pp_ch20_q059",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "MODS 患者出现严重乳酸性酸中毒的机制是",
+      "options": {
+        "A": "仅因肾脏排酸增多",
+        "B": "组织缺氧致无氧糖酵解增强 + 肝功能障碍致乳酸清除代谢受阻",
+        "C": "脂肪氧化产生大量乳酸",
+        "D": "高排低阻循环冲刷骨骼肌",
+        "E": "呼吸性碱中毒直接转化为乳酸"
+      },
+      "answer": "B",
+      "explanation": "缺氧/线粒体损伤使糖酵解产乳酸↑，同时肝功能受损使 Cori 循环清除乳酸受阻，双重作用导致乳酸性酸中毒。",
+      "keyPoint": "乳酸性酸中毒双机制：产多 + 肝清少"
+    },
+    {
+      "id": "pp_ch20_q060",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "MODS 患者持续高代谢时，哪种氨基酸比例失调可诱发中枢神经系统功能紊乱？",
+      "options": {
+        "A": "支链氨基酸 / 芳香族氨基酸比例失调",
+        "B": "谷氨酰胺 / 丙氨酸比例升高",
+        "C": "亮氨酸 / 异亮氨酸失衡",
+        "D": "天冬氨酸 / 赖氨酸失衡",
+        "E": "组氨酸 / 精氨酸失衡"
+      },
+      "answer": "A",
+      "explanation": "教材指出：蛋白质过度分解伴肝功能受损时，支链氨基酸（BCAA）与芳香族氨基酸（AAA）比例失调可引起中枢神经系统功能紊乱（假性神经递质学说，衔接第17章肝性脑病）。",
+      "keyPoint": "BCAA/AAA 失衡致中枢紊乱"
+    },
+    {
+      "id": "pp_ch20_q061",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": true,
+      "stem": "（多选）关于 MODS 晚期转为“低排低阻型”的原因与表现，正确的是",
+      "options": {
+        "A": "患者发生明显心力衰竭，心排血量骤降",
+        "B": "外周阻力仍因扩血管物质/血管麻痹维持在低水平",
+        "C": "常出现难治性低血压",
+        "D": "心排血量升高、外周阻力升高",
+        "E": "预后极差"
+      },
+      "answer": "ABCE",
+      "explanation": "晚期因心衰心排血量下降而外周阻力仍低，转为低排低阻型，伴难治性低血压，预后极差。",
+      "keyPoint": "MODS 晚期转为低排低阻型"
+    },
+    {
+      "id": "pp_ch20_q062",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "MODS 患者最常见、最早发生功能障碍的器官是",
+      "options": {
+        "A": "心",
+        "B": "脑",
+        "C": "肺（发生率 83%–100%）",
+        "D": "肾",
+        "E": "胃肠"
+      },
+      "answer": "C",
+      "explanation": "MODS 时肺功能障碍发生率高达 83%–100%，SIRS 时往往最先累及肺，原发伤后 24–72 h 即可出现急性肺损伤（ALI），重者 ARDS。",
+      "keyPoint": "肺为 MODS 最常见最早受累器官（83%–100%）"
+    },
+    {
+      "id": "pp_ch20_q063",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "肺在 MODS 中最易受累的三大原因可概括为“血、内、巨”，其中不包含",
+      "options": {
+        "A": "肺循环接受全身全部静脉血及其中毒素、介质",
+        "B": "肺内小血管活化白细胞易与内皮细胞黏附释放 ROS/溶酶体酶",
+        "C": "肺组织富含巨噬细胞，SIRS 时易被激活",
+        "D": "肺内富含黄嘌呤氧化酶且为肠道毒素首站",
+        "E": "肺泡膜薄且毛细血管网密集"
+      },
+      "answer": "D",
+      "explanation": "“富含黄嘌呤氧化酶且为肠道毒素入血首站”是**肝**（“2血内巨”）而非肺（“血内巨”）的易损特征！",
+      "keyPoint": "区分肺“血内巨” vs 肝“2血内巨”"
+    },
+    {
+      "id": "pp_ch20_q064",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "MODS 累及肺脏时，失血性休克早期与 SIRS 进展至 ARDS 后典型的酸碱失衡演变分别是",
+      "options": {
+        "A": "早期呼酸 → 晚期呼碱",
+        "B": "早期呼碱（过度通气） → 中晚期呼酸/代酸",
+        "C": "全程代碱",
+        "D": "全程正常",
+        "E": "早期代酸 → 晚期呼碱"
+      },
+      "answer": "B",
+      "explanation": "休克早期缺氧刺激呼吸中枢加深加快通气过度→呼吸性碱中毒；进展至 ARDS 后换气/通气严重受损伴休克缺氧→进行性低氧血症及呼酸/代酸。",
+      "keyPoint": "肺受累演变：早期呼碱 → 晚期 ARDS 呼酸/代酸"
+    },
+    {
+      "id": "pp_ch20_q065",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "肝脏包含的 Kupffer 细胞约占全身巨噬细胞总量的比例是",
+      "options": {
+        "A": "20%",
+        "B": "40%",
+        "C": "60%",
+        "D": "85%",
+        "E": "99%"
+      },
+      "answer": "D",
+      "explanation": "教材明确指出：肝含有大量的库普弗细胞，占体内巨噬细胞总量的 85% 左右，是炎症介质产生和泛滥的基础。",
+      "keyPoint": "肝 Kupffer 细胞占全身巨噬细胞 85%"
+    },
+    {
+      "id": "pp_ch20_q066",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "肝组织细胞中富含哪种酶，使其在休克复苏时极易发生缺血-再灌注损伤？",
+      "options": {
+        "A": "黄嘌呤氧化酶（XOD）",
+        "B": "血管紧张素转化酶",
+        "C": "碳酸酐酶",
+        "D": "淀粉酶",
+        "E": "乳酸脱氢酶"
+      },
+      "answer": "A",
+      "explanation": "肝组织和内皮细胞黄嘌呤氧化酶含量丰富，缺血复苏时产生大量氧自由基，极易发生 IRI。",
+      "keyPoint": "肝富含黄嘌呤氧化酶易 IRI"
+    },
+    {
+      "id": "pp_ch20_q067",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "MODS 患者发生急性肾功能障碍时，教材给出的血浆肌酐与尿素氮指标分别是",
+      "options": {
+        "A": "Scr >88 μmol/L，BUN >7 mmol/L",
+        "B": "Scr >133 μmol/L，BUN >10 mmol/L",
+        "C": "Scr >177 μmol/L，BUN >18 mmol/L",
+        "D": "Scr >442 μmol/L，BUN >30 mmol/L",
+        "E": "Scr >707 μmol/L，BUN >50 mmol/L"
+      },
+      "answer": "C",
+      "explanation": "第10版教材第二十章明确数值：少尿或无尿，血浆肌酐持续高于 177 μmol/L，尿素氮高于 18 mmol/L。",
+      "keyPoint": "MODS 肾衰数值：Scr >177 μmol/L，BUN >18 mmol/L"
+    },
+    {
+      "id": "pp_ch20_q068",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于 MODS 时肾功能障碍的两种类型，表述错误的是",
+      "options": {
+        "A": "休克早期多为急性功能性肾衰竭（肾前性），及时补液可恢复",
+        "B": "功能性肾衰机制涉及交感兴奋、RAAS 激活、ADH 和醛固酮增多",
+        "C": "继发于 SIRS 的肾衰常属双相迟发型，病理为急性肾小管坏死（ATN）",
+        "D": "ATN 仅由肾缺血引起，与中性粒细胞和微血栓无关",
+        "E": "肾衰状态在决定 MODS 转归中起关键作用"
+      },
+      "answer": "D",
+      "explanation": "SIRS 所致 ATN 除了持续肾缺血缺氧与肾毒素外，还与中性粒细胞活化、肾 VEC 损伤、微血栓及 ROS 释放密切相关。",
+      "keyPoint": "MODS 肾衰：早期肾前性 vs 晚期/SIRS ATN"
+    },
+    {
+      "id": "pp_ch20_q069",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "MODS 患者心功能障碍多在晚期出现，提示危重表现的血压与心脏指数阈值是",
+      "options": {
+        "A": "MAP <80 mmHg，CI <4 L/(min·m²)",
+        "B": "MAP <60 mmHg，CI <2 L/(min·m²)",
+        "C": "MAP <40 mmHg，CI <1 L/(min·m²)",
+        "D": "MAP <100 mmHg，CI <5 L/(min·m²)",
+        "E": "MAP >120 mmHg，CI >8 L/(min·m²)"
+      },
+      "answer": "B",
+      "explanation": "教材指出：MODS 心功能障碍危重患者易出现突发性低血压，MAP <60 mmHg，CI <2 L/(min·m²)，且对正性肌力药物无反应。",
+      "keyPoint": "MODS 心衰阈值：MAP <60 mmHg，CI <2 L/(min·m²)"
+    },
+    {
+      "id": "pp_ch20_q070",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "MODS 后期循环失代偿，平均动脉压低于多少 mmHg 时脑血流的自身调节功能丧失？",
+      "options": {
+        "A": "80 mmHg",
+        "B": "70 mmHg",
+        "C": "60 mmHg",
+        "D": "50 mmHg",
+        "E": "30 mmHg"
+      },
+      "answer": "D",
+      "explanation": "教材明确数值：当 MAP <50 mmHg 时，脑血流自身调节功能丧失，脑严重缺血缺氧→脑细胞/间质水肿→颅压↑→脑疝。",
+      "keyPoint": "脑血流自身调节下限：MAP <50 mmHg"
+    },
+    {
+      "id": "pp_ch20_q071",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": true,
+      "stem": "（多选）MODS 时引起心肌抑制与心功能障碍的原因包括",
+      "options": {
+        "A": "交感兴奋心率快→舒张期缩短、冠脉灌流↓",
+        "B": "代谢性酸中毒（H⁺ 干扰兴奋-收缩耦联）与高钾血症",
+        "C": "TNF-α 和 IL-1 等炎症介质直接抑制心肌",
+        "D": "内毒素直接损伤心肌细胞",
+        "E": "并发 DIC 致心脏微循环微血栓、局灶坏死出血"
+      },
+      "answer": "ABCDE",
+      "explanation": "以上五项均为第10版教材列出的 MODS 心功能障碍五大机制。",
+      "keyPoint": "MODS 心功能障碍五大机制"
+    },
+    {
+      "id": "pp_ch20_q072",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于 MODS 免疫系统功能障碍的时相演变，正确的是",
+      "options": {
+        "A": "早期即完全瘫痪，晚期亢进",
+        "B": "早期非特异性免疫过度激活（C3a/C5a↑、免疫复合物沉积），晚期全面抑制",
+        "C": "全程以特异性体液免疫增强为主",
+        "D": "内毒素不具有抗原性，不会形成免疫复合物",
+        "E": "晚期中性粒细胞吞噬功能明显增强"
+      },
+      "answer": "B",
+      "explanation": "MODS 早期 C3a/C5a 升高，内毒素作为抗原形成 IC 沉积于内皮放大 SIRS；晚期免疫全面抑制（吞噬缺失、巨噬抑制、淋巴↓、抗体↓）。",
+      "keyPoint": "MODS 免疫演变：早期激活放大 → 晚期全面抑制"
+    },
+    {
+      "id": "pp_ch20_q073",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "MODS 患者进行呼吸支持治疗时，维持动脉血氧饱和度（SaO2）和静脉血氧饱和度（SvO2）的目标一般分别是（按第10版教材与汪建成 2026）",
+      "options": {
+        "A": "SaO2 >98%，SvO2 >90%",
+        "B": "SaO2 >90%，SvO2 ≥70%",
+        "C": "SaO2 >80%，SvO2 >50%",
+        "D": "SaO2 >75%，SvO2 >40%",
+        "E": "SaO2 = 100%，SvO2 = 100%"
+      },
+      "answer": "B",
+      "explanation": "第10版教材 p.255 与汪建成 2026 p.127 明确要求维持 SaO2 >90%、SvO2 >70%（提示：李志刚 2026 版补充具体区间 SaO2 88%–92%、SvO2 ≥70%、Hb >9 g/dL）。",
+      "keyPoint": "MODS 氧代谢支持靶标：SaO2 >90% (88%–92%)、SvO2 ≥70%"
+    },
+    {
+      "id": "pp_ch20_q074",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于 MODS 患者营养支持策略的叙述，最符合病理生理学原则的是",
+      "options": {
+        "A": "全程严格禁食，仅依赖静脉高糖输注",
+        "B": "条件允许应鼓励经口摄食/早期肠内营养、缩短禁食时间，并补充谷氨酰胺和支链氨基酸",
+        "C": "只补充大量脂肪乳剂，禁用蛋白质",
+        "D": "不需要监测或控制血糖",
+        "E": "越晚恢复经口进食越能保护肠道"
+      },
+      "answer": "B",
+      "explanation": "早期经口/肠内营养可促进胃肠蠕动、维持肠黏膜屏障防细菌移位；补充谷氨酰胺增强耐受力，提高支链氨基酸减少负氮平衡，并需控制血糖。",
+      "keyPoint": "MODS 营养支持：早经肠、谷氨酰胺、BCAA、控血糖"
+    },
+    {
+      "id": "pp_ch20_q075",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "MODS 炎症反应过强、血浆促炎介质极高时，可酌情使用的糖皮质激素原则是",
+      "options": {
+        "A": "长期超大剂量冲击",
+        "B": "小剂量糖皮质激素抗炎",
+        "C": "绝对禁用",
+        "D": "仅局部外用",
+        "E": "与大剂量免疫抑制剂联合"
+      },
+      "answer": "B",
+      "explanation": "教材指出炎症反应过强时可采用**小剂量**糖皮质激素抗炎（大剂量糖皮质激素反而引起免疫抑制、诱发严重感染，属于 MODS 非感染诱因之一！）。",
+      "keyPoint": "MODS 抗炎用小剂量糖皮质激素"
+    },
+    {
+      "id": "pp_ch20_q076",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "MODS 合并急性心力衰竭时，最关键的容量管理措施是",
+      "options": {
+        "A": "快速大量输注晶体液扩充容量",
+        "B": "减少或停止输液，并强心利尿、降低前后负荷",
+        "C": "大量输注长期库存全血",
+        "D": "单独大剂量使用去甲肾上腺素",
+        "E": "立即行全胃肠外高渗营养"
+      },
+      "answer": "B",
+      "explanation": "MODS 早期补液护肾护肠，但一旦发生急性心力衰竭，必须减少或停止输液，并给予强心利尿、适当降低心脏前、后负荷。",
+      "keyPoint": "MODS 合并急性心衰：减/停输液、强心利尿"
+    },
+    {
+      "id": "pp_ch20_q077",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": true,
+      "stem": "（多选）MODS 患者降低氧耗量、减轻“氧债”的对症支持措施包括",
+      "options": {
+        "A": "物理或药物降温",
+        "B": "防止寒战",
+        "C": "镇静与镇痛",
+        "D": "防止抽搐",
+        "E": "维持高热以杀灭细菌"
+      },
+      "answer": "ABCD",
+      "explanation": "发热、疼痛、烦躁、寒战、抽搐都会显著增加氧耗，故应降温、防寒战、镇静镇痛、止痉以降低需氧量。",
+      "keyPoint": "MODS 降低氧耗四大措施"
+    },
+    {
+      "id": "pp_ch20_q078",
+      "chapterId": "ch_pathophys_20",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于讲义中提到的 DIC 实验室诊断关键指标，以下哪项最有助于鉴别“继发性纤溶亢进（DIC）”与“原发性纤溶亢进”？",
+      "options": {
+        "A": "血小板计数",
+        "B": "凝血酶原时间",
+        "C": "D-二聚体（D-dimer）",
+        "D": "血红蛋白浓度",
+        "E": "血糖水平"
+      },
+      "answer": "C",
+      "explanation": "讲义 p.51 重点：继发性纤溶亢进（DIC）时 FDP↑ 且 **D-二聚体↑（阳性）**；原发性纤溶亢进时 FDP↑ 但 D-二聚体不增高。",
+      "keyPoint": "D-二聚体鉴别原发与继发纤溶亢进（DIC）"
+    },
+    {
+      "id": "pp_ch20_q079",
+      "chapterId": "ch_pathophys_20",
+      "type": "blank",
+      "stem": "【英文名解】multiple organ dysfunction syndrome, MODS (多器官功能障碍综合征)：",
+      "blanks": [
+        "两个或两个以上",
+        "临床干预"
+      ],
+      "explanation": "multiple organ dysfunction syndrome, MODS (多器官功能障碍综合征)：机体遭受严重感染、创伤、烧伤、休克或大手术等严重损伤或危重疾病后，短时间内同时或相继出现两个或两个以上器官功能障碍，必须依靠临床干预治疗才能维持机体内环境稳定的综合征。",
+      "keyPoint": "英文名解：MODS"
+    },
+    {
+      "id": "pp_ch20_q080",
+      "chapterId": "ch_pathophys_20",
+      "type": "blank",
+      "stem": "【英文名解】multiple organ failure, MOF / multiple system organ failure, MSOF (多器官/多系统功能衰竭)：",
+      "blanks": [
+        "终末阶段",
+        "早期诊断"
+      ],
+      "explanation": "MOF/MSOF：20世纪70年代末提出的概念，过于强调器官衰竭的终末阶段，不利于早期诊断和治疗，1991年被 MODS 取代。",
+      "keyPoint": "英文名解：MOF/MSOF"
+    },
+    {
+      "id": "pp_ch20_q081",
+      "chapterId": "ch_pathophys_20",
+      "type": "blank",
+      "stem": "【英文名解】sepsis (脓毒症)：",
+      "blanks": [
+        "反应失调",
+        "器官功能障碍"
+      ],
+      "explanation": "sepsis (脓毒症)：2016年 ACCP/SCCM 定义为机体对感染的反应失调，引起危及生命的器官功能障碍。",
+      "keyPoint": "英文名解：sepsis"
+    },
+    {
+      "id": "pp_ch20_q082",
+      "chapterId": "ch_pathophys_20",
+      "type": "blank",
+      "stem": "【英文名解】SOFA (sequential sepsis-related organ failure assessment, 序贯性脓毒症相关器官衰竭评分)：",
+      "blanks": [
+        "6",
+        "2"
+      ],
+      "explanation": "SOFA 评分评估呼吸、凝血、肝脏、心血管、中枢神经和肾脏 6 大系统，当评分 ≥2 分时即存在器官功能障碍。",
+      "keyPoint": "英文名解：SOFA"
+    },
+    {
+      "id": "pp_ch20_q083",
+      "chapterId": "ch_pathophys_20",
+      "type": "blank",
+      "stem": "【英文名解】systemic inflammatory response syndrome, SIRS (全身炎症反应综合征)：",
+      "blanks": [
+        "炎症细胞活化",
+        "瀑布式"
+      ],
+      "explanation": "SIRS (全身炎症反应综合征)：严重的感染或非感染因素作用于机体，刺激炎症细胞活化，导致各种炎症介质大量释放而引起的难以控制的全身性瀑布式炎症反应。",
+      "keyPoint": "英文名解：SIRS"
+    },
+    {
+      "id": "pp_ch20_q084",
+      "chapterId": "ch_pathophys_20",
+      "type": "blank",
+      "stem": "【英文名解】compensatory anti-inflammatory response syndrome, CARS (代偿性抗炎反应综合征)：",
+      "blanks": [
+        "抗炎介质",
+        "免疫抑制"
+      ],
+      "explanation": "CARS (代偿性抗炎反应综合征)：内源性抗炎介质过度表达和释放入血，导致免疫系统功能广泛抑制、促进感染扩散或增加感染易感性的综合征。",
+      "keyPoint": "英文名解：CARS"
+    },
+    {
+      "id": "pp_ch20_q085",
+      "chapterId": "ch_pathophys_20",
+      "type": "blank",
+      "stem": "【英文名解】immune paralysis (免疫麻痹)：",
+      "blanks": [
+        "抗炎介质过多",
+        "免疫抑制"
+      ],
+      "explanation": "immune paralysis (免疫麻痹)：因抗炎介质过多或促炎与抗炎失衡引起的免疫抑制现象，在部分严重烧伤、创伤、出血患者甚至可出现在早期。",
+      "keyPoint": "英文名解：immune paralysis"
+    },
+    {
+      "id": "pp_ch20_q086",
+      "chapterId": "ch_pathophys_20",
+      "type": "blank",
+      "stem": "【英文名解】bacterial translocation (肠道细菌移位)：",
+      "blanks": [
+        "肠黏膜",
+        "血液循环"
+      ],
+      "explanation": "bacterial translocation (肠道细菌移位)：肠黏膜屏障减弱时，肠道内细菌侵入肠外组织或进入淋巴系统与血液循环的过程（主要发生在小肠）。",
+      "keyPoint": "英文名解：bacterial translocation"
+    },
+    {
+      "id": "pp_ch20_q087",
+      "chapterId": "ch_pathophys_20",
+      "type": "blank",
+      "stem": "【英文名解】non-bacteremic clinical sepsis (非菌血症性临床脓毒症)：",
+      "blanks": [
+        "无活菌",
+        "毒素"
+      ],
+      "explanation": "non-bacteremic clinical sepsis (非菌血症性临床脓毒症)：血培养无活菌入血，但因肠道细菌毒素被吸收入血或炎症失控而出现临床脓毒症表现的状态。",
+      "keyPoint": "英文名解：non-bacteremic clinical sepsis"
+    },
+    {
+      "id": "pp_ch20_q088",
+      "chapterId": "ch_pathophys_20",
+      "type": "blank",
+      "stem": "【英文名解】activation of inflammatory cell (炎症细胞活化)：",
+      "blanks": [
+        "变形",
+        "黏附",
+        "脱颗粒"
+      ],
+      "explanation": "activation of inflammatory cell (炎症细胞活化)：炎症细胞受损伤性刺激发生变形、黏附、趋化、迁移、脱颗粒及释放炎性介质等反应的过程。",
+      "keyPoint": "英文名解：activation of inflammatory cell"
+    },
+    {
+      "id": "pp_ch20_q089",
+      "chapterId": "ch_pathophys_20",
+      "type": "blank",
+      "stem": "【英文名解】inflammatory mediator (炎症介质)：",
+      "blanks": [
+        "炎症细胞",
+        "体液"
+      ],
+      "explanation": "inflammatory mediator (炎症介质)：炎症过程中由炎症细胞释放或从体液中产生，参与或引起炎症反应的化学物质的总称。",
+      "keyPoint": "英文名解：inflammatory mediator"
+    },
+    {
+      "id": "pp_ch20_q090",
+      "chapterId": "ch_pathophys_20",
+      "type": "blank",
+      "stem": "【英文名解】anti-inflammatory mediator (抗炎介质)：",
+      "blanks": [
+        "抑制",
+        "IL-10"
+      ],
+      "explanation": "anti-inflammatory mediator (抗炎介质)：能够抑制炎症介质释放、对抗促炎介质功能以及控制炎症反应的免疫调节分子，如 IL-4、IL-10、IL-13、IL-1ra、sTNF-αR、TGF-β 等。",
+      "keyPoint": "英文名解：anti-inflammatory mediator"
+    },
+    {
+      "id": "pp_ch20_q091",
+      "chapterId": "ch_pathophys_20",
+      "type": "blank",
+      "stem": "【英文名解】HMGB1 (high mobility group box 1 protein, 高迁移率族蛋白 1)：",
+      "blanks": [
+        "16~24",
+        "晚期"
+      ],
+      "explanation": "HMGB1：由巨噬细胞和坏死细胞释放，在感染后 16~24 小时才升高的晚期炎症因子。",
+      "keyPoint": "英文名解：HMGB1"
+    },
+    {
+      "id": "pp_ch20_q092",
+      "chapterId": "ch_pathophys_20",
+      "type": "blank",
+      "stem": "【英文名解】platelet activating factor, PAF (血小板活化因子)：",
+      "blanks": [
+        "磷脂酶 A2",
+        "通透性"
+      ],
+      "explanation": "PAF：SIRS 时活化的磷脂酶 A2 裂解膜磷脂生成溶血 PAF 再乙酰化形成，可活化血小板、增血管通透性、促白细胞聚集黏附趋化。",
+      "keyPoint": "英文名解：PAF"
+    },
+    {
+      "id": "pp_ch20_q093",
+      "chapterId": "ch_pathophys_20",
+      "type": "blank",
+      "stem": "【英文名解】vascular endothelial cell, VEC (血管内皮细胞)：",
+      "blanks": [
+        "通透性",
+        "微血栓"
+      ],
+      "explanation": "VEC 损伤可使血管通透性↑致水肿、与白细胞黏附阻塞微血管、TXA2/PGI2 失衡促凝形成微血栓。",
+      "keyPoint": "英文名解：VEC"
+    },
+    {
+      "id": "pp_ch20_q094",
+      "chapterId": "ch_pathophys_20",
+      "type": "blank",
+      "stem": "【英文名解】protease activated receptor, PAR (蛋白酶激活受体)：",
+      "blanks": [
+        "凝血酶",
+        "黏附分子"
+      ],
+      "explanation": "PAR：位于 VEC 表面，活化的凝血酶与之结合可促进内皮细胞表达多种黏附分子和炎症细胞因子。",
+      "keyPoint": "英文名解：PAR"
+    },
+    {
+      "id": "pp_ch20_q095",
+      "chapterId": "ch_pathophys_20",
+      "type": "blank",
+      "stem": "【英文名解】supply-dependent oxygen consumption (氧供依赖性氧耗)：",
+      "blanks": [
+        "氧耗",
+        "氧供"
+      ],
+      "explanation": "supply-dependent oxygen consumption (氧供依赖性氧耗)：MODS 严重微循环障碍和线粒体损伤时，组织氧耗量被迫随氧供量变化而呈现依赖性增减的代谢特征。",
+      "keyPoint": "英文名解：supply-dependent oxygen consumption"
+    },
+    {
+      "id": "pp_ch20_q096",
+      "chapterId": "ch_pathophys_20",
+      "type": "blank",
+      "stem": "【英文名解】lactic acidosis (乳酸性酸中毒)：",
+      "blanks": [
+        "糖酵解",
+        "乳酸"
+      ],
+      "explanation": "lactic acidosis (乳酸性酸中毒)：组织缺氧导致无氧糖酵解增强及肝清除减少，引起血乳酸堆积的代谢性酸中毒。",
+      "keyPoint": "英文名解：lactic acidosis"
+    },
+    {
+      "id": "pp_ch20_q097",
+      "chapterId": "ch_pathophys_20",
+      "type": "blank",
+      "stem": "【英文名解】acute respiratory distress syndrome, ARDS (急性呼吸窘迫综合征)：",
+      "blanks": [
+        "肺泡膜损伤",
+        "低氧血症"
+      ],
+      "explanation": "ARDS：MODS 最常累及肺所致的严重急性呼吸衰竭表现，特征为肺泡膜损伤、顽固性进行性低氧血症与呼吸窘迫。",
+      "keyPoint": "英文名解：ARDS"
+    },
+    {
+      "id": "pp_ch20_q098",
+      "chapterId": "ch_pathophys_20",
+      "type": "blank",
+      "stem": "【英文名解】acute tubular necrosis, ATN (急性肾小管坏死)：",
+      "blanks": [
+        "双相迟发型",
+        "器质性"
+      ],
+      "explanation": "ATN：继发于 SIRS 或休克延长时的器质性肾衰竭病理表现，常属双相迟发型。",
+      "keyPoint": "英文名解：ATN"
+    },
+    {
+      "id": "pp_ch20_q099",
+      "chapterId": "ch_pathophys_20",
+      "type": "blank",
+      "stem": "【英文名解】no-reflow phenomenon (无复流现象)：",
+      "blanks": [
+        "血压回升",
+        "血流仍不能恢复"
+      ],
+      "explanation": "no-reflow phenomenon (无复流现象)：休克经输血补液后动脉血压一度回升，但微循环灌流无明显改善、淤滞停止的血流仍不能恢复的现象。",
+      "keyPoint": "英文名解：no-reflow phenomenon"
+    },
+    {
+      "id": "pp_ch20_q100",
+      "chapterId": "ch_pathophys_20",
+      "type": "blank",
+      "stem": "【核心阈值】1991 SIRS 诊断 4 项标准：体温 >____℃ 或 <____℃；心率 >____次/分；呼吸 >____次/分或 PaCO2 <____mmHg；WBC >12×10⁹/L 或 <4.0×10⁹/L 或未成熟粒细胞 >____%。",
+      "blanks": [
+        "38",
+        "36",
+        "90",
+        "20",
+        "32",
+        "10"
+      ],
+      "explanation": "1991 ACCP/SCCM SIRS 诊断需满足以上 4 项中的 ≥2 项。",
+      "keyPoint": "SIRS 诊断全部数值"
+    },
+    {
+      "id": "pp_ch20_q101",
+      "chapterId": "ch_pathophys_20",
+      "type": "blank",
+      "stem": "【核心阈值】MODS 患者 1、2、3 个器官衰竭的病死率分别约为____%、____%、____%。",
+      "blanks": [
+        "15~30",
+        "45~55",
+        ">80"
+      ],
+      "explanation": "1个 15%–30%，2个 45%–55%，3个 >80%，4个极少存活。",
+      "keyPoint": "MODS 病死率阶梯"
+    },
+    {
+      "id": "pp_ch20_q102",
+      "chapterId": "ch_pathophys_20",
+      "type": "blank",
+      "stem": "【核心阈值】SIRS 时内皮细胞 ICAM-1 表达可增加____倍，E-选择素表达可增加____倍。",
+      "blanks": [
+        "30",
+        "100"
+      ],
+      "explanation": "第10版教材精确数据：ICAM-1 ↑30倍，E-选择素 ↑100倍。",
+      "keyPoint": "SIRS 黏附分子增幅"
+    },
+    {
+      "id": "pp_ch20_q103",
+      "chapterId": "ch_pathophys_20",
+      "type": "blank",
+      "stem": "【核心阈值】MODS 高代谢时 BMR 可增至正常 ____ 倍以上；早中期高排低阻循环心脏指数（CI）可高达 ____ L/(min·m²)。",
+      "blanks": [
+        "1.5",
+        "10"
+      ],
+      "explanation": "BMR >1.5 倍且静息不能降低；早中期高动力循环 CI 可达 10 L/(min·m²)，但 EF 仍低于正常。",
+      "keyPoint": "MODS 高代谢与高动力阈值"
+    },
+    {
+      "id": "pp_ch20_q104",
+      "chapterId": "ch_pathophys_20",
+      "type": "blank",
+      "stem": "【核心阈值】MODS 肺功能障碍发生率高达 ____%；肝含 Kupffer 细胞占全身巨噬细胞 ____%；MODS 脑血流自身调节丧失的 MAP 下限是 ____ mmHg。",
+      "blanks": [
+        "83~100",
+        "85",
+        "50"
+      ],
+      "explanation": "肺 83%–100%；肝 Kupffer 细胞 85%；心衰 MAP <60 mmHg；脑自身调节丧失 MAP <50 mmHg。",
+      "keyPoint": "肺肝脑核心百分比与血压红线"
+    },
+    {
+      "id": "pp_ch20_q105",
+      "chapterId": "ch_pathophys_20",
+      "type": "blank",
+      "stem": "【核心阈值】MODS 呼吸支持目标：教材/汪建成版 SaO2 >____%，SvO2 >____%；李志刚 2026 版 SaO2 ____%，Hb >____ g/dL。",
+      "blanks": [
+        "90",
+        "70",
+        "88~92",
+        "9"
+      ],
+      "explanation": "氧代谢支持需注意跨版本表述差异，均维持 SvO2 ≥70%。",
+      "keyPoint": "MODS 氧代谢支持目标"
+    },
+    {
+      "id": "pp_ch20_q106",
+      "chapterId": "ch_pathophys_20",
+      "type": "blank",
+      "stem": "【核心概念】MODS 发生时肠道细菌移位主要发生在____，其营养支持应补充____以维护肠黏膜屏障并提高____减少负氮平衡。",
+      "blanks": [
+        "小肠",
+        "谷氨酰胺",
+        "支链氨基酸"
+      ],
+      "explanation": "早期肠内营养、谷氨酰胺（护肠黏膜/增耐受）、支链氨基酸（BCAA，减负氮平衡）是 MODS 营养支持三大核心。",
+      "keyPoint": "肠道移位部位与营养支持"
+    },
+    {
+      "id": "pp_ch20_q107",
+      "chapterId": "ch_pathophys_20",
+      "type": "case",
+      "stem": "【简答机制】（教材思考题 1）根据临床发病过程，MODS 可分为哪两种类型？试述各型的特点。",
+      "subQuestions": [
+        {
+          "type": "blank",
+          "stem": "MODS 两种临床类型是____和____。",
+          "blanks": [
+            "单相速发型",
+            "双相迟发型"
+          ]
+        },
+        {
+          "type": "blank",
+          "stem": "双相迟发型又称____型或____型，病变出现____个时相和____个高峰。",
+          "blanks": [
+            "继发",
+            "二次打击",
+            "2",
+            "2"
+          ]
+        }
+      ],
+      "explanation": "【满分踩分骨架】\n1. **单相速发型（原发型 / 一次打击型）**：由原始损伤因子直接引起，原无器官障碍者在严重创伤、失血、休克后迅速发生（或复苏后短时间内发生）。病情发展快，病变只有 **1 个时相**，器官功能损伤只有 **1 个高峰**。\n2. **双相迟发型（继发型 / 二次打击型）**：原发损伤致器官障碍经治疗后有数天**相对稳定的缓解期**（如休克已复苏），随后又遭受全身感染等**二次打击**，迅速出现脓毒症并累及第 2 个或多个器官。病变出现 **2 个时相、2 个高峰**，病情较重，常有死亡危险。",
+      "keyPoint": "教材思考题1：MODS 两种临床分类及特点"
+    },
+    {
+      "id": "pp_ch20_q108",
+      "chapterId": "ch_pathophys_20",
+      "type": "case",
+      "stem": "【简答机制】（教材思考题 2）试分析内毒素感染引起 MODS 的发生机制。",
+      "subQuestions": [
+        {
+          "type": "blank",
+          "stem": "内毒素一方面直接激活____细胞和内皮细胞，并激活____系统释放大量炎症介质。",
+          "blanks": [
+            "炎症",
+            "补体"
+          ]
+        },
+        {
+          "type": "blank",
+          "stem": "另一方面直接损伤____细胞，引发凝血-纤溶异常激活和____，造成微循环障碍。",
+          "blanks": [
+            "血管内皮",
+            "DIC"
+          ]
+        }
+      ],
+      "explanation": "【满分踩分骨架】\n1. **激活炎症细胞与补体系统（炎症瀑布）**：进入体循环的内毒素（LPS）直接激活炎症细胞（单核-巨噬细胞、中性粒细胞）和血管内皮细胞，并激活补体系统（C3a/C5a），促使前列腺素、白三烯、TNF-α、IL-1 等炎症介质及蛋白酶大量释放。\n2. **直接损伤血管内皮细胞（VEC）→ DIC 与微血栓**：使促凝活性增强、TXA2/PGI2 失衡、凝血与纤溶系统异常激活，引发 DIC 和广泛微血栓形成。\n3. **微循环障碍与组织缺血缺氧**：炎症介质释放 + 微血栓 + 通透性↑水肿 → 微循环灌流量剧降 → 组织细胞结构损伤破坏 → 诱发多个器官功能障碍甚至衰竭（MODS）。",
+      "keyPoint": "教材思考题2：内毒素引起 MODS 的机制"
+    },
+    {
+      "id": "pp_ch20_q109",
+      "chapterId": "ch_pathophys_20",
+      "type": "case",
+      "stem": "【简答机制】（教材思考题 3）为何 SIRS 可以损伤组织细胞，导致各器官功能障碍？",
+      "subQuestions": [
+        {
+          "type": "blank",
+          "stem": "SIRS 时____活化与____释放互为因果，形成炎症瀑布效应。",
+          "blanks": [
+            "炎症细胞",
+            "炎症介质"
+          ]
+        },
+        {
+          "type": "blank",
+          "stem": "SIRS 时内皮细胞 ICAM-1 表达可增____倍，E-选择素可增____倍，促中性粒细胞黏附释放 ROS 和溶酶体酶。",
+          "blanks": [
+            "30",
+            "100"
+          ]
+        }
+      ],
+      "explanation": "【满分踩分骨架】\n1. **炎症细胞过度活化与浸润远隔器官**：释放大量氧自由基（ROS）、溶酶体酶及蛋白酶损伤自身组织。\n2. **炎症介质泛滥与“瀑布效应”**：激活 NF-κB、MAPK、JAK/STAT 信号通路；细胞因子（早期 TNF-α/IL-1、晚期 HMGB1）、脂类介质（PGE2/TXA2/LTB4/PAF）呈正反馈放大。\n3. **黏附分子介导内皮与组织损伤**：ICAM-1↑30倍、E-选择素↑100倍，介导白细胞牢固黏附并阻塞微血管。\n4. **四大血浆源性系统互激**：补体（C3a/C5a）、激肽（缓激肽）、凝血（凝血酶-PAR）、纤溶（FDP）相互激活，致水肿、微血栓、DIC 与微循环障碍。\n5. **促炎-抗炎平衡失调**：SIRS 过强→免疫亢进远隔损伤；继发 CARS 过强→免疫抑制感染扩散，两端失衡均致 MODS。",
+      "keyPoint": "教材思考题3：SIRS 损伤远隔器官机制"
+    },
+    {
+      "id": "pp_ch20_q110",
+      "chapterId": "ch_pathophys_20",
+      "type": "case",
+      "stem": "【简答机制】（教材思考题 4）为何肠道细菌移位和肠源性内毒素血症在 MODS 发生发展中具有重要地位？",
+      "subQuestions": [
+        {
+          "type": "blank",
+          "stem": "防止肠源性感染的第二道防线是肝脏____细胞。",
+          "blanks": [
+            "Kupffer"
+          ]
+        },
+        {
+          "type": "blank",
+          "stem": "细菌移位的两条途径是静脉路径和绕过肝脏首关清除的____→胸导管路径。",
+          "blanks": [
+            "肠淋巴管"
+          ]
+        }
+      ],
+      "explanation": "【满分踩分骨架】\n1. **肠道是人体最大细菌与内毒素库**：任何严重感染或非感染打击（如休克早期血液重分布）均最先引起肠黏膜缺血。\n2. **“进入多”的条件**：肠黏膜长期缺血缺氧/浅表溃疡、SIRS 炎症介质直接伤膜、危重患者长期禁食致黏膜萎缩、大剂量抗生素致菌群失调。\n3. **“清除少”的条件**：休克/创伤致肝供血不足、肝细胞及单核-巨噬细胞系统（尤其占85%的 Kupffer 细胞）功能受损，第二道防线丧失。\n4. **双途径入血（主要在小肠）**：①肠系膜静脉→门静脉→体循环；②肠淋巴管/肠系膜淋巴结→**胸导管**→体循环（绕过肝脏清除）。\n5. **点火器/放大器效应**：无论原发是感染还是创伤/休克，一旦发生肠源性内毒素血症，即激活炎症/补体并损伤 VEC 诱发 DIC，使病情向 SIRS/MODS 失控恶化。",
+      "keyPoint": "教材思考题4：肠道细菌移位地位与机制"
+    },
+    {
+      "id": "pp_ch20_q111",
+      "chapterId": "ch_pathophys_20",
+      "type": "case",
+      "stem": "【简答机制】（教材思考题 5）MODS 患者会出现哪些功能代谢方面的变化？为什么？",
+      "subQuestions": [
+        {
+          "type": "blank",
+          "stem": "MODS 早中期循环呈____型，晚期因心衰转为____型。",
+          "blanks": [
+            "高排低阻",
+            "低排低阻"
+          ]
+        },
+        {
+          "type": "blank",
+          "stem": "MODS 组织氧代谢特征是____和____。",
+          "blanks": [
+            "氧供依赖性氧耗",
+            "乳酸性酸中毒"
+          ]
+        }
+      ],
+      "explanation": "【满分踩分骨架】\n1. **高代谢**：BMR >1.5 倍且静息不能降；以分解代谢为主（蛋白大量分解→负氮平衡/肌萎缩；脂肪早期利用↑后期下降；糖异生↑利用↓→高血糖）；对外源营养反应差。原因：应激激素及 TNF-α、IL-1、HMGB1 驱动。\n2. **高动力循环**：早中期“高排低阻型”（CI 可达 10 L/min·m²，靠心率↑代偿，但 EF 仍低于正常；低阻因扩血管物质↑、肝灭活↓、芳香族氨基酸潴留）；晚期因心衰转为“低排低阻型”。\n3. **组织细胞缺氧与能量代谢障碍**：微循环低灌流/无复流 + 线粒体受损（内毒素、ROS）氧利用障碍 + 高代谢需氧激增 → 氧债增加，呈**氧供依赖性氧耗**和**乳酸性酸中毒**。",
+      "keyPoint": "教材思考题5：MODS 三大功能代谢变化"
+    },
+    {
+      "id": "pp_ch20_q112",
+      "chapterId": "ch_pathophys_20",
+      "type": "case",
+      "stem": "【简答机制】为什么 MODS 时肺和肝是最容易早期受累的两个器官？请对比说明。",
+      "subQuestions": [
+        {
+          "type": "blank",
+          "stem": "肺易损原因口诀为____，发生率高达____%。",
+          "blanks": [
+            "血内巨",
+            "83~100"
+          ]
+        },
+        {
+          "type": "blank",
+          "stem": "肝易损原因口诀为____，因富含____酶极易发生缺血-再灌注损伤。",
+          "blanks": [
+            "2血内巨",
+            "黄嘌呤氧化"
+          ]
+        }
+      ],
+      "explanation": "【满分踩分骨架】\n1. **肺（83%–100%，最常见最早，“血内巨”）**：\n   - 血：肺循环接受全身各组织的全部静脉血及其所含细菌、内毒素、炎症介质；\n   - 内：肺内小血管中活化白细胞极易与 VEC 黏附释放 ROS、溶酶体酶；\n   - 巨：肺富含巨噬细胞，SIRS 时易激活释放炎症介质。\n2. **肝（次于肺，早期不易发现，“2血内巨”）**：\n   - 血1（首站）：肠道细菌和毒素入血后接触的首个器官；\n   - 血2（缺血）：肝血流↓，且肝细胞/内皮富含**黄嘌呤氧化酶**，极易发生 IRI；\n   - 巨：肝含大量 Kupffer 细胞（占全身巨噬细胞 **85%**）。",
+      "keyPoint": "肺“血内巨” vs 肝“2血内巨”"
+    },
+    {
+      "id": "pp_ch20_q113",
+      "chapterId": "ch_pathophys_20",
+      "type": "case",
+      "stem": "【简答机制】简述 MODS 的病理生理学防治原则要点。",
+      "subQuestions": [
+        {
+          "type": "blank",
+          "stem": "针对炎症反应过强，可采用____剂量糖皮质激素抗炎或血液净化清除介质。",
+          "blanks": [
+            "小"
+          ]
+        },
+        {
+          "type": "blank",
+          "stem": "MODS 营养支持首选早期____营养，并补充____和支链氨基酸。",
+          "blanks": [
+            "肠内",
+            "谷氨酰胺"
+          ]
+        }
+      ],
+      "explanation": "【满分踩分骨架】\n1. **针对病因防治**：积极引流感染灶/用有效抗生素、清创去坏死组织、积极休克复苏缩短休克时间、减少医源性感染。\n2. **针对发病机制治疗**：①阻断失控炎症（信号通路阻断、血液净化、**小剂量**糖皮质激素）；②改善氧代谢（呼吸支持维持 SaO2>90%[88%–92%]、SvO2≥70%、降温止痉镇静降氧耗）；③改善内脏灌流与脏器支持（心衰减停输液强心利尿、肾衰血透）；④防治 IRI（抗氧化/钙拮抗剂）。\n3. **营养支持**：鼓励经口/早期肠内营养缩短禁食时间（护肠黏膜防移位），补充**谷氨酰胺**和**支链氨基酸**，控制血糖。\n4. **抗凝及免疫调节**：按 DIC 分期用肝素/凝血因子；针对后期免疫抑制行免疫调节。",
+      "keyPoint": "MODS 四大防治原则"
+    },
+    {
+      "id": "pp_ch20_q114",
+      "chapterId": "ch_pathophys_20",
+      "type": "case",
+      "stem": "【病例分析 1】患者，男，68 岁，因“社区获得性肺炎”入院，3 天后突发高热（T 39.2℃）、寒战、烦躁。查体：HR 118 次/分，RR 28 次/分，BP 76/48 mmHg（MAP 57 mmHg），皮肤湿暖粉红。辅助检查：WBC 16.8×10⁹/L（未成熟粒细胞 14%），Plt 78×10⁹/L，胆红素 3.2 mg/dL，Scr 2.4 mg/dL（尿量 600 mL/d），PaO2 62 mmHg（FiO2 0.4，氧合指数 155 mmHg ≈ 20.7 kPa，已行无创呼吸支持），PaCO2 29 mmHg，动脉血乳酸 4.6 mmol/L，D-二聚体明显升高，GCS 13 分。",
+      "subQuestions": [
+        {
+          "type": "choice",
+          "stem": "1. 该患者满足 1991 SIRS 诊断标准中的几项？",
+          "options": {
+            "A": "1项",
+            "B": "2项",
+            "C": "3项",
+            "D": "4项全部满足",
+            "E": "0项"
+          },
+          "answer": "D"
+        },
+        {
+          "type": "blank",
+          "stem": "2. 根据 2016 SOFA 评分表：呼吸（<26.7 kPa伴呼吸支持）____分、凝血（Plt 78）____分、肝（胆红素 3.2）____分、肾（Scr 2.4）____分、中枢（GCS 13）____分。",
+          "blanks": [
+            "3",
+            "2",
+            "2",
+            "2",
+            "1"
+          ]
+        },
+        {
+          "type": "choice",
+          "stem": "3. 患者早期“皮肤湿暖粉红、血压下降、脉压增大”提示的循环状态是",
+          "options": {
+            "A": "低排高阻型（冷休克）",
+            "B": "高排低阻型（暖休克/高动力循环）",
+            "C": "低排低阻型",
+            "D": "心源性休克",
+            "E": "单纯高血压危象"
+          },
+          "answer": "B"
+        },
+        {
+          "type": "blank",
+          "stem": "4. 患者目前出现的高乳酸血症属于____性酸中毒，除缺氧无氧酵解增强外还与____功能障碍导致乳酸清除受阻有关。",
+          "blanks": [
+            "乳酸",
+            "肝"
+          ]
+        }
+      ],
+      "explanation": "【综合分析解析】\n1. **SIRS 4项全满**：T 39.2℃>38℃、HR 118>90、RR 28>20（且 PaCO2 29<32）、WBC 16.8>12（且未成熟粒细胞 14%>10%）。\n2. **SOFA 评分计算**：呼吸 3 分 + 凝血 2 分 + 肝 2 分 + 心血管（MAP 57<70）1 分 + 中枢 1 分 + 肾 2 分 = **总分 11 分**（远 ≥2 分，确诊脓毒症并发严重 MODS）。\n3. **循环机制**：典型高排低阻型（暖休克/高动力循环），与炎性扩血管物质（NO/PGI₂）释放、肝灭活减少及芳香族氨基酸潴留有关。\n4. **氧代谢与酸碱**：高乳酸提示严重氧债、氧供依赖性氧耗及肝清除受阻所致的乳酸性酸中毒；D-二聚体↑、Plt↓提示继发性纤溶亢进/早期 DIC。",
+      "keyPoint": "压轴病例：老年肺炎→脓毒症暖休克→SOFA计算→MODS"
+    },
+    {
+      "id": "pp_ch20_q115",
+      "chapterId": "ch_pathophys_20",
+      "type": "case",
+      "stem": "【病例分析 2】患者，女，32 岁，严重车祸致骨盆骨折、脾破裂大出血，急诊输注库存血 3200 mL 并行脾切除术。术后第 1–3 天生命体征平稳；第 5 天突然高热（39.0℃）、腹胀、便血，继而出现进行性呼吸困难（SpO2 83%）、少尿（尿量 280 mL/24h）、Scr 312 μmol/L（约 3.5 mg/dL）、BUN 22 mmol/L。",
+      "subQuestions": [
+        {
+          "type": "choice",
+          "stem": "1. 该患者的 MODS 临床分型属于",
+          "options": {
+            "A": "单相速发型",
+            "B": "双相迟发型（二次打击型）",
+            "C": "慢性器官衰竭",
+            "D": "非 MODS",
+            "E": "单纯功能性肾衰竭"
+          },
+          "answer": "B"
+        },
+        {
+          "type": "choice",
+          "stem": "2. 本例中哪项早期救治措施是创伤后 MODS 的独立危险因素？",
+          "options": {
+            "A": "急诊脾切除术",
+            "B": "大量输注储存时间较长的库存血",
+            "C": "监测生命体征",
+            "D": "术后禁食 1 天",
+            "E": "常规心电监护"
+          },
+          "answer": "B"
+        },
+        {
+          "type": "blank",
+          "stem": "3. 患者术后第 5 天出现腹胀、便血，提示____屏障受损发生____，经门静脉和____两条途径引爆全身脓毒症。",
+          "blanks": [
+            "肠黏膜",
+            "肠道细菌移位",
+            "肠淋巴管-胸导管"
+          ]
+        },
+        {
+          "type": "blank",
+          "stem": "4. 该患者第 5 天突发的少尿型肾衰竭，病理基础最可能属于____（缩写 ATN）。",
+          "blanks": [
+            "急性肾小管坏死"
+          ]
+        }
+      ],
+      "explanation": "【综合分析解析】\n1. **分型**：车祸失血为一次打击，术后平稳 3 天为缓解期，第 5 天感染/肠移位为二次打击 → **双相迟发型 MODS**。\n2. **危险因素**：大量输注长期库存血（含 IL-6、TNF-α 等炎性介质）是独立危险因素。\n3. **肠道枢纽**：休克早期胃肠缺血 + 术后禁食 → 应激性溃疡（便血）与肠道细菌/内毒素移位（经静脉/淋巴-胸导管双路径）→ ARDS 与 MODS。\n4. **肾衰类型**：双相迟发型继发于 SIRS 的肾衰常为器质性 **ATN**（尿量<500 mL/d，Scr >177 μmol/L，BUN >18 mmol/L）。",
+      "keyPoint": "压轴病例：创伤大量输血→缓解期→肠移位→双相迟发型MODS"
+    },
+    {
+      "id": "pp_ch20_q116",
+      "chapterId": "ch_pathophys_20",
+      "type": "case",
+      "stem": "【病例分析 3】患者，男，55 岁，因“急性重症坏死性胰腺炎”住院 2 周，一直行全胃肠外营养（TPN）严格禁食。近 2 天出现明显消瘦、肌肉萎缩，血糖 15.8 mmol/L，尿氮排出明显增加，血气示 pH 7.22、PaCO2 30 mmHg、HCO3⁻ 12 mmol/L、血乳酸 6.1 mmol/L；血小板 45×10⁹/L，Fib 1.1 g/L，FDP 42 mg/L，D-二聚体阳性，外周血涂片裂体细胞 3.5%。",
+      "subQuestions": [
+        {
+          "type": "blank",
+          "stem": "1. 患者“消瘦、肌肉萎缩、尿氮排出增加、高血糖”反映 MODS 典型的____状态与____平衡。",
+          "blanks": [
+            "高代谢",
+            "负氮"
+          ]
+        },
+        {
+          "type": "choice",
+          "stem": "2. 长期 TPN 严格禁食对患者肠道的主要不利影响是",
+          "options": {
+            "A": "促进肠黏膜增厚",
+            "B": "导致肠黏膜萎缩、屏障减弱、促进细菌移位",
+            "C": "显著增强 Kupffer 细胞清除力",
+            "D": "完全阻断内毒素吸收",
+            "E": "预防应激性溃疡"
+          },
+          "answer": "B"
+        },
+        {
+          "type": "choice",
+          "stem": "3. 结合 Plt 45×10⁹/L、Fib 1.1 g/L、FDP 42 mg/L、D-二聚体阳性及裂体细胞 3.5%，患者已并发",
+          "options": {
+            "A": "原发性纤溶亢进",
+            "B": "弥散性血管内凝血（DIC）伴微血管病性溶血性贫血",
+            "C": "单纯营养不良性贫血",
+            "D": "血友病 A",
+            "E": "维生素 K 过量"
+          },
+          "answer": "B"
+        },
+        {
+          "type": "blank",
+          "stem": "4. 若条件允许，应尽快恢复早期____营养，并重点经肠补充____以保护肠黏膜屏障。",
+          "blanks": [
+            "肠内",
+            "谷氨酰胺"
+          ]
+        }
+      ],
+      "explanation": "【综合分析解析】\n1. **高代谢与酸碱**：BMR >1.5 倍、蛋白质大量分解致负氮平衡、糖异生增强利用↓致高血糖；pH 7.22 + HCO3⁻ 12 + 乳酸 6.1 为严重乳酸性代谢性酸中毒。\n2. **禁食危害**：长期 TPN 缺乏食物刺激致肠黏膜萎缩，细菌移位诱发二次打击。\n3. **DIC 诊断全满（讲义 p.51）**：Plt <100、Fib <1.5、FDP >20、D-二聚体阳性（继发纤溶亢进特征）、裂体细胞 >2%（微血管病性溶血）。\n4. **营养支持**：尽早转肠内营养、缩短禁食、补谷氨酰胺及支链氨基酸、控制血糖。",
+      "keyPoint": "压轴病例：重症胰腺炎+TPN萎缩→高代谢+乳酸性酸中毒+DIC"
+    },
+    {
+      "id": "pp_ch20_q117",
+      "chapterId": "ch_pathophys_20",
+      "type": "case",
+      "stem": "【病例分析 4】患者，男，45 岁，因“大面积烧伤（面积 65%）”入院 10 天。早期曾有强烈炎症反应（SIRS），随后第 8–10 天虽未出现明显高热，但反复发生多重耐药菌肺部与血流感染，外周血淋巴细胞计数持续极低，中性粒细胞吞噬功能检测明显下降，血清 IL-10 与 TGF-β 显著升高，TNF-α 回落至较低水平。",
+      "subQuestions": [
+        {
+          "type": "choice",
+          "stem": "1. 该患者第 8–10 天的免疫状态最符合",
+          "options": {
+            "A": "SIRS 过度亢进期",
+            "B": "CARS 主导的免疫麻痹（免疫抑制）",
+            "C": "超敏反应",
+            "D": "单相速发阶段",
+            "E": "完全正常恢复期"
+          },
+          "answer": "B"
+        },
+        {
+          "type": "blank",
+          "stem": "2. 本例中显著升高的两种经典内源性抗炎细胞因子是____和____。",
+          "blanks": [
+            "IL-10",
+            "TGF-β"
+          ]
+        },
+        {
+          "type": "choice",
+          "stem": "3. 此阶段继续盲目使用大剂量糖皮质激素的后果最可能是",
+          "options": {
+            "A": "彻底治愈感染",
+            "B": "加重免疫抑制、促使感染广泛扩散导致死亡",
+            "C": "迅速升高淋巴细胞计数",
+            "D": "恢复中性粒细胞吞噬能力",
+            "E": "提高心肌收缩力"
+          },
+          "answer": "B"
+        },
+        {
+          "type": "blank",
+          "stem": "4. 针对此阶段核心治疗原则除有效抗感染外，应加强____治疗以恢复促炎-抗炎平衡。",
+          "blanks": [
+            "免疫调节"
+          ]
+        }
+      ],
+      "explanation": "【综合分析解析】\n1. **SIRS → CARS 演变**：烧伤早期促炎主导（SIRS），中后期内源性抗炎介质（IL-10、TGF-β）过度释放导致 CARS 与**免疫麻痹**，淋巴↓、吞噬↓，感染难以局限。\n2. **治疗警示**：大剂量糖皮质激素加重免疫抑制，严禁盲目使用；应积极抗感染 + **免疫调节治疗**（改善抗原递呈细胞功能、重建平衡）。",
+      "keyPoint": "压轴病例：烧伤后 SIRS→CARS/免疫麻痹"
+    },
+    {
+      "id": "pp_ch20_q118",
+      "chapterId": "ch_pathophys_20",
+      "type": "case",
+      "stem": "【病例分析 5】患者，女，60 岁，脓毒症休克合并 MODS 后期，突发意识模糊、昏迷，测得 BP 65/40 mmHg（MAP 48 mmHg），心脏指数（CI）1.7 L/(min·m²)，双肺满布湿啰音，对多巴胺及正性肌力药反应差。",
+      "subQuestions": [
+        {
+          "type": "choice",
+          "stem": "1. 患者此时血流动力学已由早中期的“高排低阻”转变为",
+          "options": {
+            "A": "高排高阻型",
+            "B": "低排高阻型",
+            "C": "低排低阻型",
+            "D": "代偿期正常型",
+            "E": "血容量过多型"
+          },
+          "answer": "C"
+        },
+        {
+          "type": "blank",
+          "stem": "2. 患者 MAP 48 mmHg 已跌破____mmHg 的下限，导致____自身调节功能丧失，极易引起脑水肿甚至脑疝。",
+          "blanks": [
+            "50",
+            "脑血流"
+          ]
+        },
+        {
+          "type": "blank",
+          "stem": "3. 患者 MAP <60 mmHg、CI <____ L/(min·m²) 且对正性肌力药无反应，提示并发严重的____功能障碍。",
+          "blanks": [
+            "2",
+            "心"
+          ]
+        },
+        {
+          "type": "choice",
+          "stem": "4. 面对合并急性左心衰、双肺湿啰音的本例患者，输液原则应调整为",
+          "options": {
+            "A": "继续快速大量补液",
+            "B": "减少或停止输液，并强心利尿、降前后负荷",
+            "C": "输入 5000 mL 生理盐水",
+            "D": "只给镇静药不处理心衰",
+            "E": "大剂量快速输注白蛋白"
+          },
+          "answer": "B"
+        }
+      ],
+      "explanation": "【综合分析解析】\n1. **晚期转归**：脓毒症 MODS 后期心衰出现 → 低排低阻型，对正性肌力药无反应。\n2. **脑与心红线**：MAP <60 mmHg 且 CI <2 L/(min·m²) 提示危重**心功能障碍**；MAP <50 mmHg 提示**脑血流自身调节功能丧失**，引发脑细胞/间质水肿→颅压↑→脑疝。\n3. **容量反转**：急性心衰并肺水肿时必须**减少或停止输液**，强心利尿、适当降低前后负荷。",
+      "keyPoint": "压轴病例：MODS 晚期低排低阻+心衰(MAP<60/CI<2)+脑衰(MAP<50)"
+    }
+  ]
+}

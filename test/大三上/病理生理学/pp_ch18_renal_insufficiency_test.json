@@ -1,0 +1,2522 @@
+{
+  "semesterId": "sem_3a",
+  "semesterName": "大三上",
+  "subjectId": "sub_pathophys",
+  "subjectName": "病理生理学",
+  "chapterId": "ch_pathophys_18",
+  "chapterName": "第十八章 肾功能不全",
+  "order": 15,
+  "questions": [
+    {
+      "id": "pp_ch18_q001",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "正常成年人双肾每分钟生成的原尿量（GFR）及每日超滤总量分别约为",
+      "options": {
+        "A": "60 mL/min，90 L",
+        "B": "100 mL/min，140 L",
+        "C": "125 mL/min，180 L",
+        "D": "150 mL/min，220 L",
+        "E": "200 mL/min，280 L"
+      },
+      "answer": "C",
+      "explanation": "正常成人 GFR 约为 125 mL/min，125 × 60 × 24 = 180,000 mL = 180 L/天。其中约 99% 被肾小管重吸收，终尿仅约 1.5 L/天。",
+      "keyPoint": "正常 GFR 约 125 mL/min（180 L/d）"
+    },
+    {
+      "id": "pp_ch18_q002",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "肾血流量自身调节能维持 GFR 基本稳定的平均动脉压范围是",
+      "options": {
+        "A": "40～80 mmHg",
+        "B": "60～120 mmHg",
+        "C": "80～160 mmHg",
+        "D": "100～180 mmHg",
+        "E": "120～200 mmHg"
+      },
+      "answer": "C",
+      "explanation": "平均动脉压在 80～160 mmHg 范围内，肾脏可通过入球小动脉肌源性反应和管-球反馈维持 RBF 与 GFR 恒定；低于 80 mmHg 时 GFR 急剧下降。",
+      "keyPoint": "肾自身调节血压范围 80～160 mmHg"
+    },
+    {
+      "id": "pp_ch18_q003",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "患者严重低蛋白血症时，尽管血浆胶体渗透压明显降低，但有效滤过压并不明显升高，其主要原因是",
+      "options": {
+        "A": "肾小球毛细血管基底膜增厚",
+        "B": "组织液生成增多→有效循环血量↓→RAAS兴奋收缩入球小动脉",
+        "C": "囊内压显著下降",
+        "D": "系膜细胞松弛",
+        "E": "肾小管分泌蛋白增多"
+      },
+      "answer": "B",
+      "explanation": "血浆胶体渗透压下降虽直接减小有效滤过压的减项，但全身组织液生成增多引起有效循环血量减少，激活交感/RAAS 使入球小动脉收缩，肾小球毛细血管压下降，综合抵消了升高的趋势。",
+      "keyPoint": "低蛋白血症时血浆胶渗压↓对有效滤过压影响不大"
+    },
+    {
+      "id": "pp_ch18_q004",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "肾小球滤过膜电荷屏障的主要结构基础是",
+      "options": {
+        "A": "毛细血管内皮窗孔",
+        "B": "基底膜致密层胶原网",
+        "C": "覆盖滤过膜的带负电荷黏多糖薄膜",
+        "D": "系膜细胞基质",
+        "E": "近曲小管刷状缘"
+      },
+      "answer": "C",
+      "explanation": "滤过膜表面覆有一层带负电荷的黏多糖（糖萼/硫酸乙酰肝素等），能排斥同样带负电荷的白蛋白，构成电荷屏障；电荷屏障受损主要引起选择性白蛋白尿。",
+      "keyPoint": "电荷屏障=带负电荷黏多糖薄膜"
+    },
+    {
+      "id": "pp_ch18_q005",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "引起肾小球滤过系数（Kf）降低的直接因素是",
+      "options": {
+        "A": "入球小动脉扩张",
+        "B": "AngⅡ 和 TXA2 引起系膜细胞收缩",
+        "C": "出球小动脉收缩",
+        "D": "血浆胶体渗透压降低",
+        "E": "尿路结石梗阻"
+      },
+      "answer": "B",
+      "explanation": "Kf = 滤过面积 × 滤过膜通透性。AngⅡ、TXA2 引起系膜细胞收缩会直接缩小有效滤过面积，从而降低 Kf。E 降低的是有效滤过压。",
+      "keyPoint": "系膜细胞收缩→有效滤过面积↓→Kf↓"
+    },
+    {
+      "id": "pp_ch18_q006",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "近曲小管重吸收与排泌功能障碍时，通常不会出现以下哪项表现？",
+      "options": {
+        "A": "肾性糖尿",
+        "B": "氨基酸尿",
+        "C": "磷酸盐尿",
+        "D": "青霉素、造影剂排泌障碍",
+        "E": "肾性尿崩症"
+      },
+      "answer": "E",
+      "explanation": "肾性尿崩症是远曲小管/集合管对 ADH 无反应所致。近曲小管障碍主要导致肾性糖尿、氨基酸尿、磷酸盐尿、近端 RTA 及有机酸排泌障碍。",
+      "keyPoint": "近曲小管 vs 集合管功能障碍鉴别"
+    },
+    {
+      "id": "pp_ch18_q007",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "髓袢功能障碍时，导致尿液浓缩功能丧失、出现多尿和低渗尿的直接原因是",
+      "options": {
+        "A": "葡萄糖重吸收减少",
+        "B": "肾髓质高渗环境遭到破坏",
+        "C": "ADH 分泌不足",
+        "D": "肾素分泌减少",
+        "E": "基底膜负电荷丧失"
+      },
+      "answer": "B",
+      "explanation": "髓袢升支粗段主动重吸收 NaCl 而对水不通透，是建立肾髓质高渗梯度的关键；髓袢受损则高渗环境破坏，原尿无法浓缩。",
+      "keyPoint": "髓袢障碍→髓质高渗破坏→浓缩障碍"
+    },
+    {
+      "id": "pp_ch18_q008",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列哪项不是球旁细胞分泌肾素的三大直接刺激因素？",
+      "options": {
+        "A": "交感神经兴奋",
+        "B": "入球小动脉牵张感受器感受灌注压下降",
+        "C": "致密斑感受小管液 NaCl 流量下降",
+        "D": "肾髓质间质细胞分泌 PGE2 增多",
+        "E": "有效循环血量减少"
+      },
+      "answer": "D",
+      "explanation": "球旁细胞释放肾素受交感神经、入球小动脉牵张感受器及致密斑钠感受器调控。有效循环血量减少通过上述三条通路触发肾素释放；PGE2 并非传统三大直接触发感受器之一。",
+      "keyPoint": "球旁细胞肾素分泌三大调节机制"
+    },
+    {
+      "id": "pp_ch18_q009",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "人体内唯一能够将 25-(OH)D3 转化为活性 1,25-(OH)2D3 的酶存在于",
+      "options": {
+        "A": "肝细胞线粒体",
+        "B": "肾皮质细胞线粒体（1α-羟化酶）",
+        "C": "皮肤表皮细胞",
+        "D": "小肠黏膜细胞",
+        "E": "破骨细胞"
+      },
+      "answer": "B",
+      "explanation": "VD3 先在肝脏经 25-羟化酶生成 25-(OH)D3，再仅在肾脏皮质细胞线粒体经 1α-羟化酶活化为 1,25-(OH)2D3。",
+      "keyPoint": "1α-羟化酶仅存在于肾脏皮质细胞线粒体"
+    },
+    {
+      "id": "pp_ch18_q010",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "肾激肽释放酶-激肽系统（RKKS）约 90% 来源于",
+      "options": {
+        "A": "球旁细胞",
+        "B": "肾皮质近曲小管",
+        "C": "髓质间质细胞",
+        "D": "肾小球足细胞",
+        "E": "集合管主细胞"
+      },
+      "answer": "B",
+      "explanation": "RKKS 90% 来自肾皮质近曲小管，生成缓激肽扩张肾血管、促进 PG 释放和排钠利尿，具有降压作用。",
+      "keyPoint": "RKKS 90% 源于肾皮质近曲小管"
+    },
+    {
+      "id": "pp_ch18_q011",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": true,
+      "stem": "下列关于肾脏内分泌物质的说法，正确的有（多选）",
+      "options": {
+        "A": "肾素由球旁细胞分泌，可升高血压",
+        "B": "PGA2/PGE2 具有扩张肾血管、降压作用",
+        "C": "EPO 主要由肾脏分泌，CKD 时减少致肾性贫血",
+        "D": "1,25-(OH)2D3 促进小肠钙磷吸收与骨盐沉积",
+        "E": "内皮素和 TXA2 属于舒血管因子"
+      },
+      "answer": "ABCD",
+      "explanation": "A、B、C、D 均正确。E 错误：内皮素（ET）和血栓素 A2（TXA2）是强烈的缩血管因子；NO、PGE2、PGI2 才是舒血管因子。",
+      "keyPoint": "肾脏内分泌物质作用辨析"
+    },
+    {
+      "id": "pp_ch18_q012",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "肾脏排泄功能障碍的直接结果不包括",
+      "options": {
+        "A": "血尿素氮升高",
+        "B": "血肌酐升高",
+        "C": "血尿酸升高",
+        "D": "药物与毒物在体内蓄积",
+        "E": "促红细胞生成素分泌减少"
+      },
+      "answer": "E",
+      "explanation": "EPO 分泌减少属于肾脏内分泌功能障碍，而非排泄功能障碍。",
+      "keyPoint": "肾脏三大功能障碍分类"
+    },
+    {
+      "id": "pp_ch18_q013",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "若某肾病患者以电荷屏障受损为主、机械屏障相对完好，其尿液最可能表现为",
+      "options": {
+        "A": "非选择性蛋白尿",
+        "B": "选择性蛋白尿（以白蛋白为主）",
+        "C": "无痛性肉眼血尿",
+        "D": "单纯管型尿",
+        "E": "肾性糖尿"
+      },
+      "answer": "B",
+      "explanation": "电荷屏障破坏主要允许相对分子质量较小的带负电荷白蛋白滤出，称为选择性蛋白尿；机械屏障破坏则所有大小蛋白均可滤出，称为非选择性蛋白尿。",
+      "keyPoint": "选择性 vs 非选择性蛋白尿"
+    },
+    {
+      "id": "pp_ch18_q014",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列关于有效滤过压公式的描述，正确的是",
+      "options": {
+        "A": "EFP = 肾小球毛细血管血压 + 囊内压 - 血浆胶体渗透压",
+        "B": "EFP = 肾小球毛细血管血压 - (囊内压 + 血浆胶体渗透压)",
+        "C": "EFP = 血浆胶体渗透压 - (肾小球毛细血管血压 + 囊内压)",
+        "D": "EFP = Kf × GFR",
+        "E": "正常人有效滤过压约为 45 mmHg"
+      },
+      "answer": "B",
+      "explanation": "推动滤过的力是肾小球毛细血管血压，阻止滤过的力是囊内压与血浆胶体渗透压，正常有效滤过压约 10 mmHg。",
+      "keyPoint": "有效滤过压计算公式"
+    },
+    {
+      "id": "pp_ch18_q015",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "依据 2012 KDIGO 标准（第 10 版教材表 18-1），下列哪项可诊断为急性肾损伤（AKI）？",
+      "options": {
+        "A": "1 周内 Scr 升高 15 μmol/L",
+        "B": "48 h 内 Scr 升高 ≥26.5 μmol/L",
+        "C": "尿量 <1.0 mL/(kg·h) 持续 4 h",
+        "D": "GFR 持续 4 个月 <60 mL/min",
+        "E": "24 h 尿蛋白 180 mg"
+      },
+      "answer": "B",
+      "explanation": "KDIGO AKI 诊断标准（任一）：48h 内 Scr 升高≥26.5 μmol/L（0.3 mg/dL）；7 天内 Scr 升高≥基础值 1.5 倍；尿量<0.5 mL/(kg·h) 持续>6h。D 为 CKD。",
+      "keyPoint": "KDIGO AKI 诊断标准"
+    },
+    {
+      "id": "pp_ch18_q016",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "患者基础 Scr 为 80 μmol/L，术后第 3 天 Scr 升至 190 μmol/L，近 14 小时尿量约 0.4 mL/(kg·h)。按 KDIGO 分期该患者为",
+      "options": {
+        "A": "AKI 1 期",
+        "B": "AKI 2 期",
+        "C": "AKI 3 期",
+        "D": "CKD 3 期",
+        "E": "AKD 无分期"
+      },
+      "answer": "B",
+      "explanation": "Scr 190/80 = 2.375 倍（在 2.0～2.9 倍之间），且尿量 <0.5 mL/(kg·h) 持续 ≥12 h，两项指标均符合 AKI 2 期（Ⅱ期）。",
+      "keyPoint": "KDIGO AKI 2 期判定计算"
+    },
+    {
+      "id": "pp_ch18_q017",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "患者 Scr 突然升至 380 μmol/L（基础值 110 μmol/L），已启动血液透析，其 AKI 分期为",
+      "options": {
+        "A": "AKI 1 期",
+        "B": "AKI 2 期",
+        "C": "AKI 3 期",
+        "D": "仅按 Scr 2 期",
+        "E": "不可分期"
+      },
+      "answer": "C",
+      "explanation": "Scr 380/110 = 3.45 倍（≥3.0 倍），且绝对值≥353.6 μmol/L 并已启动 RRT，均符合 AKI 3 期（Ⅲ期）。",
+      "keyPoint": "KDIGO AKI 3 期判定标准"
+    },
+    {
+      "id": "pp_ch18_q018",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "2026 KDIGO AKI 草案相较 2012 版新增的早期结构性生物标志物标准是",
+      "options": {
+        "A": "血 BUN 与尿酸",
+        "B": "尿 [TIMP-2]×[IGFBP7] 或尿 NGAL 升高",
+        "C": "血钙与血磷",
+        "D": "尿比重 >1.025",
+        "E": "血清白蛋白下降"
+      },
+      "answer": "B",
+      "explanation": "2026 KDIGO 草案引入结构性损伤标志物（7 天内尿 [TIMP-2]×[IGFBP7]、尿 NGAL 等），有助于在 Scr 显著上升前发现亚临床 AKI。",
+      "keyPoint": "2026 KDIGO 新增尿 TIMP-2*IGFBP7 与 NGAL"
+    },
+    {
+      "id": "pp_ch18_q019",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "急性肾脏病（AKD）与慢性肾脏病（CKD）的时间分界是",
+      "options": {
+        "A": "7 天",
+        "B": "14 天",
+        "C": "1 个月",
+        "D": "3 个月",
+        "E": "6 个月"
+      },
+      "answer": "D",
+      "explanation": "AKD 指持续时间 ≤3 个月的急性/亚急性肾脏功能或结构异常；超过 3 个月则诊断为 CKD。",
+      "keyPoint": "AKI（7天内）→ AKD（≤3个月）→ CKD（>3个月）"
+    },
+    {
+      "id": "pp_ch18_q020",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "临床上 ARF 按病因分类最常见的类型及肾性 ARF 中最常见的原因分别是",
+      "options": {
+        "A": "肾性、急进性肾炎",
+        "B": "肾前性（~55%）、急性肾小管坏死 ATN（占肾性 80%）",
+        "C": "肾后性、结石",
+        "D": "肾前性、间质性肾炎",
+        "E": "肾性、肾小球硬化"
+      },
+      "answer": "B",
+      "explanation": "肾前性 ARF 约占 55% 最常见；肾性约占 40%，其中 ATN 占肾性 ARF 的 80%；肾后性约占 5%。",
+      "keyPoint": "ARF 病因占比 55:40:5，ATN 占肾性 80%"
+    },
+    {
+      "id": "pp_ch18_q021",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "以下哪种情况最容易引起肾后性急性肾衰竭？",
+      "options": {
+        "A": "单侧肾结石（对侧肾功能正常）",
+        "B": "双侧输尿管急性梗阻",
+        "C": "轻度脱水",
+        "D": "庆大霉素肾中毒",
+        "E": "严重溶血"
+      },
+      "answer": "B",
+      "explanation": "单侧上尿路梗阻常被健侧肾代偿，不会立即引发 ARF；只有双侧梗阻、孤立肾单侧梗阻或下尿路（膀胱/尿道）梗阻才会导致肾后性 ARF。",
+      "keyPoint": "肾后性 ARF 的解剖前提"
+    },
+    {
+      "id": "pp_ch18_q022",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列属于内源性肾毒性物质的是",
+      "options": {
+        "A": "庆大霉素",
+        "B": "顺铂",
+        "C": "含马兜铃酸中草药",
+        "D": "挤压综合征释放的肌红蛋白（Mb）",
+        "E": "碘造影剂"
+      },
+      "answer": "D",
+      "explanation": "内源性肾毒物包括肌红蛋白（Mb）、血红蛋白（Hb）、多发性骨髓瘤轻链、尿酸等；A、B、C、E 均为外源性肾毒物。",
+      "keyPoint": "内源性 vs 外源性肾毒物"
+    },
+    {
+      "id": "pp_ch18_q023",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": true,
+      "stem": "下列药物中具有显著外源性肾毒性的有（多选）",
+      "options": {
+        "A": "氨基糖苷类（庆大霉素、链霉素）",
+        "B": "顺铂、甲氨蝶呤",
+        "C": "两性霉素 B、万古霉素",
+        "D": "关木通、广防己、马兜铃",
+        "E": "环孢素 A、碘造影剂"
+      },
+      "answer": "ABCDE",
+      "explanation": "阳娟课件列举的常见肾毒性药物均涵盖上述 5 项，临床使用期间需密切监测尿量与 Scr。",
+      "keyPoint": "常见外源性肾毒性药物"
+    },
+    {
+      "id": "pp_ch18_q024",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "肾前性急性肾衰竭早期最关键的病理特征是",
+      "options": {
+        "A": "肾小管大片坏死",
+        "B": "肾小球毛细血管纤维化",
+        "C": "肾脏无器质性病变，肾小管功能基本完好",
+        "D": "肾间质大量嗜酸粒细胞浸润",
+        "E": "肾盂显著积水"
+      },
+      "answer": "C",
+      "explanation": "肾前性 ARF 为功能性肾衰竭，及时补充血容量、恢复肾灌注压后即可逆转。",
+      "keyPoint": "肾前性 ARF=功能性，无器质病变"
+    },
+    {
+      "id": "pp_ch18_q025",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "与传统 ARF 概念相比，AKI 概念的提出最强调",
+      "options": {
+        "A": "仅适用于 ICU 患者",
+        "B": "必须依赖肾活检确诊",
+        "C": "早期诊断、早期治疗及全程管理",
+        "D": "仅以尿量作为唯一标准",
+        "E": "等同于终末期肾病"
+      },
+      "answer": "C",
+      "explanation": "AKI 概念通过微小的 Scr 变化（≥26.5 μmol/L）和短期尿量变化实现早期识别和干预，降低进展为 CKD 与死亡的风险。",
+      "keyPoint": "AKI 强调早诊早治"
+    },
+    {
+      "id": "pp_ch18_q026",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "在正常人群中肾脏自身血供分布特点是",
+      "options": {
+        "A": "皮质 30%，髓质 70%",
+        "B": "皮质 50%，髓质 50%",
+        "C": "皮质 90%，近髓质 10%",
+        "D": "皮质 10%，髓质 90%",
+        "E": "皮质 70%，髓质 30%"
+      },
+      "answer": "C",
+      "explanation": "正常肾皮质血流约占 90%，髓质约占 10%；缺血性 ARF 时血液重新分布，皮质降至约 70%，近髓质升至约 30%（皮质缺血、髓质充血）。",
+      "keyPoint": "缺血时皮质血流 90%→70%，髓质 10%→30%"
+    },
+    {
+      "id": "pp_ch18_q027",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列哪种因素可导致肾前性 ARF 转化为肾性 ARF（ATN）？",
+      "options": {
+        "A": "及时输血补液纠正休克",
+        "B": "长期严重肾缺血未纠正",
+        "C": "导尿解除前列腺梗阻",
+        "D": "停用肾毒性药物",
+        "E": "低蛋白饮食"
+      },
+      "answer": "B",
+      "explanation": "功能性肾衰竭若持续时间过长、缺血严重，肾小管上皮将发生缺血性坏死，转化为器质性 ATN。",
+      "keyPoint": "功能性持续缺血可转变为器质性 ATN"
+    },
+    {
+      "id": "pp_ch18_q028",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "地震挤压伤后出现茶色尿、高钾血症及无尿，其肾损伤的直接内源性毒素主要是",
+      "options": {
+        "A": "胆红素",
+        "B": "肌红蛋白（Mb）",
+        "C": "氨",
+        "D": "乳酸",
+        "E": "丙酮酸"
+      },
+      "answer": "B",
+      "explanation": "横纹肌溶解释放大量肌红蛋白（Mb），在酸性尿中形成管型堵塞肾小管，并直接造成氧化损伤及血管收缩，诱发 ATN。",
+      "keyPoint": "挤压综合征→肌红蛋白管型→ATN"
+    },
+    {
+      "id": "pp_ch18_q029",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "各型急性肾衰竭发生发展的中心环节是",
+      "options": {
+        "A": "肾小管阻塞",
+        "B": "原尿返漏",
+        "C": "肾小球滤过率（GFR）急剧降低",
+        "D": "高钾血症",
+        "E": "代谢性酸中毒"
+      },
+      "answer": "C",
+      "explanation": "无论肾前、肾性还是肾后性 ARF，共同的中心环节都是 GFR 急剧下降。",
+      "keyPoint": "ARF 中心环节=GFR↓"
+    },
+    {
+      "id": "pp_ch18_q030",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "急性肾衰竭初期导致 GFR 降低和少尿的主要机制是",
+      "options": {
+        "A": "肾小管阻塞",
+        "B": "原尿返漏",
+        "C": "肾血管及血流动力学异常",
+        "D": "肾间质纤维化",
+        "E": "肾小球硬化"
+      },
+      "answer": "C",
+      "explanation": "ARF 初期主要机制是肾血管及血流动力学异常（灌注压↓、血管收缩、内皮肿胀、微凝血）；维持期 GFR 持续降低主要由肾小管损伤三大后果主导。",
+      "keyPoint": "初期看血流动力学，维持期看肾小管损伤"
+    },
+    {
+      "id": "pp_ch18_q031",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "ATN 发生时，肾内舒血管与缩血管因子失衡的正确表述是",
+      "options": {
+        "A": "PGE2、PGI2 增多，内皮素减少",
+        "B": "NO、PGE2 增多，TXA2 减少",
+        "C": "内皮素、TXA2 增多，NO、PGE2/PGI2 减少",
+        "D": "内皮素、NO 均减少",
+        "E": "TXA2 减少，NO 减少"
+      },
+      "answer": "C",
+      "explanation": "收缩因子（内皮素 ET、TXA2）增多，舒张因子（NO、PGE2、PGI2）减少，加重入球小动脉收缩与肾缺血。（注意纠正讲义笔误！）",
+      "keyPoint": "ET/TXA2↑（缩）vs NO/PGE2/PGI2↓（舒）"
+    },
+    {
+      "id": "pp_ch18_q032",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "实验上证实 ATN 时存在“原尿返漏”机制的经典方法是",
+      "options": {
+        "A": "亚甲蓝染色实验",
+        "B": "14C-菊粉微穿刺实验",
+        "C": "伊文思蓝渗漏实验",
+        "D": "酚红排泄试验",
+        "E": "放射性碘摄取试验"
+      },
+      "answer": "B",
+      "explanation": "菊粉正常情况下只滤过而不被重吸收或分泌；将 14C-菊粉微穿刺注入受损近端小管后在远端回收率大幅下降，直接证实原尿通过坏死管壁返漏入间质。",
+      "keyPoint": "14C-菊粉实验证实原尿返漏"
+    },
+    {
+      "id": "pp_ch18_q033",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "ATN 时管-球反馈（TGF）异常激活导致的血管效应是",
+      "options": {
+        "A": "远曲小管 NaCl↓→致密斑释 NO→舒张入球小动脉",
+        "B": "远曲小管 NaCl↑→致密斑释腺苷→收缩入球小动脉（可舒张出球小动脉）",
+        "C": "近曲小管糖↑→收缩出球小动脉",
+        "D": "集合管水↑→舒张入球小动脉",
+        "E": "髓袢 K+↑→收缩出球小动脉"
+      },
+      "answer": "B",
+      "explanation": "近曲小管受损致 NaCl 重吸收↓，流经远曲小管致密斑的 NaCl 浓度升高，刺激腺苷释放，经 A1 受体收缩入球小动脉（协同 A2 受体舒张出球小动脉），使 GFR 持续下降。",
+      "keyPoint": "TGF 异常激活机制"
+    },
+    {
+      "id": "pp_ch18_q034",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于缺血性（小管破裂性）与肾毒性 ATN 病理损伤特点的鉴别，正确的是",
+      "options": {
+        "A": "肾毒性损伤累及各段且基底膜断裂",
+        "B": "缺血性损伤主要累及近曲小管且基底膜完整",
+        "C": "缺血性损伤累及各段且基底膜常破坏；肾毒性主要累及近曲小管且基底膜相对完整",
+        "D": "两者均无肾小管基底膜损伤",
+        "E": "两者均只累及远曲小管"
+      },
+      "answer": "C",
+      "explanation": "基底膜完整与否决定小管上皮细胞再生难度和是否纤维化转 CKD。",
+      "keyPoint": "缺血型 vs 肾毒性型 ATN 病理对比"
+    },
+    {
+      "id": "pp_ch18_q035",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "少尿型 ARF 少尿期最危险、最常见的致死原因是",
+      "options": {
+        "A": "氮质血症",
+        "B": "低钠血症",
+        "C": "高钾血症",
+        "D": "低钙血症",
+        "E": "低血压"
+      },
+      "answer": "C",
+      "explanation": "高钾血症可引发严重心律失常、室颤及心脏停搏，是少尿期最危险的变化和最常见的死因。",
+      "keyPoint": "少尿期首位死因=高钾血症"
+    },
+    {
+      "id": "pp_ch18_q036",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "少尿型 ARF 患者出现少尿期向移行期转变的标志是",
+      "options": {
+        "A": "血肌酐降至正常",
+        "B": "血钾立即恢复正常",
+        "C": "24 小时尿量超过 400 mL",
+        "D": "24 小时尿量超过 3000 mL",
+        "E": "尿比重恢复 >1.020"
+      },
+      "answer": "C",
+      "explanation": "尿量 >400 mL/d 标志着进入移行期，是肾功能开始好转的信号；但由于新生小管形态恢复早于功能恢复，血 BUN/Scr 与高钾并不会立即改善。",
+      "keyPoint": "移行期标志=尿量>400 mL/d"
+    },
+    {
+      "id": "pp_ch18_q037",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "少尿型 ARF 进入多尿期（尿量 3–5 L/d）的机制不包括",
+      "options": {
+        "A": "肾血流量和 GFR 逐步恢复",
+        "B": "新生肾小管上皮不成熟，重吸收与浓缩功能仍低",
+        "C": "肾间质水肿消退、管型被冲走，阻塞解除",
+        "D": "潴留尿素大量滤出引起渗透性利尿",
+        "E": "健存肾单位长期过度滤过"
+      },
+      "answer": "E",
+      "explanation": "E 属于慢性肾衰竭（CRF）早期多尿的机制，不是 ARF 多尿期机制。ARF 多尿期持续 1～2 周，需严防脱水、低钾、低钠。",
+      "keyPoint": "ARF 多尿期 4 大机制 vs CRF 多尿"
+    },
+    {
+      "id": "pp_ch18_q038",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "非少尿型 ARF 临床特征描述正确的是",
+      "options": {
+        "A": "多由严重休克引起",
+        "B": "尿量 <400 mL/d",
+        "C": "高钾血症极为常见",
+        "D": "多见于氨基糖苷类肾中毒，髓袢升支粗段受累为主，预后相对较好",
+        "E": "病程较长，死亡率显著高于少尿型"
+      },
+      "answer": "D",
+      "explanation": "非少尿型 ARF 氮质血症进展期间尿量 >400 mL/d（可达 1000–2000 mL/d），机制以髓袢升支粗段 NaCl 重吸收障碍致浓缩功能受损为主，高钾少见，预后更好。",
+      "keyPoint": "非少尿型 ARF 特征"
+    },
+    {
+      "id": "pp_ch18_q039",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "某少尿患者：尿比重 1.026，尿渗透压 620 mOsm/kg，尿钠 12 mmol/L，尿/血肌酐比值 52:1，尿蛋白阴性。最可能的诊断是",
+      "options": {
+        "A": "急性肾小管坏死（ATN）",
+        "B": "功能性（肾前性）ARF",
+        "C": "慢性肾衰竭等渗尿期",
+        "D": "急性间质性肾炎",
+        "E": "肾性尿崩症"
+      },
+      "answer": "B",
+      "explanation": "“三高一低、阴性有效”：尿比重↑(>1.020)、尿渗↑(>500)、尿/血 Cr↑(>40:1)、尿钠↓(<20)、尿蛋白阴性，提示肾小管功能完好，为典型肾前性 ARF。",
+      "keyPoint": "功能性 ARF 尿液鉴别“三高一低”"
+    },
+    {
+      "id": "pp_ch18_q040",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列哪项检查结果最支持器质性 ARF（ATN 少尿期）？",
+      "options": {
+        "A": "尿钠 10 mmol/L",
+        "B": "尿渗透压 580 mOsm/kg",
+        "C": "FENa > 2%，尿沉渣见棕褐色颗粒管型",
+        "D": "尿/血肌酐比值 45:1",
+        "E": "甘露醇利尿效果良好"
+      },
+      "answer": "C",
+      "explanation": "ATN 表现为“三低一高、阳性无效”：尿比重固定 1.010–1.015、尿渗<350、尿钠>40、尿/血 Cr<20:1、FENa>2%、棕褐色颗粒管型、甘露醇反应差。",
+      "keyPoint": "器质性 ARF 典型指标"
+    },
+    {
+      "id": "pp_ch18_q041",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "临床上用尿比重判断尿浓缩功能时，若尿中出现以下哪种物质可导致“假性高比重尿”？",
+      "options": {
+        "A": "尿素",
+        "B": "钾离子",
+        "C": "葡萄糖、造影剂或甘露醇",
+        "D": "氢离子",
+        "E": "氨"
+      },
+      "answer": "C",
+      "explanation": "高比重尿≠高渗透压尿！出现葡萄糖、造影剂、甘露醇等大分子时尿比重可达 1.030–1.050，但不能说明肾浓缩功能良好。",
+      "keyPoint": "高比重尿 ≠ 高渗透压尿陷阱"
+    },
+    {
+      "id": "pp_ch18_q042",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "ARF 少尿期出现血钾 6.8 mmol/L 伴 QRS 波增宽时，最先应静脉推注的急救药物是",
+      "options": {
+        "A": "呋塞米",
+        "B": "葡萄糖酸钙",
+        "C": "生理盐水",
+        "D": "碳酸氢钠",
+        "E": "白蛋白"
+      },
+      "answer": "B",
+      "explanation": "血钾升高且已出现 ECG 心脏毒性表现时，首要措施是静注葡萄糖酸钙直接拮抗高钾对心肌膜电位的毒性，为后续转钾/透析赢得时间。",
+      "keyPoint": "高钾血症伴 ECG 改变首用钙剂"
+    },
+    {
+      "id": "pp_ch18_q043",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": true,
+      "stem": "ARF 少尿期代谢性酸中毒具有“进行性加重、不易纠正”的特点，其原因包括（多选）",
+      "options": {
+        "A": "GFR 降低使固定酸蓄积",
+        "B": "肾小管泌 H+ 和产 NH3 能力下降",
+        "C": "NaHCO3 重吸收减少",
+        "D": "高分解代谢使固定酸生成增多",
+        "E": "过度换气呼出 CO2 过多"
+      },
+      "answer": "ABCD",
+      "explanation": "A、B、C、D 均为 ARF 代酸核心原因；E 会代偿性减轻酸中毒而非加重。",
+      "keyPoint": "ARF 代酸机制"
+    },
+    {
+      "id": "pp_ch18_q044",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "对于合并休克、血流动力学极不稳定或颅脑损伤的 AKI 患者，首选的肾脏替代治疗模式是",
+      "options": {
+        "A": "常规间歇性血液透析（IHD）",
+        "B": "连续性肾脏替代治疗（CRRT）",
+        "C": "口服利尿剂",
+        "D": "单纯腹膜透析",
+        "E": "肾移植"
+      },
+      "answer": "B",
+      "explanation": "CRRT 溶质清除平缓、血流动力学影响小，更适合血流动力学不稳定或伴脑水肿的重症 AKI 患者。",
+      "keyPoint": "CRRT 适用指征"
+    },
+    {
+      "id": "pp_ch18_q045",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "预防造影剂肾病（CI-AKI）最经典且循证证据最充分的基础措施是",
+      "options": {
+        "A": "术前预防性大剂量甘露醇",
+        "B": "术前停用高危药并以 0.9% NaCl 等渗盐水充分水化",
+        "C": "术前限制饮水",
+        "D": "加用 NSAIDs 镇痛",
+        "E": "加大二甲双胍剂量"
+      },
+      "answer": "B",
+      "explanation": "造影剂肾病预防应停用二甲双胍、NSAIDs、ACEI/ARB 等药物，围术期给予 0.9% NaCl 等渗盐水 1–1.5 mL/(kg·h) 充分水化。",
+      "keyPoint": "造影剂肾病预防原则"
+    },
+    {
+      "id": "pp_ch18_q046",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "ARF 少尿期发生水中毒的三大机制是",
+      "options": {
+        "A": "出量少、内生水多、入量过多",
+        "B": "出量多、内生水少、入量少",
+        "C": "白蛋白高、ADH 少、钠多",
+        "D": "醛固酮高、排水多、饮水少",
+        "E": "出汗多、发热、高蛋白饮食"
+      },
+      "answer": "A",
+      "explanation": "少尿（出少）+ 高分解代谢产内生水（生成多）+ 误输过多无电解质葡萄糖液（入多）→ 水中毒与稀释性低钠血症。",
+      "keyPoint": "ARF 水中毒三原因"
+    },
+    {
+      "id": "pp_ch18_q047",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "慢性肾脏病（CKD）患者 GFR 为 22 mL/(min·1.73m²) 持续 6 个月，对应的分期是",
+      "options": {
+        "A": "G2",
+        "B": "G3a",
+        "C": "G3b",
+        "D": "G4",
+        "E": "G5"
+      },
+      "answer": "D",
+      "explanation": "GFR 分期：G1≥90，G2 60–89，G3a 45–59，G3b 30–44，G4 15–29，G5<15。CRF 主要对应 CKD 4–5 期。",
+      "keyPoint": "CKD G4 期界值 15–29"
+    },
+    {
+      "id": "pp_ch18_q048",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "我国及教材指出引起慢性肾衰竭（CRF）最常见的原发性肾脏疾病是",
+      "options": {
+        "A": "慢性肾盂肾炎",
+        "B": "慢性肾小球肾炎",
+        "C": "肾结核",
+        "D": "多囊肾",
+        "E": "狼疮性肾炎"
+      },
+      "answer": "B",
+      "explanation": "原发病中慢性肾小球肾炎最常见；继发因素以糖尿病肾病、高血压性肾损害常见。",
+      "keyPoint": "CRF 最常见原发病=慢性肾小球肾炎"
+    },
+    {
+      "id": "pp_ch18_q049",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "1960 年 Bricker 提出、解释部分肾单位破坏后残存肾单位负荷加重代偿维持内环境的学说是",
+      "options": {
+        "A": "矫枉失衡假说",
+        "B": "健存肾单位假说",
+        "C": "肾小球过度滤过假说",
+        "D": "肾小管高代谢学说",
+        "E": "纤维化最终通路学说"
+      },
+      "answer": "B",
+      "explanation": "1960 年 Bricker 提出健存肾单位假说；1970s 提出矫枉失衡假说；1980s Brenner 提出肾小球过度滤过（三高）假说。",
+      "keyPoint": "健存肾单位假说"
+    },
+    {
+      "id": "pp_ch18_q050",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "Brenner 提出的肾小球过度滤过学说（“三高学说”）是指健存肾单位出现",
+      "options": {
+        "A": "高血压、高血糖、高血脂",
+        "B": "高压力、高灌注、高滤过",
+        "C": "高钾、高磷、高尿酸",
+        "D": "高渗、高凝、高代谢",
+        "E": "高肾素、高醛固酮、高 PTH"
+      },
+      "answer": "B",
+      "explanation": "过度代偿造成单个健存肾单位高压力、高灌注、高滤过，进而破坏滤过屏障导致肾小球纤维化与硬化。",
+      "keyPoint": "三高学说=高压力、高灌注、高滤过"
+    },
+    {
+      "id": "pp_ch18_q051",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "CRF 时为纠正高磷血症而代偿性分泌过多 PTH，进而引发骨质溶解与异位钙化，这最能体现哪一学说？",
+      "options": {
+        "A": "健存肾单位假说",
+        "B": "矫枉失衡假说",
+        "C": "管-球反馈失调",
+        "D": "原尿返漏学说",
+        "E": "肾小管高代谢学说"
+      },
+      "answer": "B",
+      "explanation": "矫枉失衡假说指机体为矫正某种内环境紊乱而引发了新的、甚至更严重的内环境失衡。",
+      "keyPoint": "矫枉失衡假说典型实例"
+    },
+    {
+      "id": "pp_ch18_q052",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "在慢性肾衰竭继发性进行性肾小球硬化的发生机制中，被认为是肾小球硬化关键的是",
+      "options": {
+        "A": "足细胞增殖",
+        "B": "肾小球系膜细胞增殖和细胞外基质（ECM）产生增多",
+        "C": "管周毛细血管扩张",
+        "D": "球旁细胞萎缩",
+        "E": "远曲小管肥大"
+      },
+      "answer": "B",
+      "explanation": "内毒素、免疫复合物、AGEs 及多种细胞因子刺激系膜细胞增殖并大量分泌 ECM 沉积，是肾小球纤维化和硬化的关键机制。",
+      "keyPoint": "肾小球硬化关键=系膜增殖+ECM增多"
+    },
+    {
+      "id": "pp_ch18_q053",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "多种肾脏疾病进展为终末期肾病（ESRD）的最终共同通路是",
+      "options": {
+        "A": "肾小管-间质慢性缺氧",
+        "B": "急性肾小球充血",
+        "C": "肾盂扩增",
+        "D": "尿路平滑肌痉挛",
+        "E": "低蛋白饮食"
+      },
+      "answer": "A",
+      "explanation": "阳娟课件强调：慢性缺氧是 ESRD 最终共同通路（血红蛋白每下降 1 g/dL，进展为 ESRD 的风险增加 11%）。",
+      "keyPoint": "ESRD 最终共同通路=慢性缺氧"
+    },
+    {
+      "id": "pp_ch18_q054",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "CRF 患者动脉胆固醇结晶栓塞性肾病在病理切片上特征性的形态是",
+      "options": {
+        "A": "干酪样坏死",
+        "B": "双凸透镜形或针形裂隙",
+        "C": "新月体形成",
+        "D": "淀粉样刚果红阳性",
+        "E": "Kimmelstiel-Wilson 结节"
+      },
+      "answer": "B",
+      "explanation": "高脂血症相关的胆固醇结晶在制片溶解后留下的特征性空隙呈双凸透镜形/针形裂隙（阳娟课件知识点）。",
+      "keyPoint": "胆固醇结晶栓塞特征性裂隙"
+    },
+    {
+      "id": "pp_ch18_q055",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "按照经典内生肌酐清除率（Ccr）分期，肾单位损伤达 75%～90%、Ccr 降至 20%～25% 属于",
+      "options": {
+        "A": "肾储备功能降低/代偿期",
+        "B": "肾功能不全期",
+        "C": "肾衰竭期",
+        "D": "尿毒症期",
+        "E": "正常范围"
+      },
+      "answer": "C",
+      "explanation": "代偿期（损伤<50%, Ccr>30%）；不全期（50–70%, 25–30%）；衰竭期（75–90%, 20–25%）；尿毒症期（>90%, <20%）。",
+      "keyPoint": "CRF 经典四期 Ccr 对应关系"
+    },
+    {
+      "id": "pp_ch18_q056",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": true,
+      "stem": "加速慢性肾衰竭进展的危险/加重因素包括（多选）",
+      "options": {
+        "A": "持续大量蛋白尿",
+        "B": "控制不良的高血压",
+        "C": "高血糖与高脂血症",
+        "D": "高尿酸血症",
+        "E": "反复感染及误用肾毒药"
+      },
+      "answer": "ABCDE",
+      "explanation": "蛋白尿、高血压、高血糖、高脂、高尿酸、感染及肾毒药均会加速残存肾单位破坏。",
+      "keyPoint": "CRF 进展加重因素"
+    },
+    {
+      "id": "pp_ch18_q057",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "CKD 蛋白尿分级中，尿白蛋白/肌酐比值（ACR）处于 30～300 mg/g 属于",
+      "options": {
+        "A": "A1",
+        "B": "A2",
+        "C": "A3",
+        "D": "G2",
+        "E": "G3"
+      },
+      "answer": "B",
+      "explanation": "ACR 分级：A1 <30 mg/g，A2 30–300 mg/g，A3 >300 mg/g。",
+      "keyPoint": "CKD ACR 蛋白尿分期"
+    },
+    {
+      "id": "pp_ch18_q058",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列哪项最能说明“GFR 正常并不意味着无肾损伤”？",
+      "options": {
+        "A": "肾脏具有巨大功能储备，健存肾单位代偿过度滤过可暂时维持 GFR 正常",
+        "B": "GFR 无法用任何方法测量",
+        "C": "肾小球从不受损",
+        "D": "血肌酐在 100% 肾单位破坏后才升高",
+        "E": "所有 CKD 患者 GFR 均升高"
+      },
+      "answer": "A",
+      "explanation": "当部分肾单位受损时，健存肾单位代偿性高灌注高滤过可在早期维持总 GFR 正常（如 CKD G1 期可已有蛋白尿或结构改变）。",
+      "keyPoint": "肾脏代偿储备（教材思考题 2 核心）"
+    },
+    {
+      "id": "pp_ch18_q059",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "慢性肾衰竭早期和中期患者常出现的典型尿量变化是",
+      "options": {
+        "A": "无尿",
+        "B": "少尿",
+        "C": "夜尿与多尿",
+        "D": "血尿为主",
+        "E": "无变化"
+      },
+      "answer": "C",
+      "explanation": "CRF 早中期由于浓缩障碍、原尿流速快和渗透性利尿，出现夜尿（早期最常见）及多尿（>2000 mL/d）；晚期因肾单位极度减少转为少尿。",
+      "keyPoint": "CRF 早中期夜尿多尿，晚期少尿"
+    },
+    {
+      "id": "pp_ch18_q060",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "慢性肾衰竭晚期“等渗尿”是指尿比重和尿渗透压固定在",
+      "options": {
+        "A": "1.020–1.030，600–800 mOsm/kg",
+        "B": "1.015–1.020，400–500 mOsm/kg",
+        "C": "1.008–1.012，260–300 mOsm/kg",
+        "D": "1.001–1.003，50–100 mOsm/kg",
+        "E": "1.035 以上，>1000 mOsm/kg"
+      },
+      "answer": "C",
+      "explanation": "CRF 晚期浓缩与稀释功能均丧失，尿比重固定在 1.008～1.012，渗透压 260～300 mOsm/(kg·H2O)，接近血浆晶体渗透压。",
+      "keyPoint": "等渗尿=1.008–1.012, 260–300 mOsm/kg"
+    },
+    {
+      "id": "pp_ch18_q061",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "CRF 早期出现低渗尿的病理生理基础是",
+      "options": {
+        "A": "浓缩功能减退，稀释功能尚存",
+        "B": "稀释功能减退，浓缩功能尚存",
+        "C": "浓缩与稀释功能均增强",
+        "D": "ADH 分泌过多",
+        "E": "肾小球滤过率升高"
+      },
+      "answer": "A",
+      "explanation": "早期髓质高渗受损导致浓缩能力率先减退，而远端稀释能力相对保留，故排低渗尿；晚期两者俱失形成等渗尿。",
+      "keyPoint": "低渗尿=浓缩↓、稀释尚存"
+    },
+    {
+      "id": "pp_ch18_q062",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "以下关于 CRF 患者多尿代偿意义的说法，正确的是",
+      "options": {
+        "A": "多尿能彻底清除体内全部氮质废物",
+        "B": "多尿时血 BUN 不会升高",
+        "C": "虽可排出部分废物和钾，但总滤过面积减少，血 NPN 仍持续升高",
+        "D": "多尿说明肾小管浓缩功能恢复",
+        "E": "多尿标志着即将痊愈"
+      },
+      "answer": "C",
+      "explanation": "多尿可排出部分钾与代谢物（具有一定代偿意义），但因肾单位总数锐减，不足以维持氮质平衡。",
+      "keyPoint": "CRF 多尿的代偿与局限"
+    },
+    {
+      "id": "pp_ch18_q063",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "临床上不推荐用血尿素氮（BUN）早期发现肾功能减退的原因是",
+      "options": {
+        "A": "BUN 只在尿毒症期才出现",
+        "B": "约 60%～70% 肾单位受损时 BUN 才升高，且受外源/内源负荷影响大",
+        "C": "BUN 仅由肝脏排泄",
+        "D": "BUN 随 GFR 下降而降低",
+        "E": "BUN 测定方法不存在"
+      },
+      "answer": "B",
+      "explanation": "BUN 敏感性差，需 60%～70% 肾单位受损才升高，且易受高蛋白饮食、消化道出血、感染、糖皮质激素影响；应首选 Ccr 评估早期肾功能。",
+      "keyPoint": "BUN 不可作早期指标"
+    },
+    {
+      "id": "pp_ch18_q064",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "内生肌酐清除率（Ccr）的正确计算公式是",
+      "options": {
+        "A": "尿Cr × 血Cr / 每分尿量",
+        "B": "血Cr × 每分尿量 / 尿Cr",
+        "C": "尿Cr × 每分尿量 / 血Cr",
+        "D": "尿Cr + 血Cr / 24h尿量",
+        "E": "血BUN × 每分尿量 / 尿Cr"
+      },
+      "answer": "C",
+      "explanation": "Ccr = (尿肌酐浓度 × 每分钟尿量) / 血肌酐浓度，与 GFR 变化呈平行关系。",
+      "keyPoint": "Ccr 计算公式"
+    },
+    {
+      "id": "pp_ch18_q065",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "CRF 患者出现“失盐性肾”的机制不包括",
+      "options": {
+        "A": "健存肾单位原尿流速加快、重吸收减少",
+        "B": "渗透性利尿",
+        "C": "甲基胍等毒素抑制肾小管钠重吸收",
+        "D": "消化道症状导致摄钠减少及丢失",
+        "E": "醛固酮大量减少导致肾小管对水通透性增加"
+      },
+      "answer": "E",
+      "explanation": "失盐性肾主要因摄钠少、流速快重吸收↓、渗透性利尿、甲基胍抑钠重吸收及消化道丢钠；并非单纯“醛固酮减少增加水通透性”。",
+      "keyPoint": "失盐性肾 5 机制"
+    },
+    {
+      "id": "pp_ch18_q066",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "CRF 晚期发生高镁血症，当血清镁浓度超过多少时可致反射消失、呼吸麻痹与心跳骤停？",
+      "options": {
+        "A": "1.0 mmol/L",
+        "B": "1.5 mmol/L",
+        "C": "2.0 mmol/L",
+        "D": "3.0 mmol/L",
+        "E": "5.0 mmol/L"
+      },
+      "answer": "D",
+      "explanation": "血清镁 >3 mmol/L 可引发深反射消失、呼吸麻痹、昏迷甚至心跳停止，需高度警惕（尤其避免使用含镁泻药或抗酸药）。",
+      "keyPoint": "高镁血症危重阈值 >3 mmol/L"
+    },
+    {
+      "id": "pp_ch18_q067",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "CRF 早期与中期血磷常维持在接近正常水平的主要代偿机制是",
+      "options": {
+        "A": "肾小球滤过磷增加",
+        "B": "高磷刺激 PTH 分泌↑，抑制肾小管对磷的重吸收",
+        "C": "肠道停止吸收磷",
+        "D": "大量磷沉积于肺部",
+        "E": "肝细胞摄取磷增加"
+      },
+      "answer": "B",
+      "explanation": "GFR 下降→磷短暂潴留→刺激甲状旁腺分泌 PTH→抑制近曲小管重吸收磷→尿磷排出↑→血磷暂时正常（但也埋下继发甲旁亢骨病的隐患）。",
+      "keyPoint": "CRF 早中期血磷正常的 PTH 代偿机制"
+    },
+    {
+      "id": "pp_ch18_q068",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "CRF 患者虽然常有明显低钙血症，但极少发生手足抽搐的原因是",
+      "options": {
+        "A": "神经肌肉兴奋性已丧失",
+        "B": "伴发代谢性酸中毒促使蛋白结合钙释放，游离钙相对增加",
+        "C": "血清镁离子降低",
+        "D": "PTH 完全抑制神经放电",
+        "E": "血磷升高直接拮抗低钙"
+      },
+      "answer": "B",
+      "explanation": "真正决定神经肌肉兴奋性的是游离钙（正常约占 45%）；代酸时 H+ 与血浆白蛋白竞争结合，释放出更多游离钙，故罕见抽搐。但若盲目过快补碱纠酸，游离钙骤降可立即诱发抽搐！",
+      "keyPoint": "CRF 低钙罕见抽搐的机制（酸中毒→游离钙↑）"
+    },
+    {
+      "id": "pp_ch18_q069",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": true,
+      "stem": "CRF 患者发生低钙血症的原因包括（多选）",
+      "options": {
+        "A": "高磷血症受钙磷乘积限制使血钙下降",
+        "B": "1,25-(OH)2D3 生成不足致肠钙吸收减少",
+        "C": "肠内磷酸根与食物钙结合成难溶磷酸钙",
+        "D": "肾毒物损伤肠黏膜影响钙吸收",
+        "E": "PTH 抑制肠道钙吸收"
+      },
+      "answer": "ABCD",
+      "explanation": "A、B、C、D 均正确。E 错误：PTH 总体升高血钙（溶骨+促 1α-羟化酶 indirect 促肠吸收）。",
+      "keyPoint": "CRF 低钙血症四大机制"
+    },
+    {
+      "id": "pp_ch18_q070",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列不属于肾性骨营养不良（CKD-MBD）典型病变类型的是",
+      "options": {
+        "A": "儿童肾性佝偻病",
+        "B": "成人骨质软化症",
+        "C": "纤维性骨炎与骨囊性纤维化",
+        "D": "骨质疏松",
+        "E": "化脓性骨髓炎"
+      },
+      "answer": "E",
+      "explanation": "肾性骨营养不良包括肾性佝偻病、骨质软化、纤维性骨炎、骨质疏松、骨囊性纤维化及铝相关性再生障碍性骨病。",
+      "keyPoint": "肾性骨营养不良常见类型"
+    },
+    {
+      "id": "pp_ch18_q071",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "长期血透及服用含铝磷结合剂导致铝积聚后，铝引起肾性骨病的主要机制是",
+      "options": {
+        "A": "激活成骨细胞",
+        "B": "促进 1,25-(OH)2D3 合成",
+        "C": "抑制骨盐沉积和成骨细胞功能，致骨软化与再生障碍性骨病",
+        "D": "加速磷排出",
+        "E": "刺激破骨细胞减少"
+      },
+      "answer": "C",
+      "explanation": "铝直接干扰骨盐沉着并抑制成骨细胞活性，引发骨质软化与低转运再生障碍性骨病；VD3 缺乏进一步加重铝沉积。",
+      "keyPoint": "铝积聚致骨病机制"
+    },
+    {
+      "id": "pp_ch18_q072",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "CKD 时促进高磷血症与血管异位钙化进展的新兴调节轴是",
+      "options": {
+        "A": "瘦素-脂联素轴",
+        "B": "FGF23–Klotho 轴（Klotho↓ 致 FGF23 抵抗）",
+        "C": "生长激素-IGF1 轴",
+        "D": "下丘脑-垂体-甲状腺轴",
+        "E": "促胃液素-组织胺轴"
+      },
+      "answer": "B",
+      "explanation": "阳娟课件补充：CKD 早期 Klotho 表达减少导致靶器官对 FGF23 产生抵抗，失代偿后加剧高磷血症及心血管钙化。",
+      "keyPoint": "FGF23-Klotho 轴失调"
+    },
+    {
+      "id": "pp_ch18_q073",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "继发性高血压中最常见的类型是",
+      "options": {
+        "A": "嗜铬细胞瘤",
+        "B": "原发性醛固酮增多症",
+        "C": "肾性高血压",
+        "D": "皮质醇增多症",
+        "E": "甲亢性高血压"
+      },
+      "answer": "C",
+      "explanation": "因肾实质病变引起的肾性高血压是继发性高血压中最常见的一种类型。",
+      "keyPoint": "肾性高血压=最常见继发性高血压"
+    },
+    {
+      "id": "pp_ch18_q074",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": true,
+      "stem": "CRF 引起肾性高血压的三大机制包括（多选）",
+      "options": {
+        "A": "水钠潴留（血容量增加）",
+        "B": "肾素分泌增多（外周阻力增加）",
+        "C": "降压物质 PGE2、PGA2、激肽及 Ang-(1-7) 减少",
+        "D": "心房利钠肽大量分泌",
+        "E": "交感神经完全抑制"
+      },
+      "answer": "ABC",
+      "explanation": "容量依赖（水钠潴留）+ 肾素依赖（RAAS↑）+ 降压物质减少构成肾性高血压三大机制。",
+      "keyPoint": "肾性高血压三大机制"
+    },
+    {
+      "id": "pp_ch18_q075",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "CRF 患者常伴有皮下瘀斑、鼻出血及消化道出血等出血倾向，其最主要的实验室特点与机制是",
+      "options": {
+        "A": "血小板计数极度减少（<20×10⁹/L）",
+        "B": "血小板数量大多正常，但毒素抑制 PF3 释放及血小板黏附聚集功能",
+        "C": "纤维蛋白原完全缺乏",
+        "D": "维生素 K 吸收障碍",
+        "E": "骨髓巨核细胞消失"
+      },
+      "answer": "B",
+      "explanation": "CRF 出血倾向核心在于尿毒症毒素（尿素、胍类、酚类）导致血小板功能障碍（PF3↓、黏附聚集↓），血小板数量多数正常。",
+      "keyPoint": "CRF 出血=量多正常、质异常（PF3↓）"
+    },
+    {
+      "id": "pp_ch18_q076",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "CRF 患者肾性贫血（发生率约 97%）最主要的发生机制是",
+      "options": {
+        "A": "肠道铁吸收减少",
+        "B": "红细胞寿命缩短",
+        "C": "促红细胞生成素（EPO）合成减少",
+        "D": "慢性失血",
+        "E": "叶酸缺乏"
+      },
+      "answer": "C",
+      "explanation": "肾脏分泌 EPO 显著减少是肾性贫血最主要的原因；此外还伴甲基胍抑骨髓、出血、溶血（寿命由 120d 缩至 60–90d）及原料缺乏。",
+      "keyPoint": "肾性贫血首要机制=EPO↓"
+    },
+    {
+      "id": "pp_ch18_q077",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "尿毒症毒素导致红细胞破坏增加（溶血），使其平均寿命从正常的 120 天缩短至",
+      "options": {
+        "A": "10～20 天",
+        "B": "30～40 天",
+        "C": "60～90 天",
+        "D": "100～110 天",
+        "E": "不变"
+      },
+      "answer": "C",
+      "explanation": "毒素抑制红细胞膜 Na+-K+-ATP 酶，细胞脆性增加，寿命由 120 天缩短至约 60～90 天。",
+      "keyPoint": "CRF 红细胞寿命 120d→60–90d"
+    },
+    {
+      "id": "pp_ch18_q078",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "CRF 患者正常蛋白尿定量上限为多少？超过该值持续存在即可诊为蛋白尿？",
+      "options": {
+        "A": "50 mg/24h",
+        "B": "100 mg/24h",
+        "C": "150 mg/24h",
+        "D": "300 mg/24h",
+        "E": "500 mg/24h"
+      },
+      "answer": "C",
+      "explanation": "正常尿液每日蛋白排泄低于 150 mg；持续超过 150 mg/24h 称为蛋白尿。",
+      "keyPoint": "蛋白尿界值 >150 mg/24h"
+    },
+    {
+      "id": "pp_ch18_q079",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "按第 10 版教材传统分类，下列哪项属于大分子尿毒症毒素（>5 kDa）？",
+      "options": {
+        "A": "尿素",
+        "B": "肌酐",
+        "C": "甲基胍",
+        "D": "甲状旁腺激素（PTH）",
+        "E": "多胺"
+      },
+      "answer": "D",
+      "explanation": "教材分类：小分子 <0.5 kDa（尿素、肌酐、胍类、胺类）；中分子 0.5–5 kDa（细胞/细菌裂解产物）；大分子 >5 kDa（PTH、生长激素等）。",
+      "keyPoint": "大分子尿毒症毒素=PTH 等"
+    },
+    {
+      "id": "pp_ch18_q080",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "在尿毒症小分子毒素中，含量最高和毒性最强的分别是",
+      "options": {
+        "A": "肌酐、尿酸",
+        "B": "尿素、甲基胍",
+        "C": "甲基胍、尿素",
+        "D": "多胺、酚类",
+        "E": "PTH、肌酐"
+      },
+      "answer": "B",
+      "explanation": "尿素是血中含量最高的小分子毒素（经氰酸盐诱导蛋白质氨基甲酰化）；甲基胍是毒性最强的小分子毒素。",
+      "keyPoint": "尿素最多，甲基胍最毒"
+    },
+    {
+      "id": "pp_ch18_q081",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "尿毒症患者最早出现、最突出的临床症状通常属于",
+      "options": {
+        "A": "心血管系统",
+        "B": "神经系统",
+        "C": "消化系统",
+        "D": "呼吸系统",
+        "E": "血液系统"
+      },
+      "answer": "C",
+      "explanation": "消化系统症状（厌食、恶心、呕吐、口臭）是尿毒症最早、最突出的表现，与尿素酶产氨刺激黏膜及胃泌素灭活↓有关。",
+      "keyPoint": "尿毒症最早最突出=消化症状"
+    },
+    {
+      "id": "pp_ch18_q082",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "尿毒症患者最常见的致死原因是",
+      "options": {
+        "A": "尿毒症脑病",
+        "B": "心血管系统并发症（心衰、心律失常等）",
+        "C": "消化道出血",
+        "D": "皮肤瘙痒",
+        "E": "肾性骨病"
+      },
+      "answer": "B",
+      "explanation": "心血管并发症（高血压、心衰、心律失常、尿毒症性心包炎等）是尿毒症患者最常见的死亡原因；感染亦是常见死因。",
+      "keyPoint": "尿毒症最常见死因=心血管并发症"
+    },
+    {
+      "id": "pp_ch18_q083",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "尿毒症患者呼气有氨味、皮肤出现白色结晶（尿素霜）均直接源于",
+      "options": {
+        "A": "血钙升高",
+        "B": "尿素经肠道/口腔尿素酶分解产氨及随汗液排出结晶",
+        "C": "脂蛋白沉积",
+        "D": "铁过载",
+        "E": "维生素 D 过多"
+      },
+      "answer": "B",
+      "explanation": "尿素在体内蓄积后通过口腔/肠道细菌尿素酶分解产生氨刺激胃肠并呼出氨味，随汗液排出在皮肤表面蒸发形成白色尿素霜。",
+      "keyPoint": "尿素霜与氨味来源"
+    },
+    {
+      "id": "pp_ch18_q084",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "慢性肾脏病（CKD）导致慢性心脏功能不全被称为",
+      "options": {
+        "A": "心肾综合征 1 型",
+        "B": "心肾综合征 2 型",
+        "C": "心肾综合征 3 型",
+        "D": "心肾综合征 4 型",
+        "E": "心肾综合征 5 型"
+      },
+      "answer": "D",
+      "explanation": "心肾综合征 4 型（慢性肾心综合征）：慢性肾功能不全（CKD）导致心室肥厚、心衰及心血管事件增加。",
+      "keyPoint": "心肾综合征 4 型（慢性 CKD→心衰）"
+    },
+    {
+      "id": "pp_ch18_q085",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列关于尿毒症糖代谢紊乱的特点，正确的是",
+      "options": {
+        "A": "仅表现为严重高血糖",
+        "B": "仅表现为低血糖",
+        "C": "糖耐量减低（胰岛素抵抗）与低血糖（胰岛素灭活减少）可并存",
+        "D": "胰岛素分泌绝对亢进",
+        "E": "与肾脏毫无关系"
+      },
+      "answer": "C",
+      "explanation": "外周组织胰岛素抵抗引起糖耐量下降，同时肾脏对胰岛素的灭活与清除减少及摄入不足可引发低血糖。",
+      "keyPoint": "尿毒症糖耐量↓与低血糖并存"
+    },
+    {
+      "id": "pp_ch18_q086",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "终末期肾病（ESRD / 尿毒症）最根本、最有效的治疗方法是",
+      "options": {
+        "A": "低蛋白饮食",
+        "B": "高剂量利尿剂",
+        "C": "血液透析",
+        "D": "腹膜透析",
+        "E": "肾移植"
+      },
+      "answer": "E",
+      "explanation": "透析（HD/PD/CRRT）可替代部分排泄功能，但肾移植是唯一能全面恢复肾脏排泄、调节与内分泌功能的根本治疗。",
+      "keyPoint": "ESRD 最根本治疗=肾移植"
+    },
+    {
+      "id": "pp_ch18_q087",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": true,
+      "stem": "现代 EUTox 分类将尿毒症毒素分为哪三大类？（多选）",
+      "options": {
+        "A": "水溶性小分子（<500 Da）",
+        "B": "中分子物质（≥500 Da）",
+        "C": "蛋白结合分子（大多 <500 Da）",
+        "D": "单纯脂溶性维生素",
+        "E": "葡萄糖"
+      },
+      "answer": "ABC",
+      "explanation": "阳娟课件介绍的现代 EUTox 三分法为水溶性小分子、中分子及蛋白结合分子（常规低通量血透难以清除蛋白结合分子）。",
+      "keyPoint": "现代尿毒症毒素三分法"
+    },
+    {
+      "id": "pp_ch18_q088",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "CRF 非透析阶段采用优质低蛋白饮食的核心病理生理目的是",
+      "options": {
+        "A": "提高血氨",
+        "B": "减轻健存肾单位过度滤过负荷，减少含氮代谢废物生成",
+        "C": "升高血磷",
+        "D": "促进肌酐生成",
+        "E": "增加尿量至 5 L/d"
+      },
+      "answer": "B",
+      "explanation": "低蛋白饮食可减少肾小球入球小动脉扩张和“三高”过度滤过，延缓肾小球硬化并减少尿素、胍类及磷的负荷。",
+      "keyPoint": "优质低蛋白饮食原理"
+    },
+    {
+      "id": "pp_ch18_q089",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "CRF 时肾小管泌 H+、重吸收 HCO3- 能力进一步减弱与哪一激素升高抑制碳酸酐酶（CA）有关？",
+      "options": {
+        "A": "醛固酮",
+        "B": "ADH",
+        "C": "PTH（甲状旁腺激素）",
+        "D": "胰岛素",
+        "E": "EPO"
+      },
+      "answer": "C",
+      "explanation": "继发甲旁亢使 PTH 持续升高，可抑制肾小管上皮碳酸酐酶（CA）活性，减少 HCO3- 重吸收和 H+ 分泌，加重代酸。",
+      "keyPoint": "PTH↑ 抑 CA 加重代酸"
+    },
+    {
+      "id": "pp_ch18_q090",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": true,
+      "stem": "尿毒症患者引起神经系统症状（发生率约 86%）的毒素包括（多选）",
+      "options": {
+        "A": "甲基胍",
+        "B": "胍基琥珀酸",
+        "C": "甲状旁腺激素（PTH）",
+        "D": "水电解质与酸碱紊乱",
+        "E": "促红细胞生成素（EPO）"
+      },
+      "answer": "ABCD",
+      "explanation": "胍类（尤以胍基琥珀酸致脑病）、PTH 促钙入胞损伤神经以及电解质酸碱紊乱共同致尿毒症脑病和周围神经病变。",
+      "keyPoint": "尿毒症神经损伤因素"
+    },
+    {
+      "id": "pp_ch18_q091",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "与血钙磷乘积正常参考值及沉积条件相关的描述，正确的是",
+      "options": {
+        "A": "正常乘积 30～40（mg²/dL²），>40 倾向骨盐沉积/钙化，局部>70 易形成钙结节",
+        "B": "正常乘积 10～20",
+        "C": "正常乘积 60～80",
+        "D": "小于 20 易形成软组织钙化",
+        "E": "钙磷乘积与骨病无关"
+      },
+      "answer": "A",
+      "explanation": "第 10 版教材与讲义口径：正常钙磷乘积约 30～40，>40 沉积，严重时局部 >70 形成钙结节及血管/心包异位钙化（如“陶瓷心”）。",
+      "keyPoint": "钙磷乘积参考范围 30–40"
+    },
+    {
+      "id": "pp_ch18_q092",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "CRF 时出现高尿酸血症，正常情况下尿酸经肾脏和肠道排泄的比例分别约为",
+      "options": {
+        "A": "50% 与 50%",
+        "B": "70% 与 30%",
+        "C": "90% 与 10%",
+        "D": "30% 与 70%",
+        "E": "100% 与 0%"
+      },
+      "answer": "B",
+      "explanation": "正常人体尿酸约 70% 经肾排泄、30% 经肠道排泄，故肾衰时易蓄积引发高尿酸血症或痛风发作。",
+      "keyPoint": "尿酸排泄：肾 70%，肠 30%"
+    },
+    {
+      "id": "pp_ch18_q093",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "判断镜下血尿的传统标准及肾小球源性血尿的典型形态是",
+      "options": {
+        "A": "≥1 RBC/HPF，均一正常红细胞",
+        "B": "≥3 RBC/HPF，变形红细胞为主且多无痛",
+        "C": "≥10 RBC/HPF，伴剧烈肾绞痛",
+        "D": "肉眼可见即镜下血尿",
+        "E": "全部为白细胞管型"
+      },
+      "answer": "B",
+      "explanation": "镜下血尿≥3 RBC/HPF，肉眼血尿每升尿含血≥1 mL；红细胞挤过受损滤过膜后变形，故肾小球源性血尿以变形红细胞为主且无痛。",
+      "keyPoint": "镜下血尿≥3/HPF，变形 RBC=小球源性"
+    },
+    {
+      "id": "pp_ch18_q094",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "肾小管管型尿中，在慢性肾衰竭患者尿沉渣中最常见的是",
+      "options": {
+        "A": "脂肪管型",
+        "B": "蜡样管型为主且最早",
+        "C": "颗粒管型",
+        "D": "透明管型仅见于尿毒症",
+        "E": "真菌管型"
+      },
+      "answer": "C",
+      "explanation": "颗粒管型（肾小管上皮坏死崩解产物）是 CRF 最常见的管型；晚期肾衰也可见粗大蜡样管型（肾衰管型）。",
+      "keyPoint": "CRF 最常见管型=颗粒管型"
+    },
+    {
+      "id": "pp_ch18_q095",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于 RIFLE、AKIN 与 KDIGO 三种 AKI 诊断分级标准的演变，正确的是",
+      "options": {
+        "A": "RIFLE 由 2012 KDIGO 提出",
+        "B": "AKIN 取消了尿量标准",
+        "C": "顺序为 RIFLE（2004）→ AKIN（2005）→ KDIGO（2012）→ 2026 KDIGO 草案",
+        "D": "三者完全无关",
+        "E": "只有 RIFLE 含肌酐"
+      },
+      "answer": "C",
+      "explanation": "三套标准依次演进，KDIGO 2012 整合了 RIFLE 与 AKIN 优势，并成为教材表 18-1 标准。",
+      "keyPoint": "AKI 标准演进顺序"
+    },
+    {
+      "id": "pp_ch18_q096",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": true,
+      "stem": "以下哪类临床病例最易发生高钾血症（多选）？",
+      "options": {
+        "A": "地震挤压综合征所致少尿型 ATN",
+        "B": "少尿期误输大量库存血",
+        "C": "ARF 少尿期合并严重代谢性酸中毒",
+        "D": "CRF 晚期患者长期使用螺内酯",
+        "E": "ARF 多尿期（尿量 4.5 L/d）未补钾"
+      },
+      "answer": "ABCD",
+      "explanation": "A–D 均显著升高血钾；E 多尿期大量排钾，易引起低钾血症。",
+      "keyPoint": "高钾血症 vs 低钾血症情境鉴别"
+    },
+    {
+      "id": "pp_ch18_q097",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "尿毒症患者引起呼吸深大（Kussmaul 呼吸）的直接病理生理原因通常是",
+      "options": {
+        "A": "呼吸性碱中毒",
+        "B": "代谢性酸中毒引起呼吸中枢代偿性兴奋",
+        "C": "肺栓塞",
+        "D": "低钾血症",
+        "E": "肾性高血压"
+      },
+      "answer": "B",
+      "explanation": "严重代谢性酸中毒刺激外周和中枢化学感受器，引起深大呼吸以排出过多 CO2。",
+      "keyPoint": "Kussmaul 呼吸=代酸代偿"
+    },
+    {
+      "id": "pp_ch18_q098",
+      "chapterId": "ch_pathophys_18",
+      "type": "choice",
+      "isMultiple": true,
+      "stem": "CRF 患者最容易发生低钠血症、低钾血症以及脱水的常见诱因包括（多选）",
+      "options": {
+        "A": "早中期多尿且浓缩功能障碍伴饮水不足",
+        "B": "严重恶心、呕吐、腹泻",
+        "C": "长期应用排钾利尿剂",
+        "D": "肾小管对水钠重吸收增强",
+        "E": "高钾饮食"
+      },
+      "answer": "ABC",
+      "explanation": "早中期尿量未减而浓缩障碍，叠加上呕吐腹泻厌食或排钾利尿剂，极易出现脱水、低钠与低钾。",
+      "keyPoint": "CRF 早中期低钾/低钠/脱水诱因"
+    },
+    {
+      "id": "pp_ch18_q099",
+      "chapterId": "ch_pathophys_18",
+      "type": "blank",
+      "stem": "【英文名解】renal insufficiency (肾功能不全)：",
+      "blanks": [
+        "代谢废物",
+        "内分泌功能"
+      ],
+      "explanation": "renal insufficiency (肾功能不全)：各种病因引起肾功能严重障碍，出现代谢废物及毒物潴留、水电解质酸碱紊乱，并伴有肾脏内分泌功能障碍的病理过程。",
+      "keyPoint": "英文名解：renal insufficiency"
+    },
+    {
+      "id": "pp_ch18_q100",
+      "chapterId": "ch_pathophys_18",
+      "type": "blank",
+      "stem": "【英文名解】glomerular filtration rate, GFR (肾小球滤过率)：",
+      "blanks": [
+        "每分钟",
+        "原尿",
+        "125"
+      ],
+      "explanation": "glomerular filtration rate, GFR (肾小球滤过率)：单位时间内（通常每分钟）两肾生成的超滤液（原尿）量，正常成人约为 125 mL/min（每日约 180 L）。",
+      "keyPoint": "英文名解：glomerular filtration rate, GFR"
+    },
+    {
+      "id": "pp_ch18_q101",
+      "chapterId": "ch_pathophys_18",
+      "type": "blank",
+      "stem": "【英文名解】filtration coefficient, Kf (滤过系数)：",
+      "blanks": [
+        "滤过面积",
+        "通透性"
+      ],
+      "explanation": "filtration coefficient, Kf (滤过系数)：GFR = Kf × EFP 中的结构系数，取决于肾小球滤过膜的有效滤过面积及其通透性。",
+      "keyPoint": "英文名解：filtration coefficient, Kf"
+    },
+    {
+      "id": "pp_ch18_q102",
+      "chapterId": "ch_pathophys_18",
+      "type": "blank",
+      "stem": "【英文名解】renal kallikrein-kinin system, RKKS (肾激肽释放酶-激肽系统)：",
+      "blanks": [
+        "近曲小管",
+        "降压"
+      ],
+      "explanation": "renal kallikrein-kinin system, RKKS (肾激肽释放酶-激肽系统)：90% 来源于肾皮质近曲小管，通过生成激肽扩张肾血管、促 PG 释放和排钠利尿，发挥降压作用。",
+      "keyPoint": "英文名解：renal kallikrein-kinin system, RKKS"
+    },
+    {
+      "id": "pp_ch18_q103",
+      "chapterId": "ch_pathophys_18",
+      "type": "blank",
+      "stem": "【英文名解】juxtaglomerular cell (球旁细胞)：",
+      "blanks": [
+        "入球小动脉",
+        "肾素"
+      ],
+      "explanation": "juxtaglomerular cell (球旁细胞)：位于入球小动脉壁的特殊肌上皮细胞，负责合成、储存和分泌肾素。",
+      "keyPoint": "英文名解：juxtaglomerular cell"
+    },
+    {
+      "id": "pp_ch18_q104",
+      "chapterId": "ch_pathophys_18",
+      "type": "blank",
+      "stem": "【英文名解】acute renal failure, ARF (急性肾衰竭)：",
+      "blanks": [
+        "短期内",
+        "氮质血症",
+        "高钾血症",
+        "代谢性酸中毒"
+      ],
+      "explanation": "acute renal failure, ARF (急性肾衰竭)：各种原因引起双肾泌尿功能在短期内急剧下降，导致代谢产物迅速积聚、水电解质酸碱紊乱，出现氮质血症、高钾血症和代谢性酸中毒的临床综合征。",
+      "keyPoint": "英文名解：acute renal failure, ARF"
+    },
+    {
+      "id": "pp_ch18_q105",
+      "chapterId": "ch_pathophys_18",
+      "type": "blank",
+      "stem": "【英文名解】acute kidney injury, AKI (急性肾损伤)：",
+      "blanks": [
+        "48 h",
+        "26.5",
+        "1.5",
+        "0.5"
+      ],
+      "explanation": "acute kidney injury, AKI (急性肾损伤)：KDIGO 标准（满足任一）：48 h 内 Scr 升高 ≥26.5 μmol/L；或 7 天内升至基础值 ≥1.5 倍；或尿量 <0.5 mL/(kg·h) 持续 >6 h。",
+      "keyPoint": "英文名解：acute kidney injury, AKI"
+    },
+    {
+      "id": "pp_ch18_q106",
+      "chapterId": "ch_pathophys_18",
+      "type": "blank",
+      "stem": "【英文名解】prerenal azotemia (肾前性氮质血症)：",
+      "blanks": [
+        "有效循环血量",
+        "无器质性"
+      ],
+      "explanation": "prerenal azotemia (肾前性氮质血症)：因有效循环血量急剧减少、肾灌注压下降致 GFR 降低，但肾脏无器质性病变的功能性 ARF。",
+      "keyPoint": "英文名解：prerenal azotemia"
+    },
+    {
+      "id": "pp_ch18_q107",
+      "chapterId": "ch_pathophys_18",
+      "type": "blank",
+      "stem": "【英文名解】acute tubular necrosis, ATN (急性肾小管坏死)：",
+      "blanks": [
+        "肾缺血",
+        "肾毒",
+        "80%"
+      ],
+      "explanation": "acute tubular necrosis, ATN (急性肾小管坏死)：主要由肾缺血-再灌注或肾毒性物质引起肾小管上皮细胞急性坏死，是最常见、最重要的肾性 ARF 病因（占肾性约 80%）。",
+      "keyPoint": "英文名解：acute tubular necrosis, ATN"
+    },
+    {
+      "id": "pp_ch18_q108",
+      "chapterId": "ch_pathophys_18",
+      "type": "blank",
+      "stem": "【英文名解】postrenal acute renal failure (肾后性急性肾衰竭)：",
+      "blanks": [
+        "尿路梗阻",
+        "囊内压"
+      ],
+      "explanation": "postrenal acute renal failure (肾后性急性肾衰竭)：由肾盏至尿道口以下尿路急性梗阻导致囊内压升高、有效滤过压下降引起的 ARF。",
+      "keyPoint": "英文名解：postrenal acute renal failure"
+    },
+    {
+      "id": "pp_ch18_q109",
+      "chapterId": "ch_pathophys_18",
+      "type": "blank",
+      "stem": "【英文名解】tubulo-glomerular feedback, TGF (管-球反馈)：",
+      "blanks": [
+        "致密斑",
+        "NaCl",
+        "入球小动脉"
+      ],
+      "explanation": "tubulo-glomerular feedback, TGF (管-球反馈)：远曲小管致密斑感知小管液 NaCl 浓度变化，经腺苷等介质调节同肾单位入球小动脉舒缩和 GFR 的反馈机制。",
+      "keyPoint": "英文名解：tubulo-glomerular feedback, TGF"
+    },
+    {
+      "id": "pp_ch18_q110",
+      "chapterId": "ch_pathophys_18",
+      "type": "blank",
+      "stem": "【英文名解】oliguric ARF (少尿型急性肾衰竭)：",
+      "blanks": [
+        "400",
+        "100"
+      ],
+      "explanation": "oliguric ARF (少尿型急性肾衰竭)：多数 ARF 伴有少尿（成人尿量 <400 mL/24h）或无尿（<100 mL/24h），称少尿型 ARF。",
+      "keyPoint": "英文名解：oliguric ARF"
+    },
+    {
+      "id": "pp_ch18_q111",
+      "chapterId": "ch_pathophys_18",
+      "type": "blank",
+      "stem": "【英文名解】nonoliguric ARF (非少尿型急性肾衰竭)：",
+      "blanks": [
+        "400",
+        "氨基糖苷类"
+      ],
+      "explanation": "nonoliguric ARF (非少尿型急性肾衰竭)：发生进行性氮质血症期间尿量仍 >400 mL/d（多见于氨基糖苷类肾中毒），预后相对较好。",
+      "keyPoint": "英文名解：nonoliguric ARF"
+    },
+    {
+      "id": "pp_ch18_q112",
+      "chapterId": "ch_pathophys_18",
+      "type": "blank",
+      "stem": "【英文名解】azotemia (氮质血症)：",
+      "blanks": [
+        "非蛋白氮",
+        "尿素",
+        "肌酐"
+      ],
+      "explanation": "azotemia (氮质血症)：肾功能障碍致血中尿素、肌酐、尿酸等非蛋白氮（NPN）含量显著升高的病理状态。",
+      "keyPoint": "英文名解：azotemia"
+    },
+    {
+      "id": "pp_ch18_q113",
+      "chapterId": "ch_pathophys_18",
+      "type": "blank",
+      "stem": "【英文名解】chronic renal failure, CRF (慢性肾衰竭)：",
+      "blanks": [
+        "进行性",
+        "不可逆"
+      ],
+      "explanation": "chronic renal failure, CRF (慢性肾衰竭)：各种慢性肾脏病引起肾单位慢性进行性、不可逆性破坏，致代谢废物潴留、内环境紊乱及内分泌障碍的病理过程。",
+      "keyPoint": "英文名解：chronic renal failure, CRF"
+    },
+    {
+      "id": "pp_ch18_q114",
+      "chapterId": "ch_pathophys_18",
+      "type": "blank",
+      "stem": "【英文名解】chronic kidney disease, CKD (慢性肾脏病)：",
+      "blanks": [
+        "60",
+        "3 个月"
+      ],
+      "explanation": "chronic kidney disease, CKD (慢性肾脏病)：肾脏结构或功能异常或 GFR <60 mL/(min·1.73m²) 持续 >3 个月的慢性状态。",
+      "keyPoint": "英文名解：chronic kidney disease, CKD"
+    },
+    {
+      "id": "pp_ch18_q115",
+      "chapterId": "ch_pathophys_18",
+      "type": "blank",
+      "stem": "【英文名解】intact nephron hypothesis (健存肾单位假说)：",
+      "blanks": [
+        "1960",
+        "Bricker",
+        "负荷加重"
+      ],
+      "explanation": "intact nephron hypothesis (健存肾单位假说)：1960 年 Bricker 提出，部分肾单位丧失后，健存肾单位负荷加重代偿维持内环境，失代偿后发生 CRF。",
+      "keyPoint": "英文名解：intact nephron hypothesis"
+    },
+    {
+      "id": "pp_ch18_q116",
+      "chapterId": "ch_pathophys_18",
+      "type": "blank",
+      "stem": "【英文名解】glomerular hyperfiltration hypothesis (肾小球过度滤过假说)：",
+      "blanks": [
+        "高压力",
+        "高灌注",
+        "高滤过"
+      ],
+      "explanation": "glomerular hyperfiltration hypothesis (肾小球过度滤过假说)：1980 年代 Brenner 提出的“三高学说”，指健存肾单位长期处于高压力、高灌注、高滤过状态导致肾小球纤维化和硬化。",
+      "keyPoint": "英文名解：glomerular hyperfiltration hypothesis"
+    },
+    {
+      "id": "pp_ch18_q117",
+      "chapterId": "ch_pathophys_18",
+      "type": "blank",
+      "stem": "【英文名解】nocturia (夜尿)：",
+      "blanks": [
+        "夜间",
+        "白天"
+      ],
+      "explanation": "nocturia (夜尿)：CRF 早期夜间尿量增多，夜间尿量与白天尿量相近甚至超过白天。",
+      "keyPoint": "英文名解：nocturia"
+    },
+    {
+      "id": "pp_ch18_q118",
+      "chapterId": "ch_pathophys_18",
+      "type": "blank",
+      "stem": "【英文名解】hyposthenuria (低渗尿)：",
+      "blanks": [
+        "浓缩",
+        "稀释"
+      ],
+      "explanation": "hyposthenuria (低渗尿)：CRF 早期肾浓缩功能减退而稀释功能正常时排出的低比重、低渗透压尿。",
+      "keyPoint": "英文名解：hyposthenuria"
+    },
+    {
+      "id": "pp_ch18_q119",
+      "chapterId": "ch_pathophys_18",
+      "type": "blank",
+      "stem": "【英文名解】isosthenuria (等渗尿)：",
+      "blanks": [
+        "1.008",
+        "1.012",
+        "260",
+        "300"
+      ],
+      "explanation": "isosthenuria (等渗尿)：CRF 晚期浓缩与稀释功能均丧失，尿比重固定在 1.008～1.012，尿渗透压 260～300 mOsm/(kg·H2O)。",
+      "keyPoint": "英文名解：isosthenuria"
+    },
+    {
+      "id": "pp_ch18_q120",
+      "chapterId": "ch_pathophys_18",
+      "type": "blank",
+      "stem": "【英文名解】renal osteodystrophy (肾性骨营养不良)：",
+      "blanks": [
+        "继发性甲状旁腺功能亢进",
+        "铝积聚"
+      ],
+      "explanation": "renal osteodystrophy (肾性骨营养不良)：CRF 时由钙磷及 VD 代谢障碍、继发性甲状旁腺功能亢进、酸中毒及铝积聚引起的骨病（包括佝偻病、骨软化、纤维性骨炎等）。",
+      "keyPoint": "英文名解：renal osteodystrophy"
+    },
+    {
+      "id": "pp_ch18_q121",
+      "chapterId": "ch_pathophys_18",
+      "type": "blank",
+      "stem": "【英文名解】renal hypertension (肾性高血压)：",
+      "blanks": [
+        "肾实质",
+        "继发性高血压"
+      ],
+      "explanation": "renal hypertension (肾性高血压)：因肾实质病变引起的高血压，是继发性高血压中最常见的一种类型。",
+      "keyPoint": "英文名解：renal hypertension"
+    },
+    {
+      "id": "pp_ch18_q122",
+      "chapterId": "ch_pathophys_18",
+      "type": "blank",
+      "stem": "【英文名解】renal anemia (肾性贫血)：",
+      "blanks": [
+        "EPO",
+        "骨髓"
+      ],
+      "explanation": "renal anemia (肾性贫血)：CRF 患者因 EPO 合成减少（最主要），合并毒素抑骨髓、出血、溶血及铁叶酸缺乏引起的贫血。",
+      "keyPoint": "英文名解：renal anemia"
+    },
+    {
+      "id": "pp_ch18_q123",
+      "chapterId": "ch_pathophys_18",
+      "type": "blank",
+      "stem": "【英文名解】uremia (尿毒症)：",
+      "blanks": [
+        "终末期",
+        "自体中毒"
+      ],
+      "explanation": "uremia (尿毒症)：终末期肾病（ESRD）时代谢废物及毒素大量潴留、内环境严重紊乱及内分泌失调引起的一系列自体中毒综合征。",
+      "keyPoint": "英文名解：uremia"
+    },
+    {
+      "id": "pp_ch18_q124",
+      "chapterId": "ch_pathophys_18",
+      "type": "blank",
+      "stem": "【英文名解】uremia toxin (尿毒症毒素)：",
+      "blanks": [
+        "体液",
+        "临床表现"
+      ],
+      "explanation": "uremia toxin (尿毒症毒素)：肾衰竭患者体液中浓度明显增高，并与尿毒症代谢紊乱或临床表现密切相关的物质。",
+      "keyPoint": "英文名解：uremia toxin"
+    },
+    {
+      "id": "pp_ch18_q125",
+      "chapterId": "ch_pathophys_18",
+      "type": "blank",
+      "stem": "【英文名解】end-stage renal disease, ESRD (终末期肾病)：",
+      "blanks": [
+        "15",
+        "透析",
+        "肾移植"
+      ],
+      "explanation": "end-stage renal disease, ESRD (终末期肾病)：CKD G5 期（GFR <15 mL/min/1.73m²），须依靠透析或肾移植维持生命。",
+      "keyPoint": "英文名解：end-stage renal disease, ESRD"
+    },
+    {
+      "id": "pp_ch18_q126",
+      "chapterId": "ch_pathophys_18",
+      "type": "blank",
+      "stem": "高钾血症急救 5 步口诀“停、钙、糖、排、透”中，直接拮抗高钾心肌毒性的是静脉注射____，促进钾离子移入细胞内的是高糖加____或碳酸氢钠。",
+      "blanks": [
+        "葡萄糖酸钙",
+        "胰岛素"
+      ],
+      "explanation": "血钾升高且伴有心电图改变时，首选静注葡萄糖酸钙拮抗心肌膜电位毒性；高糖 + 胰岛素及碳酸氢钠促 K+ 内移；最后经排钾/树脂/透析清除钾。",
+      "keyPoint": "高钾血症 5 步急救措施"
+    },
+    {
+      "id": "pp_ch18_q127",
+      "chapterId": "ch_pathophys_18",
+      "type": "blank",
+      "stem": "ARF 功能性与器质性鉴别的尿液特征：功能性表现为尿钠____ mmol/L、FENa____%；器质性 ATN 表现为尿钠____ mmol/L、FENa____%。",
+      "blanks": [
+        "<20",
+        "<1",
+        ">40",
+        ">2"
+      ],
+      "explanation": "功能性 ARF 肾小管重吸收增强（尿钠<20, FENa<1%）；ATN 肾小管坏死重吸收障碍（尿钠>40, FENa>2%）。",
+      "keyPoint": "功能性 vs 器质性尿钠与 FENa 界值"
+    },
+    {
+      "id": "pp_ch18_q128",
+      "chapterId": "ch_pathophys_18",
+      "type": "blank",
+      "stem": "CRF 时血尿素氮（BUN）需在约____% 肾单位受损时才开始升高，故不能作为早期指标；而正常血清肌酐（Scr）范围约为____ μmol/L。",
+      "blanks": [
+        "60～70",
+        "44～133"
+      ],
+      "explanation": "BUN 受蛋白质负荷等影响且 60%～70% 肾单位受损后才升高；早期评估肾功能应首选内生肌酐清除率（Ccr）。",
+      "keyPoint": "BUN 滞后阈值与 Scr 正常范围"
+    },
+    {
+      "id": "pp_ch18_q129",
+      "chapterId": "ch_pathophys_18",
+      "type": "case",
+      "stem": "【简答机制】（教材思考题 1）如何鉴别功能性 ARF（肾前性）与器质性 ARF（ATN 所致少尿型 ARF）？",
+      "subQuestions": [
+        {
+          "type": "blank",
+          "stem": "两者的本质病理区别在于：功能性 ARF 肾小管____，器质性 ATN 存在肾小管____。",
+          "blanks": [
+            "功能完好",
+            "坏死"
+          ]
+        },
+        {
+          "type": "blank",
+          "stem": "功能性 ARF 尿/血肌酐比值____，甘露醇利尿效应____；器质性 ATN 尿/血肌酐比值____，尿沉渣典型可见____。",
+          "blanks": [
+            ">40:1",
+            "良好",
+            "<20:1",
+            "棕褐色颗粒管型"
+          ]
+        }
+      ],
+      "explanation": "【满分踩分骨架】\n1. **本质区别**：功能性 ARF 仅有效循环血量↓导致 GFR↓，肾小管功能完好（重吸收↑）；器质性 ATN 同时存在肾小球与肾小管上皮坏死（重吸收↓）。\n2. **“三高一低、阴性有效” vs “三低一高、阳性无效”**：\n   - 尿比重：>1.020 vs 1.010–1.015（固定）\n   - 尿渗：>500 vs <350 mOsm/kg\n   - 尿钠：<20 vs >40 mmol/L\n   - 尿/血肌酐：>40:1 vs <20:1\n   - FENa：<1% vs >2%\n   - BUN/Scr：>20:1 vs <15–20:1\n   - 尿蛋白：阴性/微量 vs +～++++\n   - 尿沉渣：轻微（偶见透明管型） vs 棕褐色颗粒管型、红/白细胞、坏死上皮\n   - 甘露醇试验：有效 vs 无效\n3. **注意**：葡萄糖、造影剂或甘露醇可致假性高比重尿。",
+      "keyPoint": "功能性 vs 器质性 ARF 鉴别（思考题 1）"
+    },
+    {
+      "id": "pp_ch18_q130",
+      "chapterId": "ch_pathophys_18",
+      "type": "case",
+      "stem": "【简答机制】试述急性肾小管坏死（ATN）引起少尿型 ARF 的三大核心发病机制。",
+      "subQuestions": [
+        {
+          "type": "blank",
+          "stem": "ARF 初期少尿的主要机制是____；维持期 GFR 持续降低的主要机制是____。",
+          "blanks": [
+            "肾血管及血流动力学异常",
+            "肾小管损伤"
+          ]
+        },
+        {
+          "type": "blank",
+          "stem": "肾小管损伤引起少尿的三大后果是：____、____、____。",
+          "blanks": [
+            "肾小管阻塞",
+            "原尿返漏",
+            "管-球反馈失调"
+          ]
+        }
+      ],
+      "explanation": "【满分踩分骨架】中心环节：GFR 急剧降低。\n1. **肾血管及血流动力学异常**（初期主因）：①肾灌注压降低（BP<80 mmHg）；②肾血管收缩（CA/RAS/ET/TXA2↑，NO/PGE2/PGI2↓，入球小动脉更敏感→皮质缺血髓质充血）；③毛细血管内皮细胞肿胀；④肾血管内凝血（微血栓）。\n2. **肾小管损伤**（维持期主因）：①**肾小管阻塞**（坏死碎片、Hb/Mb、药物结晶→囊内压↑）；②**原尿返漏**（14C-菊粉实验证实→间质水肿压迫小管与管周血管）；③**管-球反馈（TGF）失调**（远曲小管 NaCl↑→致密斑释腺苷→收缩入球小动脉）。\n3. **肾小球滤过系数（Kf）降低**：内皮肿胀、足突病变、窗孔减少、AngⅡ/TXA2 致系膜细胞收缩。",
+      "keyPoint": "ATN 三大发病机制黑体字骨架"
+    },
+    {
+      "id": "pp_ch18_q131",
+      "chapterId": "ch_pathophys_18",
+      "type": "case",
+      "stem": "【简答机制】简述少尿型 ARF 少尿期“高钾血症”与多尿期“多尿”的发生机制。",
+      "subQuestions": [
+        {
+          "type": "blank",
+          "stem": "少尿期高钾血症的机制除排钾减少、组织坏死释放、酸中毒钾外逸外，还包括____血症致远曲小管 Na+-K+ 交换减少及____。",
+          "blanks": [
+            "低钠",
+            "含钾药物/库存血摄入"
+          ]
+        },
+        {
+          "type": "blank",
+          "stem": "多尿期持续 1～2 周，4 大机制是：RBF/GFR 恢复、____、阻塞解除、____。",
+          "blanks": [
+            "新生小管不成熟",
+            "渗透性利尿"
+          ]
+        }
+      ],
+      "explanation": "【满分踩分骨架】\n1. **高钾血症（最危险/首要死因）**：①少尿致排钾↓；②组织损伤/分解代谢↑释钾；③代酸致细胞内钾外逸；④低钠血症致远曲小管 Na+-K+ 交换↓；⑤输库存血/高钾饮食或药物。\n2. **多尿期 4 大机制**：①RBF/GFR 渐恢复；②新生肾小管上皮不成熟，重吸收与浓缩功能仍低；③间质水肿消退，管型被冲走，阻塞解除；④少尿期潴留的尿素等大量滤出产生渗透性利尿。",
+      "keyPoint": "高钾血症与多尿期 4 大机制"
+    },
+    {
+      "id": "pp_ch18_q132",
+      "chapterId": "ch_pathophys_18",
+      "type": "case",
+      "stem": "【简答机制】（教材思考题 2）GFR 正常是否意味着无肾损伤？是否可以通过检测血尿素氮（BUN）发现早期肾功能减退？简述原理。",
+      "subQuestions": [
+        {
+          "type": "blank",
+          "stem": "GFR 正常____（能/不能）排除肾损伤；BUN 需在约____% 肾单位受损后才升高。",
+          "blanks": [
+            "不能",
+            "60～70"
+          ]
+        }
+      ],
+      "explanation": "【满分踩分骨架】\n1. **GFR 正常 ≠ 无肾损伤**：肾脏具有强大的储备功能。部分肾单位受损时，健存肾单位通过过度滤过代偿可使总 GFR 暂时维持正常（如 CKD G1 期可已有蛋白尿或结构改变）。\n2. **不能靠 BUN 发现早期肾损**：①敏感度低——需 60%～70% 肾单位受损才开始升高；②干扰因素多——受外源性蛋白质摄入及内源性感染、胃肠出血、糖皮质激素等负荷影响。\n3. **替代指标**：临床应结合**内生肌酐清除率（Ccr）**以及蛋白尿、NGAL、`[TIMP-2]×[IGFBP7]` 等早期标志物。",
+      "keyPoint": "GFR 正常与 BUN 滞后性（思考题 2）"
+    },
+    {
+      "id": "pp_ch18_q133",
+      "chapterId": "ch_pathophys_18",
+      "type": "case",
+      "stem": "【简答机制】（教材思考题 3）慢性肾脏病（CKD）发展到一定阶段，即使原始病因已经去除，有功能的肾单位仍进行性减少，病情加重，其原因是什么？",
+      "subQuestions": [
+        {
+          "type": "blank",
+          "stem": "继发性肾小球硬化的关键是____增殖和____增多；ESRD 的最终共同通路是____。",
+          "blanks": [
+            "系膜细胞",
+            "细胞外基质",
+            "慢性缺氧"
+          ]
+        }
+      ],
+      "explanation": "【满分踩分骨架】\n1. **健存肾单位血流动力学改变**：健存肾单位假说（Bricker 1960）与**肾小球过度滤过假说 / 三高学说**（Brenner 1980s：高压力、高灌注、高滤过→硬化）。\n2. **矫枉失衡假说**（Bricker 1970s）：代偿矫正机制（如 PTH↑排磷）诱发新失衡（骨病、钙化）。\n3. **系膜细胞增殖与细胞外基质（ECM）产生增多**（硬化关键）：内毒素、AGEs、免疫复合物、细胞因子刺激系膜增殖与 ECM 沉积。\n4. **肾小管-间质损伤**：慢性炎症与纤维化、**慢性缺氧（ESRD 最终共同通路）**、肾小管高代谢（耗氧↑、自由基损伤）。\n5. **加重因素**：蛋白尿、高血压、高脂、高血糖、高尿酸等。",
+      "keyPoint": "CRF 进行性恶化机制（思考题 3）"
+    },
+    {
+      "id": "pp_ch18_q134",
+      "chapterId": "ch_pathophys_18",
+      "type": "case",
+      "stem": "【简答机制】（教材思考题 4）慢性肾衰竭患者为什么容易发生骨折？阐述肾性骨营养不良的发生机制。",
+      "subQuestions": [
+        {
+          "type": "blank",
+          "stem": "肾性骨营养不良的四大传统机制是：____、____、____、____。",
+          "blanks": [
+            "继发性甲状旁腺功能亢进",
+            "维生素 D3 活化障碍",
+            "酸中毒",
+            "铝积聚"
+          ]
+        }
+      ],
+      "explanation": "【满分踩分骨架】\n1. **继发性甲状旁腺功能亢进（最核心）**：高磷低钙刺激 PTH 持续升高，促进破骨细胞活化与骨盐/骨基质溶解，致骨质疏松和纤维性骨炎。\n2. **维生素 D3 活化障碍**：1α-羟化酶↓致 1,25-(OH)2D3 生成不足，肠钙吸收减少、骨盐沉着障碍（骨软化）。\n3. **代谢性酸中毒**：直接溶解骨盐、抑制 1α-羟化酶活性及干扰肠钙吸收。\n4. **铝积聚**：肾排铝↓ + 长期透析/含铝磷结合剂→抑制骨盐沉积和成骨细胞功能→骨软化及再生障碍性骨病。\n5. **FGF23–Klotho 轴失调**：Klotho↓ 致 FGF23 抵抗，加剧钙磷紊乱。",
+      "keyPoint": "肾性骨营养不良四大机制（思考题 4）"
+    },
+    {
+      "id": "pp_ch18_q135",
+      "chapterId": "ch_pathophys_18",
+      "type": "case",
+      "stem": "【简答机制】试比较 ARF 多尿期与 CRF 多尿期的发生机制异同，并简述 CRF 尿渗透压变化规律。",
+      "subQuestions": [
+        {
+          "type": "blank",
+          "stem": "两者共同拥有的多尿机制是____；CRF 早期排____尿，晚期排____尿。",
+          "blanks": [
+            "渗透性利尿",
+            "低渗",
+            "等渗"
+          ]
+        }
+      ],
+      "explanation": "【满分踩分骨架】\n- **相同点**：均存在**渗透性利尿**与肾小管浓缩/重吸收功能障碍。\n- **不同点**：ARF 多尿期（3–5 L/d）含 RBF/GFR 恢复、新生小管不成熟、阻塞解除、尿素渗透利尿 4 机制；CRF 多尿期（>2000 mL/d）含健存肾单位原尿流速↑、渗透性利尿、髓质高渗破坏浓缩↓ 3 机制。\n- **CRF 尿渗透压**：早期**低渗尿**（浓缩减退、稀释尚存）；晚期**等渗尿**（浓缩稀释均丧失，固定 1.008–1.012，260–300 mOsm/kg）。",
+      "keyPoint": "ARF vs CRF 多尿与低渗/等渗尿"
+    },
+    {
+      "id": "pp_ch18_q136",
+      "chapterId": "ch_pathophys_18",
+      "type": "case",
+      "stem": "【简答机制】简述 CRF 患者并发肾性高血压、出血倾向与肾性贫血各自的核心机制。",
+      "subQuestions": [
+        {
+          "type": "blank",
+          "stem": "三者各自首要机制：肾性高血压=____；出血倾向=____；肾性贫血=____。",
+          "blanks": [
+            "水钠潴留",
+            "血小板功能障碍",
+            "EPO 合成减少"
+          ]
+        }
+      ],
+      "explanation": "【满分踩分骨架】\n1. **肾性高血压**：①水钠潴留（容量依赖）；②肾素↑（阻力依赖）；③降压物质（PGE2/PGA2/激肽/Ang1-7）减少。\n2. **出血倾向**：血小板**数量多正常**，但毒素抑制 **PF3 释放**和黏附聚集功能，致出血时间延长。\n3. **肾性贫血**：①**EPO 合成减少**（最主要）；②甲基胍等毒素抑骨髓；③出血丢失；④红细胞膜 Na+-K+-ATP 酶受损致溶血（寿命 120d→60–90d）；⑤铁、叶酸吸收利用障碍。",
+      "keyPoint": "CRF 三大伴发症核心机制"
+    },
+    {
+      "id": "pp_ch18_q137",
+      "chapterId": "ch_pathophys_18",
+      "type": "case",
+      "stem": "【病例分析】（课堂经典病例 1）男性，68 岁，糖尿病史 12 年，口服二甲双胍、ACEI，偶用布洛芬。行冠脉造影使用低渗碘造影剂 180 mL。术前 Scr 98 μmol/L；术后第 2 天尿量 350 mL/24h，Scr 升至 268 μmol/L。",
+      "subQuestions": [
+        {
+          "type": "choice",
+          "isMultiple": false,
+          "stem": "1. 该患者最可能的诊断及 KDIGO 分期是？",
+          "options": {
+            "A": "造影剂肾病，AKI 1 期",
+            "B": "造影剂肾病，AKI 2 期",
+            "C": "肾后性 ARF",
+            "D": "慢性肾衰竭代偿期",
+            "E": "正常波动"
+          },
+          "answer": "B",
+          "explanation": "术后 Scr 268/98 = 2.73 倍（2.0–2.9 倍），属 AKI 2 期。"
+        },
+        {
+          "type": "blank",
+          "stem": "2. 造影剂所致 AKI 的核心机制包括外源性肾毒性损伤与____导致的肾缺血。",
+          "blanks": [
+            "肾血管收缩"
+          ]
+        },
+        {
+          "type": "choice",
+          "isMultiple": false,
+          "stem": "3. 预防和早期处理最关键的药物调整与支持措施是？",
+          "options": {
+            "A": "继续二甲双胍并限制饮水",
+            "B": "停用二甲双胍/ACEI/NSAIDs，予 0.9% NaCl 水化 1–1.5 mL/(kg·h)",
+            "C": "大剂量庆大霉素",
+            "D": "立即肾移植",
+            "E": "仅观察不处理"
+          },
+          "answer": "B",
+          "explanation": "停用肾毒/蓄积风险药物并予等渗盐水充分水化是循证核心措施。"
+        }
+      ],
+      "explanation": "【综合分析】糖尿病背景 + 二甲双胍/ACEI/NSAIDs 叠加低渗碘造影剂 180 mL 诱发典型造影剂相关急性肾损伤（CI-AKI 2 期）。二甲双胍在 AKI 时易诱发乳酸性酸中毒，须立即停用。",
+      "keyPoint": "病例分析：造影剂肾病 AKI"
+    },
+    {
+      "id": "pp_ch18_q138",
+      "chapterId": "ch_pathophys_18",
+      "type": "case",
+      "stem": "【病例分析】（课堂经典病例 2）女性，65 岁，高热、腹泻 3 天，自行服用布洛芬退热。入院 BP 85/50 mmHg，24 h 尿量 220 mL，尿比重 1.012，尿钠 45 mmol/L，FENa > 2%，尿沉渣见棕褐色颗粒管型，Scr 320 μmol/L。",
+      "subQuestions": [
+        {
+          "type": "choice",
+          "isMultiple": false,
+          "stem": "1. 该患者目前最准确的诊断是？",
+          "options": {
+            "A": "单纯肾前性 ARF",
+            "B": "器质性 ARF（ATN 少尿期）",
+            "C": "肾后性梗阻",
+            "D": "非少尿型 ARF",
+            "E": "CKD 1 期"
+          },
+          "answer": "B",
+          "explanation": "虽有低灌注病史，但尿比重固定 1.012、尿钠 45(>40)、FENa>2%、棕褐色颗粒管型提示已进展为器质性 ATN。"
+        },
+        {
+          "type": "blank",
+          "stem": "2. 布洛芬主要通过抑制____合成、阻断其舒张入球小动脉作用而加重肾缺血。",
+          "blanks": [
+            "前列腺素"
+          ]
+        },
+        {
+          "type": "choice",
+          "isMultiple": false,
+          "stem": "3. 该阶段最需严防的致死性并发症是？",
+          "options": {
+            "A": "低钾血症",
+            "B": "高钾血症",
+            "C": "低镁血症",
+            "D": "代谢性碱中毒",
+            "E": "脱水热"
+          },
+          "answer": "B",
+          "explanation": "少尿期最危险、最常见死因是高钾血症。"
+        }
+      ],
+      "explanation": "【综合分析】腹泻高热致有效循环血量↓，叠加布洛芬（NSAIDs）抑制前列腺素使入球小动脉收缩，从功能性缺血进展为器质性 ATN 少尿期。",
+      "keyPoint": "病例分析：腹泻+NSAIDs 诱发 ATN"
+    },
+    {
+      "id": "pp_ch18_q139",
+      "chapterId": "ch_pathophys_18",
+      "type": "case",
+      "stem": "【病例分析】（课堂经典病例 3）男性，28 岁，地震废墟下挤压 12 小时获救。入院 BP 80/50 mmHg，导尿引出酱油色尿 50 mL，血清 K+ 6.8 mmol/L，ECG 示 T 波高尖、QRS 波增宽，BUN 28 mmol/L，Scr 490 μmol/L。",
+      "subQuestions": [
+        {
+          "type": "choice",
+          "isMultiple": false,
+          "stem": "1. 酱油色尿与 ATN 的直接内源性肾毒物是？",
+          "options": {
+            "A": "胆红素",
+            "B": "肌红蛋白（Mb）",
+            "C": "尿酸",
+            "D": "甲基胍",
+            "E": "氨"
+          },
+          "answer": "B",
+          "explanation": "挤压伤横纹肌溶解释放大量 Mb，阻塞肾小管并直接产生氧化毒性。"
+        },
+        {
+          "type": "choice",
+          "isMultiple": false,
+          "stem": "2. 面对血钾 6.8 mmol/L 伴 QRS 增宽，立即静脉推注的首选药物是？",
+          "options": {
+            "A": "5% 葡萄糖",
+            "B": "10% 葡萄糖酸钙",
+            "C": "螺内酯",
+            "D": "青霉素",
+            "E": "庆大霉素"
+          },
+          "answer": "B",
+          "explanation": "立即用钙剂拮抗高钾心肌毒性，并同步准备高糖+胰岛素、碱化尿液及 CRRT/血透。"
+        },
+        {
+          "type": "blank",
+          "stem": "3. 若该患者血流动力学仍不稳定，优先选择的血液净化方式是____。",
+          "blanks": [
+            "CRRT"
+          ]
+        }
+      ],
+      "explanation": "【综合分析】典型挤压综合征相关 AKI（ATN 少尿期/无尿期）合并危重高钾血症。须遵循“停、钙、糖、排、透”5 步紧急处置，并警惕后续进入多尿期时的低钾/低钠/脱水。",
+      "keyPoint": "病例分析：挤压综合征高钾 ATN"
+    },
+    {
+      "id": "pp_ch18_q140",
+      "chapterId": "ch_pathophys_18",
+      "type": "case",
+      "stem": "【病例分析】（课堂经典病例 4）男性，16 岁，微小病变型肾病综合征（严重低蛋白血症），阑尾炎术后并发腹腔大出血，Hb 骤降至 27 g/L，BP 70/40 mmHg，尿量 80 mL/d，Scr 迅速升至 >380 μmol/L。",
+      "subQuestions": [
+        {
+          "type": "choice",
+          "isMultiple": false,
+          "stem": "1. 诱发该少年本次急性肾功能急剧恶化的首要环节是？",
+          "options": {
+            "A": "有效循环血量骤减致肾灌注压急剧下降（肾前性/缺血性 AKI）",
+            "B": "肾结石梗阻",
+            "C": "慢性系膜细胞增殖",
+            "D": "铝积聚",
+            "E": "EPO 增多"
+          },
+          "answer": "A",
+          "explanation": "腹腔大出血伴严重低蛋白血症使有效循环血量骤减，BP 70/40 低于自身调节下限 80 mmHg。"
+        },
+        {
+          "type": "choice",
+          "isMultiple": false,
+          "stem": "2. 当下最优先的挽救肾功能治疗原则是？",
+          "options": {
+            "A": "紧急止血、输注红细胞复苏恢复有效循环血量",
+            "B": "单纯口服低蛋白饮食",
+            "C": "立刻肾移植",
+            "D": "禁用任何输液",
+            "E": "给予大剂量 NSAIDs"
+          },
+          "answer": "A",
+          "explanation": "去除原发病因（止血）、纠正休克与严重贫血（输红细胞）恢复肾灌注，可防止肾前性彻底恶化为不可逆皮质坏死。"
+        }
+      ],
+      "explanation": "【综合分析】微小病变肾病综合征基础低蛋白血症叠加术后急性大出血，造成极重度肾前性/缺血性 AKI。首要急救为迅速止血与输血容量复苏。",
+      "keyPoint": "病例分析：大出血致肾前/缺血性 AKI"
+    },
+    {
+      "id": "pp_ch18_q141",
+      "chapterId": "ch_pathophys_18",
+      "type": "case",
+      "stem": "【病例分析】（课堂经典病例 5）女性，52 岁，规律血液透析 8 年，全身骨痛伴病理性骨折，皮肤剧痒。实验室：血磷 2.65 mmol/L，血钙 1.98 mmol/L，PTH 1457 pg/mL，胸片/CT 见广泛心包异位钙化（“陶瓷心”）。",
+      "subQuestions": [
+        {
+          "type": "choice",
+          "isMultiple": false,
+          "stem": "1. 该患者“骨痛、骨折、陶瓷心”的核心病理生理综合征是？",
+          "options": {
+            "A": "肾性骨营养不良（CKD-MBD）",
+            "B": "单纯缺铁性贫血",
+            "C": "急性肾小管坏死",
+            "D": "肾前性氮质血症",
+            "E": "原发性醛固酮增多症"
+          },
+          "answer": "A",
+          "explanation": "高磷低钙、PTH 极度升高（1457 pg/mL）导致溶骨骨折与广泛软组织/心包异位钙化。"
+        },
+        {
+          "type": "blank",
+          "stem": "2. 钙磷乘积局部大于____时易形成钙结节；该患者剧烈皮肤瘙痒亦与____促钙在皮肤沉积有关。",
+          "blanks": [
+            "70",
+            "PTH"
+          ]
+        },
+        {
+          "type": "choice",
+          "isMultiple": false,
+          "stem": "3. 为何该患者血钙 1.98 mmol/L 却很少出现典型手足抽搐？",
+          "options": {
+            "A": "伴发代谢性酸中毒促使游离钙相对增加",
+            "B": "血磷太低",
+            "C": "神经已全部坏死",
+            "D": "铝刺激肌肉松弛",
+            "E": "钾离子完全替代钙离子"
+          },
+          "answer": "A",
+          "explanation": "代酸下 H+ 与白蛋白竞争结合，游离钙占比相对增高。"
+        }
+      ],
+      "explanation": "【综合分析】长期血透 ESRD 合并重度继发性甲旁亢与 CKD-MBD（陶瓷心）。注意纠正酸中毒须防过快碱化诱发低钙抽搐。",
+      "keyPoint": "病例分析：CKD-MBD 与陶瓷心"
+    },
+    {
+      "id": "pp_ch18_q142",
+      "chapterId": "ch_pathophys_18",
+      "type": "case",
+      "stem": "【病例分析】（综合大题）男性，61 岁，2 型糖尿病 18 年、高血压 15 年。近半年双下肢水肿、厌食恶心呕吐、全身乏力、皮肤瘙痒可见白色霜状物。查体：BP 178/104 mmHg，贫血貌，双肺底湿啰音，呼气有氨味。实验室：Hb 68 g/L（血小板 165×10⁹/L），Scr 890 μmol/L，BUN 34 mmol/L，血 K+ 6.1 mmol/L，pH 7.26，HCO3- 14 mmol/L，ACR 1200 mg/g，GFR 6 mL/(min·1.73m²)。",
+      "subQuestions": [
+        {
+          "type": "choice",
+          "isMultiple": false,
+          "stem": "1. 该患者的 CKD 分期（G 与 A）为？",
+          "options": {
+            "A": "CKD G3bA2",
+            "B": "CKD G4A3",
+            "C": "CKD G5A3（尿毒症/ESRD）",
+            "D": "CKD G2A1",
+            "E": "AKI 1 期"
+          },
+          "answer": "C",
+          "explanation": "GFR 6 (<15) 为 G5 期；ACR 1200 (>300) 为 A3 期，已进入尿毒症期。"
+        },
+        {
+          "type": "choice",
+          "isMultiple": false,
+          "stem": "2. 患者 Hb 68 g/L 的最主要机制是？",
+          "options": {
+            "A": "EPO 合成显著减少",
+            "B": "维生素 B12 缺乏",
+            "C": "单纯急性大出血",
+            "D": "脾亢",
+            "E": "骨髓纤维化"
+          },
+          "answer": "A",
+          "explanation": "肾性贫血（97% 发生率）首要机制是 EPO 合成减少，辅以甲基胍抑骨髓、溶血等。"
+        },
+        {
+          "type": "choice",
+          "isMultiple": false,
+          "stem": "3. 双肺底湿啰音伴高血压提示慢性肾病继发慢性心衰，该关联属于？",
+          "options": {
+            "A": "心肾综合征 1 型",
+            "B": "心肾综合征 2 型",
+            "C": "心肾综合征 3 型",
+            "D": "心肾综合征 4 型",
+            "E": "单纯肺水肿"
+          },
+          "answer": "D",
+          "explanation": "心肾综合征 4 型为慢性 CKD 引起慢性心功能不全。"
+        },
+        {
+          "type": "blank",
+          "stem": "4. 皮肤白色霜状物称____，消化症状与呼气氨味源于尿素经____分解产氨；该患者酸碱失衡为____。",
+          "blanks": [
+            "尿素霜",
+            "尿素酶",
+            "代谢性酸中毒"
+          ]
+        },
+        {
+          "type": "choice",
+          "isMultiple": false,
+          "stem": "5. 该患者最根本、最彻底的治疗方案是？",
+          "options": {
+            "A": "单纯口服铁剂",
+            "B": "限制饮水即可",
+            "C": "肾移植（过渡期行血液透析/腹膜透析）",
+            "D": "长期大剂量庆大霉素",
+            "E": "静脉输注全血"
+          },
+          "answer": "C",
+          "explanation": "ESRD 阶段须行透析替代维持生命，而肾移植是唯一根本治疗。"
+        }
+      ],
+      "explanation": "【综合分析】糖尿病肾病终末期（CKD G5A3 / 尿毒症），完整呈现消化（最早最突出）、呼吸（氨味/代酸/肺水肿）、皮肤（尿素霜）、血液（肾性贫血+血小板质异常）、心血管（肾性高血压+心肾综合征 4 型，最常见死因）五大系统表现。",
+      "keyPoint": "病例分析：糖尿病肾病尿毒症多系统综合"
+    }
+  ]
+}

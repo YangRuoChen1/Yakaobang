@@ -1,0 +1,2076 @@
+{
+  "semesterId": "sem_3a",
+  "semesterName": "大三上",
+  "subjectId": "sub_parasit",
+  "subjectName": "人体寄生虫学",
+  "chapterId": "ch_parasit_17_19",
+  "chapterName": "第四篇 医学节肢动物学（第17–19章 + 实验七）",
+  "order": 6,
+  "questions": [
+    {
+      "id": "par_ch17_19_001",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "由医学节肢动物传播病原体而引起的疾病称为",
+      "options": {
+        "A": "人兽共患病",
+        "B": "虫媒病（arbo-disease）",
+        "C": "节肢动物源性疾病",
+        "D": "机会性感染",
+        "E": "幼虫移行症"
+      },
+      "answer": "B",
+      "explanation": "定义题：由医学节肢动物传播病原体而引起的疾病称为节肢动物媒介传染病或虫媒病（arbo-disease）；直接危害称节肢动物源性疾病。",
+      "keyPoint": "虫媒病定义"
+    },
+    {
+      "id": "par_ch17_19_002",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列哪一项不属于节肢动物的共同基本特征",
+      "options": {
+        "A": "体左右对称，具几丁质外骨骼",
+        "B": "躯体和附肢分节",
+        "C": "开放式血腔",
+        "D": "闭管式血液循环",
+        "E": "具有脱皮和变态现象"
+      },
+      "answer": "D",
+      "explanation": "节肢动物为开放式血腔，无闭管式血液循环。",
+      "keyPoint": "节肢动物共同特征"
+    },
+    {
+      "id": "par_ch17_19_003",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "与医学有关的节肢动物中，种类最多、医学意义最大的两个纲是",
+      "options": {
+        "A": "昆虫纲和甲壳纲",
+        "B": "昆虫纲和蛛形纲",
+        "C": "蛛形纲和唇足纲",
+        "D": "昆虫纲和倍足纲",
+        "E": "蛛形纲和五口纲"
+      },
+      "answer": "B",
+      "explanation": "与医学有关的 6 个纲包括昆虫纲、蛛形纲、甲壳纲、唇足纲、倍足纲、五口纲，其中昆虫纲与蛛形纲最核心。",
+      "keyPoint": "医学节肢动物主要类群"
+    },
+    {
+      "id": "par_ch17_19_004",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "昆虫纲区别于蛛形纲最典型的成虫外部形态特征是",
+      "options": {
+        "A": "体分头、胸、腹 3 部，有触角和复眼各 1 对，足 3 对",
+        "B": "无触角、无翅，仅具单眼",
+        "C": "成虫具 4 对足",
+        "D": "体分颚体与躯体两部分",
+        "E": "仅具单眼，无复眼"
+      },
+      "answer": "A",
+      "explanation": "昆虫纲体分头胸腹 3 部，有复眼、触角各 1 对，足 3 对，可有翅；蛛形纲无触角无翅，仅单眼，成虫 4 对足。",
+      "keyPoint": "昆虫纲与蛛形纲鉴别"
+    },
+    {
+      "id": "par_ch17_19_005",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "蛛形纲动物各发育期足的对数特点是",
+      "options": {
+        "A": "幼虫 4 对，若虫 4 对，成虫 4 对",
+        "B": "幼虫 3 对，若虫 3 对，成虫 4 对",
+        "C": "幼虫 3 对，若虫 4 对，成虫 4 对",
+        "D": "幼虫无足，若虫 3 对，成虫 4 对",
+        "E": "各期均为 3 对"
+      },
+      "answer": "C",
+      "explanation": "蛛形纲（蜱、螨）幼虫具 3 对足，若虫和成虫具 4 对足。",
+      "keyPoint": "蛛形纲足数特征"
+    },
+    {
+      "id": "par_ch17_19_006",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "以下医学昆虫中，发育过程属于不完全变态（渐变态）的是",
+      "options": {
+        "A": "蚊",
+        "B": "蝇",
+        "C": "白蛉",
+        "D": "蚤",
+        "E": "虱"
+      },
+      "answer": "E",
+      "explanation": "完全变态（卵-幼虫-蛹-成虫）：蚊、蝇、白蛉、蚤；不完全变态（卵-若虫-成虫）：虱、臭虫、蜚蠊。",
+      "keyPoint": "变态类型区分"
+    },
+    {
+      "id": "par_ch17_19_007",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "完全变态发育过程经历的 4 个时期依次为",
+      "options": {
+        "A": "卵→若虫→蛹→成虫",
+        "B": "卵→幼虫→若虫→成虫",
+        "C": "卵→幼虫→蛹→成虫",
+        "D": "卵→前幼虫→幼虫→成虫",
+        "E": "卵→蛆→若虫→成虫"
+      },
+      "answer": "C",
+      "explanation": "完全变态有蛹期：卵→幼虫→蛹→成虫，幼虫与成虫形态习性差别显著。",
+      "keyPoint": "完全变态定义"
+    },
+    {
+      "id": "par_ch17_19_008",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列哪项属于医学节肢动物对人类的间接危害（传播疾病）",
+      "options": {
+        "A": "蝇蛆病",
+        "B": "潜蚤病",
+        "C": "疥疮",
+        "D": "蜱瘫痪",
+        "E": "按蚊传播疟疾"
+      },
+      "answer": "E",
+      "explanation": "A~D 均为节肢动物直接寄生或毒害造成的直接危害；E 为生物性传播病原体引起的虫媒病（间接危害）。",
+      "keyPoint": "直接危害与间接危害"
+    },
+    {
+      "id": "par_ch17_19_009",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "病原体在节肢动物体表或消化道内不发育、不繁殖，仅被被动携带传播给人类的方式称为",
+      "options": {
+        "A": "生物性传播",
+        "B": "发育式传播",
+        "C": "繁殖式传播",
+        "D": "机械性传播",
+        "E": "经卵传递"
+      },
+      "answer": "D",
+      "explanation": "机械性传播指病原体在病媒节肢动物上不发育、不繁殖，仅被动携带（如蝇传播痢疾、霍乱、伤寒）。",
+      "keyPoint": "机械性传播定义"
+    },
+    {
+      "id": "par_ch17_19_010",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列哪一项属于生物性传播的经典例子",
+      "options": {
+        "A": "家蝇足毛携带痢疾杆菌",
+        "B": "蜚蠊体表携带蛔虫卵",
+        "C": "雌性按蚊唾液腺释放疟原虫子孢子",
+        "D": "家蝇边吃边吐传播霍乱弧菌",
+        "E": "大头金蝇携带伤寒杆菌"
+      },
+      "answer": "C",
+      "explanation": "疟原虫在按蚊体内进行配子生殖和孢子增殖（发育繁殖式），属于典型的生物性传播。",
+      "keyPoint": "生物性传播举例"
+    },
+    {
+      "id": "par_ch17_19_011",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "医学上最重要的三大蚊属是",
+      "options": {
+        "A": "按蚊属、库蚊属、阿蚊属",
+        "B": "按蚊属、库蚊属、伊蚊属",
+        "C": "库蚊属、伊蚊属、巨蚊属",
+        "D": "按蚊属、伊蚊属、曼蚊属",
+        "E": "库蚊属、阿蚊属、曼蚊属"
+      },
+      "answer": "B",
+      "explanation": "与疾病有关的蚊类大多为按蚊属（Anopheles）、库蚊属（Culex）和伊蚊属（Aedes）三属。",
+      "keyPoint": "三属重要蚊媒"
+    },
+    {
+      "id": "par_ch17_19_012",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列关于蚊虫口器与吸血习性的叙述，正确的是",
+      "options": {
+        "A": "雄蚊和雌蚊均能刺吸人血",
+        "B": "雌蚊口器为舐吸式",
+        "C": "雌蚊喙含 6 根刺针，吸血时下唇不刺入皮肤",
+        "D": "雄蚊触角轮毛短而稀，雌蚊长而密",
+        "E": "雌蚊仅在白天吸血"
+      },
+      "answer": "C",
+      "explanation": "雌蚊为刺吸式口器（6根刺针：上内唇1、舌1、上颚2、下颚2），下唇顶在皮肤表面支持保护；雄蚊上下颚退化不吸血，触角轮毛雄长雌短。",
+      "keyPoint": "雌蚊口器与吸血"
+    },
+    {
+      "id": "par_ch17_19_013",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "成蚊停落时，身体与停落面成一角度（腹部上翘），且翅上多有黑白斑的是",
+      "options": {
+        "A": "按蚊属",
+        "B": "库蚊属",
+        "C": "伊蚊属",
+        "D": "阿蚊属",
+        "E": "白蛉属"
+      },
+      "answer": "A",
+      "explanation": "按蚊成蚊褐色、翅多有黑白斑、雌雄下颚须与喙等长，停落时体与停落面成一角度（屁股翘）。",
+      "keyPoint": "按蚊成蚊鉴别"
+    },
+    {
+      "id": "par_ch17_19_014",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "成蚊黑色有白斑（足具黑白花纹）、翅无斑、停落时体与停落面平行的是",
+      "options": {
+        "A": "中华按蚊",
+        "B": "微小按蚊",
+        "C": "淡色库蚊",
+        "D": "三带喙库蚊",
+        "E": "白纹伊蚊"
+      },
+      "answer": "E",
+      "explanation": "伊蚊黑色有白斑、翅无斑，停落姿势同库蚊（平行于停落面）。",
+      "keyPoint": "伊蚊成蚊鉴别"
+    },
+    {
+      "id": "par_ch17_19_015",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "蚊卵呈纺锤形、具有浮囊、单个浮于水面的是",
+      "options": {
+        "A": "按蚊属",
+        "B": "库蚊属",
+        "C": "伊蚊属",
+        "D": "蝇",
+        "E": "白蛉"
+      },
+      "answer": "A",
+      "explanation": "按蚊卵有浮囊，单个浮水面；库蚊卵集结成筏状浮水面；伊蚊卵无浮囊，单个沉水底。",
+      "keyPoint": "三属蚊卵鉴别"
+    },
+    {
+      "id": "par_ch17_19_016",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "蚊幼虫无呼吸管（仅具气门），静止时与水面平行的是",
+      "options": {
+        "A": "库蚊属",
+        "B": "伊蚊属",
+        "C": "按蚊属",
+        "D": "阿蚊属",
+        "E": "以上均不是"
+      },
+      "answer": "C",
+      "explanation": "按蚊幼虫无呼吸管，平行浮于水面；库蚊呼吸管细而长，伊蚊呼吸管粗而短，均与水面呈一角度。",
+      "keyPoint": "三属蚊幼虫鉴别"
+    },
+    {
+      "id": "par_ch17_19_017",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列蚊种与其主要孳生地类型的对应，错误的是",
+      "options": {
+        "A": "中华按蚊——静水型（稻田型）",
+        "B": "微小按蚊——缓流型",
+        "C": "大劣按蚊——丛林型",
+        "D": "致倦库蚊——污水型",
+        "E": "白纹伊蚊——污水型"
+      },
+      "answer": "E",
+      "explanation": "白纹伊蚊和埃及伊蚊孳生于容器型清洁积水（缸、罐、碗、竹筒、树洞），而非污水型。",
+      "keyPoint": "蚊孳生地类型"
+    },
+    {
+      "id": "par_ch17_19_018",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "三带喙库蚊的主要孳生地类型及吸血习性是",
+      "options": {
+        "A": "污水型、偏嗜人血",
+        "B": "稻田型（静水型）、偏嗜畜血",
+        "C": "容器型、偏嗜人血",
+        "D": "丛林型、偏嗜人血",
+        "E": "缓流型、偏嗜畜血"
+      },
+      "answer": "B",
+      "explanation": "三带喙库蚊孳生于稻田型静水，野栖、偏嗜畜血，是流行性乙型脑炎的主要传播媒介。",
+      "keyPoint": "三带喙库蚊生态"
+    },
+    {
+      "id": "par_ch17_19_019",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列哪种按蚊属于我国南方平原地区主要的传疟蚊媒，且偏嗜动物血",
+      "options": {
+        "A": "大劣按蚊",
+        "B": "微小按蚊",
+        "C": "嗜人按蚊",
+        "D": "中华按蚊",
+        "E": "骚扰阿蚊"
+      },
+      "answer": "D",
+      "explanation": "中华按蚊为平原地区主要传疟蚊媒，偏嗜动物血，以成蚊越冬。",
+      "keyPoint": "中华按蚊传病与生态"
+    },
+    {
+      "id": "par_ch17_19_020",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "我国海南丛林/热带雨林地带最主要的传疟按蚊（野栖、嗜吸人血）是",
+      "options": {
+        "A": "中华按蚊",
+        "B": "大劣按蚊",
+        "C": "淡色库蚊",
+        "D": "三带喙库蚊",
+        "E": "埃及伊蚊"
+      },
+      "answer": "B",
+      "explanation": "大劣按蚊孳生于丛林型水体，野栖、嗜吸人血，是南方热带雨林（海南）主要传疟蚊种。",
+      "keyPoint": "大劣按蚊生态"
+    },
+    {
+      "id": "par_ch17_19_021",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "我国南方山区、丘陵地带主要传疟蚊种（家栖、嗜吸人血、缓流型孳生）是",
+      "options": {
+        "A": "中华按蚊",
+        "B": "微小按蚊",
+        "C": "致倦库蚊",
+        "D": "白纹伊蚊",
+        "E": "骚扰阿蚊"
+      },
+      "answer": "B",
+      "explanation": "微小按蚊孳生于缓流清溪，家栖、嗜吸人血，为南方山区丘陵主要传疟蚊种。",
+      "keyPoint": "微小按蚊生态"
+    },
+    {
+      "id": "par_ch17_19_022",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "判断雌蚊生理龄期（生殖营养周期次数）最可靠的解剖依据是",
+      "options": {
+        "A": "体长与翅长比例",
+        "B": "触角轮毛密度",
+        "C": "卵巢小管上膨大部的数目",
+        "D": "唾液腺体积大小",
+        "E": "胃内血块颜色"
+      },
+      "answer": "C",
+      "explanation": "蚊每排卵一次，卵巢小管上就留有一个膨大部；膨大部数目越多，生理龄期越大，传播疾病机会也越大。",
+      "keyPoint": "生理龄期解剖依据"
+    },
+    {
+      "id": "par_ch17_19_023",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列哪种蚊种主要以卵期越冬",
+      "options": {
+        "A": "淡色库蚊",
+        "B": "致倦库蚊",
+        "C": "中华按蚊",
+        "D": "伊蚊",
+        "E": "骚扰阿蚊"
+      },
+      "answer": "D",
+      "explanation": "PPT明确总结：成蚊越冬（库蚊、中华按蚊）；卵越冬（伊蚊）；幼虫越冬（骚扰阿蚊）。",
+      "keyPoint": "蚊虫越冬阶段"
+    },
+    {
+      "id": "par_ch17_19_024",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "我国长江以北地区班氏丝虫病的主要传播媒介是",
+      "options": {
+        "A": "致倦库蚊",
+        "B": "淡色库蚊",
+        "C": "三带喙库蚊",
+        "D": "中华按蚊",
+        "E": "白纹伊蚊"
+      },
+      "answer": "B",
+      "explanation": "长江以北班氏丝虫病主要蚊媒为淡色库蚊，长江以南为致倦库蚊。",
+      "keyPoint": "班氏丝虫南北媒介"
+    },
+    {
+      "id": "par_ch17_19_025",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "我国长江以南地区班氏丝虫病的主要传播媒介是",
+      "options": {
+        "A": "淡色库蚊",
+        "B": "致倦库蚊",
+        "C": "三带喙库蚊",
+        "D": "微小按蚊",
+        "E": "埃及伊蚊"
+      },
+      "answer": "B",
+      "explanation": "致倦库蚊分布于长江以南，是南方班氏丝虫病的主要传播媒介。",
+      "keyPoint": "致倦库蚊传病"
+    },
+    {
+      "id": "par_ch17_19_026",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "我国马来丝虫病的主要传播媒介是",
+      "options": {
+        "A": "淡色库蚊、致倦库蚊",
+        "B": "三带喙库蚊、白纹伊蚊",
+        "C": "中华按蚊、嗜人按蚊",
+        "D": "埃及伊蚊、白纹伊蚊",
+        "E": "大劣按蚊、微小按蚊"
+      },
+      "answer": "C",
+      "explanation": "马来丝虫病主要由中华按蚊、嗜人按蚊传播；班氏丝虫病主要由淡色库蚊、致倦库蚊传播。",
+      "keyPoint": "马来丝虫病媒介"
+    },
+    {
+      "id": "par_ch17_19_027",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "流行性乙型脑炎（乙脑）最主要的传播媒介是",
+      "options": {
+        "A": "淡色库蚊",
+        "B": "致倦库蚊",
+        "C": "三带喙库蚊",
+        "D": "白纹伊蚊",
+        "E": "中华按蚊"
+      },
+      "answer": "C",
+      "explanation": "三带喙库蚊是流行性乙型脑炎的主要传播媒介。",
+      "keyPoint": "乙脑媒介"
+    },
+    {
+      "id": "par_ch17_19_028",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "在讲义中明确标注仅由埃及伊蚊传播的病毒性疾病是",
+      "options": {
+        "A": "登革热",
+        "B": "基孔肯雅热",
+        "C": "寨卡病毒病",
+        "D": "黄热病",
+        "E": "流行性乙型脑炎"
+      },
+      "answer": "D",
+      "explanation": "PPT第26页：黄热病由埃及伊蚊传播；登革热、基孔肯雅热、寨卡病毒病由埃及伊蚊和白纹伊蚊共同传播。",
+      "keyPoint": "黄热病媒介"
+    },
+    {
+      "id": "par_ch17_19_029",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "治理蚊虫应当采取的核心综合防治策略是",
+      "options": {
+        "A": "以化学喷洒为主",
+        "B": "以个人防蚊为主",
+        "C": "以环境治理为主的综合防治措施",
+        "D": "以法规检疫为主",
+        "E": "以杀灭成蚊为主"
+      },
+      "answer": "C",
+      "explanation": "治本先清除孳生地：采取环境治理为主，结合化学、生物和法规防制的综合措施。",
+      "keyPoint": "蚊虫综合防制原则"
+    },
+    {
+      "id": "par_ch17_19_030",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "在新型蚊媒生物防制技术中，可用于阻断按蚊/伊蚊传播病原体（如疟原虫或登革病毒）的内共生菌是",
+      "options": {
+        "A": "大肠杆菌",
+        "B": "沃尔巴克氏菌（Wolbachia）",
+        "C": "金黄色葡萄球菌",
+        "D": "结核分枝杆菌",
+        "E": "乳酸杆菌"
+      },
+      "answer": "B",
+      "explanation": "2026大纲特别强调的新型生物防制前沿：蚊子绝育技术与新型沃尔巴克氏菌阻断病原体传播。",
+      "keyPoint": "新型蚊媒生物防制"
+    },
+    {
+      "id": "par_ch17_19_031",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "绝大多数蝇类的口器类型是",
+      "options": {
+        "A": "刺吸式",
+        "B": "咀嚼式",
+        "C": "舐吸式",
+        "D": "虹吸式",
+        "E": "嚼吸式"
+      },
+      "answer": "C",
+      "explanation": "绝大多数蝇为舐吸式口器（有利于机械传病）；少部分如舌蝇（采采蝇）为刺吸式口器。",
+      "keyPoint": "蝇口器类型"
+    },
+    {
+      "id": "par_ch17_19_032",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "鉴别蝇类种属的重要形态依据是",
+      "options": {
+        "A": "复眼大小",
+        "B": "触角芒和翅脉（6条不分支纵脉）",
+        "C": "腹部节数",
+        "D": "爪垫颜色",
+        "E": "胸足长短"
+      },
+      "answer": "B",
+      "explanation": "PPT第28页明确指出：触角芒和 6 条均不分支的纵脉是鉴别蝇种属的重要依据。",
+      "keyPoint": "蝇种属鉴别依据"
+    },
+    {
+      "id": "par_ch17_19_033",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于蝇复眼眼距的雌雄鉴别，正确的是",
+      "options": {
+        "A": "雄宽、雌窄",
+        "B": "雄窄、雌宽",
+        "C": "雌雄相等",
+        "D": "雄虫无复眼",
+        "E": "雌虫无单眼"
+      },
+      "answer": "B",
+      "explanation": "记忆：蝇复眼眼距“雄窄雌宽”。",
+      "keyPoint": "蝇雌雄鉴别"
+    },
+    {
+      "id": "par_ch17_19_034",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "灰黑色、胸背有 4 条明显黑色纵纹、翅第 4 纵脉末端强弯曲、腹部橙黄色，属秋季型的是",
+      "options": {
+        "A": "家蝇（舍蝇）",
+        "B": "麻蝇",
+        "C": "大头金蝇",
+        "D": "舌蝇",
+        "E": "白蛉"
+      },
+      "answer": "A",
+      "explanation": "家蝇（Musca domestica）为秋季型，胸背4纵纹，腹橙黄，分布最广。",
+      "keyPoint": "家蝇特征"
+    },
+    {
+      "id": "par_ch17_19_035",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "俗称“红头蝇”、体胖头大深红比胸宽、虫体显青绿色金属光泽的夏秋型蝇是",
+      "options": {
+        "A": "家蝇",
+        "B": "麻蝇",
+        "C": "大头金蝇",
+        "D": "丝光绿蝇",
+        "E": "舌蝇"
+      },
+      "answer": "C",
+      "explanation": "大头金蝇俗称“红头蝇”，夏秋型，青绿金属光泽，头大而红。",
+      "keyPoint": "大头金蝇特征"
+    },
+    {
+      "id": "par_ch17_19_036",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "大型灰色、胸背有 3 条黑色纵纹、腹部有黑白相间方块斑（棋盘格）的蝇是",
+      "options": {
+        "A": "家蝇",
+        "B": "麻蝇",
+        "C": "大头金蝇",
+        "D": "舌蝇",
+        "E": "白蛉"
+      },
+      "answer": "B",
+      "explanation": "麻蝇（Bellieria melanura）为夏秋型，胸背3纵纹，腹部黑白方块斑。",
+      "keyPoint": "麻蝇特征"
+    },
+    {
+      "id": "par_ch17_19_037",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "多数蝇类的越冬发育期是",
+      "options": {
+        "A": "卵",
+        "B": "成虫",
+        "C": "蛹",
+        "D": "胚胎",
+        "E": "若虫"
+      },
+      "answer": "C",
+      "explanation": "蝇为完全变态，多数以蛹越冬，少数以幼虫越冬。",
+      "keyPoint": "蝇越冬期"
+    },
+    {
+      "id": "par_ch17_19_038",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "舌蝇（采采蝇）能够生物性传播的寄生虫病是",
+      "options": {
+        "A": "美洲枯氏锥虫病",
+        "B": "非洲布氏锥虫病（昏睡病）",
+        "C": "内脏利什曼病",
+        "D": "结膜吸吮线虫病",
+        "E": "疟疾"
+      },
+      "answer": "B",
+      "explanation": "舌蝇为刺吸式口器，生物性传播非洲布氏锥虫病；冈田绕眼果蝇传播结膜吸吮线虫。",
+      "keyPoint": "舌蝇传病"
+    },
+    {
+      "id": "par_ch17_19_039",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "冈田绕眼果蝇生物性传播的人体寄生虫是",
+      "options": {
+        "A": "杜氏利什曼原虫",
+        "B": "结膜吸吮线虫",
+        "C": "班氏丝虫",
+        "D": "马来丝虫",
+        "E": "广州管圆线虫"
+      },
+      "answer": "B",
+      "explanation": "冈田绕眼果蝇是结膜吸吮线虫的中间宿主及传播媒介。",
+      "keyPoint": "冈田绕眼果蝇传病"
+    },
+    {
+      "id": "par_ch17_19_040",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "蝇幼虫寄生于人体或动物组织、器官而引起的疾病称为",
+      "options": {
+        "A": "蝇源性皮炎",
+        "B": "蝇蛆病（myiasis）",
+        "C": "潜蚤病",
+        "D": "疥疮",
+        "E": "幼虫移行症"
+      },
+      "answer": "B",
+      "explanation": "蝇蛆病（myiasis）是指蝇幼虫寄生于人体或动物的组织、器官引起的疾病。",
+      "keyPoint": "蝇蛆病定义"
+    },
+    {
+      "id": "par_ch17_19_041",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "体小黄色、全身密被细毛、复眼大而黑、驼背 V 型翅、足细长，属于完全变态的医学昆虫是",
+      "options": {
+        "A": "按蚊",
+        "B": "白蛉",
+        "C": "家蝇",
+        "D": "跳蚤",
+        "E": "臭虫"
+      },
+      "answer": "B",
+      "explanation": "白蛉的典型形态与生态记忆点：体小黄色、全身密被细毛、驼背V型翅、完全变态。",
+      "keyPoint": "白蛉形态特征"
+    },
+    {
+      "id": "par_ch17_19_042",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "我国白蛉主要分布于哪一地理区域，从而决定了黑热病的主要流行区",
+      "options": {
+        "A": "长江以南",
+        "B": "珠江流域",
+        "C": "长江以北",
+        "D": "仅限海南岛",
+        "E": "仅限青藏高原"
+      },
+      "answer": "C",
+      "explanation": "PPT第38页明确指出：白蛉分布于长江以北，故黑热病流行于长江以北。",
+      "keyPoint": "白蛉分布与黑热病"
+    },
+    {
+      "id": "par_ch17_19_043",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于蚤的形态与生活史，下列哪项正确",
+      "options": {
+        "A": "背腹扁平，不完全变态",
+        "B": "两侧扁，完全变态",
+        "C": "有翅 2 对，善飞翔",
+        "D": "仅雌蚤吸血",
+        "E": "属于蛛形纲"
+      },
+      "answer": "B",
+      "explanation": "蚤属于昆虫纲，体两侧扁、无翅、足长善跳跃，完全变态，两性成虫均吸血。",
+      "keyPoint": "蚤形态与变态"
+    },
+    {
+      "id": "par_ch17_19_044",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "蚤类用于分类鉴定的重要形态结构是",
+      "options": {
+        "A": "雌蚤的受精囊",
+        "B": "触角芒",
+        "C": "翅脉",
+        "D": "哈氏器",
+        "E": "基节腺"
+      },
+      "answer": "A",
+      "explanation": "雌蚤受精囊具重要分类意义。",
+      "keyPoint": "蚤分类依据"
+    },
+    {
+      "id": "par_ch17_19_045",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "鼠疫耶尔森杆菌通过蚤叮咬传播给人类的关键机制是",
+      "options": {
+        "A": "经卵传递到子代幼虫",
+        "B": "在前胃形成菌栓阻塞消化道，致吸血时反流且频繁吸血",
+        "C": "仅由蚤粪污染伤口",
+        "D": "由压碎蚤体释放体液",
+        "E": "蚤分泌神经毒素"
+      },
+      "answer": "B",
+      "explanation": "菌栓形成阻塞前胃→血液不得入内且携带病菌反流入宿主→蚤饥饿而频繁吸血，显著加重传播。",
+      "keyPoint": "鼠疫菌栓机制"
+    },
+    {
+      "id": "par_ch17_19_046",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "地方性斑疹伤寒（鼠型斑疹伤寒）的病原体与主要传播媒介分别是",
+      "options": {
+        "A": "普氏立克次体、人体虱",
+        "B": "莫氏立克次体、蚤",
+        "C": "鼠疫耶尔森杆菌、印鼠客蚤",
+        "D": "恙虫病东方体、恙螨",
+        "E": "西伯利亚立克次体、硬蜱"
+      },
+      "answer": "B",
+      "explanation": "口诀：“蚤地莫（蚤→地方性→莫氏立克次体），虱流普（虱→流行性→普氏立克次体）”。",
+      "keyPoint": "地方性斑疹伤寒"
+    },
+    {
+      "id": "par_ch17_19_047",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "流行性斑疹伤寒的病原体与主要传播媒介分别是",
+      "options": {
+        "A": "莫氏立克次体、蚤",
+        "B": "普氏立克次体、人体虱",
+        "C": "回归热疏螺旋体、人体虱",
+        "D": "伯氏包柔螺旋体、硬蜱",
+        "E": "五日热罗卡里马体、人体虱"
+      },
+      "answer": "B",
+      "explanation": "流行性斑疹伤寒病原体为普氏立克次体，人体虱为主要传播媒介，经虱粪或压碎虱体污染伤口/黏膜感染。",
+      "keyPoint": "流行性斑疹伤寒"
+    },
+    {
+      "id": "par_ch17_19_048",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "潜蚤病是由下列哪项引起的",
+      "options": {
+        "A": "潜蚤幼虫寄生皮下",
+        "B": "潜蚤雌蚤寄生皮下",
+        "C": "潜蚤雄蚤寄生肠道",
+        "D": "印鼠客蚤叮咬",
+        "E": "人蚤机械携带病菌"
+      },
+      "answer": "B",
+      "explanation": "潜蚤的雌蚤可寄生于动物与人体皮下，引起潜蚤病（直接危害中的寄生）。",
+      "keyPoint": "潜蚤病"
+    },
+    {
+      "id": "par_ch17_19_049",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于人虱三种类型的寄生部位与产卵地，错误的是",
+      "options": {
+        "A": "人头虱寄生头发，产卵于发根",
+        "B": "人体虱生活于贴身衣物，产卵于衣物褶皱纤维",
+        "C": "耻阴虱长宽比约 1:1，呈螃蟹状",
+        "D": "耻阴虱可寄生于阴部、肛周或眼睫毛",
+        "E": "三大虱媒病均以耻阴虱为主要媒介"
+      },
+      "answer": "E",
+      "explanation": "流行性斑疹伤寒、战壕热、虱媒回归热均主要以“人体虱”为传播媒介。",
+      "keyPoint": "三种人虱区别"
+    },
+    {
+      "id": "par_ch17_19_050",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "战壕热（五日热）和虱媒回归热（流行性回归热）的病原体分别是",
+      "options": {
+        "A": "普氏立克次体、伯氏包柔螺旋体",
+        "B": "五日热罗卡里马体、回归热疏螺旋体",
+        "C": "莫氏立克次体、新布尼亚病毒",
+        "D": "鼠疫耶尔森杆菌、汉坦病毒",
+        "E": "恙虫病东方体、远东型脑炎病毒"
+      },
+      "answer": "B",
+      "explanation": "战壕热：五日热罗卡里马体；虱媒回归热：回归热疏螺旋体。",
+      "keyPoint": "战壕热与虱媒回归热"
+    },
+    {
+      "id": "par_ch17_19_051",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "蜚蠊（蟑螂）的口器类型和发育变态类型分别是",
+      "options": {
+        "A": "刺吸式、完全变态",
+        "B": "舐吸式、完全变态",
+        "C": "咀嚼式、不完全变态（渐变态）",
+        "D": "刺吸式、不完全变态",
+        "E": "咀嚼式、完全变态"
+      },
+      "answer": "C",
+      "explanation": "蜚蠊具咀嚼式口器、2对翅，产卵荚，属不完全变态（若虫5~7龄）。",
+      "keyPoint": "蜚蠊口器与变态"
+    },
+    {
+      "id": "par_ch17_19_052",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "蜚蠊除机械传播病原体和引发过敏性哮喘外，还可作为哪组寄生虫的中间宿主",
+      "options": {
+        "A": "微小膜壳绦虫、犬复孔绦虫",
+        "B": "美丽筒线虫、缩小膜壳绦虫",
+        "C": "班氏丝虫、马来丝虫",
+        "D": "卫氏并殖吸虫、斯氏并殖吸虫",
+        "E": "曼氏迭宫绦虫、细粒棘球绦虫"
+      },
+      "answer": "B",
+      "explanation": "蜚蠊是美丽筒线虫、缩小膜壳绦虫等的中间宿主；蚤是微小/缩小膜壳绦虫、犬复孔绦虫的中间宿主。",
+      "keyPoint": "蜚蠊中间宿主意义"
+    },
+    {
+      "id": "par_ch17_19_053",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于臭虫的描述，错误的是",
+      "options": {
+        "A": "体扁宽、红褐色、翅退化呈鳞",
+        "B": "刺吸式口器",
+        "C": "具臭腺分泌异常臭液",
+        "D": "不完全变态（若虫 5 龄）",
+        "E": "是鼠疫和黑热病的重要传播媒介"
+      },
+      "answer": "E",
+      "explanation": "臭虫致局部红肿痛痒并与过敏性哮喘有关，不传播鼠疫（蚤）和黑热病（白蛉）。",
+      "keyPoint": "臭虫特征与危害"
+    },
+    {
+      "id": "par_ch17_19_054",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "硬蜱区别于软蜱的关键形态特征不包括",
+      "options": {
+        "A": "颚体向前突出，从背面可见",
+        "B": "躯体背面有盾板",
+        "C": "雄蜱盾板覆盖整个背面，雌蜱小",
+        "D": "第 Ⅰ 对足跗节具哈氏器",
+        "E": "具基节腺口"
+      },
+      "answer": "E",
+      "explanation": "基节腺口是软蜱的特征；硬蜱有盾板、哈氏器，颚体背面可见。",
+      "keyPoint": "硬蜱与软蜱形态鉴别"
+    },
+    {
+      "id": "par_ch17_19_055",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于软蜱的生态与宿主类型，正确的是",
+      "options": {
+        "A": "栖息于森林灌木丛和草原",
+        "B": "多为单宿主蜱",
+        "C": "颚体背面可见，无盾板",
+        "D": "栖息于动物巢穴和家畜厩舍，为多宿主蜱",
+        "E": "仅成虫期吸血"
+      },
+      "answer": "D",
+      "explanation": "软蜱栖息于动物巢穴/家畜厩舍，颚体腹面可见，无盾板，为多宿主蜱，幼若成虫均吸血。",
+      "keyPoint": "软蜱生态特征"
+    },
+    {
+      "id": "par_ch17_19_056",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "某患儿野外露营后出现自下而上的上行性肌肉瘫痪，检查发际线内发现一只吸饱血的硬蜱，迅速拔除后症状明显逆转。该现象称为",
+      "options": {
+        "A": "潜蚤病",
+        "B": "蜱瘫痪",
+        "C": "恙虫病",
+        "D": "莱姆病",
+        "E": "森林脑炎"
+      },
+      "answer": "B",
+      "explanation": "蜱瘫痪由硬蜱分泌神经毒素阻滞运动性神经传导所致，引起上行性瘫痪，去除蜱虫即可逆。",
+      "keyPoint": "蜱瘫痪特征"
+    },
+    {
+      "id": "par_ch17_19_057",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "莱姆病的病原体和主要传播媒介分别是",
+      "options": {
+        "A": "远东型脑炎病毒、硬蜱",
+        "B": "伯氏包柔螺旋体、硬蜱",
+        "C": "回归热疏螺旋体、软蜱",
+        "D": "西伯利亚立克次体、硬蜱",
+        "E": "新布尼亚病毒、软蜱"
+      },
+      "answer": "B",
+      "explanation": "莱姆病由伯氏包柔螺旋体引起，经硬蜱传播。",
+      "keyPoint": "莱姆病"
+    },
+    {
+      "id": "par_ch17_19_058",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "发热伴血小板减少综合征（SFTS，又称蜱咬病）的病原体和传播媒介是",
+      "options": {
+        "A": "汉坦病毒、恙螨",
+        "B": "新布尼亚病毒（SFTSV）、硬蜱",
+        "C": "克里米亚-刚果出血热病毒、软蜱",
+        "D": "Q 热立克次体、软蜱",
+        "E": "巴贝虫、按蚊"
+      },
+      "answer": "B",
+      "explanation": "SFTS 由新布尼亚病毒引起，主要经硬蜱叮咬传播。",
+      "keyPoint": "SFTS病原体与媒介"
+    },
+    {
+      "id": "par_ch17_19_059",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "森林脑炎和新疆出血热的病原体与传播媒介分别是",
+      "options": {
+        "A": "均为硬蜱传播，分别为远东型脑炎病毒与克里米亚-刚果出血热病毒",
+        "B": "均为软蜱传播",
+        "C": "三带喙库蚊、硬蜱",
+        "D": "白纹伊蚊、硬蜱",
+        "E": "恙螨、硬蜱"
+      },
+      "answer": "A",
+      "explanation": "森林脑炎（远东型脑炎病毒）和新疆出血热（克里米亚-刚果出血热病毒）均由硬蜱传播。",
+      "keyPoint": "森林脑炎与新疆出血热"
+    },
+    {
+      "id": "par_ch17_19_060",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "地方性回归热（蜱媒回归热）的主要传播媒介是",
+      "options": {
+        "A": "硬蜱",
+        "B": "软蜱",
+        "C": "人体虱",
+        "D": "印鼠客蚤",
+        "E": "恙螨"
+      },
+      "answer": "B",
+      "explanation": "口诀：“流行虱媒（人体虱），地方软蜱（蜱媒回归热）”。",
+      "keyPoint": "软蜱传蜱媒回归热"
+    },
+    {
+      "id": "par_ch17_19_061",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "硬蜱除传播病毒、立克次体和螺旋体外，还可传播下列哪种人体原虫病",
+      "options": {
+        "A": "疟疾",
+        "B": "弓形虫病",
+        "C": "人巴贝虫病",
+        "D": "黑热病",
+        "E": "非洲锥虫病"
+      },
+      "answer": "C",
+      "explanation": "硬蜱是人巴贝虫病（原虫）的传播媒介（呼应第十一章孢子虫）。",
+      "keyPoint": "硬蜱传巴贝虫"
+    },
+    {
+      "id": "par_ch17_19_062",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "恙螨生活史共分为几个发育期，且哪一发育期寄生吸血并传病",
+      "options": {
+        "A": "4 期，成虫期",
+        "B": "5 期，若虫期",
+        "C": "7 期，仅幼虫期",
+        "D": "7 期，成虫期",
+        "E": "3 期，幼虫期"
+      },
+      "answer": "C",
+      "explanation": "恙螨生活史为 7 期：卵、前幼虫、幼虫、若蛹、若虫、成蛹、成虫；仅幼虫期寄生吸血并传病。",
+      "keyPoint": "恙螨生活史与传病期"
+    },
+    {
+      "id": "par_ch17_19_063",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "恙虫病的病原体、主要保虫宿主及四大典型临床特征分别是",
+      "options": {
+        "A": "汉坦病毒、犬、发热/贫血/脾大/A:G倒置",
+        "B": "恙虫病东方体、鼠、发热/皮疹/焦痂/淋巴结肿大",
+        "C": "普氏立克次体、人、发热/皮疹/头痛/焦痂",
+        "D": "伯氏包柔螺旋体、鼠、游走性红斑/发热",
+        "E": "新布尼亚病毒、牛、发热/血小板减少"
+      },
+      "answer": "B",
+      "explanation": "恙虫病由恙虫病东方体引起，鼠为保虫宿主，四大典型特征：发热、皮疹、焦痂、淋巴结肿大。",
+      "keyPoint": "恙虫病特征"
+    },
+    {
+      "id": "par_ch17_19_064",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "除恙虫病外，恙螨还可传播下列哪种病毒性疾病",
+      "options": {
+        "A": "新疆出血热",
+        "B": "森林脑炎",
+        "C": "肾综合征出血热（汉坦病毒）",
+        "D": "黄热病",
+        "E": "基孔肯雅热"
+      },
+      "answer": "C",
+      "explanation": "恙螨可传播恙虫病（恙虫病东方体）与肾综合征出血热（汉坦病毒）。",
+      "keyPoint": "恙螨传肾综合征出血热"
+    },
+    {
+      "id": "par_ch17_19_065",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "疥螨完成全部生活史（5 期）的部位是",
+      "options": {
+        "A": "毛囊深部",
+        "B": "皮脂腺内",
+        "C": "贴身衣物褶皱",
+        "D": "宿主皮肤角质层自掘的隧道内",
+        "E": "居室灰尘中"
+      },
+      "answer": "D",
+      "explanation": "疥螨在宿主皮肤角质层自掘的隧道内完成生活史，引发疥疮。",
+      "keyPoint": "疥螨寄生部位"
+    },
+    {
+      "id": "par_ch17_19_066",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "以下四种螨类中，不直接寄生于人体、但可作为变应原引发过敏性哮喘、鼻炎和皮炎的是",
+      "options": {
+        "A": "恙螨",
+        "B": "疥螨",
+        "C": "毛囊蠕形螨",
+        "D": "皮脂蠕形螨",
+        "E": "尘螨"
+      },
+      "answer": "E",
+      "explanation": "尘螨生活于居室灰尘，不直接寄生人体，引发Ⅰ型超敏反应（过敏性哮喘、鼻炎、皮炎）。",
+      "keyPoint": "尘螨致病特点"
+    },
+    {
+      "id": "par_ch17_19_067",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "实验七中自查活体蠕形螨最常用的检查方法及其寄生部位分别是",
+      "options": {
+        "A": "厚血涂片法、血液",
+        "B": "粪便碘染法、小肠",
+        "C": "透明胶纸法、毛囊深部（毛囊蠕形螨）和皮脂腺（皮脂蠕形螨）",
+        "D": "骨髓穿刺法、单核巨噬细胞",
+        "E": "刮取皮肤隧道、手指缝角质层"
+      },
+      "answer": "C",
+      "explanation": "蠕形螨常见于面部鼻沟、额、颊等处，实验七常用透明胶纸法（或挤出法）检查。",
+      "keyPoint": "蠕形螨实验诊断与部位"
+    },
+    {
+      "id": "par_ch17_19_068",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列哪种疾病常与蠕形螨大量寄生有关",
+      "options": {
+        "A": "焦痂溃疡",
+        "B": "酒渣鼻",
+        "C": "潜蚤病",
+        "D": "象皮肿",
+        "E": "蜱瘫痪"
+      },
+      "answer": "B",
+      "explanation": "蠕形螨寄生可致丘疹、脓疮、酒渣鼻等皮肤损害。",
+      "keyPoint": "蠕形螨致病"
+    },
+    {
+      "id": "par_ch17_19_069",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "医学节肢动物中的“甲壳纲”（如溪蟹、蝲蛄、剑水蚤）在寄生虫学中的主要角色是",
+      "options": {
+        "A": "直接引起蝇蛆病",
+        "B": "传播立克次体",
+        "C": "作为某些蠕虫（并殖吸虫、曼氏迭宫绦虫）的中间宿主",
+        "D": "传播登革热",
+        "E": "引起蜱瘫痪"
+      },
+      "answer": "C",
+      "explanation": "甲壳纲属于节肢动物门，淡水蟹/蝲蛄为并殖吸虫第二中间宿主，剑水蚤为曼氏迭宫绦虫第一中间宿主。",
+      "keyPoint": "甲壳纲医学意义"
+    },
+    {
+      "id": "par_ch17_19_070",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列哪种疾病是由“虫体直接寄生”于人体引起的直接危害",
+      "options": {
+        "A": "疟疾",
+        "B": "乙脑",
+        "C": "疥疮与蝇蛆病",
+        "D": "鼠疫",
+        "E": "莱姆病"
+      },
+      "answer": "C",
+      "explanation": "直接寄生包括蝇蛆病、潜蚤病、疥疮、蠕形螨病。",
+      "keyPoint": "直接寄生危害"
+    },
+    {
+      "id": "par_ch17_19_071",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "雌蚊吸血后寻找阴暗、潮湿、避风场所休息的习性称为",
+      "options": {
+        "A": "群舞",
+        "B": "生殖营养周期",
+        "C": "栖息习性",
+        "D": "季节消长",
+        "E": "越冬"
+      },
+      "answer": "C",
+      "explanation": "栖息习性分家栖、半家栖、野栖 3 型，是室内滞留喷洒防制的重要依据。",
+      "keyPoint": "蚊栖息习性"
+    },
+    {
+      "id": "par_ch17_19_072",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "按蚊属、库蚊属、伊蚊属三属蚊中，仅雌蚊吸血而雄蚊不吸血的原因是",
+      "options": {
+        "A": "雄蚊无复眼",
+        "B": "雄蚊上下颚退化",
+        "C": "雄蚊翅无鳞片",
+        "D": "雄蚊无消化道",
+        "E": "雄蚊无足"
+      },
+      "answer": "B",
+      "explanation": "雄蚊口器上下颚退化，不能刺破皮肤吸血，仅靠吸食植物汁液生存。",
+      "keyPoint": "雄蚊不吸血原因"
+    },
+    {
+      "id": "par_ch17_19_073",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列哪组蚊虫的嗜血习性均偏向动物血（畜血）",
+      "options": {
+        "A": "大劣按蚊、嗜人按蚊",
+        "B": "微小按蚊、白纹伊蚊",
+        "C": "中华按蚊、三带喙库蚊",
+        "D": "埃及伊蚊、嗜人按蚊",
+        "E": "大劣按蚊、微小按蚊"
+      },
+      "answer": "C",
+      "explanation": "PPT第19页：偏嗜动物血为中华按蚊、三带喙库蚊；偏嗜人血为大劣按蚊、嗜人按蚊等。",
+      "keyPoint": "蚊偏嗜动物血代表"
+    },
+    {
+      "id": "par_ch17_19_074",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "以下医学节肢动物与所传立克次体/东方体的匹配，错误的是",
+      "options": {
+        "A": "人体虱——普氏立克次体（流行性斑疹伤寒）",
+        "B": "蚤——莫氏立克次体（地方性斑疹伤寒）",
+        "C": "硬蜱——西伯利亚立克次体（北亚蜱媒斑疹伤寒）",
+        "D": "硬蜱、软蜱——Q 热立克次体（Q 热）",
+        "E": "恙螨——普氏立克次体（恙虫病）"
+      },
+      "answer": "E",
+      "explanation": "恙虫病的病原体是恙虫病东方体，而非普氏立克次体（流行性斑疹伤寒）。",
+      "keyPoint": "立克次体媒介鉴别"
+    },
+    {
+      "id": "par_ch17_19_075",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列哪种节肢动物传播的疾病属于“粪源性”或污染伤口/黏膜途径感染",
+      "options": {
+        "A": "按蚊传播疟疾",
+        "B": "白蛉传播黑热病",
+        "C": "蚤传播地方性斑疹伤寒（蚤粪污染）",
+        "D": "舌蝇传播非洲锥虫病",
+        "E": "硬蜱传播森林脑炎"
+      },
+      "answer": "C",
+      "explanation": "地方性斑疹伤寒（蚤粪）、流行性斑疹伤寒（虱粪/压碎）、美洲枯氏锥虫（锥蝽粪）均经粪便污染伤口/黏膜。",
+      "keyPoint": "粪便污染传播对比"
+    },
+    {
+      "id": "par_ch17_19_076",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "“在自然界动物间保存并传播，人类进入疫源地受病媒节肢动物叮咬而感染”，这一特征在下列哪类节肢动物所传疾病中最为典型",
+      "options": {
+        "A": "硬蜱传播的森林脑炎、新疆出血热、莱姆病",
+        "B": "人头虱引起的瘙痒",
+        "C": "蠕形螨引起的酒渣鼻",
+        "D": "疥螨引起的疥疮",
+        "E": "尘螨引起的哮喘"
+      },
+      "answer": "A",
+      "explanation": "硬蜱传播的疾病均属典型的自然疫源性、人兽共患病。",
+      "keyPoint": "自然疫源性疾病"
+    },
+    {
+      "id": "par_ch17_19_077",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列哪种蝇是属于“专性”引起蝇蛆病的蝇类",
+      "options": {
+        "A": "家蝇",
+        "B": "大头金蝇",
+        "C": "狂蝇、皮蝇、胃蝇",
+        "D": "丝光绿蝇",
+        "E": "冈田绕眼果蝇"
+      },
+      "answer": "C",
+      "explanation": "狂蝇、皮蝇、胃蝇属专性寄生致蝇蛆病；金蝇、麻蝇为偶然寄生。",
+      "keyPoint": "专性蝇蛆病代表"
+    },
+    {
+      "id": "par_ch17_19_078",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于蠕形螨和疥螨的区别，错误的是",
+      "options": {
+        "A": "两者均为蛛形纲螨类，生活史 5 期",
+        "B": "疥螨在皮肤角质层隧道内完成生活史",
+        "C": "蠕形螨寄生于毛囊深部和皮脂腺内",
+        "D": "疥疮好发于指缝等薄嫩皮肤并夜间剧痒",
+        "E": "蠕形螨需通过血液涂片检查确诊"
+      },
+      "answer": "E",
+      "explanation": "蠕形螨寄生皮肤毛囊/皮脂腺，用透明胶纸法或挤出法检查，绝非血涂片。",
+      "keyPoint": "疥螨与蠕形螨区别"
+    },
+    {
+      "id": "par_ch17_19_079",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列关于蚊媒病毒病的叙述，错误的是",
+      "options": {
+        "A": "流行性乙型脑炎主要媒介是三带喙库蚊",
+        "B": "登革热由埃及伊蚊、白纹伊蚊传播",
+        "C": "基孔肯雅热由埃及伊蚊、白纹伊蚊传播",
+        "D": "寨卡病毒病由埃及伊蚊、白纹伊蚊传播",
+        "E": "黄热病主要媒介是中华按蚊"
+      },
+      "answer": "E",
+      "explanation": "黄热病由埃及伊蚊传播，中华按蚊传播疟疾和马来丝虫病。",
+      "keyPoint": "蚊媒病毒病鉴别"
+    },
+    {
+      "id": "par_ch17_19_080",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "在实验七中，用于快速区分按蚊、库蚊、伊蚊成蚊的肉眼关键特征是",
+      "options": {
+        "A": "眼距宽窄与触角芒",
+        "B": "体色花纹、翅斑与停落姿势",
+        "C": "是否具盾板与基节腺",
+        "D": "是否有受精囊",
+        "E": "是否呈螃蟹状"
+      },
+      "answer": "B",
+      "explanation": "三属成蚊鉴别：按蚊（褐色斑翅、斜停翘尾）、库蚊（棕黄无斑、平停）、伊蚊（黑白花纹、翅无斑、平停）。",
+      "keyPoint": "实验七三属蚊鉴别"
+    },
+    {
+      "id": "par_ch17_19_081",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": true,
+      "stem": "下列医学昆虫中，发育过程属于“完全变态”（卵→幼虫→蛹→成虫）的有",
+      "options": {
+        "A": "蚊",
+        "B": "蝇",
+        "C": "白蛉",
+        "D": "蚤",
+        "E": "虱"
+      },
+      "answer": "ABCD",
+      "explanation": "“蚊蝇白蚤全变态，虱虫蟑螂无蛹期”；虱为不完全变态。",
+      "keyPoint": "完全变态昆虫横向清单"
+    },
+    {
+      "id": "par_ch17_19_082",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": true,
+      "stem": "下列医学昆虫中，发育过程属于“不完全变态”（无蛹期）的有",
+      "options": {
+        "A": "人虱（头虱、体虱、阴虱）",
+        "B": "臭虫",
+        "C": "蜚蠊（蟑螂）",
+        "D": "白蛉",
+        "E": "印鼠客蚤"
+      },
+      "answer": "ABC",
+      "explanation": "虱、臭虫、蜚蠊均为不完全变态（卵→若虫→成虫）；白蛉和蚤为完全变态。",
+      "keyPoint": "不完全变态昆虫横向清单"
+    },
+    {
+      "id": "par_ch17_19_083",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": true,
+      "stem": "下列属于医学节肢动物对人类“直接危害”的有",
+      "options": {
+        "A": "吸血和骚扰",
+        "B": "蜇刺和毒害（如蜱瘫痪）",
+        "C": "超敏反应（如尘螨哮喘）",
+        "D": "直接寄生（如蝇蛆病、潜蚤病、疥疮）",
+        "E": "机械性传播伤寒"
+      },
+      "answer": "ABCD",
+      "explanation": "E 为间接危害（机械性传播病原体）。",
+      "keyPoint": "直接危害分类"
+    },
+    {
+      "id": "par_ch17_19_084",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": true,
+      "stem": "下列哪些疾病可以通过“伊蚊属（埃及伊蚊/白纹伊蚊）”传播",
+      "options": {
+        "A": "登革热",
+        "B": "基孔肯雅热",
+        "C": "寨卡病毒病",
+        "D": "黄热病",
+        "E": "流行性乙型脑炎"
+      },
+      "answer": "ABCD",
+      "explanation": "登革热、基孔肯雅热、寨卡由埃及/白纹伊蚊传播；黄热病由埃及伊蚊传播；乙脑主要由三带喙库蚊传播。",
+      "keyPoint": "伊蚊传播疾病"
+    },
+    {
+      "id": "par_ch17_19_085",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": true,
+      "stem": "下列哪些疾病属于我国重点防治的“按蚊属”传播的寄生虫病",
+      "options": {
+        "A": "疟疾",
+        "B": "马来丝虫病",
+        "C": "班氏丝虫病",
+        "D": "登革热",
+        "E": "黑热病"
+      },
+      "answer": "AB",
+      "explanation": "按蚊传播疟疾（4种主要传疟按蚊）与马来丝虫病（中华按蚊、嗜人按蚊）；班氏丝虫由淡色/致倦库蚊传播。",
+      "keyPoint": "按蚊传播寄生虫病"
+    },
+    {
+      "id": "par_ch17_19_086",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": true,
+      "stem": "以下哪些疾病是由“硬蜱”传播的自然疫源性疾病",
+      "options": {
+        "A": "森林脑炎",
+        "B": "新疆出血热",
+        "C": "莱姆病",
+        "D": "发热伴血小板减少综合征（SFTS）",
+        "E": "人巴贝虫病"
+      },
+      "answer": "ABCDE",
+      "explanation": "全部均由硬蜱传播！（外加北亚蜱媒斑疹伤寒和Q热，共7大代表病）。",
+      "keyPoint": "硬蜱传播疾病全集"
+    },
+    {
+      "id": "par_ch17_19_087",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": true,
+      "stem": "以下哪些寄生虫是以“医学节肢动物”（含昆虫纲与甲壳纲）作为传播媒介或中间宿主的",
+      "options": {
+        "A": "疟原虫与巴贝虫",
+        "B": "杜氏利什曼原虫与锥虫",
+        "C": "班氏丝虫与马来丝虫",
+        "D": "卫氏并殖吸虫与曼氏迭宫绦虫",
+        "E": "微小/缩小膜壳绦虫与犬复孔绦虫"
+      },
+      "answer": "ABCDE",
+      "explanation": "A(按蚊/硬蜱)、B(白蛉/舌蝇/锥蝽)、C(库蚊/按蚊)、D(蟹蝲蛄/剑水蚤-甲壳纲)、E(蚤/蜚蠊)，均为全书重点串联！",
+      "keyPoint": "全书节肢动物媒介总串联"
+    },
+    {
+      "id": "par_ch17_19_088",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": true,
+      "stem": "下列哪些疾病的主要传播媒介是“人体虱”",
+      "options": {
+        "A": "流行性斑疹伤寒",
+        "B": "战壕热（五日热）",
+        "C": "虱媒回归热（流行性回归热）",
+        "D": "地方性斑疹伤寒",
+        "E": "鼠疫"
+      },
+      "answer": "ABC",
+      "explanation": "人体虱传播流行性斑疹伤寒、战壕热、虱媒回归热；地方性斑疹伤寒与鼠疫由蚤传播。",
+      "keyPoint": "人体虱传播疾病"
+    },
+    {
+      "id": "par_ch17_19_089",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": true,
+      "stem": "下列哪些疾病可以通过“蚤类”传播给人类",
+      "options": {
+        "A": "鼠疫",
+        "B": "地方性斑疹伤寒",
+        "C": "微小膜壳绦虫病",
+        "D": "犬复孔绦虫病",
+        "E": "潜蚤病"
+      },
+      "answer": "ABCDE",
+      "explanation": "鼠疫、地方性斑疹伤寒为传病；微小/缩小膜壳绦虫与犬复孔绦虫以蚤为中间宿主；潜蚤雌蚤直接寄生致潜蚤病（注意广义危害）。",
+      "keyPoint": "蚤所致与所传疾病"
+    },
+    {
+      "id": "par_ch17_19_090",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": true,
+      "stem": "关于“蝇与传病有关的形态和生态特点”，下列说法正确的有",
+      "options": {
+        "A": "脚短腹大，全身被鬃毛",
+        "B": "舐吸式口器",
+        "C": "爪垫密布细毛并分泌黏液",
+        "D": "取食时边吃、边吐、边拉",
+        "E": "杂食性"
+      },
+      "answer": "ABCDE",
+      "explanation": "完全对应PPT第35页四大条目，考试多选/简答原话。",
+      "keyPoint": "蝇传病形态生态特点"
+    },
+    {
+      "id": "par_ch17_19_091",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": true,
+      "stem": "下列属于“蛛形纲”且生活史为 5 期的医学螨类有",
+      "options": {
+        "A": "疥螨",
+        "B": "蠕形螨",
+        "C": "尘螨",
+        "D": "恙螨",
+        "E": "硬蜱"
+      },
+      "answer": "ABC",
+      "explanation": "疥螨、蠕形螨、尘螨为 5 期；恙螨为 7 期；硬蜱为 4 期。",
+      "keyPoint": "螨类生活史分期对比"
+    },
+    {
+      "id": "par_ch17_19_092",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": true,
+      "stem": "下列关于蚊虫越冬阶段的匹配，正确的有",
+      "options": {
+        "A": "库蚊——成蚊越冬",
+        "B": "中华按蚊——成蚊越冬",
+        "C": "伊蚊——卵越冬",
+        "D": "骚扰阿蚊——幼虫越冬",
+        "E": "白纹伊蚊——成蚊越冬"
+      },
+      "answer": "ABCD",
+      "explanation": "白纹伊蚊属伊蚊，以卵期越冬。",
+      "keyPoint": "蚊越冬期横向匹配"
+    },
+    {
+      "id": "par_ch17_19_093",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": true,
+      "stem": "下列哪些病原体是通过节肢动物“生物性传播”的",
+      "options": {
+        "A": "杜氏利什曼原虫（白蛉）",
+        "B": "非洲布氏锥虫（舌蝇）",
+        "C": "结膜吸吮线虫（冈田绕眼果蝇）",
+        "D": "疟原虫（按蚊）",
+        "E": "痢疾杆菌（家蝇）"
+      },
+      "answer": "ABCD",
+      "explanation": "E 为家蝇机械性传播；A~D 均在媒介体内发育或繁殖，属生物性传播。",
+      "keyPoint": "生物性传播鉴别"
+    },
+    {
+      "id": "par_ch17_19_094",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": true,
+      "stem": "下列关于蜚蠊（蟑螂）医学意义的叙述，正确的有",
+      "options": {
+        "A": "机械性传播肠道传染病",
+        "B": "作为美丽筒线虫的中间宿主",
+        "C": "作为缩小膜壳绦虫的中间宿主",
+        "D": "分泌物和粪便可引发过敏性哮喘、皮炎",
+        "E": "是流行性斑疹伤寒的主要媒介"
+      },
+      "answer": "ABCD",
+      "explanation": "E 错误（流行性斑疹伤寒主要媒介为人体虱）。",
+      "keyPoint": "蜚蠊三大医学意义"
+    },
+    {
+      "id": "par_ch17_19_095",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": true,
+      "stem": "下列属于“医学节肢动物防制”四大综合措施的有",
+      "options": {
+        "A": "环境治理（控制孳生地）",
+        "B": "化学防制",
+        "C": "生物防制（如蚊子绝育、沃尔巴克氏菌）",
+        "D": "法规防制",
+        "E": "仅依赖单一杀虫剂"
+      },
+      "answer": "ABCD",
+      "explanation": "以环境治理为主的综合防治：环境、化学、生物、法规四大支柱。",
+      "keyPoint": "综合防治四大措施"
+    },
+    {
+      "id": "par_ch17_19_096",
+      "chapterId": "ch_parasit_17_19",
+      "type": "choice",
+      "isMultiple": true,
+      "stem": "下列哪些疾病在临床或流行病学上常需要通过“防蚊、灭鼠”之外特别注意“防草地恙螨/硬蜱叮咬”",
+      "options": {
+        "A": "恙虫病",
+        "B": "森林脑炎",
+        "C": "莱姆病",
+        "D": "发热伴血小板减少综合征（SFTS）",
+        "E": "登革热"
+      },
+      "answer": "ABCD",
+      "explanation": "恙虫病由恙螨（草地螨岛）传播；森林脑炎、莱姆病、SFTS由硬蜱（森林灌木草原）传播；登革热由伊蚊（容器积水）传播。",
+      "keyPoint": "野外草地/森林虫媒病"
+    },
+    {
+      "id": "par_ch17_19_097",
+      "chapterId": "ch_parasit_17_19",
+      "type": "blank",
+      "stem": "【总论名解】由医学节肢动物传播病原体而引起的疾病称为______；传播疾病的节肢动物称为______。",
+      "blanks": [
+        "虫媒病（arbo-disease）",
+        "病媒节肢动物"
+      ],
+      "answer": "虫媒病（arbo-disease）；病媒节肢动物",
+      "explanation": "第十七章最核心基础定义。",
+      "keyPoint": "虫媒病与病媒节肢动物"
+    },
+    {
+      "id": "par_ch17_19_098",
+      "chapterId": "ch_parasit_17_19",
+      "type": "blank",
+      "stem": "【总论名解】完全变态是指昆虫个体发育经历______、______、______、______四个时期，代表昆虫有蚊、蝇、白蛉和______。",
+      "blanks": [
+        "卵",
+        "幼虫",
+        "蛹",
+        "成虫",
+        "蚤"
+      ],
+      "answer": "卵；幼虫；蛹；成虫；蚤",
+      "explanation": "完全变态具蛹期，幼虫与成虫形态习性差异显著。",
+      "keyPoint": "完全变态定义与代表"
+    },
+    {
+      "id": "par_ch17_19_099",
+      "chapterId": "ch_parasit_17_19",
+      "type": "blank",
+      "stem": "【总论名解】不完全变态是指昆虫发育经历______、______、______三个时期，无______期，代表昆虫有虱、______和蜚蠊。",
+      "blanks": [
+        "卵",
+        "若虫",
+        "成虫",
+        "蛹",
+        "臭虫"
+      ],
+      "answer": "卵；若虫；成虫；蛹；臭虫",
+      "explanation": "不完全变态无蛹期，若虫与成虫相似。",
+      "keyPoint": "不完全变态定义与代表"
+    },
+    {
+      "id": "par_ch17_19_100",
+      "chapterId": "ch_parasit_17_19",
+      "type": "blank",
+      "stem": "【总论名解】蚊虫从寻找宿主吸血、胃中血消化和卵巢发育到寻找孳生地产卵的周期称为______；雌蚊经历该周期的次数称为______，可借解剖______上的膨大部数目判断。",
+      "blanks": [
+        "生殖营养周期",
+        "生理龄期",
+        "卵巢小管"
+      ],
+      "answer": "生殖营养周期；生理龄期；卵巢小管",
+      "explanation": "生理龄期次数越多，传播疾病机会越大。",
+      "keyPoint": "生殖营养周期与生理龄期"
+    },
+    {
+      "id": "par_ch17_19_101",
+      "chapterId": "ch_parasit_17_19",
+      "type": "blank",
+      "stem": "【总论名解】蚊虫对冬季气候季节性变化进入休眠或滞育的生理适应现象称为______；其中库蚊和中华按蚊以______越冬，伊蚊以______越冬，骚扰阿蚊以______越冬。",
+      "blanks": [
+        "越冬",
+        "成蚊",
+        "卵",
+        "幼虫"
+      ],
+      "answer": "越冬；成蚊；卵；幼虫",
+      "explanation": "PPT第4页点名要求掌握越冬名词解释。",
+      "keyPoint": "越冬定义与三类越冬蚊"
+    },
+    {
+      "id": "par_ch17_19_102",
+      "chapterId": "ch_parasit_17_19",
+      "type": "blank",
+      "stem": "【媒介速填】按蚊传播______和______丝虫病；淡色库蚊在长江以______、致倦库蚊在长江以______主要传播班氏丝虫病。",
+      "blanks": [
+        "疟疾",
+        "马来",
+        "北",
+        "南"
+      ],
+      "answer": "疟疾；马来；北；南",
+      "explanation": "四大传疟按蚊及南北班氏丝虫媒介。",
+      "keyPoint": "蚊传寄生虫病速填"
+    },
+    {
+      "id": "par_ch17_19_103",
+      "chapterId": "ch_parasit_17_19",
+      "type": "blank",
+      "stem": "【媒介速填】流行性乙型脑炎的主要传播媒介是______；黄热病由______传播；登革热、基孔肯雅热和寨卡病毒病由______和______共同传播。",
+      "blanks": [
+        "三带喙库蚊",
+        "埃及伊蚊",
+        "埃及伊蚊",
+        "白纹伊蚊"
+      ],
+      "answer": "三带喙库蚊；埃及伊蚊；埃及伊蚊；白纹伊蚊",
+      "explanation": "蚊媒病毒性疾病精确对应。",
+      "keyPoint": "蚊媒病毒病速填"
+    },
+    {
+      "id": "par_ch17_19_104",
+      "chapterId": "ch_parasit_17_19",
+      "type": "blank",
+      "stem": "【媒介速填】蝇幼虫寄生于人体或动物组织、器官而引起的疾病称为______；白蛉我国主要分布于______以北，传播的疾病是______。",
+      "blanks": [
+        "蝇蛆病（myiasis）",
+        "长江",
+        "黑热病（利什曼病）"
+      ],
+      "answer": "蝇蛆病（myiasis）；长江；黑热病（利什曼病）",
+      "explanation": "PPT第36、38页核心考点。",
+      "keyPoint": "蝇蛆病与白蛉黑热病"
+    },
+    {
+      "id": "par_ch17_19_105",
+      "chapterId": "ch_parasit_17_19",
+      "type": "blank",
+      "stem": "【媒介速填】蚤传播鼠疫的病原体是______，前胃形成______是其反流播菌的关键；蚤还传播地方性斑疹伤寒（病原体______）。",
+      "blanks": [
+        "鼠疫耶尔森杆菌",
+        "菌栓",
+        "莫氏立克次体"
+      ],
+      "answer": "鼠疫耶尔森杆菌；菌栓；莫氏立克次体",
+      "explanation": "蚤传病核心机制。",
+      "keyPoint": "蚤传病速填"
+    },
+    {
+      "id": "par_ch17_19_106",
+      "chapterId": "ch_parasit_17_19",
+      "type": "blank",
+      "stem": "【媒介速填】人体虱是______（普氏立克次体）、______（五日热罗卡里马体）和______（回归热疏螺旋体）的主要传播媒介。",
+      "blanks": [
+        "流行性斑疹伤寒",
+        "战壕热（五日热）",
+        "虱媒回归热（流行性回归热）"
+      ],
+      "answer": "流行性斑疹伤寒；战壕热（五日热）；虱媒回归热（流行性回归热）",
+      "explanation": "三大虱媒病速填。",
+      "keyPoint": "三大虱媒病速填"
+    },
+    {
+      "id": "par_ch17_19_107",
+      "chapterId": "ch_parasit_17_19",
+      "type": "blank",
+      "stem": "【媒介速填】硬蜱颚体从______面可见，背面有______，第Ⅰ对足跗节具______（嗅觉器官）；软蜱颚体位于______面，无盾板，具______口。",
+      "blanks": [
+        "背",
+        "盾板",
+        "哈氏器",
+        "腹",
+        "基节腺"
+      ],
+      "answer": "背；盾板；哈氏器；腹；基节腺",
+      "explanation": "硬蜱与软蜱形态鉴别五大关键词。",
+      "keyPoint": "硬蜱软蜱形态速填"
+    },
+    {
+      "id": "par_ch17_19_108",
+      "chapterId": "ch_parasit_17_19",
+      "type": "blank",
+      "stem": "【媒介速填】硬蜱分泌神经毒素阻滞运动性神经传导引起的上行性瘫痪称为______，去除蜱虫后症状______（可逆/不可逆）。",
+      "blanks": [
+        "蜱瘫痪",
+        "可逆"
+      ],
+      "answer": "蜱瘫痪；可逆",
+      "explanation": "硬蜱经典直接危害。",
+      "keyPoint": "蜱瘫痪"
+    },
+    {
+      "id": "par_ch17_19_109",
+      "chapterId": "ch_parasit_17_19",
+      "type": "blank",
+      "stem": "【媒介速填】软蜱主要传播______（地方性回归热）和Q热；硬蜱可传播莱姆病（病原体______）和发热伴血小板减少综合征（病原体______）。",
+      "blanks": [
+        "蜱媒回归热",
+        "伯氏包柔螺旋体",
+        "新布尼亚病毒（SFTSV）"
+      ],
+      "answer": "蜱媒回归热；伯氏包柔螺旋体；新布尼亚病毒（SFTSV）",
+      "explanation": "区分软蜱与硬蜱传病。",
+      "keyPoint": "蜱媒病病原体速填"
+    },
+    {
+      "id": "par_ch17_19_110",
+      "chapterId": "ch_parasit_17_19",
+      "type": "blank",
+      "stem": "【媒介速填】恙螨常聚集形成______；其传播的恙虫病病原体为______，四大典型临床特征为发热、皮疹、______和______。",
+      "blanks": [
+        "螨岛",
+        "恙虫病东方体",
+        "焦痂",
+        "淋巴结肿大"
+      ],
+      "answer": "螨岛；恙虫病东方体；焦痂；淋巴结肿大",
+      "explanation": "恙虫病必背四联征。",
+      "keyPoint": "恙虫病四联征"
+    },
+    {
+      "id": "par_ch17_19_111",
+      "chapterId": "ch_parasit_17_19",
+      "type": "blank",
+      "stem": "【媒介速填】疥螨在宿主皮肤______层自掘的隧道内完成全部______期生活史，引发______；尘螨______（直接/不直接）寄生于人体。",
+      "blanks": [
+        "角质",
+        "5",
+        "疥疮",
+        "不直接"
+      ],
+      "answer": "角质；5；疥疮；不直接",
+      "explanation": "疥螨与尘螨本质区分。",
+      "keyPoint": "疥螨与尘螨速填"
+    },
+    {
+      "id": "par_ch17_19_112",
+      "chapterId": "ch_parasit_17_19",
+      "type": "blank",
+      "stem": "【媒介速填】蠕形螨中，______寄生于毛囊深部，______寄生于皮脂腺内，实验常用______法检查。",
+      "blanks": [
+        "毛囊蠕形螨",
+        "皮脂蠕形螨",
+        "透明胶纸"
+      ],
+      "answer": "毛囊蠕形螨；皮脂蠕形螨；透明胶纸",
+      "explanation": "实验七核心内容。",
+      "keyPoint": "蠕形螨速填"
+    },
+    {
+      "id": "par_ch17_19_113",
+      "chapterId": "ch_parasit_17_19",
+      "type": "case",
+      "stem": "【19分表格对比论述】请从成虫形态（体色/翅斑/下颚须/停落姿势）、卵、幼虫呼吸管与姿态、典型孳生地、越冬期及主要传播疾病六个维度，系统对比按蚊属、库蚊属和伊蚊属。",
+      "subQuestions": [
+        {
+          "stem": "1. 形态鉴别（成虫、卵、幼虫）",
+          "answer": "① 按蚊属：成蚊褐色、翅多有黑白斑、雌雄下颚须与喙等长、停落体与停落面成一角度（翘尾）；卵纺锤形有浮囊、单个浮水面；幼虫无呼吸管（具气门）、与水面平行。\n② 库蚊属：成蚊棕黄色、翅无斑、雌须短（<喙1/2）、停落体与停落面平行；卵圆锥形无浮囊、集结成筏状浮水面；幼虫呼吸管细而长、与水面呈一角度。\n③ 伊蚊属：成蚊黑色有白斑（足具黑白花纹）、翅无斑、停落同库蚊平行；卵橄榄形无浮囊、单个沉水底；幼虫呼吸管粗而短、与水面呈一角度。",
+          "explanation": "完整覆盖实验七与PPT第14~16页三属形态核心差异。"
+        },
+        {
+          "stem": "2. 孳生地、越冬期与主要传播疾病对比",
+          "answer": "① 孳生地：按蚊（中华-稻田静水、微小/嗜人-缓流、大劣-丛林）；库蚊（三带喙-稻田静水、淡色/致倦-污水型）；伊蚊（白纹/埃及-容器型清洁积水）。\n② 越冬期：库蚊与中华按蚊成蚊越冬；伊蚊（及嗜人按蚊）卵越冬；骚扰阿蚊（及微小按蚊）幼虫越冬。\n③ 传播疾病：按蚊→疟疾（4种主要传疟按蚊）、马来丝虫病；库蚊→班氏丝虫病（北淡南致）、流行性乙型脑炎（三带喙库蚊）；伊蚊→登革热、基孔肯雅热、寨卡病毒病（埃及/白纹）、黄热病（埃及）。",
+          "explanation": "务必写清淡色/致倦南北分布与各蚊媒病毒病的精确对应。"
+        }
+      ],
+      "explanation": "（1）完整覆盖实验七与PPT第14~16页三属形态核心差异。（2）务必写清淡色/致倦南北分布与各蚊媒病毒病的精确对应。",
+      "keyPoint": "三属蚊全面对比论述大题"
+    },
+    {
+      "id": "par_ch17_19_114",
+      "chapterId": "ch_parasit_17_19",
+      "type": "case",
+      "stem": "【19分表格对比论述】请从形态（颚体位置、盾板、特征器官）、栖息场所、宿主类型、直接危害及传播疾病五个维度，全面对比硬蜱与软蜱。",
+      "subQuestions": [
+        {
+          "stem": "1. 形态特征、栖息场所与宿主类型对比",
+          "answer": "① 硬蜱：颚体向前突出背面可见；躯体背面有盾板（雄全覆盖、雌小）；第Ⅰ对足跗节具哈氏器（嗅觉器官）；无基节腺；栖息于森林灌木丛、草原、牧场、泥土；分单宿主、二宿主、三宿主蜱。\n② 软蜱：颚体位于腹面背面不可见；无盾板；具基节腺口；栖息于动物巢穴、家畜厩舍；为多宿主蜱。",
+          "explanation": "两者均属蛛形纲，4期生活史，幼若成虫均吸血。"
+        },
+        {
+          "stem": "2. 直接危害与传播疾病对比",
+          "answer": "① 直接危害：硬蜱叮刺充血水肿，部分可分泌神经毒素致蜱瘫痪（上行性瘫痪，去除可逆）；软蜱叮刺吸血骚扰、皮炎。\n② 传播疾病（自然疫源性）：硬蜱传 7 大病——森林脑炎（远东型脑炎病毒）、新疆出血热（克里米亚-刚果出血热病毒）、北亚蜱媒斑疹伤寒（西伯利亚立克次体）、莱姆病（伯氏包柔螺旋体）、Q热（Q热立克次体）、发热伴血小板减少综合征（新布尼亚病毒）、人巴贝虫病；软蜱传——蜱媒回归热（地方性回归热）、Q热。",
+          "explanation": "重点区分硬蜱7病与软蜱地方性回归热。"
+        }
+      ],
+      "explanation": "（1）两者均属蛛形纲，4期生活史，幼若成虫均吸血。（2）重点区分硬蜱7病与软蜱地方性回归热。",
+      "keyPoint": "硬蜱与软蜱对比论述大题"
+    },
+    {
+      "id": "par_ch17_19_115",
+      "chapterId": "ch_parasit_17_19",
+      "type": "case",
+      "stem": "【19分表格对比论述】请从体躯分部、触角/翅/眼、足数、发育与变态类型及医学代表五个维度，系统对比昆虫纲与蛛形纲，并列举医学节肢动物对人类的直接危害与间接危害。",
+      "subQuestions": [
+        {
+          "stem": "1. 昆虫纲 vs 蛛形纲核心对比",
+          "answer": "① 体躯分部：昆虫纲分头、胸、腹3部；蛛形纲分头胸与腹，或合为一体（颚体+躯体）。\n② 触角/翅/眼：昆虫纲有复眼和触角各1对，多有翅2对（部分退化）；蛛形纲无触角无翅，仅单眼。\n③ 足数：昆虫纲各期3对足；蛛形纲幼虫3对足、若虫和成虫4对足。\n④ 发育变态：昆虫纲分完全变态（卵-幼-蛹-成：蚊、蝇、白蛉、蚤）和不完全变态（卵-若-成：虱、臭虫、蜚蠊）；蛛形纲经历卵→幼→若→成（多4期，恙螨7期，疥/蠕/尘螨5期）。",
+          "explanation": "总论最基础也最高频的对比题。"
+        },
+        {
+          "stem": "2. 直接危害与间接危害分类及举例",
+          "answer": "① 直接危害（节肢动物源性疾病）：骚扰和吸血（蚊/蚤/虱/臭虫）；蜇刺和毒害（蝎/蜈蚣/蜱瘫痪）；超敏反应（尘螨/蜚蠊哮喘鼻炎）；直接寄生（蝇蛆病、潜蚤病、疥疮、蠕形螨）。\n② 间接危害（虫媒病）：机械性传播（病原体不发育不繁殖，如蝇传痢疾/霍乱/伤寒）；生物性传播（病原体经发育或繁殖，如按蚊传疟原虫、白蛉传利什曼原虫、舌蝇传非洲锥虫、硬蜱传莱姆病）。",
+          "explanation": "答全4类直接危害和2类间接危害即可拿满分。"
+        }
+      ],
+      "explanation": "（1）总论最基础也最高频的对比题。（2）答全4类直接危害和2类间接危害即可拿满分。",
+      "keyPoint": "昆虫纲vs蛛形纲与危害框架"
+    },
+    {
+      "id": "par_ch17_19_116",
+      "chapterId": "ch_parasit_17_19",
+      "type": "case",
+      "stem": "【高频致病简答】请简述蚤传播鼠疫的机制（菌栓学说），并对比蚤与人体虱分别传播的斑疹伤寒及回归热有何不同。",
+      "subQuestions": [
+        {
+          "stem": "1. 蚤传播鼠疫的菌栓机制",
+          "answer": "蚤吸入病鼠血液后，鼠疫耶尔森杆菌在前胃大量繁殖形成“菌栓”阻塞消化道；再次吸血时血液不能进入胃内，携带大量病菌的血液反流回宿主皮肤创口造成感染；同时蚤因饥饿而频繁寻找宿主吸血，进一步放大了鼠疫的传播。",
+          "explanation": "菌栓阻塞→血液反流→饥饿频吸是三大必踩得分词。"
+        },
+        {
+          "stem": "2. 蚤与人体虱传病对比",
+          "answer": "① 斑疹伤寒：蚤→地方性斑疹伤寒（鼠型），病原体莫氏立克次体，经蚤粪污染伤口/黏膜；人体虱→流行性斑疹伤寒，病原体普氏立克次体，经虱粪或压碎虱体污染伤口/黏膜。\n② 其他：蚤还传播微小/缩小膜壳绦虫及犬复孔绦虫（误食）、致潜蚤病；人体虱还传播战壕热（五日热罗卡里马体）和虱媒回归热（流行性回归热，区分于软蜱传播的地方性回归热）。",
+          "explanation": "牢记口诀：蚤地莫，虱流普，流行虱媒，地方软蜱。"
+        }
+      ],
+      "explanation": "（1）菌栓阻塞→血液反流→饥饿频吸是三大必踩得分词。（2）牢记口诀：蚤地莫，虱流普，流行虱媒，地方软蜱。",
+      "keyPoint": "鼠疫菌栓与蚤虱对比"
+    },
+    {
+      "id": "par_ch17_19_117",
+      "chapterId": "ch_parasit_17_19",
+      "type": "case",
+      "stem": "【高频致病简答】请简述蝇与传播疾病有关的 4 个主要形态与生态特点，以及蝇类致病/传病的三大途径，并列举三种常见蝇种及其鉴别特征。",
+      "subQuestions": [
+        {
+          "stem": "1. 传病相关形态生态特点及三大致病途径",
+          "answer": "① 四大特点：脚短腹大、全身被鬃毛及舐吸式口器；爪垫密布细毛并分泌黏液；取食时边吃、边吐、边拉；杂食性。\n② 三大致病途径：机械性传播（痢疾、霍乱、伤寒等肠道传染病）；生物性传播（舌蝇→非洲锥虫病，冈田绕眼果蝇→结膜吸吮线虫）；蝇蛆病（幼虫寄生人体组织器官，狂蝇/皮蝇/胃蝇专性，金蝇/麻蝇偶然）。",
+          "explanation": "涵盖PPT第35~36页全部要点。"
+        },
+        {
+          "stem": "2. 三大常见蝇种与季节型",
+          "answer": "① 家蝇（舍蝇，秋季型）：灰黑，胸背4条黑纵纹，翅第4纵脉末端强弯曲，腹橙黄色。\n② 麻蝇（夏秋型）：大型灰色，胸背3条黑纵纹，腹部黑白相间方块斑。\n③ 大头金蝇（夏秋型，红头蝇）：体胖头大深红比胸宽，青绿色金属光泽。",
+          "explanation": "重点记住“家4橙、麻3格、金红头”。"
+        }
+      ],
+      "explanation": "（1）涵盖PPT第35~36页全部要点。（2）重点记住“家4橙、麻3格、金红头”。",
+      "keyPoint": "蝇传病机制与三大蝇种"
+    },
+    {
+      "id": "par_ch17_19_118",
+      "chapterId": "ch_parasit_17_19",
+      "type": "case",
+      "stem": "【高频致病简答】请结合蚊虫生态学知识，简述我国蚊虫综合防制的指导原则和四大措施，并举出 2 例新型蚊媒生物防制技术。",
+      "subQuestions": [
+        {
+          "stem": "1. 综合防制原则与四大措施",
+          "answer": "指导原则：采取以“环境治理为主”的综合防治措施。\n四大措施：① 环境治理（清除积水、翻盆倒罐、疏通沟渠、消除孳生地）；② 化学防制（杀虫剂滞留喷洒、灭蚊幼）；③ 生物防制（养鱼食蚴、利用苏云金杆菌或共生菌）；④ 法规防制（卫生检疫等）。",
+          "explanation": "PPT第27页明确强调环境治理为主的综合防治。"
+        },
+        {
+          "stem": "2. 前沿生物防制新技术",
+          "answer": "① 蚊子绝育技术（SIT）：释放不育雄蚊与野生雌蚊交配降低种群密度。\n② 新型体内共生菌沃尔巴克氏菌（Wolbachia）：利用工程/感染沃尔巴克氏菌阻断按蚊传播疟原虫或伊蚊传播登革热病毒。",
+          "explanation": "直接对应2026最新大纲思政与前沿考点。"
+        }
+      ],
+      "explanation": "（1）PPT第27页明确强调环境治理为主的综合防治。（2）直接对应2026最新大纲思政与前沿考点。",
+      "keyPoint": "蚊虫综合防制与前沿技术"
+    },
+    {
+      "id": "par_ch17_19_119",
+      "chapterId": "ch_parasit_17_19",
+      "type": "case",
+      "stem": "【寄生虫病例分析】患者，男，35岁，10天前在南方农村草地坐卧休息。近5日突发高热（39.5℃）、剧烈头痛、全身皮疹。查体：左侧腹股沟淋巴结肿大压痛，左侧阴囊边缘可见一处直径约 0.8 cm 的圆形黑色溃疡（周围有红晕、无痛感，似烟头灼伤）。",
+      "subQuestions": [
+        {
+          "stem": "1. 最可能的诊断是什么？其病原体、传播媒介及主要保虫宿主分别是什么？",
+          "answer": "最可能诊断为恙虫病。病原体为恙虫病东方体；传播媒介为恙螨（仅幼虫期寄生吸血传病，常聚集于草地作“螨岛”）；主要保虫宿主为鼠类。",
+          "explanation": "野外草地坐卧史 + 发热 + 皮疹 + 焦痂（特征性！） + 淋巴结肿大 = 恙虫病。"
+        },
+        {
+          "stem": "2. 恙螨的生活史有几个期？属哪个纲？除恙虫病外还能传播什么疾病？",
+          "answer": "恙螨属蛛形纲，生活史共 7 期（卵、前幼虫、幼虫、若蛹、若虫、成蛹、成虫）。除恙虫病外，还可引起恙螨性皮炎并传播肾综合征出血热（汉坦病毒）。",
+          "explanation": "记住恙螨7期、仅幼虫传病、两大疾病（恙虫病+肾综合征出血热）。"
+        }
+      ],
+      "explanation": "（1）野外草地坐卧史 + 发热 + 皮疹 + 焦痂（特征性！） + 淋巴结肿大 = 恙虫病。（2）记住恙螨7期、仅幼虫传病、两大疾病（恙虫病+肾综合征出血热）。",
+      "keyPoint": "恙虫病典型病例分析"
+    },
+    {
+      "id": "par_ch17_19_120",
+      "chapterId": "ch_parasit_17_19",
+      "type": "case",
+      "stem": "【寄生虫病例分析】夏季广东某小区暴发多例高热、剧烈肌肉关节痛及皮疹病例，当地居民阳台常见花盆托盘、闲置水桶积水，并见许多黑色带白花纹、翅无斑的小蚊在白天叮咬居民。",
+      "subQuestions": [
+        {
+          "stem": "1. 该小区最可能暴发了哪种蚊媒病毒病？描述中的黑色黑白花纹小蚊属于哪一属、什么种？其孳生地类型和越冬期是什么？",
+          "answer": "最可能暴发登革热（或基孔肯雅热/寨卡病毒病）。该蚊属伊蚊属（常见为白纹伊蚊或埃及伊蚊），属容器型清洁积水孳生蚊种，以卵期越冬。",
+          "explanation": "广东夏季+花盆积水+黑白花纹伊蚊=伊蚊传播的登革热/基孔肯雅热/寨卡。"
+        },
+        {
+          "stem": "2. 应采取哪些以治本为核心的防制措施？该属蚊若与库蚊、按蚊相比，其卵和幼虫呼吸管有何特征？",
+          "answer": "治本采取以环境治理为主的综合防治：彻底翻盆倒罐、清除容器积水（切断孳生地），配合必要化学/生物防制（如沃尔巴克氏菌/绝育技术）。形态上，伊蚊卵橄榄形无浮囊、单个沉于水底；幼虫呼吸管粗而短、静止与水面呈一角度。",
+          "explanation": "将流行病学病例、形态鉴别与防制结合。"
+        }
+      ],
+      "explanation": "（1）广东夏季+花盆积水+黑白花纹伊蚊=伊蚊传播的登革热/基孔肯雅热/寨卡。（2）将流行病学病例、形态鉴别与防制结合。",
+      "keyPoint": "伊蚊登革热暴发病例"
+    },
+    {
+      "id": "par_ch17_19_121",
+      "chapterId": "ch_parasit_17_19",
+      "type": "case",
+      "stem": "【寄生虫病例分析】对比以下两例皮肤科常见螨类感染：\n病例A：男，20岁，集体宿舍学生。双手手指缝、腕屈侧出现剧烈瘙痒的丘疹及细小灰白色线状隧道，夜间尤甚，同寝室另有2人有类似症状。\n病例B：女，28岁，油性皮肤，鼻翼及面颊两侧反复潮红、出现丘疹及小脓疱（疑酒渣鼻），实验课用透明胶纸粘贴鼻沟处镜检见细长蠕虫状螨体。",
+      "subQuestions": [
+        {
+          "stem": "1. 病例A与病例B分别感染了哪种螨？两者的生活史分期数及寄生部位有何不同？",
+          "answer": "① 病例A为疥疮（疥螨感染），生活史5期，全程寄生在宿主皮肤角质层自掘的隧道内。\n② 病例B为蠕形螨病（酒渣鼻相关），生活史5期，毛囊蠕形螨寄生于毛囊深部，皮脂蠕形螨寄生于皮脂腺内。",
+          "explanation": "注意区分角质层隧道（疥螨）与毛囊/皮脂腺（蠕形螨）。"
+        },
+        {
+          "stem": "2. 疥螨致病的机制是什么？若与尘螨引起的疾病相比，两者在“是否直接寄生人体”上有何本质区别？",
+          "answer": "疥疮由疥螨在角质层挖掘隧道的机械刺激及排泄物/分泌物引发的超敏反应共同所致。本质区别：疥螨直接寄生于人体皮肤；尘螨不直接寄生于人体，仅以虫体和排泄物作为变应原诱发过敏性哮喘、鼻炎、皮炎。",
+          "explanation": "三大皮肤/过敏螨类一次对比透彻。"
+        }
+      ],
+      "explanation": "（1）注意区分角质层隧道（疥螨）与毛囊/皮脂腺（蠕形螨）。（2）三大皮肤/过敏螨类一次对比透彻。",
+      "keyPoint": "疥螨/蠕形螨/尘螨鉴别病例"
+    },
+    {
+      "id": "par_ch17_19_122",
+      "chapterId": "ch_parasit_17_19",
+      "type": "case",
+      "stem": "【寄生虫病例分析】梳理全书：某医学寄生虫学复习小组整理了 5 位患者的病史，请分别指出最可能的传播媒介（或节肢动物中间宿主）及其所属的纲。\n① 海南丛林务工后周期性寒战高热大汗（恶性疟）；\n② 甘肃丘陵山区（家中有犬）长期发热巨脾、全血细胞减少（黑热病）；\n③ 东非旅游后高热昏睡、脑脊液检出锥鞭毛体；\n④ 中南美洲农村茅草房居住史、心肌炎（恰加斯病）；\n⑤ 爱犬舔食/误食宠物身上跳蚤后出现肠道犬复孔绦虫病。",
+      "subQuestions": [
+        {
+          "stem": "1. 逐一写出 ①~⑤ 对应的节肢动物媒介/中间宿主及所属的纲",
+          "answer": "① 恶性疟：雌性大劣按蚊（昆虫纲，双翅目）；\n② 黑热病：白蛉（昆虫纲，双翅目）；\n③ 非洲昏睡病（罗得西亚锥虫）：舌蝇/采采蝇（昆虫纲，双翅目，涎源性）；\n④ 美洲恰加斯病（枯氏锥虫）：锥蝽（昆虫纲，半翅目，粪源性）；\n⑤ 犬复孔绦虫病：蚤（如犬蚤/印鼠客蚤，昆虫纲）。",
+          "explanation": "把第四篇节肢动物与全书原虫、蠕虫精准打通。"
+        },
+        {
+          "stem": "2. 补充：上述 5 类医学节肢动物中，哪些属于完全变态？若再加入“卫氏并殖吸虫”的溪蟹/蝲蛄和“人巴贝虫病”的媒介，它们分别属于哪个纲？",
+          "answer": "按蚊、白蛉、舌蝇、蚤均属于完全变态（卵-幼虫-蛹-成虫）；锥蝽为不完全变态。溪蟹/蝲蛄属于甲壳纲；人巴贝虫病的媒介硬蜱属于蛛形纲。",
+          "explanation": "全书最高含金量的横向跨篇总结题。"
+        }
+      ],
+      "explanation": "（1）把第四篇节肢动物与全书原虫、蠕虫精准打通。（2）全书最高含金量的横向跨篇总结题。",
+      "keyPoint": "全书虫媒跨篇大串联病例"
+    }
+  ]
+}

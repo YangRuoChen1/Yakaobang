@@ -1,0 +1,1235 @@
+{
+  "semesterId": "sem_3a",
+  "semesterName": "大三上",
+  "subjectId": "sub_genetics",
+  "subjectName": "医学遗传学",
+  "chapterId": "ch_gen_18_therapy",
+  "chapterName": "遗传病的治疗（第18章）",
+  "order": 18,
+  "questions": [
+    {
+      "id": "gen_ch18_q001",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "在苯丙酮尿症（PKU）患者中，由苯丙氨酸羟化酶（PAH）基因缺陷引起的病例约占",
+      "options": {
+        "A": "50%",
+        "B": "75%",
+        "C": "85%",
+        "D": "98%",
+        "E": "100%"
+      },
+      "answer": "D",
+      "explanation": "PKU 存在基因座异质性：约 98% 由 PAH 缺陷所致，另有约 2% 由四氢生物蝶呤（BH4）合成或再生障碍（GCH1/PTS/QDPR 等）所致。",
+      "keyPoint": "PKU 中 PAH 缺陷占 98%，BH4 缺乏约占 2%"
+    },
+    {
+      "id": "gen_ch18_q002",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于囊性纤维化致病基因 CFTR 突变与小分子药物的精准匹配，针对 ΔF508（Phe508del）突变最核心的治疗策略是",
+      "options": {
+        "A": "诱导密码子跳跃（通读）",
+        "B": "使用校正剂增强蛋白正确折叠与运输（如 lumacaftor）",
+        "C": "仅需补充氯离子溶液",
+        "D": "采用抗疟药抑制黏液分泌",
+        "E": "使用黄嘌呤氧化酶抑制剂"
+      },
+      "answer": "B",
+      "explanation": "ΔF508 属于 CFTR Class II 折叠/运输缺陷，适用校正剂（如 lumacaftor）帮助正确折叠定位细胞膜；G542X 无义突变（Class I）适用通读小分子；G551D/R117H（Class III/IV）适用增强剂（如 ivacaftor）。",
+      "keyPoint": "CFTR ΔF508 属折叠缺陷，用校正剂 lumacaftor"
+    },
+    {
+      "id": "gen_ch18_q003",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "针对囊性纤维化 CFTR 基因的门控缺陷（如 G551D）或传导缺陷（如 R117H），应优先选择的小分子药物是",
+      "options": {
+        "A": "ivacaftor",
+        "B": "lumacaftor",
+        "C": "allopurinol",
+        "D": "cholestyramine",
+        "E": "penicillamine"
+      },
+      "answer": "A",
+      "explanation": "ivacaftor 是 CFTR 通道增强剂，可增强氯离子转运，适用于 Class III（G551D）与 Class IV（R117H）等门控/传导缺陷突变。",
+      "keyPoint": "CFTR 门控/传导缺陷适用增强剂 ivacaftor"
+    },
+    {
+      "id": "gen_ch18_q004",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列哪项属于遗传病“早期治疗效果好，但长期出现其他器官损害”的典型例子",
+      "options": {
+        "A": "血友病长期输凝血因子产生中和抗体",
+        "B": "地中海贫血长期输血引起铁过量",
+        "C": "半乳糖血症女婴长期出现卵巢功能早衰",
+        "D": "肝豆状核变性使用 D-青霉胺产生神经毒性",
+        "E": "PKU 患者出生后 10 天内启动低苯丙氨酸饮食"
+      },
+      "answer": "C",
+      "explanation": "半乳糖血症女婴即使严格禁乳糖，长期仍易出现卵巢功能早衰；胱氨酸病长期易致肾衰竭。A、B、D 均为“长期用药副作用”。",
+      "keyPoint": "半乳糖血症女婴长期并发症：卵巢功能早衰"
+    },
+    {
+      "id": "gen_ch18_q005",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列关于 PKU 饮食治疗黄金时间窗与长期结局的叙述，正确的是",
+      "options": {
+        "A": "出生后 1 年内开始即可完全避免所有神经问题",
+        "B": "出生后 10 天内开始，至少维持至 6 岁",
+        "C": "只需维持至 1 岁即可恢复普通饮食",
+        "D": "饮食治疗对智力毫无保护作用",
+        "E": "BH4 缺乏型仅需低蛋白饮食即可治愈"
+      },
+      "answer": "B",
+      "explanation": "PKU 饮食治疗应在出生后 10 天内启动，至少维持至 6 岁，虽能避免严重智力迟钝，但部分学习障碍与行为紊乱仍难完全避免。",
+      "keyPoint": "PKU 饮食治疗黄金期：出生后 10 天内启动，维持至 6 岁"
+    },
+    {
+      "id": "gen_ch18_q006",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "对症状前携带者或患者是否进行干预治疗，下列哪项情况一般不主张实施治疗",
+      "options": {
+        "A": "症状前检出的 PKU 新生儿",
+        "B": "症状前检出的新生儿甲减",
+        "C": "无症状且目前无预防/延缓手段的 Huntington 病携带者",
+        "D": "可预防严重出血的遗传性出血性毛细血管扩张症（HHT）",
+        "E": "已有明显症状的 AD 遗传病杂合子患者"
+      },
+      "answer": "C",
+      "explanation": "症状前治疗需综合考虑症状严重度、近远期疗效及伦理道德。Huntington 病目前无法预防或减轻发病，一般不予治疗。",
+      "keyPoint": "Huntington 病症状前通常不治疗"
+    },
+    {
+      "id": "gen_ch18_q007",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "眼皮肤白化病（OCA）分型中，由 TYR 基因突变引起的是",
+      "options": {
+        "A": "OCA1",
+        "B": "OCA2",
+        "C": "OCA3",
+        "D": "OCA4",
+        "E": "OCA5"
+      },
+      "answer": "A",
+      "explanation": "OCA1 由 TYR 基因缺陷引起；OCA2 由 OCA2（P 蛋白）引起；OCA3 由 TYRP1 引起；OCA4 由 MATP 引起。",
+      "keyPoint": "OCA1 对应 TYR 基因（基因座异质性）"
+    },
+    {
+      "id": "gen_ch18_q008",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "地中海贫血患者长期规则输血最典型的治疗副作用是",
+      "options": {
+        "A": "低铜血症",
+        "B": "铁过量",
+        "C": "产生抗因子 VIII 中和抗体",
+        "D": "卵巢功能早衰",
+        "E": "高尿酸血症"
+      },
+      "answer": "B",
+      "explanation": "地中海贫血患者反复输血导致体内铁负荷过重（铁过量），需联合除铁治疗；血友病输凝血因子易产生中和抗体。",
+      "keyPoint": "地贫长期输血典型副作用：铁过量"
+    },
+    {
+      "id": "gen_ch18_q009",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "沿中心法则划分，遗传病治疗的五个层次中，位于最上游（根源）的策略是",
+      "options": {
+        "A": "临床内外科与心理治疗",
+        "B": "代谢水平底物限制",
+        "C": "蛋白质功能改善",
+        "D": "转录表达调控",
+        "E": "突变基因 DNA 水平修饰与改善"
+      },
+      "answer": "E",
+      "explanation": "五大策略自上游至下游依次为：DNA 水平修饰改善 → 转录表达调控 → 蛋白质功能改善 → 代谢水平控制 → 临床内外科与心理治疗。",
+      "keyPoint": "遗传病治疗最上游策略：DNA 水平修饰与改善"
+    },
+    {
+      "id": "gen_ch18_q010",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "在遗传病治疗中，器官与组织移植常又被称为",
+      "options": {
+        "A": "基因编辑疗法",
+        "B": "酶诱导疗法",
+        "C": "同种异体移植或酶移植",
+        "D": "反义核酸疗法",
+        "E": "平衡清除疗法"
+      },
+      "answer": "C",
+      "explanation": "将含正常基因的器官/组织植入患者体内，可持久提供正常酶或基因产物，故又称同种异体移植或酶移植。",
+      "keyPoint": "器官移植在遗传病中又称『酶移植』"
+    },
+    {
+      "id": "gen_ch18_q011",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "Gaucher 病（戈谢病）在下列器官移植方式中，课件列出的经典适用移植是",
+      "options": {
+        "A": "肾移植",
+        "B": "脾移植",
+        "C": "胸腺移植",
+        "D": "胰腺移植",
+        "E": "角膜移植"
+      },
+      "answer": "B",
+      "explanation": "课件经典配对：Gaucher 病→脾移植；Wilson 病/神经鞘磷脂储积症→肝移植；AD 多囊肾/遗传性肾炎/胱氨酸尿症→肾移植；胸腺发育不全→胸腺移植。",
+      "keyPoint": "Gaucher 病经典移植：脾移植"
+    },
+    {
+      "id": "gen_ch18_q012",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列哪项遗传病最适宜采用肝移植进行治疗",
+      "options": {
+        "A": "常染色体显性多囊肾",
+        "B": "重型 β 地中海贫血",
+        "C": "先天性胸腺发育不全",
+        "D": "肝豆状核变性（Wilson 病）与神经鞘磷脂储积症",
+        "E": "青少年型糖尿病"
+      },
+      "answer": "D",
+      "explanation": "Wilson 病（ATP7B 缺陷致肝铜蓄积）及神经鞘磷脂储积症适宜肝移植。",
+      "keyPoint": "肝移植代表遗传病：Wilson 病与神经鞘磷脂储积症"
+    },
+    {
+      "id": "gen_ch18_q013",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于“回肠-空肠旁路术（空肠回肠吻合术）”的说法，正确的是",
+      "options": {
+        "A": "目前仍是中国推荐治疗 2 型糖尿病的一线手术",
+        "B": "历史上曾用于减少高脂蛋白血症 IIa 型胆固醇吸收，现已淘汰",
+        "C": "可根治苯丙酮尿症",
+        "D": "由 Murray 于 1954 年首创并获诺贝尔奖",
+        "E": "属于胎儿宫内手术"
+      },
+      "answer": "B",
+      "explanation": "回肠-空肠旁路术曾用于高脂蛋白血症 IIa 型减低胆固醇吸收，但因并发症多于 20 世纪 80 年代淘汰；2025 年 6 月 28 日国家卫健委发文（国卫办医政函〔2025〕281 号）明确禁止将其用于 2 型糖尿病治疗。",
+      "keyPoint": "回肠-空肠旁路术已淘汰，2025 年明确禁用于 T2DM"
+    },
+    {
+      "id": "gen_ch18_q014",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "1956 年完成首例骨髓（造血干细胞）移植并因此分享 1990 年诺贝尔生理学或医学奖的科学家是",
+      "options": {
+        "A": "Joseph E. Murray",
+        "B": "E. Donnall Thomas",
+        "C": "W. French Anderson",
+        "D": "Andrew Fire",
+        "E": "Jennifer Doudna"
+      },
+      "answer": "B",
+      "explanation": "1954 年 Murray 完成首例成功肾移植，1956 年 Thomas 完成首例骨髓移植，二人共获 1990 年诺贝尔生理学或医学奖。",
+      "keyPoint": "Thomas：1956 首例骨髓移植（1990 诺奖）"
+    },
+    {
+      "id": "gen_ch18_q015",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列哪项属于典型的胎儿宫内手术适应证",
+      "options": {
+        "A": "成年多囊肾",
+        "B": "多指畸形",
+        "C": "进行性先天性尿道狭窄与脊髓脊膜膨出",
+        "D": "成人家族性高胆固醇血症",
+        "E": "晚发型 Huntington 病"
+      },
+      "answer": "C",
+      "explanation": "胎儿宫内手术适用于脑积水、先天性尿道狭窄、脊髓脊膜膨出等出生前即可造成不可逆进展损害的畸形。",
+      "keyPoint": "胎儿宫内手术适应证：脑积水、尿道狭窄、脊髓脊膜膨出"
+    },
+    {
+      "id": "gen_ch18_q016",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "重型 β 地中海贫血和遗传性免疫缺陷病最有效的传统外科替代根治手段是",
+      "options": {
+        "A": "脾移植",
+        "B": "胰腺移植",
+        "C": "骨髓/造血干细胞移植",
+        "D": "肝移植",
+        "E": "唇腭裂修补术"
+      },
+      "answer": "C",
+      "explanation": "骨髓或造血干细胞移植可重建患者正常的造血与免疫系统，适用于重型 β-地贫与遗传性免疫缺陷。",
+      "keyPoint": "重型 β-地贫与免疫缺陷首选造血干细胞移植"
+    },
+    {
+      "id": "gen_ch18_q017",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "G-6-PD 缺乏症（蚕豆病）患者摄入氧化性物质后发生急性溶血的关键生化环节是",
+      "options": {
+        "A": "铜蓝蛋白升高",
+        "B": "NADPH 与还原型谷胱甘肽（G-SH）减少",
+        "C": "血尿酸急剧升高",
+        "D": "尿苷合成障碍",
+        "E": "胆红素葡萄糖醛酸转移酶过度激活"
+      },
+      "answer": "B",
+      "explanation": "G-6-PD 催化生成 NADPH，维持红细胞内还原型谷胱甘肽（G-SH）水平以清除过氧化物；酶缺乏时氧化应激导致红细胞膜破裂溶血。",
+      "keyPoint": "蚕豆病溶血机制：G6PD↓→NADPH↓→G-SH↓"
+    },
+    {
+      "id": "gen_ch18_q018",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列药物中，G-6-PD 缺乏症（蚕豆病）患者应绝对禁用的是",
+      "options": {
+        "A": "维生素 C",
+        "B": "维生素 B6",
+        "C": "叶酸",
+        "D": "盐酸小檗碱片（黄连素）与伯氨喹啉",
+        "E": "生长激素"
+      },
+      "answer": "D",
+      "explanation": "蚕豆病禁用蚕豆及氧化性药物，包括氯喹、伯氨喹啉、磺胺类、呋喃类、维 K3/K4、非那西丁、氨基比林、盐酸小檗碱片（黄连素）及中药珍珠末/腊梅花/川连等。",
+      "keyPoint": "蚕豆病禁用黄连素、伯氨喹啉、磺胺类、维 K3/K4"
+    },
+    {
+      "id": "gen_ch18_q019",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "治疗肝豆状核变性（Wilson 病）最常用的金属螯合排铜药物是",
+      "options": {
+        "A": "D-青霉胺与曲恩汀",
+        "B": "考来烯胺",
+        "C": "别嘌呤醇",
+        "D": "苯巴比妥",
+        "E": "尿苷"
+      },
+      "answer": "A",
+      "explanation": "Wilson 病属 ATP7B 突变致铜蓝蛋白降低与铜蓄积，遵循“去其所余”原则，使用 D-青霉胺或曲恩汀螯合排铜。",
+      "keyPoint": "Wilson 病排铜螯合剂：D-青霉胺、曲恩汀"
+    },
+    {
+      "id": "gen_ch18_q020",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "原发性痛风与 Lesch-Nyhan 综合征患者使用别嘌呤醇或非布司他的药理机制是",
+      "options": {
+        "A": "螯合铜离子",
+        "B": "结合肠道胆汁酸",
+        "C": "抑制黄嘌呤氧化酶以减少尿酸生成",
+        "D": "诱导 UGT1A1 酶活性",
+        "E": "补充四氢生物蝶呤"
+      },
+      "answer": "C",
+      "explanation": "别嘌呤醇与非布司他均为黄嘌呤氧化酶抑制剂，通过阻断尿酸生成体现“去其所余”的代谢抑制策略。",
+      "keyPoint": "别嘌呤醇/非布司他：抑制黄嘌呤氧化酶降尿酸"
+    },
+    {
+      "id": "gen_ch18_q021",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "家族性高胆固醇血症口服考来烯胺（cholestyramine）的降脂机制是",
+      "options": {
+        "A": "直接溶解动脉斑块",
+        "B": "在肠道结合胆汁酸促其排泄",
+        "C": "抑制肝糖原分解",
+        "D": "补充 LDL 受体蛋白",
+        "E": "阻断 ApoB mRNA 翻译"
+      },
+      "answer": "B",
+      "explanation": "考来烯胺属促排泄剂，在肠道内结合胆汁酸促其随粪便排出，消耗胆固醇池从而降低血胆固醇水平。",
+      "keyPoint": "考来烯胺：促胆汁酸排泄（去其所余）"
+    },
+    {
+      "id": "gen_ch18_q022",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "遗传性乳清酸尿症患者遵循“补其所缺”原则，应补充的代谢底物/产物是",
+      "options": {
+        "A": "尿苷",
+        "B": "苯丙氨酸",
+        "C": "半乳糖",
+        "D": "尿酸",
+        "E": "铜蓝蛋白"
+      },
+      "answer": "A",
+      "explanation": "乳清酸尿症患者嘧啶从头合成途径障碍，补充尿苷可直接绕过酶缺陷恢复核酸合成并反馈抑制乳清酸堆积。",
+      "keyPoint": "乳清酸尿症补尿苷"
+    },
+    {
+      "id": "gen_ch18_q023",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "Gilbert 综合征（新生儿非溶血性高胆红素血症 I 型，UGT1A1 缺陷）临床常用的“酶诱导剂”是",
+      "options": {
+        "A": "氯喹",
+        "B": "苯巴比妥",
+        "C": "伊米苷酶",
+        "D": "胰岛素",
+        "E": "D-青霉胺"
+      },
+      "answer": "B",
+      "explanation": "苯巴比妥可诱导肝脏葡萄糖醛酸尿苷转移酶（UGT1A1）表达，加速胆红素结合与排泄，属于“酶疗法”中的酶诱导。",
+      "keyPoint": "Gilbert 综合征酶诱导剂：苯巴比妥"
+    },
+    {
+      "id": "gen_ch18_q024",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "Gaucher 病（戈谢病）采用的酶替代疗法（ERT）所补充的酶是",
+      "options": {
+        "A": "苯丙氨酸羟化酶",
+        "B": "黄嘌呤氧化酶",
+        "C": "β-葡萄糖苷酶（伊米苷酶）",
+        "D": "葡萄糖-6-磷酸脱氢酶",
+        "E": "腺苷脱氨酶"
+      },
+      "answer": "C",
+      "explanation": "Gaucher 病因溶酶体 β-葡萄糖苷酶缺乏致葡糖脑苷脂蓄积，使用重组伊米苷酶进行酶替代治疗。",
+      "keyPoint": "Gaucher 病 ERT：β-葡萄糖苷酶/伊米苷酶"
+    },
+    {
+      "id": "gen_ch18_q025",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列关于维生素疗法在遗传病中应用的配对，错误的是",
+      "options": {
+        "A": "叶酸 → 同型胱氨酸尿症（还原酶型）",
+        "B": "维生素 B6 → 胱硫醚合成酶缺乏型同型胱氨酸尿症",
+        "C": "生物素 → 混合型羧化酶缺乏症",
+        "D": "维生素 C → 线粒体基因突变心肌病",
+        "E": "维生素 K3/K4 → G-6-PD 缺乏症"
+      },
+      "answer": "E",
+      "explanation": "维生素 K3/K4 是氧化性物质，可诱发 G-6-PD 缺乏症（蚕豆病）急性溶血，属于绝对禁用而非治疗。",
+      "keyPoint": "蚕豆病禁用维 K3/K4；生物素治混合型羧化酶缺乏"
+    },
+    {
+      "id": "gen_ch18_q026",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列哪种治疗属于典型的“症状前药物治疗”",
+      "options": {
+        "A": "新生儿先天性甲减早期补充 T4",
+        "B": "晚期 Huntington 病镇静治疗",
+        "C": "成人痛风急性发作期止痛",
+        "D": "重型 β 地贫终末期脾切除",
+        "E": "唇裂患儿出生后 3 个月手术修补"
+      },
+      "answer": "A",
+      "explanation": "新生儿筛查发现先天性甲状腺功能减退后，在临床症状出现前即早期补充左甲状腺素（T4），可完全预防呆小症。",
+      "keyPoint": "新生儿甲减补 T4：经典症状前药物治疗"
+    },
+    {
+      "id": "gen_ch18_q027",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "1990 年 9 月 14 日，W. French Anderson 团队实施人类历史上首例临床基因治疗试验针对的疾病是",
+      "options": {
+        "A": "囊性纤维化（CF）",
+        "B": "ADA-SCID",
+        "C": "镰状细胞病（SCD）",
+        "D": "B 型血友病",
+        "E": "DMD 肌营养不良"
+      },
+      "answer": "B",
+      "explanation": "1990 年 Anderson 首次对 4 岁 ADA-SCID 女孩（Ashanti DeSilva）实施改造 MoMLV 病毒转导 T 细胞的基因治疗。",
+      "keyPoint": "人类首例基因治疗疾病：ADA-SCID（1990）"
+    },
+    {
+      "id": "gen_ch18_q028",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "从分子效果来看，下列哪项基因治疗策略最为理想",
+      "options": {
+        "A": "基因修复（gene repair）",
+        "B": "基因增强（gene augmentation）",
+        "C": "反义寡核苷酸封闭",
+        "D": "耐药基因导入",
+        "E": "姑息性代谢限制"
+      },
+      "answer": "A",
+      "explanation": "基因修复（含基因矫正与基因置换）直接原位修正或替换缺陷 DNA 序列，恢复基因正常结构和生理调控，最为理想。",
+      "keyPoint": "最理想的基因治疗策略：基因修复"
+    },
+    {
+      "id": "gen_ch18_q029",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于 CRISPR/Cas9 产生 DNA 双链断裂（DSB）后的修复通路，说法正确的是",
+      "options": {
+        "A": "NHEJ 需外源供体模板实现精确敲入",
+        "B": "HDR 常导致随机 Indel 从而敲除基因",
+        "C": "NHEJ 易产生小插入/缺失（Indel）导致基因敲除，HDR 借助供体模板实现精确修复",
+        "D": "两条通路均不会改变 DNA 序列",
+        "E": "CRISPR/Cas9 不产生 DSB"
+      },
+      "answer": "C",
+      "explanation": "CRISPR/Cas9 诱导 DSB 后：NHEJ（非同源末端连接）易错产生 Indel 实现敲除/失活；HDR（同源重组修复）需供体模板实现精确修复或敲入。",
+      "keyPoint": "CRISPR 修复通路：NHEJ 敲除 vs HDR 精确修复"
+    },
+    {
+      "id": "gen_ch18_q030",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "由刘如谦（David Liu）团队开发的碱基编辑（Base Editing）和先导编辑（Prime Editing）相较于传统 CRISPR/Cas9 的核心优势是",
+      "options": {
+        "A": "必须依赖大型腺病毒载体",
+        "B": "无需产生 DNA 双链断裂（DSB）",
+        "C": "只能在分裂期细胞中工作",
+        "D": "只能实现基因敲除而不能修复点突变",
+        "E": "仅适用于线粒体基因组"
+      },
+      "answer": "B",
+      "explanation": "碱基编辑（A→G / C→T）与先导编辑（全部 12 种点突变及小片段增删，且无需供体 DNA）均不制造 DNA 双链断裂（DSB），大幅降低大片段缺失与易位风险。",
+      "keyPoint": "BE 与 PE 共同优势：不产生 DSB"
+    },
+    {
+      "id": "gen_ch18_q031",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于“ZFN”与“TALEN”基因编辑核酸酶识别单元的描述，正确的是",
+      "options": {
+        "A": "ZFN 约 30 aa 识别 3 bp；TALEN 约 34 aa 识别 1 bp",
+        "B": "ZFN 依赖 sgRNA；TALEN 依赖逆转录酶",
+        "C": "二者均完全不会产生 DNA 双链断裂",
+        "D": "TALEN 源自人肝细胞核蛋白",
+        "E": "ZFN 仅识别 RNA 而不识别 DNA"
+      },
+      "answer": "A",
+      "explanation": "ZFN（锌指核酸酶+FokI）单个锌指约 30 个氨基酸识别 3 bp；TALEN 源自黄单胞菌，约 34 个氨基酸精确识别 1 bp。",
+      "keyPoint": "ZFN 30aa/3bp；TALEN 34aa/1bp"
+    },
+    {
+      "id": "gen_ch18_q032",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "治疗脊髓性肌萎缩症（SMA）的 ASO 药物 Spinraza（Nusinersen）的作用机制是",
+      "options": {
+        "A": "通过 AAV9 递送正常 SMN1 基因",
+        "B": "鞘内注射结合 SMN2 pre-mRNA 促外显子 7 保留以提高 SMN 蛋白水平",
+        "C": "敲除 BCL11A 增强子激活 HbF",
+        "D": "降解 ApoB mRNA 降低胆固醇",
+        "E": "抑制黄嘌呤氧化酶"
+      },
+      "answer": "B",
+      "explanation": "Spinraza 是反义寡核苷酸（ASO），靶向备用基因 SMN2 的 pre-mRNA 促进外显子 7 保留；而 Zolgensma 才是 AAV9-SMN1 基因增强药。",
+      "keyPoint": "Spinraza（ASO）：靶向 SMN2 促外显子 7 保留"
+    },
+    {
+      "id": "gen_ch18_q033",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "通过氢键结合双链 DNA 大沟的高嘌呤区域以抑制基因转录的寡核苷酸技术是",
+      "options": {
+        "A": "siRNA",
+        "B": "TFO（三链形成寡核苷酸）",
+        "C": "质粒 DNA",
+        "D": "先导编辑",
+        "E": "FokI 核酸酶"
+      },
+      "answer": "B",
+      "explanation": "三链形成寡核苷酸（TFO）特异识别并结合于双链 DNA 大沟的高嘌呤序列，阻断转录复合物结合，实现基因失活。",
+      "keyPoint": "TFO：结合双链 DNA 大沟高嘌呤区"
+    },
+    {
+      "id": "gen_ch18_q034",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "2018 年全球首个获批的 LNP-siRNA 药物靶向肝脏，当前制约 RNAi 疗法更广泛应用的最主要递送挑战是",
+      "options": {
+        "A": "无法在体外合成双链 RNA",
+        "B": "肝外组织（如肌肉、大脑）的靶向递送难题",
+        "C": "siRNA 只能激活而不能沉默基因",
+        "D": "RNAi 必须整合进宿主基因组",
+        "E": "RNAi 只能用于细菌"
+      },
+      "answer": "B",
+      "explanation": "LNP 极易被肝脏富集摄取，因此肝脏靶点最易成药，而向肝外器官（肌肉、中枢神经系统等）高效安全递送是当前 RNAi 药物的主要瓶颈。",
+      "keyPoint": "RNAi 最大挑战：肝外组织（肌肉/大脑）递送"
+    },
+    {
+      "id": "gen_ch18_q035",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "肿瘤基因治疗中的“自杀基因”疗法能杀伤周围未转导肿瘤细胞的现象称为",
+      "options": {
+        "A": "延迟显性效应",
+        "B": "旁观者效应（bystander effect）",
+        "C": "阈值效应",
+        "D": "显性负效应",
+        "E": "瓶颈效应"
+      },
+      "answer": "B",
+      "explanation": "自杀基因编码的酶将无毒前药（pro-drug）转化为高毒代谢物，后者可通过间隙连接扩散杀伤邻近未转导的肿瘤细胞，称旁观者效应。",
+      "keyPoint": "自杀基因疗法经典机制：前药+旁观者效应"
+    },
+    {
+      "id": "gen_ch18_q036",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列病毒载体中，基因包装容量最大的是",
+      "options": {
+        "A": "腺相关病毒（AAV）",
+        "B": "反转录病毒",
+        "C": "慢病毒",
+        "D": "腺病毒（Adenovirus）",
+        "E": "噬菌体单链 DNA"
+      },
+      "answer": "D",
+      "explanation": "四大病毒载体容量：腺病毒 30–35 kb > 慢病毒 ~8 kb ≈ 反转录病毒 7–8 kb > AAV <5 kb。",
+      "keyPoint": "包装容量最大：腺病毒（30–35 kb）"
+    },
+    {
+      "id": "gen_ch18_q037",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于腺相关病毒（AAV/rAAV）作为基因治疗载体的特征，错误的是",
+      "options": {
+        "A": "属于单链 DNA（ssDNA）无包膜病毒",
+        "B": "免疫原性低，安全性较腺病毒高",
+        "C": "可感染分裂期与非分裂期细胞",
+        "D": "不整合入宿主基因组，以环状游离体长期稳定表达",
+        "E": "包装容量可达 30 kb 以上"
+      },
+      "answer": "E",
+      "explanation": "AAV 的主要局限在于包装容量小（<5 kb），难以装载大型致病基因（如 DMD 基因）。",
+      "keyPoint": "AAV 特征：ssDNA、不整合、免疫原性低、容量 <5 kb"
+    },
+    {
+      "id": "gen_ch18_q038",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "四大病毒载体中，唯一严格依赖靶细胞处于分裂期才能有效整合转导的是",
+      "options": {
+        "A": "腺病毒",
+        "B": "腺相关病毒（AAV）",
+        "C": "反转录病毒（Retrovirus）",
+        "D": "慢病毒（Lentivirus）",
+        "E": "单纯疱疹病毒"
+      },
+      "answer": "C",
+      "explanation": "传统反转录病毒需等待靶细胞有丝分裂时核膜破裂方能进入整合；慢病毒（由 HIV-1 改造）可主动入核感染非分裂期/G1 期细胞。",
+      "keyPoint": "反转录病毒需细胞分裂；慢病毒可感染非分裂细胞"
+    },
+    {
+      "id": "gen_ch18_q039",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列哪项病毒载体最常用于制备 CAR-T 细胞、治疗 ALD 及 β 地中海贫血（Zynteglo）",
+      "options": {
+        "A": "慢病毒（Lentivirus）",
+        "B": "传统腺病毒",
+        "C": "AAV1",
+        "D": "裸露质粒 DNA",
+        "E": "烟草花叶病毒"
+      },
+      "answer": "A",
+      "explanation": "慢病毒可稳定整合且能高效感染非分裂/G1 期造血干细胞与 T 细胞，是 CAR-T、ALD（2009 首次成功）和 Zynteglo 的主力载体。",
+      "keyPoint": "CAR-T、ALD、Zynteglo 核心载体：慢病毒"
+    },
+    {
+      "id": "gen_ch18_q040",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "2024 年 *Cell* 报道的新型非病毒基因递送载体“PLV（蛋白脂质载体）”的突出优点是",
+      "options": {
+        "A": "必须依赖 HIV 毒力蛋白",
+        "B": "将 FAST 病毒融合蛋白整合到脂质体中，具有低免疫原性和高耐受性",
+        "C": "会引起强烈的细胞因子风暴",
+        "D": "只能整合进生殖细胞",
+        "E": "包装容量小于 100 bp"
+      },
+      "answer": "B",
+      "explanation": "PLV 通过在脂质体中整合 FAST 病毒融合蛋白，兼顾较高递送效率与低免疫原性、高耐受性。",
+      "keyPoint": "PLV（Cell 2024）：FAST 蛋白+脂质体，低免疫原性"
+    },
+    {
+      "id": "gen_ch18_q041",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "相比于 *in vivo*（直接活体）基因转移，*ex vivo*（回体）转移的主要优点是",
+      "options": {
+        "A": "操作更简便、成本更低",
+        "B": "无需体外细胞培养",
+        "C": "可在体外筛选验证后再回输，安全性与疗效更好",
+        "D": "完全不用载体",
+        "E": "可一次性治疗所有实体瘤转移灶"
+      },
+      "answer": "C",
+      "explanation": "ex vivo 在体外完成转导与筛选质控后再回输患者体内，安全性高、转导效果可控，但步骤多、技术复杂。",
+      "keyPoint": "ex vivo 优点：体外筛选更安全高效"
+    },
+    {
+      "id": "gen_ch18_q042",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列哪项基因转移方法属于“化学法”",
+      "options": {
+        "A": "电穿孔法",
+        "B": "基因枪（微粒子轰击）",
+        "C": "直接显微注射",
+        "D": "磷酸钙沉淀与脂质体膜融合",
+        "E": "慢病毒转染"
+      },
+      "answer": "D",
+      "explanation": "物理法：直接注射、电穿孔、基因枪；化学法：磷酸钙沉淀、脂质体膜融合、受体载体转移；生物法：病毒转染。",
+      "keyPoint": "基因转移三法区分：物理/化学/生物"
+    },
+    {
+      "id": "gen_ch18_q043",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "目前临床基因治疗被允许且主要选择的靶细胞类型是",
+      "options": {
+        "A": "早期受精卵",
+        "B": "精子与卵母细胞",
+        "C": "体细胞（如造血干细胞、肝细胞、肌细胞等）",
+        "D": "囊胚内细胞团",
+        "E": "原始生殖细胞"
+      },
+      "answer": "C",
+      "explanation": "体细胞基因治疗不影响后代基因库，是目前临床允许的唯一主要靶细胞；生殖细胞及早期胚胎编辑属伦理与法律禁区。",
+      "keyPoint": "基因治疗靶细胞仅限体细胞，严禁生殖细胞/胚胎"
+    },
+    {
+      "id": "gen_ch18_q044",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "世界上第一个获批上市的基因治疗药物是",
+      "options": {
+        "A": "Strimvelis",
+        "B": "Glybera",
+        "C": "重组人 p53 腺病毒注射液（今又生 Gendicine）",
+        "D": "Zolgensma",
+        "E": "CASGEVY"
+      },
+      "answer": "C",
+      "explanation": "中国于 2003/2004 年批准的重组人 p53 腺病毒注射液（今又生 Gendicine）是全球首款获批上市的基因治疗药物；Glybera 为西方首款（2012）。",
+      "keyPoint": "世界首款上市基因药：中国今又生 Gendicine（p53 腺病毒）"
+    },
+    {
+      "id": "gen_ch18_q045",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "2023 年 12 月 FDA 批准的全球首款 CRISPR 基因编辑药物 CASGEVY 治疗镰状细胞病的分子机制是",
+      "options": {
+        "A": "直接用腺病毒补充正常 α-珠蛋白基因",
+        "B": "敲除 BCL11A 红系增强子，重新激活胎儿血红蛋白（HbF）表达",
+        "C": "补充伊米苷酶",
+        "D": "鞘内注射 ASO 促外显子 7 保留",
+        "E": "抑制 CCR5 受体"
+      },
+      "answer": "B",
+      "explanation": "CASGEVY 通过 CRISPR/Cas9 离体敲除造血干细胞中 BCL11A 的红系增强子，解除对 γ-珠蛋白的抑制，重激活 HbF 补偿缺陷的成人 HbA/HbS。",
+      "keyPoint": "CASGEVY 机制：敲除 BCL11A 增强子重激活 HbF"
+    },
+    {
+      "id": "gen_ch18_q046",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "关于西方首款获批基因治疗药物 Glybera 的叙述，正确的是",
+      "options": {
+        "A": "载体为慢病毒",
+        "B": "适应证为脂蛋白脂肪酶缺乏症（LPLD），采用 AAV1 肌肉注射，2017 年已退市",
+        "C": "目前仍是治疗血友病 B 的首选药",
+        "D": "属于口服小分子药",
+        "E": "用于治疗视网膜营养不良"
+      },
+      "answer": "B",
+      "explanation": "Glybera 针对罕见病 LPLD，使用 AAV1 载体肌肉注射，因定价极高及患者稀少于 2017 年退市。",
+      "keyPoint": "Glybera：AAV1 治 LPLD，2017 年退市"
+    },
+    {
+      "id": "gen_ch18_q047",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "下列哪项药物与适应证的匹配是错误的",
+      "options": {
+        "A": "Luxturna → RPE65 相关视网膜营养不良",
+        "B": "Hemgenix → B 型血友病",
+        "C": "Zynteglo → β 地中海贫血",
+        "D": "Kymriah → 急性淋巴细胞白血病（CAR-T）",
+        "E": "Zolgensma → 镰状细胞病"
+      },
+      "answer": "E",
+      "explanation": "Zolgensma 是 AAV9-SMN1 基因增强药物，用于治疗脊髓性肌萎缩症（SMA），而非镰状细胞病。",
+      "keyPoint": "Zolgensma 治 SMA（AAV9-SMN1）"
+    },
+    {
+      "id": "gen_ch18_q048",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "在 HIV 基因治疗的宿主细胞修饰策略中，核心编辑靶点基因是",
+      "options": {
+        "A": "ATP7B",
+        "B": "CCR5",
+        "C": "CFTR",
+        "D": "PAH",
+        "E": "UGT1A1"
+      },
+      "answer": "B",
+      "explanation": "CCR5 是 HIV 入侵 T 细胞的关键共受体，编辑 CCR5 可赋予细胞对 HIV 感染的抵抗力（如邓宏魁 2019 NEJM 研究及 CCR5Δ32/Δ32 治愈病例）。",
+      "keyPoint": "HIV 宿主基因编辑靶点：CCR5"
+    },
+    {
+      "id": "gen_ch18_q049",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "1999 年首例基因治疗死亡案例 Jesse Gelsinger 的死因是",
+      "options": {
+        "A": "反转录病毒随机整合诱发白血病",
+        "B": "CRISPR 脱靶导致染色体断裂",
+        "C": "注射腺病毒载体引发严重细胞因子风暴及多器官衰竭",
+        "D": "误服蚕豆发生急性溶血",
+        "E": "使用 D-青霉胺发生重度过敏"
+      },
+      "answer": "C",
+      "explanation": "OTC 缺乏症患者 Jesse Gelsinger 接受“空”腺病毒载体注射后触发强烈免疫反应与细胞因子风暴，多器官衰竭死亡。",
+      "keyPoint": "1999 Jesse Gelsinger：OTC/腺病毒/细胞因子风暴"
+    },
+    {
+      "id": "gen_ch18_q050",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "2003 年 SCID-X1 基因治疗临床试验中，导致 4/9 患儿在 31–68 个月后发生 T 细胞白血病的根本原因是",
+      "options": {
+        "A": "腺病毒载体高免疫原性",
+        "B": "反转录病毒载体随机整合激活宿主原癌基因",
+        "C": "质粒转染效率过高",
+        "D": "患者同时患有唐氏综合征",
+        "E": "长期口服考来烯胺"
+      },
+      "answer": "B",
+      "explanation": "反转录病毒载体整合进宿主基因组时插入原癌基因附近并异常激活其表达，诱发插入突变致癌（T 细胞白血病）。",
+      "keyPoint": "2003 SCID-X1：反转录病毒随机整合致白血病"
+    },
+    {
+      "id": "gen_ch18_q051",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "根据我国《人胚胎干细胞研究伦理指导原则》（2003），人胚胎体外培养时间不得超过",
+      "options": {
+        "A": "3 天",
+        "B": "7 天",
+        "C": "14 天",
+        "D": "28 天",
+        "E": "40 周"
+      },
+      "answer": "C",
+      "explanation": "“14 天规则”是我国及国际普遍遵循的胚胎研究伦理红线，即人胚胎体外培养不得超过 14 天。",
+      "keyPoint": "《人胚胎干细胞研究伦理指导原则》：体外培养 ≤14 天"
+    },
+    {
+      "id": "gen_ch18_q052",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "choice",
+      "isMultiple": false,
+      "stem": "《中华人民共和国刑法修正案（十一）》（2021-03-01 施行）新增第 336 条之一“非法植入基因编辑、克隆胚胎罪”，情节特别严重的法定刑期为",
+      "options": {
+        "A": "拘役",
+        "B": "3 年以下有期徒刑",
+        "C": "3 年以上 7 年以下有期徒刑，并处罚金",
+        "D": "无期徒刑",
+        "E": "仅行政罚款不追究刑责"
+      },
+      "answer": "C",
+      "explanation": "刑法第 336 条之一规定：情节严重处 3 年以下有期徒刑或拘役并处罚金；情节特别严重处 3 年以上 7 年以下有期徒刑并处罚金。",
+      "keyPoint": "刑法第 336 条之一：情节严重 ≤3 年，特别严重 3–7 年"
+    },
+    {
+      "id": "gen_ch18_q053",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "blank",
+      "stem": "【指征/要点速背】遗传病个性化治疗包含 3 个层次：① 不同的遗传病由不同的基因突变导致；② 同一种遗传病，不同个体 ______ 不同；③ 同一个基因，不同 ______ 有不同治疗策略。",
+      "blanks": [
+        "缺陷基因",
+        "突变类型"
+      ],
+      "explanation": "以 PKU（PAH 98% vs BH4 2%）及 CFTR（无义/折叠/门控三类突变对应三种小分子策略）为代表。",
+      "keyPoint": "个性化治疗 3 层次"
+    },
+    {
+      "id": "gen_ch18_q054",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "blank",
+      "stem": "【指征/要点速背】PKU 患儿饮食治疗的黄金时期为出生后 ______ 天内，至少需维持至 ______ 岁，常用低苯丙氨酸蛋白替代物为酪蛋白糖巨肽（GMP）。",
+      "blanks": [
+        "10",
+        "6"
+      ],
+      "explanation": "早期启动可避免严重智力迟钝，但部分学习障碍与行为紊乱仍难完全避免。",
+      "keyPoint": "PKU 饮食治疗时间窗"
+    },
+    {
+      "id": "gen_ch18_q055",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "blank",
+      "stem": "【指征/要点速背】遗传病疗效长期评估的 3 类局限包括：① 早期好、长期欠佳（如 PKU）；② 早期好、长期出现其他器官问题（如半乳糖血症女婴发生 ______ 、胱氨酸病发生 ______ ）；③ 长期用药副作用。",
+      "blanks": [
+        "卵巢功能早衰",
+        "肾衰竭"
+      ],
+      "explanation": "除疾病自身长期演变外，还需警惕地贫铁过量、血友病中和抗体及 Wilson 病 D-青霉胺毒性。",
+      "keyPoint": "长期疗效评估 3 局限"
+    },
+    {
+      "id": "gen_ch18_q056",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "blank",
+      "stem": "【指征/要点速背】沿中心法则，遗传病的五大治疗策略依次为：DNA 水平修饰改善、______ 、蛋白质功能改善、______ 及临床内外科与心理治疗。",
+      "blanks": [
+        "转录表达调控",
+        "代谢水平底物/产物控制"
+      ],
+      "explanation": "五个层级从基因源头直达临床表型。",
+      "keyPoint": "五大治疗策略层级"
+    },
+    {
+      "id": "gen_ch18_q057",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "blank",
+      "stem": "【指征/要点速背】器官移植因能为受体提供正常基因产物又称同种异体移植或 ______ 。1954 年 ______ 完成首例成功肾移植，1956 年 ______ 完成首例骨髓移植。",
+      "blanks": [
+        "酶移植",
+        "Joseph E. Murray",
+        "E. Donnall Thomas"
+      ],
+      "explanation": "Murray 与 Thomas 分享 1990 年诺贝尔生理学或医学奖。",
+      "keyPoint": "器官移植别名与诺奖里程碑"
+    },
+    {
+      "id": "gen_ch18_q058",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "blank",
+      "stem": "【指征/要点速背】国家卫健委于 2025 年 6 月 28 日发文（国卫办医政函〔2025〕281 号），明确禁止 ______ 用于 ______ 治疗。",
+      "blanks": [
+        "空肠回肠吻合术",
+        "2 型糖尿病"
+      ],
+      "explanation": "回肠-空肠旁路术历史上曾用于高脂蛋白血症 IIa 型，因并发症多已于 80 年代淘汰。",
+      "keyPoint": "2025 空肠回肠吻合术禁令"
+    },
+    {
+      "id": "gen_ch18_q059",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "blank",
+      "stem": "【指征/要点速背】遗传病药物与饮食治疗的四大经典原则为：禁其所忌、______ 、补其所缺、______ 。",
+      "blanks": [
+        "去其所余",
+        "酶疗法"
+      ],
+      "explanation": "辅以维生素疗法（叶酸、B6、生物素、维 C 等）。",
+      "keyPoint": "药物与饮食治疗四大原则"
+    },
+    {
+      "id": "gen_ch18_q060",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "blank",
+      "stem": "【指征/要点速背】G-6-PD 缺乏症（蚕豆病）的第一命名人是 ______ ；缺乏 G-6-PD 会使 ______ 和还原型谷胱甘肽（G-SH）生成减少，导致红细胞易受氧化损伤。",
+      "blanks": [
+        "杜顺德",
+        "NADPH"
+      ],
+      "explanation": "杜传书等著《蚕豆病》，患者须禁食蚕豆及禁用氯喹、伯氨喹啉、磺胺类、维 K3/K4、黄连素等氧化性药物。",
+      "keyPoint": "蚕豆病命名人与生化机制"
+    },
+    {
+      "id": "gen_ch18_q061",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "blank",
+      "stem": "【指征/要点速背】治疗原发性痛风和 Lesch-Nyhan 综合征时，常用黄嘌呤氧化酶抑制剂 ______ 或 ______ 减少尿酸生成。",
+      "blanks": [
+        "别嘌呤醇",
+        "非布司他"
+      ],
+      "explanation": "属于药物治疗中的“去其所余（代谢抑制剂）”原则。",
+      "keyPoint": "痛风与 Lesch-Nyhan 常用抑制剂"
+    },
+    {
+      "id": "gen_ch18_q062",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "blank",
+      "stem": "【指征/要点速背】治疗 Gilbert 综合征常用的酶诱导剂是 ______ ；治疗遗传性乳清酸尿症补充的代谢产物是 ______ 。",
+      "blanks": [
+        "苯巴比妥",
+        "尿苷"
+      ],
+      "explanation": "分别体现“酶疗法（酶诱导）”与“补其所缺”原则。",
+      "keyPoint": "Gilbert 综合征与乳清酸尿症代表用药"
+    },
+    {
+      "id": "gen_ch18_q063",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "blank",
+      "stem": "【高频名解】基因治疗是指运用遗传操作技术，纠正或替代细胞中的 ______ ，或对其表达进行干预，实行功能恢复、替代或补偿，从而治疗 ______ 疾病的方法。",
+      "blanks": [
+        "缺陷基因",
+        "遗传性或获得性"
+      ],
+      "explanation": "完整定义须强调既可用于遗传病，也可用于肿瘤、HIV 等获得性疾病。",
+      "keyPoint": "基因治疗标准定义"
+    },
+    {
+      "id": "gen_ch18_q064",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "blank",
+      "stem": "【指征/要点速背】基因治疗的四大核心策略包括：______ （最理想）、______ 、基因失活和其他策略。",
+      "blanks": [
+        "基因修复",
+        "基因增强"
+      ],
+      "explanation": "其他策略含自杀基因、免疫基因治疗（CAR-T）、野生型 TP53 抑制及耐药基因治疗。",
+      "keyPoint": "基因治疗四大策略"
+    },
+    {
+      "id": "gen_ch18_q065",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "blank",
+      "stem": "【指征/要点速背】CRISPR/Cas9 引起 DNA 双链断裂后，______ 通路易产生小插入缺失导致基因敲除；______ 通路依赖外源供体模板实现精确修复或敲入。",
+      "blanks": [
+        "NHEJ",
+        "HDR"
+      ],
+      "explanation": "2020 年诺贝尔化学奖授予 Charpentier 与 Doudna，华裔科学家张锋与刘如谦（David Liu）贡献卓著。",
+      "keyPoint": "CRISPR/Cas9 两大修复通路"
+    },
+    {
+      "id": "gen_ch18_q066",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "blank",
+      "stem": "【指征/要点速背】先导编辑（Prime Editing）的特点是不产生 ______ 且无需 ______ ，可实现全部 ______ 种点突变及小片段插入/缺失。",
+      "blanks": [
+        "DSB（双链断裂）",
+        "供体 DNA",
+        "12"
+      ],
+      "explanation": "由刘如谦团队开发，显著提升单碱基及小片段精确编辑安全性。",
+      "keyPoint": "先导编辑三大特征"
+    },
+    {
+      "id": "gen_ch18_q067",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "blank",
+      "stem": "【指征/要点速背】病毒载体中，包装容量最大的是 ______ （30–35 kb），包装容量最小的是 ______ （<5 kb）；可感染非分裂细胞且整合入宿主基因组的是 ______ 。",
+      "blanks": [
+        "腺病毒",
+        "腺相关病毒（AAV）",
+        "慢病毒"
+      ],
+      "explanation": "反转录病毒同样整合宿主，但仅感染分裂期细胞。",
+      "keyPoint": "病毒载体关键参数"
+    },
+    {
+      "id": "gen_ch18_q068",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "blank",
+      "stem": "【指征/要点速背】基因转移的三大方法是物理法、化学法和生物法；其中电穿孔和基因枪属于 ______ ，脂质体膜融合和磷酸钙沉淀属于 ______ 。",
+      "blanks": [
+        "物理法",
+        "化学法"
+      ],
+      "explanation": "生物法即病毒转染。",
+      "keyPoint": "基因转移三法归类"
+    },
+    {
+      "id": "gen_ch18_q069",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "blank",
+      "stem": "【指征/要点速背】适于基因治疗的必备 6 条件包括：选择合适疾病、掌握分子缺陷本质、正常基因已 ______ 、克隆基因能有效 ______ 、表达能有效调节以及有可用的 ______ 。",
+      "blanks": [
+        "克隆",
+        "表达",
+        "动物模型"
+      ],
+      "explanation": "开展前还须评估人群发病率、危害性、对家庭社会影响及其他疗法可用性。",
+      "keyPoint": "基因治疗必备 6 条件"
+    },
+    {
+      "id": "gen_ch18_q070",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "blank",
+      "stem": "【指征/要点速背】我国《刑法修正案（十一）》（2021-03-01 施行）新增第 336 条之一“ ______ ”，情节严重处 3 年以下有期徒刑或拘役并处罚金，情节特别严重处 ______ 有期徒刑并处罚金。",
+      "blanks": [
+        "非法植入基因编辑、克隆胚胎罪",
+        "3 年以上 7 年以下"
+      ],
+      "explanation": "体现国家对生殖系与胚胎基因编辑临床滥用的严格刑法红线。",
+      "keyPoint": "刑法第 336 条之一核心内容"
+    },
+    {
+      "id": "gen_ch18_q071",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "case",
+      "stem": "【高频简答/论述】请论述遗传病“个性化治疗”的三个层次，并举例说明；同时简述遗传病疗效长期评估的三类局限。",
+      "subQuestions": [
+        "1. 列出个性化治疗的 3 个层次并各举 1 个经典疾病/基因例证。",
+        "2. 列出长期疗效评估的 3 类局限并各举 1 个临床实例。"
+      ],
+      "explanation": "一、个性化治疗 3 层次：\n1. 不同遗传病由不同基因突变导致（单基因/多基因/染色体病策略各异）；\n2. 同一种遗传病，不同个体缺陷基因不同（基因座异质性）：如 PKU（PAH 98% vs BH4 合成障碍 2%）、OCA1-4（TYR/OCA2/TYRP1/MATP）；\n3. 同一个基因，不同突变类型采用不同治疗策略（等位基因异质性）：如 CFTR——Class I 无义突变（G542X）用通读小分子；Class II 折叠/运输缺陷（ΔF508）用校正剂 lumacaftor；Class III/IV 门控/传导缺陷（G551D/R117H）用增强剂 ivacaftor。\n二、疗效长期评估 3 类局限：\n1. 早期好、长期欠佳：PKU 出生 10 天内饮食治疗可防智力迟钝，但学习障碍与行为紊乱仍难完全避免；\n2. 早期好、长期出现其他器官问题：半乳糖血症女婴长期卵巢功能早衰、胱氨酸病长期肾衰竭；\n3. 长期用药副作用：地贫输血铁过量、血友病凝血因子中和抗体、Wilson 病 D-青霉胺毒性。",
+      "keyPoint": "个性化治疗 3 层次 + 长期评估 3 局限"
+    },
+    {
+      "id": "gen_ch18_q072",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "case",
+      "stem": "【高频简答/论述】请简述遗传病药物和饮食治疗的四大经典原则（及维生素疗法），并为每项原则列出至少 2 个代表疾病或用药。",
+      "subQuestions": [
+        "1. 阐明“禁其所忌”与“去其所余”的机制及代表疾病/药物。",
+        "2. 阐明“补其所缺”“酶疗法”与“维生素疗法”的机制及代表疾病/药物。"
+      ],
+      "explanation": "1. 禁其所忌：限制缺陷酶的底物摄入——PKU（低苯丙氨酸/GMP 饮食，10 天内至 6 岁）、半乳糖血症（禁乳糖）、G-6-PD 缺乏症（禁蚕豆及伯氨喹啉、磺胺、维 K3/K4、黄连素等氧化性药物）。\n2. 去其所余：清除过量毒性代谢物——螯合剂（Wilson 病用 D-青霉胺/曲恩汀，地贫除铁）；促排泄剂（家族性高胆固醇血症用考来烯胺）；代谢抑制剂（痛风/Lesch-Nyhan 用别嘌呤醇/非布司他）；血浆置换（重症高胆固醇血症）；平衡清除（LSD）。\n3. 补其所缺：补充缺乏产物/激素/蛋白——乳清酸尿症（尿苷）、垂体性侏儒（生长激素）、新生儿甲减（T4）、无丙种球蛋白血症（丙种球蛋白）、1 型糖尿病（胰岛素）。\n4. 酶疗法：酶诱导（Gilbert 综合征用苯巴比妥诱导 UGT1A1）；酶替代（Gaucher 病用伊米苷酶、PKU 用 Palynziq）。\n5. 维生素疗法：叶酸/B6（同型胱氨酸尿症）、生物素（混合型羧化酶缺乏症）、维 C（线粒体心肌病）。",
+      "keyPoint": "药物与饮食治疗四大原则全覆盖"
+    },
+    {
+      "id": "gen_ch18_q073",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "case",
+      "stem": "【高频简答/论述】请系统简述基因治疗的四大核心策略，重点说明各策略的分子机制、适用疾病类型及代表技术或药物。",
+      "subQuestions": [
+        "1. 说明基因修复（含 ZFN/TALEN/CRISPR/BE/PE）与基因增强。",
+        "2. 说明基因失活（ASO/TFO/RNAi/CRISPR）与其他策略（自杀基因/CAR-T/TP53/耐药基因）。"
+      ],
+      "explanation": "1. 基因修复（最理想）：原位修复或置换缺陷 DNA（矫正/置换）。工具包括 ZFN（30aa/3bp）、TALEN（34aa/1bp）、CRISPR/Cas9（NHEJ 敲除 / HDR 供体模板精确修复）、碱基编辑（无 DSB，A→G/C→T）和先导编辑（无 DSB 无供体 DNA，全部 12 种点突变+小片段增删）。\n2. 基因增强：导入外源正常基因补偿缺陷功能（隐性单基因病称 gene replacement，复杂病称 gene addition），如 ADA-SCID（Strimvelis）、SMA（AAV9-SMN1，Zolgensma）。\n3. 基因失活：抑制显性致病基因或有害基因表达——ASO（Spinraza 促 SMN2 外显子 7 保留、Mipomersen 降 ApoB）、TFO（结合双链 DNA 大沟高嘌呤区）、RNAi（LNP-siRNA，面临肝外递送挑战）、CRISPR-NHEJ 敲除（CASGEVY 敲除 BCL11A 增强子激活 HbF）。\n4. 其他策略：“自杀基因”+前药（具旁观者效应）、免疫基因治疗（细胞因子/CAR-T 如 Kymriah）、抑癌基因抑制（野生型 TP53）、化疗耐药基因导入。",
+      "keyPoint": "基因治疗四大策略完整采分点"
+    },
+    {
+      "id": "gen_ch18_q074",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "case",
+      "stem": "【高频简答/论述】请列表对比反转录病毒、慢病毒、腺病毒和腺相关病毒（AAV）四种基因治疗常用载体的核酸类型、容量、整合性、分裂需求及免疫原性。",
+      "subQuestions": [
+        "1. 准确区分整合型（反转录/慢病毒）与非整合型（腺病毒/AAV）。",
+        "2. 准确写出包装容量排序及各载体最主要局限或代表临床应用。"
+      ],
+      "explanation": "1. 反转录病毒：RNA，容量 7–8 kb，整合宿主（长期表达但有插入致癌风险），仅感染分裂细胞，免疫原性较低（早期 ADA-SCID、SCID-X1）。\n2. 慢病毒（HIV-1 改造）：RNA，容量 ~8 kb，整合宿主，可感染非分裂/G1 期细胞，免疫原性较低（CAR-T、ALD、Zynteglo）。\n3. 腺病毒：dsDNA，容量大（30–35 kb），不整合（短暂表达需重复给药），分裂/非分裂均可，免疫原性强（曾致 Jesse Gelsinger 死亡；代表药 Gendicine 重组 p53）。\n4. AAV/rAAV：ssDNA 无包膜，容量小（<5 kb），不整合（环状游离体长期稳定表达），分裂/非分裂均可，免疫原性低（Zolgensma、Luxturna、Hemgenix）。",
+      "keyPoint": "四大病毒载体综合对比"
+    },
+    {
+      "id": "gen_ch18_q075",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "case",
+      "stem": "【高频简答/论述】比较基因治疗中 ex vivo（回体转移）与 in vivo（直接活体转移）两种途径的流程与优缺点。",
+      "subQuestions": [
+        "1. 分别描述 ex vivo 与 in vivo 的基本流程。",
+        "2. 从安全性、疗效、操作难度与免疫风险四个维度进行对比。"
+      ],
+      "explanation": "1. ex vivo（回体转移）：取出患者靶细胞 → 体外培养、载体转染及筛选质控 → 回输患者体内。\n   - 优点：转导条件可控、筛选严格、脱靶与免疫风险相对低、疗效稳定；\n   - 缺点：步骤繁琐、技术复杂、周期长、费用高。\n2. in vivo（直接活体转移）：将携带目的基因的载体直接注射或输注至患者体内靶器官。\n   - 优点：操作简便、适合难以离体培养的组织（如脑、肝、视网膜、肌组织）；\n   - 缺点：疗效相对较短、易诱发免疫排斥与脱靶风险、整体安全性控制难度大。",
+      "keyPoint": "ex vivo vs in vivo 优缺点对比"
+    },
+    {
+      "id": "gen_ch18_q076",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "case",
+      "stem": "【临床病例分析】一名 14 岁男孩因“进行性手震颤、构音障碍及肝功能异常”就诊，查血清铜蓝蛋白明显降低，角膜可见 K-F 环，基因检测示 ATP7B 纯合突变，确诊肝豆状核变性（Wilson 病）。",
+      "subQuestions": [
+        "1. 该病在药物治疗中应遵循哪项经典原则？首选药物是什么？",
+        "2. 长期使用该药需警惕什么局限？若进展为终末期肝衰竭应采取何种外科手段？"
+      ],
+      "explanation": "1. 遵循药物治疗中的“去其所余”原则，使用金属螯合剂（首选 D-青霉胺，或曲恩汀）促进体内蓄积的铜离子经尿排出。\n2. 长期使用 D-青霉胺需警惕生殖/神经毒性及其他药物不良反应（体现长期疗效评估第 3 类局限）。\n3. 若内科治疗无效或进展至终末期肝衰竭，可行肝移植（属“酶移植/同种异体移植”，可提供正常 ATP7B 基因功能）。",
+      "keyPoint": "Wilson 病综合治疗决策"
+    },
+    {
+      "id": "gen_ch18_q077",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "case",
+      "stem": "【临床病例分析】一名 3 岁男童因“食新鲜蚕豆后 12 小时出现寒战、高热、酱油色尿及面色苍白”急诊入院，外周血提示急性溶血性贫血。",
+      "subQuestions": [
+        "1. 最可能的遗传病诊断及其核心发病生化机制是什么？",
+        "2. 请列举至少 5 种该患儿日后应绝对禁用的药物或食物，并说明该管理体现哪项治疗原则。"
+      ],
+      "explanation": "1. 诊断为 G-6-PD 缺乏症（蚕豆病）。生化机制：G-6-PD 缺乏 → NADPH 生成减少 → 还原型谷胱甘肽（G-SH）不足 → 红细胞难以清除过氧化物 → 氧化损伤致急性溶血。\n2. 禁忌食物/药物（禁其所忌原则）：蚕豆、抗疟药（氯喹、伯氨喹啉）、磺胺类、呋喃类、维生素 K3/K4、非那西丁、氨基比林、盐酸小檗碱片（黄连素）及中药珍珠末/腊梅花/川连等。",
+      "keyPoint": "蚕豆病急性溶血与禁忌管理"
+    },
+    {
+      "id": "gen_ch18_q078",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "case",
+      "stem": "【临床病例分析】一名 6 个月婴儿确诊为 1 型脊髓性肌萎缩症（SMA，SMN1 纯合缺失）。家属咨询目前国际已获批的两类核酸/基因治疗药物 Spinraza（Nusinersen）与 Zolgensma。",
+      "subQuestions": [
+        "1. 请分别说明这两种药物的分子类型、载体/给药特点及核心作用机制。",
+        "2. 二者分别属于基因治疗的哪一大策略？"
+      ],
+      "explanation": "1. Spinraza（Nusinersen，2017）：属于反义寡核苷酸（ASO），经鞘内注射直接结合备用基因 SMN2 的 pre-mRNA，促进外显子 7 保留，从而提高全长 SMN 蛋白水平。\n   Zolgensma（2019）：属于 AAV9 病毒载体包裹的正常 SMN1 基因药物（gene replacement/augmentation），直接将功能性 SMN1 基因递送至运动神经元。\n2. 策略归属：Spinraza 属于调控 RNA 剪接/表达干预策略（广义寡核苷酸/基因表达调控）；Zolgensma 属于经典的基因增强（gene augmentation）策略。",
+      "keyPoint": "SMA 双药对比：Spinraza vs Zolgensma"
+    },
+    {
+      "id": "gen_ch18_q079",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "case",
+      "stem": "【高频简答/论述】请结合历史经典事件，论述基因治疗面临的三大安全性问题、伦理法律红线及现实可负担性挑战。",
+      "subQuestions": [
+        "1. 列出三大生物安全风险及对应警示事件（1999 与 2003）。",
+        "2. 说明我国胚胎研究时限、相关刑法条文及全球可负担性困境。"
+      ],
+      "explanation": "1. 三大安全性问题：\n   - 载体源性蛋白免疫反应：1999 年 OTC 患儿 Jesse Gelsinger 注射空腺病毒载体后引发细胞因子风暴及多器官衰竭死亡；\n   - 病毒载体随机整合致癌：2003 年 SCID-X1 反转录病毒治疗试验 31–68 个月后 4/9 患儿发生 T 细胞白血病（原癌基因激活）；\n   - 基因编辑脱靶效应：非靶序列误切造成意外突变或染色体异常。\n2. 伦理与法律红线：\n   - 仅限体细胞，生殖细胞与早期胚胎编辑为禁区（如 2018 贺建奎事件引发强烈谴责）；\n   - 《人胚胎干细胞研究伦理指导原则》（2003）：体外培养 ≤14 天；\n   - 《刑法修正案（十一）》（2021-03-01 施行）第 336 条之一“非法植入基因编辑、克隆胚胎罪”（严重 ≤3 年，特别严重 3–7 年）；\n   - 《人类遗传资源管理条例》（2019-07-01 施行）。\n3. 可负担性挑战：Strimvelis（60 万欧元）、Zolgensma（210 万美元）、Zynteglo（280 万美元）、Hemgenix（350 万美元）、CASGEVY（初上市约 220 万美元，Nature 2024 提及部分 CGT 定价超 400 万美元）等天价药制约全球公平可及。",
+      "keyPoint": "基因治疗安全、伦理法规与可负担性"
+    },
+    {
+      "id": "gen_ch18_q080",
+      "chapterId": "ch_gen_18_therapy",
+      "type": "case",
+      "stem": "【高频简答/论述】某研究团队拟针对一种罕见遗传病启动基因治疗研发，请列出适于基因治疗的必备 6 条件与开展前价值评估的 4 要素。",
+      "subQuestions": [
+        "1. 完整列出必备 6 条件。",
+        "2. 完整列出价值评估的 4 要素。"
+      ],
+      "explanation": "一、必备 6 条件：\n1. 选择合适的疾病；2. 掌握分子缺陷本质；3. 治疗/正常基因已被克隆；4. 克隆基因能在靶细胞内有效表达；5. 表达受到有效调节；6. 具有可用的动物模型。\n二、价值评估 4 要素：\n1. 人群发病率；2. 疾病危害性；3. 对家庭和社会的影响；4. 其他现有疗法的可用性。",
+      "keyPoint": "基因治疗必备 6 条件与评估 4 要素"
+    }
+  ]
+}

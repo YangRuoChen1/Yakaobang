@@ -1,7 +1,59 @@
 {
-  "version": 1797692289297,
-  "generatedAt": "2026-12-19T14:58:09.297Z",
+  "version": 1798445926218,
+  "generatedAt": "2026-12-28T08:18:46.218Z",
   "entries": [
+    {
+      "file": "大三上/中医学/tcm_ch01_daolun_test.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_中医学",
+      "subjectName": "中医学",
+      "chapterId": "ch_tcm_01",
+      "chapterName": "第一章 导论",
+      "order": 1,
+      "questionTypes": [
+        "单选题",
+        "名词解释",
+        "填空题",
+        "简答题"
+      ]
+    },
+    {
+      "file": "大三上/中医学/tcm_ch02_zangxiang_test.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_中医学",
+      "subjectName": "中医学",
+      "chapterId": "ch_tcm_02",
+      "chapterName": "第二章 藏象学说",
+      "order": 2,
+      "questionTypes": [
+        "单选题",
+        "名词解释",
+        "填空题",
+        "简答题",
+        "论述题",
+        "病例分析",
+        "多选题"
+      ]
+    },
+    {
+      "file": "大三上/中医学/tcm_ch03_bingyinbingji_test.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_中医学",
+      "subjectName": "中医学",
+      "chapterId": "ch_tcm_03",
+      "chapterName": "第三章 病因病机",
+      "order": 3,
+      "questionTypes": [
+        "单选题",
+        "名词解释",
+        "填空题",
+        "简答题",
+        "论述题"
+      ]
+    },
     {
       "file": "大三上/中医学/tcm_ch04_sizhen_test.json",
       "semesterId": "sem_大三上",
@@ -36,58 +88,6 @@
       ]
     },
     {
-      "file": "大三上/中医学/tcm_ch01_daolun_test.json",
-      "semesterId": "sem_大三上",
-      "semesterName": "大三上",
-      "subjectId": "sub_大三上_中医学",
-      "subjectName": "中医学",
-      "chapterId": "ch_tcm_01",
-      "chapterName": "第一章 导论",
-      "order": 1,
-      "questionTypes": [
-        "单选题",
-        "名词解释",
-        "填空题",
-        "简答题"
-      ]
-    },
-    {
-      "file": "大三上/中医学/tcm_ch03_bingyinbingji_test.json",
-      "semesterId": "sem_大三上",
-      "semesterName": "大三上",
-      "subjectId": "sub_大三上_中医学",
-      "subjectName": "中医学",
-      "chapterId": "ch_tcm_03",
-      "chapterName": "第三章 病因病机",
-      "order": 3,
-      "questionTypes": [
-        "单选题",
-        "名词解释",
-        "填空题",
-        "简答题",
-        "论述题"
-      ]
-    },
-    {
-      "file": "大三上/中医学/tcm_ch02_zangxiang_test.json",
-      "semesterId": "sem_大三上",
-      "semesterName": "大三上",
-      "subjectId": "sub_大三上_中医学",
-      "subjectName": "中医学",
-      "chapterId": "ch_tcm_02",
-      "chapterName": "第二章 藏象学说",
-      "order": 2,
-      "questionTypes": [
-        "单选题",
-        "名词解释",
-        "填空题",
-        "简答题",
-        "论述题",
-        "病例分析",
-        "多选题"
-      ]
-    },
-    {
       "file": "大三上/中医学/tcm_ch06_fangzhi_test.json",
       "semesterId": "sem_大三上",
       "semesterName": "大三上",
@@ -96,6 +96,40 @@
       "chapterId": "ch_tcm_06",
       "chapterName": "第六章 防治原则与治法",
       "order": 6,
+      "questionTypes": [
+        "单选题",
+        "多选题",
+        "名词解释",
+        "填空题",
+        "简答题"
+      ]
+    },
+    {
+      "file": "大三上/中医学/tcm_ch07_zhongyao_test.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_中医学",
+      "subjectName": "中医学",
+      "chapterId": "ch_tcm_07",
+      "chapterName": "第七章 中药",
+      "order": 7,
+      "questionTypes": [
+        "单选题",
+        "多选题",
+        "名词解释",
+        "填空题",
+        "简答题"
+      ]
+    },
+    {
+      "file": "大三上/中医学/tcm_ch08_fangji_test.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_中医学",
+      "subjectName": "中医学",
+      "chapterId": "ch_tcm_08",
+      "chapterName": "第八章 方剂",
+      "order": 8,
       "questionTypes": [
         "单选题",
         "多选题",
@@ -122,33 +156,162 @@
       ]
     },
     {
-      "file": "大三上/寄生虫学/test_par_ch08_09_protozoa_amoeba.json",
+      "file": "大三上/中医学/tcm_ch10_ganmao_test.json",
       "semesterId": "sem_大三上",
       "semesterName": "大三上",
-      "subjectId": "sub_大三上_寄生虫学",
-      "subjectName": "寄生虫学",
-      "chapterId": "ch_parasit_08_09",
-      "chapterName": "第二篇 第八章 医学原虫概论 与 第九章 叶足虫",
-      "order": 5,
+      "subjectId": "sub_大三上_中医学",
+      "subjectName": "中医学",
+      "chapterId": "ch_tcm_10",
+      "chapterName": "常见病证：感冒",
+      "order": 10,
       "questionTypes": [
         "单选题",
         "多选题",
         "名词解释",
         "填空题",
-        "论述题",
-        "简答题",
+        "病例分析",
+        "简答题"
+      ]
+    },
+    {
+      "file": "大三上/中医学/tcm_ch11_kesou_test.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_中医学",
+      "subjectName": "中医学",
+      "chapterId": "ch_tcm_11",
+      "chapterName": "常见病证：咳嗽",
+      "order": 11,
+      "questionTypes": [
+        "单选题",
+        "多选题",
+        "名词解释",
+        "填空题",
+        "病例分析",
+        "简答题"
+      ]
+    },
+    {
+      "file": "大三上/中医学/tcm_ch12_weitong_test.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_中医学",
+      "subjectName": "中医学",
+      "chapterId": "ch_tcm_12",
+      "chapterName": "常见病证：胃痛",
+      "order": 12,
+      "questionTypes": [
+        "单选题",
+        "多选题",
+        "填空题",
         "病例分析"
       ]
     },
     {
-      "file": "大三上/寄生虫学/test_par_ch15_nematodes.json",
+      "file": "大三上/中医学/tcm_ch13_xiexie_test.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_中医学",
+      "subjectName": "中医学",
+      "chapterId": "ch_tcm_13",
+      "chapterName": "常见病证：泄泻",
+      "order": 13,
+      "questionTypes": [
+        "单选题",
+        "填空题",
+        "病例分析"
+      ]
+    },
+    {
+      "file": "大三上/中医学/tcm_ch14_bianmi_test.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_中医学",
+      "subjectName": "中医学",
+      "chapterId": "ch_tcm_14",
+      "chapterName": "常见病证：便秘",
+      "order": 14,
+      "questionTypes": [
+        "单选题",
+        "多选题",
+        "填空题",
+        "病例分析"
+      ]
+    },
+    {
+      "file": "大三上/中医学/tcm_ch15_xiaoke_test.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_中医学",
+      "subjectName": "中医学",
+      "chapterId": "ch_tcm_15",
+      "chapterName": "常见病证：消渴",
+      "order": 15,
+      "questionTypes": [
+        "单选题",
+        "填空题",
+        "病例分析"
+      ]
+    },
+    {
+      "file": "大三上/中医学/tcm_ch16_zhongfeng_test.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_中医学",
+      "subjectName": "中医学",
+      "chapterId": "ch_tcm_16",
+      "chapterName": "常见病证：中风",
+      "order": 16,
+      "questionTypes": [
+        "单选题",
+        "填空题",
+        "病例分析"
+      ]
+    },
+    {
+      "file": "大三上/中医学/tcm_ch17_yuejing_test.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_中医学",
+      "subjectName": "中医学",
+      "chapterId": "ch_tcm_17",
+      "chapterName": "常见病证：月经不调",
+      "order": 17,
+      "questionTypes": [
+        "单选题",
+        "多选题",
+        "填空题",
+        "病例分析"
+      ]
+    },
+    {
+      "file": "大三上/寄生虫学/test_par_ch01_07_general.json",
       "semesterId": "sem_大三上",
       "semesterName": "大三上",
       "subjectId": "sub_大三上_寄生虫学",
       "subjectName": "寄生虫学",
-      "chapterId": "ch_parasit_15",
-      "chapterName": "第三篇 第十五章 线虫",
-      "order": 4,
+      "chapterId": "ch_parasit_01_07",
+      "chapterName": "第一篇 总论（第1–7章）",
+      "order": 1,
+      "questionTypes": [
+        "单选题",
+        "多选题",
+        "名词解释",
+        "填空题",
+        "简答题",
+        "论述题",
+        "病例分析"
+      ]
+    },
+    {
+      "file": "大三上/寄生虫学/test_par_ch08_11_protozoa.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_寄生虫学",
+      "subjectName": "寄生虫学",
+      "chapterId": "ch_parasit_08_11",
+      "chapterName": "第二篇 医学原虫学（全篇完整版 第8–11章）",
+      "order": 5,
       "questionTypes": [
         "单选题",
         "多选题",
@@ -198,33 +361,52 @@
       ]
     },
     {
-      "file": "大三上/寄生虫学/test_par_ch01_07_general.json",
+      "file": "大三上/寄生虫学/test_par_ch15_nematodes.json",
       "semesterId": "sem_大三上",
       "semesterName": "大三上",
       "subjectId": "sub_大三上_寄生虫学",
       "subjectName": "寄生虫学",
-      "chapterId": "ch_parasit_01_07",
-      "chapterName": "第一篇 总论（第1–7章）",
-      "order": 1,
+      "chapterId": "ch_parasit_15",
+      "chapterName": "第三篇 第十五章 线虫",
+      "order": 4,
       "questionTypes": [
         "单选题",
         "多选题",
         "名词解释",
         "填空题",
-        "简答题",
         "论述题",
+        "简答题",
         "病例分析"
       ]
     },
     {
-      "file": "大三上/局部解剖学/test_ana_ch05_neck.json",
+      "file": "大三上/寄生虫学/test_par_ch17_19_arthropods.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_寄生虫学",
+      "subjectName": "寄生虫学",
+      "chapterId": "ch_parasit_17_19",
+      "chapterName": "第四篇 医学节肢动物学（第17–19章 + 实验七）",
+      "order": 6,
+      "questionTypes": [
+        "单选题",
+        "多选题",
+        "名词解释",
+        "填空题",
+        "论述题",
+        "简答题",
+        "病例分析"
+      ]
+    },
+    {
+      "file": "大三上/局部解剖学/test_ana_ch01_lower_limb.json",
       "semesterId": "sem_大三上",
       "semesterName": "大三上",
       "subjectId": "sub_大三上_局部解剖学",
       "subjectName": "局部解剖学",
-      "chapterId": "ch_ana_05",
-      "chapterName": "第五章 颈部",
-      "order": 5,
+      "chapterId": "ch_ana_01",
+      "chapterName": "第一章 下肢",
+      "order": 1,
       "questionTypes": [
         "单选题",
         "名词解释",
@@ -242,23 +424,6 @@
       "chapterId": "ch_ana_02",
       "chapterName": "第二章 上肢",
       "order": 2,
-      "questionTypes": [
-        "单选题",
-        "名词解释",
-        "填空题",
-        "简答题",
-        "病例分析"
-      ]
-    },
-    {
-      "file": "大三上/局部解剖学/test_ana_ch01_lower_limb.json",
-      "semesterId": "sem_大三上",
-      "semesterName": "大三上",
-      "subjectId": "sub_大三上_局部解剖学",
-      "subjectName": "局部解剖学",
-      "chapterId": "ch_ana_01",
-      "chapterName": "第一章 下肢",
-      "order": 1,
       "questionTypes": [
         "单选题",
         "名词解释",
@@ -297,6 +462,23 @@
         "填空题",
         "名词解释",
         "简答题"
+      ]
+    },
+    {
+      "file": "大三上/局部解剖学/test_ana_ch05_neck.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_局部解剖学",
+      "subjectName": "局部解剖学",
+      "chapterId": "ch_ana_05",
+      "chapterName": "第五章 颈部",
+      "order": 5,
+      "questionTypes": [
+        "单选题",
+        "名词解释",
+        "填空题",
+        "简答题",
+        "病例分析"
       ]
     },
     {
@@ -351,14 +533,14 @@
       ]
     },
     {
-      "file": "大三上/病理生理学/pp_ch06_stress_test.json",
+      "file": "大三上/病理生理学/pp_ch01_02_intro_disease_test.json",
       "semesterId": "sem_大三上",
       "semesterName": "大三上",
       "subjectId": "sub_大三上_病理生理学",
       "subjectName": "病理生理学",
-      "chapterId": "ch_pathophys_06",
-      "chapterName": "第六章 应激",
-      "order": 3,
+      "chapterId": "ch_pathophys_01_02",
+      "chapterName": "第1-2章 绪论与疾病概论",
+      "order": 1,
       "questionTypes": [
         "单选题",
         "名词解释",
@@ -386,6 +568,42 @@
       ]
     },
     {
+      "file": "大三上/病理生理学/pp_ch06_stress_test.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_病理生理学",
+      "subjectName": "病理生理学",
+      "chapterId": "ch_pathophys_06",
+      "chapterName": "第六章 应激",
+      "order": 3,
+      "questionTypes": [
+        "单选题",
+        "名词解释",
+        "填空题",
+        "简答题",
+        "病例分析",
+        "多选题"
+      ]
+    },
+    {
+      "file": "大三上/病理生理学/pp_ch07_water_electrolyte_test.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_病理生理学",
+      "subjectName": "病理生理学",
+      "chapterId": "ch_pathophys_07",
+      "chapterName": "第7章 水、电解质代谢紊乱",
+      "order": 4,
+      "questionTypes": [
+        "单选题",
+        "名词解释",
+        "填空题",
+        "简答题",
+        "病例分析",
+        "多选题"
+      ]
+    },
+    {
       "file": "大三上/病理生理学/pp_ch08_acid_base_test.json",
       "semesterId": "sem_大三上",
       "semesterName": "大三上",
@@ -400,24 +618,6 @@
         "填空题",
         "简答题",
         "病例分析"
-      ]
-    },
-    {
-      "file": "大三上/病理生理学/pp_ch01_02_intro_disease_test.json",
-      "semesterId": "sem_大三上",
-      "semesterName": "大三上",
-      "subjectId": "sub_大三上_病理生理学",
-      "subjectName": "病理生理学",
-      "chapterId": "ch_pathophys_01_02",
-      "chapterName": "第1-2章 绪论与疾病概论",
-      "order": 1,
-      "questionTypes": [
-        "单选题",
-        "名词解释",
-        "填空题",
-        "简答题",
-        "病例分析",
-        "多选题"
       ]
     },
     {
@@ -453,24 +653,6 @@
         "填空题",
         "简答题",
         "病例分析"
-      ]
-    },
-    {
-      "file": "大三上/病理生理学/pp_ch07_water_electrolyte_test.json",
-      "semesterId": "sem_大三上",
-      "semesterName": "大三上",
-      "subjectId": "sub_大三上_病理生理学",
-      "subjectName": "病理生理学",
-      "chapterId": "ch_pathophys_07",
-      "chapterName": "第7章 水、电解质代谢紊乱",
-      "order": 4,
-      "questionTypes": [
-        "单选题",
-        "名词解释",
-        "填空题",
-        "简答题",
-        "病例分析",
-        "多选题"
       ]
     },
     {
@@ -528,24 +710,6 @@
       ]
     },
     {
-      "file": "大三上/病理生理学/pp_ch15_cardiac_insufficiency_test.json",
-      "semesterId": "sem_大三上",
-      "semesterName": "大三上",
-      "subjectId": "sub_大三上_病理生理学",
-      "subjectName": "病理生理学",
-      "chapterId": "ch_pathophys_15",
-      "chapterName": "第15章 心功能不全",
-      "order": 12,
-      "questionTypes": [
-        "单选题",
-        "多选题",
-        "名词解释",
-        "填空题",
-        "简答题",
-        "病例分析"
-      ]
-    },
-    {
       "file": "大三上/病理生理学/pp_ch14_coagulation_dic_test.json",
       "semesterId": "sem_大三上",
       "semesterName": "大三上",
@@ -564,6 +728,42 @@
       ]
     },
     {
+      "file": "大三上/病理生理学/pp_ch15_cardiac_insufficiency_test.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_病理生理学",
+      "subjectName": "病理生理学",
+      "chapterId": "ch_pathophys_15",
+      "chapterName": "第15章 心功能不全",
+      "order": 12,
+      "questionTypes": [
+        "单选题",
+        "多选题",
+        "名词解释",
+        "填空题",
+        "简答题",
+        "病例分析"
+      ]
+    },
+    {
+      "file": "大三上/病理生理学/pp_ch16_pulmonary_insufficiency_test.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_病理生理学",
+      "subjectName": "病理生理学",
+      "chapterId": "ch_pathophys_16",
+      "chapterName": "第十六章 肺功能不全",
+      "order": 14,
+      "questionTypes": [
+        "单选题",
+        "多选题",
+        "名词解释",
+        "填空题",
+        "简答题",
+        "病例分析"
+      ]
+    },
+    {
       "file": "大三上/病理生理学/pp_ch17_hepatic_insufficiency_test.json",
       "semesterId": "sem_大三上",
       "semesterName": "大三上",
@@ -572,6 +772,42 @@
       "chapterId": "ch_pathophys_17",
       "chapterName": "第17章 肝功能不全",
       "order": 13,
+      "questionTypes": [
+        "单选题",
+        "多选题",
+        "名词解释",
+        "填空题",
+        "简答题",
+        "病例分析"
+      ]
+    },
+    {
+      "file": "大三上/病理生理学/pp_ch18_renal_insufficiency_test.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_病理生理学",
+      "subjectName": "病理生理学",
+      "chapterId": "ch_pathophys_18",
+      "chapterName": "第十八章 肾功能不全",
+      "order": 15,
+      "questionTypes": [
+        "单选题",
+        "多选题",
+        "名词解释",
+        "填空题",
+        "简答题",
+        "病例分析"
+      ]
+    },
+    {
+      "file": "大三上/病理生理学/pp_ch20_mods_test.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_病理生理学",
+      "subjectName": "病理生理学",
+      "chapterId": "ch_pathophys_20",
+      "chapterName": "第二十章 多器官功能障碍",
+      "order": 16,
       "questionTypes": [
         "单选题",
         "多选题",
@@ -726,6 +962,22 @@
       ]
     },
     {
+      "file": "大三上/药理学/ph_ch12_local_anesthetics_test.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_药理学",
+      "subjectName": "药理学",
+      "chapterId": "ch_pharm_12",
+      "chapterName": "第12章 局部麻醉药",
+      "order": 12,
+      "questionTypes": [
+        "单选题",
+        "填空题",
+        "简答题",
+        "病例分析"
+      ]
+    },
+    {
       "file": "大三上/药理学/ph_ch13_cns_intro_test.json",
       "semesterId": "sem_大三上",
       "semesterName": "大三上",
@@ -743,14 +995,14 @@
       ]
     },
     {
-      "file": "大三上/药理学/ph_ch12_local_anesthetics_test.json",
+      "file": "大三上/药理学/ph_ch14_general_anesthetics_test.json",
       "semesterId": "sem_大三上",
       "semesterName": "大三上",
       "subjectId": "sub_大三上_药理学",
       "subjectName": "药理学",
-      "chapterId": "ch_pharm_12",
-      "chapterName": "第12章 局部麻醉药",
-      "order": 12,
+      "chapterId": "ch_pharm_14",
+      "chapterName": "第14章 全身麻醉药",
+      "order": 14,
       "questionTypes": [
         "单选题",
         "填空题",
@@ -807,22 +1059,6 @@
       ]
     },
     {
-      "file": "大三上/药理学/ph_ch19_antidepressants_antimanics_test.json",
-      "semesterId": "sem_大三上",
-      "semesterName": "大三上",
-      "subjectId": "sub_大三上_药理学",
-      "subjectName": "药理学",
-      "chapterId": "ch_pharm_19",
-      "chapterName": "第19章 治疗抑郁症和躁狂症药",
-      "order": 19,
-      "questionTypes": [
-        "单选题",
-        "填空题",
-        "简答题",
-        "病例分析"
-      ]
-    },
-    {
       "file": "大三上/药理学/ph_ch18_antipsychotics_test.json",
       "semesterId": "sem_大三上",
       "semesterName": "大三上",
@@ -836,6 +1072,22 @@
         "填空题",
         "病例分析",
         "简答题"
+      ]
+    },
+    {
+      "file": "大三上/药理学/ph_ch19_antidepressants_antimanics_test.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_药理学",
+      "subjectName": "药理学",
+      "chapterId": "ch_pharm_19",
+      "chapterName": "第19章 治疗抑郁症和躁狂症药",
+      "order": 19,
+      "questionTypes": [
+        "单选题",
+        "填空题",
+        "简答题",
+        "病例分析"
       ]
     },
     {
@@ -1049,6 +1301,22 @@
       ]
     },
     {
+      "file": "大三上/药理学/ph_ch33_35_uterus_hormones_test.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_药理学",
+      "subjectName": "药理学",
+      "chapterId": "ch_pharm_33_35",
+      "chapterName": "第33、35章 作用于子宫平滑肌的药物与性激素类药、避孕药",
+      "order": 33,
+      "questionTypes": [
+        "单选题",
+        "填空题",
+        "简答题",
+        "病例分析"
+      ]
+    },
+    {
       "file": "大三上/药理学/ph_ch34_antihistamines_test.json",
       "semesterId": "sem_大三上",
       "semesterName": "大三上",
@@ -1073,22 +1341,6 @@
       "chapterId": "ch_pharm_36",
       "chapterName": "第36章 治疗前列腺增生和勃起功能障碍的药物",
       "order": 36,
-      "questionTypes": [
-        "单选题",
-        "填空题",
-        "简答题",
-        "病例分析"
-      ]
-    },
-    {
-      "file": "大三上/药理学/ph_ch33_35_uterus_hormones_test.json",
-      "semesterId": "sem_大三上",
-      "semesterName": "大三上",
-      "subjectId": "sub_大三上_药理学",
-      "subjectName": "药理学",
-      "chapterId": "ch_pharm_33_35",
-      "chapterName": "第33、35章 作用于子宫平滑肌的药物与性激素类药、避孕药",
-      "order": 33,
       "questionTypes": [
         "单选题",
         "填空题",
@@ -1145,22 +1397,6 @@
       ]
     },
     {
-      "file": "大三上/药理学/ph_ch41_antibacterial_general_test.json",
-      "semesterId": "sem_大三上",
-      "semesterName": "大三上",
-      "subjectId": "sub_大三上_药理学",
-      "subjectName": "药理学",
-      "chapterId": "ch_pharm_41",
-      "chapterName": "第41章 抗菌药物概论",
-      "order": 41,
-      "questionTypes": [
-        "单选题",
-        "填空题",
-        "病例分析",
-        "简答题"
-      ]
-    },
-    {
       "file": "大三上/药理学/ph_ch40_osteoporosis_test.json",
       "semesterId": "sem_大三上",
       "semesterName": "大三上",
@@ -1175,6 +1411,22 @@
         "简答题",
         "病例分析",
         "论述题"
+      ]
+    },
+    {
+      "file": "大三上/药理学/ph_ch41_antibacterial_general_test.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_药理学",
+      "subjectName": "药理学",
+      "chapterId": "ch_pharm_41",
+      "chapterName": "第41章 抗菌药物概论",
+      "order": 41,
+      "questionTypes": [
+        "单选题",
+        "填空题",
+        "病例分析",
+        "简答题"
       ]
     },
     {
@@ -1242,22 +1494,6 @@
       ]
     },
     {
-      "file": "大三上/药理学/ph_ch48_antifungals_test.json",
-      "semesterId": "sem_大三上",
-      "semesterName": "大三上",
-      "subjectId": "sub_大三上_药理学",
-      "subjectName": "药理学",
-      "chapterId": "ch_pharm_48",
-      "chapterName": "第48章 抗真菌药",
-      "order": 48,
-      "questionTypes": [
-        "单选题",
-        "填空题",
-        "简答题",
-        "病例分析"
-      ]
-    },
-    {
       "file": "大三上/药理学/ph_ch46_synthetic_antibacterials_test.json",
       "semesterId": "sem_大三上",
       "semesterName": "大三上",
@@ -1290,6 +1526,86 @@
       ]
     },
     {
+      "file": "大三上/药理学/ph_ch48_antifungals_test.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_药理学",
+      "subjectName": "药理学",
+      "chapterId": "ch_pharm_48",
+      "chapterName": "第48章 抗真菌药",
+      "order": 48,
+      "questionTypes": [
+        "单选题",
+        "填空题",
+        "简答题",
+        "病例分析"
+      ]
+    },
+    {
+      "file": "大三上/药理学/ph_ch49_antivirals_test.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_药理学",
+      "subjectName": "药理学",
+      "chapterId": "ch_pharm_49",
+      "chapterName": "第49章 抗病毒药",
+      "order": 49,
+      "questionTypes": [
+        "单选题",
+        "填空题",
+        "简答题",
+        "病例分析"
+      ]
+    },
+    {
+      "file": "大三上/药理学/ph_ch50_antiparasitics_test.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_药理学",
+      "subjectName": "药理学",
+      "chapterId": "ch_pharm_50",
+      "chapterName": "第50章 抗寄生虫药",
+      "order": 50,
+      "questionTypes": [
+        "单选题",
+        "填空题",
+        "简答题",
+        "病例分析"
+      ]
+    },
+    {
+      "file": "大三上/药理学/ph_ch51_antineoplastic_test.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_药理学",
+      "subjectName": "药理学",
+      "chapterId": "ch_pharm_51",
+      "chapterName": "第51章 抗恶性肿瘤药物",
+      "order": 51,
+      "questionTypes": [
+        "单选题",
+        "填空题",
+        "简答题",
+        "病例分析"
+      ]
+    },
+    {
+      "file": "大三上/药理学/ph_ch52_immunomodulators_test.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_药理学",
+      "subjectName": "药理学",
+      "chapterId": "ch_pharm_52",
+      "chapterName": "第52章 影响免疫功能的药物",
+      "order": 52,
+      "questionTypes": [
+        "单选题",
+        "填空题",
+        "简答题",
+        "病例分析"
+      ]
+    },
+    {
       "file": "大三上/诊断学/dg_ch01_symptoms_test.json",
       "semesterId": "sem_大三上",
       "semesterName": "大三上",
@@ -1298,23 +1614,6 @@
       "chapterId": "ch_diag_01",
       "chapterName": "第一篇 常见症状",
       "order": 1,
-      "questionTypes": [
-        "单选题",
-        "填空题",
-        "名词解释",
-        "简答题",
-        "病例分析"
-      ]
-    },
-    {
-      "file": "大三上/诊断学/dg_ch03_lung_pleura_test.json",
-      "semesterId": "sem_大三上",
-      "semesterName": "大三上",
-      "subjectId": "sub_大三上_诊断学",
-      "subjectName": "诊断学",
-      "chapterId": "ch_diag_03",
-      "chapterName": "第三篇 第五章 胸部检查（肺与胸膜）",
-      "order": 3,
       "questionTypes": [
         "单选题",
         "填空题",
@@ -1336,6 +1635,23 @@
         "单选题",
         "名词解释",
         "填空题",
+        "简答题",
+        "病例分析"
+      ]
+    },
+    {
+      "file": "大三上/诊断学/dg_ch03_lung_pleura_test.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_诊断学",
+      "subjectName": "诊断学",
+      "chapterId": "ch_diag_03",
+      "chapterName": "第三篇 第五章 胸部检查（肺与胸膜）",
+      "order": 3,
+      "questionTypes": [
+        "单选题",
+        "填空题",
+        "名词解释",
         "简答题",
         "病例分析"
       ]
@@ -1510,14 +1826,14 @@
       ]
     },
     {
-      "file": "大三上/诊断学/dg_ch15_renal_function_test.json",
+      "file": "大三上/诊断学/dg_ch14_csf_effusion_test.json",
       "semesterId": "sem_大三上",
       "semesterName": "大三上",
       "subjectId": "sub_大三上_诊断学",
       "subjectName": "诊断学",
-      "chapterId": "ch_diag_15",
-      "chapterName": "第四篇 第五章 常用肾脏功能实验室检测",
-      "order": 15,
+      "chapterId": "ch_diag_14",
+      "chapterName": "第四篇 第四章 排泄物、分泌物及体液检测（二）脑脊液与浆膜腔积液检测",
+      "order": 14,
       "questionTypes": [
         "单选题",
         "填空题",
@@ -1527,14 +1843,14 @@
       ]
     },
     {
-      "file": "大三上/诊断学/dg_ch14_csf_effusion_test.json",
+      "file": "大三上/诊断学/dg_ch15_renal_function_test.json",
       "semesterId": "sem_大三上",
       "semesterName": "大三上",
       "subjectId": "sub_大三上_诊断学",
       "subjectName": "诊断学",
-      "chapterId": "ch_diag_14",
-      "chapterName": "第四篇 第四章 排泄物、分泌物及体液检测（二）脑脊液与浆膜腔积液检测",
-      "order": 14,
+      "chapterId": "ch_diag_15",
+      "chapterName": "第四篇 第五章 常用肾脏功能实验室检测",
+      "order": 15,
       "questionTypes": [
         "单选题",
         "填空题",
@@ -1629,23 +1945,6 @@
       ]
     },
     {
-      "file": "大三上/诊断学/dg_ch22_clinical_reasoning_test.json",
-      "semesterId": "sem_大三上",
-      "semesterName": "大三上",
-      "subjectId": "sub_大三上_诊断学",
-      "subjectName": "诊断学",
-      "chapterId": "ch_diag_22",
-      "chapterName": "第七篇 诊断疾病的步骤和临床思维方法",
-      "order": 22,
-      "questionTypes": [
-        "单选题",
-        "名词解释",
-        "填空题",
-        "简答题",
-        "病例分析"
-      ]
-    },
-    {
       "file": "大三上/诊断学/dg_ch21_pft_abg_test.json",
       "semesterId": "sem_大三上",
       "semesterName": "大三上",
@@ -1658,6 +1957,23 @@
         "单选题",
         "填空题",
         "名词解释",
+        "简答题",
+        "病例分析"
+      ]
+    },
+    {
+      "file": "大三上/诊断学/dg_ch22_clinical_reasoning_test.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_诊断学",
+      "subjectName": "诊断学",
+      "chapterId": "ch_diag_22",
+      "chapterName": "第七篇 诊断疾病的步骤和临床思维方法",
+      "order": 22,
+      "questionTypes": [
+        "单选题",
+        "名词解释",
+        "填空题",
         "简答题",
         "病例分析"
       ]
@@ -1702,14 +2018,14 @@
       ]
     },
     {
-      "file": "大三上/诊断学/test_dg_ecg06_comprehensive_drills.json",
+      "file": "大三上/诊断学/test_dg_ecg04_tachyarrhythmia.json",
       "semesterId": "sem_大三上",
       "semesterName": "大三上",
       "subjectId": "sub_大三上_诊断学",
       "subjectName": "诊断学",
-      "chapterId": "ch_diag_ecg06",
-      "chapterName": "心电图（六）：综合实战冲刺、导联接反伪差与高阶复合心电图总复习",
-      "order": 6,
+      "chapterId": "ch_diag_ecg04",
+      "chapterName": "心电图（四）：快速型心律失常与预激综合征",
+      "order": 4,
       "questionTypes": [
         "填空题"
       ]
@@ -1728,14 +2044,14 @@
       ]
     },
     {
-      "file": "大三上/诊断学/test_dg_ecg04_tachyarrhythmia.json",
+      "file": "大三上/诊断学/test_dg_ecg06_comprehensive_drills.json",
       "semesterId": "sem_大三上",
       "semesterName": "大三上",
       "subjectId": "sub_大三上_诊断学",
       "subjectName": "诊断学",
-      "chapterId": "ch_diag_ecg04",
-      "chapterName": "心电图（四）：快速型心律失常与预激综合征",
-      "order": 4,
+      "chapterId": "ch_diag_ecg06",
+      "chapterName": "心电图（六）：综合实战冲刺、导联接反伪差与高阶复合心电图总复习",
+      "order": 6,
       "questionTypes": [
         "填空题"
       ]
@@ -1748,29 +2064,11 @@
       "subjectName": "遗传学",
       "chapterId": "ch_gen_00",
       "chapterName": "绪论（含人类基因与基因组基础）",
-      "order": 106,
+      "order": 125,
       "questionTypes": [
         "单选题",
         "名词解释",
         "填空题",
-        "论述题",
-        "病例分析"
-      ]
-    },
-    {
-      "file": "大三上/遗传学/gen_ch03_single_gene.json",
-      "semesterId": "sem_大三上",
-      "semesterName": "大三上",
-      "subjectId": "sub_大三上_遗传学",
-      "subjectName": "遗传学",
-      "chapterId": "ch_gen_03_single_gene",
-      "chapterName": "单基因遗传（第3章）",
-      "order": 9,
-      "questionTypes": [
-        "单选题",
-        "名词解释",
-        "填空题",
-        "简答题",
         "论述题",
         "病例分析"
       ]
@@ -1810,6 +2108,41 @@
       ]
     },
     {
+      "file": "大三上/遗传学/gen_ch03_single_gene.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_遗传学",
+      "subjectName": "遗传学",
+      "chapterId": "ch_gen_03_single_gene",
+      "chapterName": "单基因遗传（第3章）",
+      "order": 9,
+      "questionTypes": [
+        "单选题",
+        "名词解释",
+        "填空题",
+        "简答题",
+        "论述题",
+        "病例分析"
+      ]
+    },
+    {
+      "file": "大三上/遗传学/gen_ch04_10_polygenic.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_遗传学",
+      "subjectName": "遗传学",
+      "chapterId": "ch_gen_04_10_polygenic",
+      "chapterName": "多基因遗传与多基因病（第4、10章）",
+      "order": 11,
+      "questionTypes": [
+        "单选题",
+        "多选题",
+        "填空题",
+        "简答题",
+        "论述题"
+      ]
+    },
+    {
       "file": "大三上/遗传学/gen_ch05_population.json",
       "semesterId": "sem_大三上",
       "semesterName": "大三上",
@@ -1844,20 +2177,34 @@
       ]
     },
     {
-      "file": "大三上/遗传学/gen_ch04_10_polygenic.json",
+      "file": "大三上/遗传学/gen_ch07_08_chromosomes.json",
       "semesterId": "sem_大三上",
       "semesterName": "大三上",
       "subjectId": "sub_大三上_遗传学",
       "subjectName": "遗传学",
-      "chapterId": "ch_gen_04_10_polygenic",
-      "chapterName": "多基因遗传与多基因病（第4、10章）",
-      "order": 11,
+      "chapterId": "ch_gen_07_08",
+      "chapterName": "人类染色体与染色体畸变（第7-8章）",
+      "order": 7,
+      "questionTypes": [
+        "单选题",
+        "填空题",
+        "简答题"
+      ]
+    },
+    {
+      "file": "大三上/遗传学/gen_ch09_monogenic_diseases.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_遗传学",
+      "subjectName": "遗传学",
+      "chapterId": "ch_gen_09",
+      "chapterName": "单基因病：分子病与先天性代谢病（第9章）",
+      "order": 10,
       "questionTypes": [
         "单选题",
         "多选题",
         "填空题",
-        "简答题",
-        "论述题"
+        "简答题"
       ]
     },
     {
@@ -1878,55 +2225,6 @@
       ]
     },
     {
-      "file": "大三上/遗传学/gen_ch09_monogenic_diseases.json",
-      "semesterId": "sem_大三上",
-      "semesterName": "大三上",
-      "subjectId": "sub_大三上_遗传学",
-      "subjectName": "遗传学",
-      "chapterId": "ch_gen_09",
-      "chapterName": "单基因病：分子病与先天性代谢病（第9章）",
-      "order": 10,
-      "questionTypes": [
-        "单选题",
-        "多选题",
-        "填空题",
-        "简答题"
-      ]
-    },
-    {
-      "file": "大三上/遗传学/gen_ch07_08_chromosomes.json",
-      "semesterId": "sem_大三上",
-      "semesterName": "大三上",
-      "subjectId": "sub_大三上_遗传学",
-      "subjectName": "遗传学",
-      "chapterId": "ch_gen_07_08",
-      "chapterName": "人类染色体与染色体畸变（第7-8章）",
-      "order": 7,
-      "questionTypes": [
-        "单选题",
-        "填空题",
-        "简答题"
-      ]
-    },
-    {
-      "file": "大三上/遗传学/gen_ch17_diagnosis.json",
-      "semesterId": "sem_大三上",
-      "semesterName": "大三上",
-      "subjectId": "sub_大三上_遗传学",
-      "subjectName": "遗传学",
-      "chapterId": "ch_gen_17_diagnosis",
-      "chapterName": "遗传病的诊断（第17章）",
-      "order": 17,
-      "questionTypes": [
-        "单选题",
-        "填空题",
-        "名词解释",
-        "论述题",
-        "简答题",
-        "病例分析"
-      ]
-    },
-    {
       "file": "大三上/遗传学/gen_ch14_birth_defects.json",
       "semesterId": "sem_大三上",
       "semesterName": "大三上",
@@ -1935,23 +2233,6 @@
       "chapterId": "ch_gen_14_birth_defects",
       "chapterName": "出生缺陷（第14章）",
       "order": 16,
-      "questionTypes": [
-        "单选题",
-        "名词解释",
-        "填空题",
-        "论述题",
-        "病例分析"
-      ]
-    },
-    {
-      "file": "大三上/遗传学/gen_ch16_tumor.json",
-      "semesterId": "sem_大三上",
-      "semesterName": "大三上",
-      "subjectId": "sub_大三上_遗传学",
-      "subjectName": "遗传学",
-      "chapterId": "ch_gen_16_tumor",
-      "chapterName": "第16章 肿瘤与遗传",
-      "order": 12,
       "questionTypes": [
         "单选题",
         "名词解释",
@@ -1975,6 +2256,76 @@
         "填空题",
         "论述题",
         "简答题"
+      ]
+    },
+    {
+      "file": "大三上/遗传学/gen_ch16_tumor.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_遗传学",
+      "subjectName": "遗传学",
+      "chapterId": "ch_gen_16_tumor",
+      "chapterName": "第16章 肿瘤与遗传",
+      "order": 12,
+      "questionTypes": [
+        "单选题",
+        "名词解释",
+        "填空题",
+        "论述题",
+        "病例分析"
+      ]
+    },
+    {
+      "file": "大三上/遗传学/gen_ch17_diagnosis.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_遗传学",
+      "subjectName": "遗传学",
+      "chapterId": "ch_gen_17_diagnosis",
+      "chapterName": "遗传病的诊断（第17章）",
+      "order": 17,
+      "questionTypes": [
+        "单选题",
+        "填空题",
+        "名词解释",
+        "论述题",
+        "简答题",
+        "病例分析"
+      ]
+    },
+    {
+      "file": "大三上/遗传学/gen_ch18_therapy.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_遗传学",
+      "subjectName": "遗传学",
+      "chapterId": "ch_gen_18_therapy",
+      "chapterName": "遗传病的治疗（第18章）",
+      "order": 18,
+      "questionTypes": [
+        "单选题",
+        "填空题",
+        "名词解释",
+        "论述题",
+        "病例分析"
+      ]
+    },
+    {
+      "file": "大三上/遗传学/gen_ch19_counseling.json",
+      "semesterId": "sem_大三上",
+      "semesterName": "大三上",
+      "subjectId": "sub_大三上_遗传学",
+      "subjectName": "遗传学",
+      "chapterId": "ch_gen_19_counseling",
+      "chapterName": "遗传病的预防与遗传咨询（第20章）",
+      "order": 19,
+      "questionTypes": [
+        "单选题",
+        "名词解释",
+        "填空题",
+        "论述题",
+        "简答题",
+        "病例分析"
       ]
     }
   ]
