@@ -1,7 +1,7 @@
 {
-  "version": "1.4.0",
+  "version": "1.4.1",
   "updatedAt": "2026-12-28",
-  "notes": "新增 Windows 桌面端一键应用内自动更新（零新依赖）：支持多条国内加速镜像下载、实时进度条与网速显示、下载完成后自动覆盖原 EXE 并重启进入新版",
+  "notes": "修复下载进度条在 gzip/br 压缩响应下「已下载超过总大小」（如 86.93 MB / 68.26 MB）的显示问题",
   "downloadUrl": "https://github.com/YangRuoChen1/Yakaobang/releases/tag/latest-build",
   "apkUrl": "https://github.com/YangRuoChen1/Yakaobang/releases/download/latest-build/YaKaoBang-Android.apk",
   "exeUrl": "https://github.com/YangRuoChen1/Yakaobang/releases/download/latest-build/YaKaoBang-Windows-Portable.exe"

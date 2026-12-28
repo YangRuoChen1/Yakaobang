@@ -127,7 +127,7 @@
       // =========================================================================
       // IN-APP AUTO UPDATE CHECK (GitHub Releases latest-build)
       // =========================================================================
-      window.__YAKAOBANG_APP_VERSION__ = "1.4.0";
+      window.__YAKAOBANG_APP_VERSION__ = "1.4.1";
       window.__YAKAOBANG_BUILD_TIME__ = "2026-12-09T17:04:05.221Z";
       try {
         const _initUpdater = window.Capacitor?.Plugins?.AppUpdater;
@@ -3258,8 +3258,11 @@
               }
               let text = "";
               if (onProgress && res.body && typeof res.body.getReader === "function") {
+                const isEncoded = !!(res.headers.get("content-encoding") || "").trim();
                 const totalHeader = Number(res.headers.get("content-length") || 0);
-                const total = Number.isFinite(totalHeader) && totalHeader > 0 ? totalHeader : 0;
+                // When Content-Encoding (gzip/br) is present, Content-Length is compressed transfer size
+                // while ReadableStream yields decompressed bytes, so omit misleading total.
+                const total = (!isEncoded && Number.isFinite(totalHeader) && totalHeader > 0) ? totalHeader : 0;
                 const reader = res.body.getReader();
                 const chunks = [];
                 let loaded = 0;
@@ -3436,7 +3439,7 @@
                     label: `正在下载切片：${sec.name || secId}`,
                     pct: overallPct,
                     detail: `${alreadySyncedCount + i + 1}/${allTasks.length}`,
-                    bytesText: total > 0 ? `${formatBytes(loaded)} / ${formatBytes(total)}` : `已下载 ${formatBytes(loaded)}`,
+                    bytesText: (total > 0 && loaded <= total) ? `${formatBytes(loaded)} / ${formatBytes(total)}` : `已接收 ${formatBytes(loaded)}（解压流）`,
                     speedText: formatSpeed(speedBps),
                     source
                   });
@@ -3808,7 +3811,7 @@
                     label: `下载题库：${ent.subjectName || ""} · ${ent.chapterName || ent.file}`,
                     pct: Math.min(99, Math.round(basePct + stepPct * fileRatio)),
                     detail: `${alreadySyncedCount + i + 1}/${entries.length}`,
-                    bytesText: total > 0 ? `${formatBytes(loaded)} / ${formatBytes(total)}` : `已下载 ${formatBytes(loaded)}`,
+                    bytesText: (total > 0 && loaded <= total) ? `${formatBytes(loaded)} / ${formatBytes(total)}` : `已接收 ${formatBytes(loaded)}（解压流）`,
                     speedText: formatSpeed(speedBps),
                     source
                   });
@@ -4016,7 +4019,7 @@
                     label: `下载知识点：${ent.subjectName || ""} · ${ent.chapterName || ent.file}`,
                     pct: Math.min(99, Math.round(basePct + stepPct * fileRatio)),
                     detail: `${alreadySyncedCount + i + 1}/${entries.length}`,
-                    bytesText: total > 0 ? `${formatBytes(loaded)} / ${formatBytes(total)}` : `已下载 ${formatBytes(loaded)}`,
+                    bytesText: (total > 0 && loaded <= total) ? `${formatBytes(loaded)} / ${formatBytes(total)}` : `已接收 ${formatBytes(loaded)}（解压流）`,
                     speedText: formatSpeed(speedBps),
                     source
                   });
