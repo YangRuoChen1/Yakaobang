@@ -1,7 +1,8 @@
 {
-  "version": "1.3.9",
+  "version": "1.4.0",
   "updatedAt": "2026-12-28",
-  "notes": "1. 修复做题/更新数据触发自动静默同步时仍弹出顶部进度条的干扰问题（静默推送完全在后台无感完成，仅手动刷新/同步时展示详细进度条与网速）；2. 顶栏与账号弹窗新增当前版本号与运行端标识（移动端 / 桌面端 / 网页端）及来源地址",
+  "notes": "新增 Windows 桌面端一键应用内自动更新（零新依赖）：支持多条国内加速镜像下载、实时进度条与网速显示、下载完成后自动覆盖原 EXE 并重启进入新版",
   "downloadUrl": "https://github.com/YangRuoChen1/Yakaobang/releases/tag/latest-build",
-  "apkUrl": "https://github.com/YangRuoChen1/Yakaobang/releases/download/latest-build/YaKaoBang-Android.apk"
+  "apkUrl": "https://github.com/YangRuoChen1/Yakaobang/releases/download/latest-build/YaKaoBang-Android.apk",
+  "exeUrl": "https://github.com/YangRuoChen1/Yakaobang/releases/download/latest-build/YaKaoBang-Windows-Portable.exe"
 }

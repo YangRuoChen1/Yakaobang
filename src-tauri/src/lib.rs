@@ -396,6 +396,193 @@ fn stop_windows_focus_guard() -> Result<(), String> {
     Ok(())
 }
 
+#[tauri::command]
+async fn download_and_install_windows_update(app: tauri::AppHandle, url: String) -> Result<(), String> {
+    #[cfg(target_os = "windows")]
+    {
+        use std::io::{BufRead, BufReader};
+        use std::os::windows::process::CommandExt;
+        use std::process::Stdio;
+        use tauri::{Emitter, Manager};
+
+        const CREATE_NO_WINDOW: u32 = 0x08000000;
+        let clean_url = url.trim().to_string();
+        if !clean_url.starts_with("https://") && !clean_url.starts_with("http://") {
+            return Err("仅支持 http/https 更新地址".to_string());
+        }
+        let current_exe = std::env::current_exe()
+            .map_err(|e| format!("无法获取当前程序路径: {}", e))?;
+        let tmp_exe = std::env::temp_dir().join("YaKaoBang-Update-New.exe");
+        let tmp_exe_str = tmp_exe.to_string_lossy().to_string();
+        let current_exe_str = current_exe.to_string_lossy().to_string();
+
+        let app_clone = app.clone();
+        let url_clone = clean_url.clone();
+        let tmp_clone = tmp_exe_str.clone();
+        let dl_result = tauri::async_runtime::spawn_blocking(move || -> Result<(), String> {
+            let ps_dl = r#"
+$ErrorActionPreference = 'Stop'
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+$base = $env:YKB_UPD_URL
+$outPath = $env:YKB_UPD_OUT
+$candidates = @()
+if ($base.StartsWith('https://github.com/')) {
+    $candidates += @{ label = '国内加速 1'; url = 'https://ghfast.top/' + $base }
+    $candidates += @{ label = '国内加速 2'; url = 'https://gh-proxy.com/' + $base }
+    $candidates += @{ label = '国内加速 3'; url = 'https://ghproxy.net/' + $base }
+    $candidates += @{ label = 'GitHub 直连'; url = $base }
+} else {
+    $candidates += @{ label = '更新服务器'; url = $base }
+}
+$totalRoutes = $candidates.Count
+$lastErr = '网络异常'
+for ($i = 0; $i -lt $totalRoutes; $i++) {
+    $cand = $candidates[$i]
+    $routeLabel = "$($cand.label) ($($i + 1)/$totalRoutes)"
+    $resp = $null
+    $inStream = $null
+    $outStream = $null
+    try {
+        if (Test-Path $outPath) { Remove-Item $outPath -Force -ErrorAction SilentlyContinue }
+        Write-Output (@{ loaded = 0; total = -1; pct = 0; speedBps = 0; source = $routeLabel; statusText = "正在连接 $routeLabel..." } | ConvertTo-Json -Compress)
+        [Console]::Out.Flush()
+
+        $req = [System.Net.HttpWebRequest]::Create($cand.url)
+        $req.AllowAutoRedirect = $true
+        $req.MaximumAutomaticRedirections = 8
+        $req.Timeout = 10000
+        $req.ReadWriteTimeout = 30000
+        $req.UserAgent = 'YaKaoBang-Windows'
+
+        $resp = $req.GetResponse()
+        $total = $resp.ContentLength
+        $inStream = $resp.GetResponseStream()
+        $outStream = [System.IO.File]::Create($outPath)
+        $buf = New-Object byte[] 65536
+        $loaded = [int64]0
+        $sw = [System.Diagnostics.Stopwatch]::StartNew()
+        $lastMs = 0
+        $lastLoaded = [int64]0
+        $smoothSpeed = 0.0
+
+        while (($n = $inStream.Read($buf, 0, $buf.Length)) -gt 0) {
+            $outStream.Write($buf, 0, $n)
+            $loaded += $n
+            $nowMs = $sw.ElapsedMilliseconds
+            if (($nowMs - $lastMs) -ge 150) {
+                $dt = [Math]::Max(0.05, ($nowMs - $lastMs) / 1000.0)
+                $inst = ($loaded - $lastLoaded) / $dt
+                if ($smoothSpeed -gt 0) { $smoothSpeed = $smoothSpeed * 0.65 + $inst * 0.35 } else { $smoothSpeed = $inst }
+                $lastMs = $nowMs
+                $lastLoaded = $loaded
+                $pct = if ($total -gt 0) { [Math]::Min(99, [int](($loaded * 100.0) / $total)) } else { -1 }
+                Write-Output (@{ loaded = $loaded; total = $total; pct = $pct; speedBps = [Math]::Round($smoothSpeed); source = $routeLabel } | ConvertTo-Json -Compress)
+                [Console]::Out.Flush()
+            }
+        }
+        $outStream.Flush()
+        $outStream.Close(); $outStream = $null
+        $inStream.Close(); $inStream = $null
+        $resp.Close(); $resp = $null
+
+        if ($loaded -lt 2097152) {
+            throw "下载文件过小（$loaded 字节），可能为异常页面"
+        }
+        $finalTotal = if ($total -gt 0) { $total } else { $loaded }
+        Write-Output (@{ loaded = $loaded; total = $finalTotal; pct = 100; speedBps = 0; source = $routeLabel; statusText = '下载完成，正在覆盖安装并重启...' } | ConvertTo-Json -Compress)
+        [Console]::Out.Flush()
+        exit 0
+    } catch {
+        $lastErr = "${routeLabel}：$($_.Exception.Message)"
+        if ($outStream) { try { $outStream.Close() } catch {} }
+        if ($inStream) { try { $inStream.Close() } catch {} }
+        if ($resp) { try { $resp.Close() } catch {} }
+        if (Test-Path $outPath) { Remove-Item $outPath -Force -ErrorAction SilentlyContinue }
+    }
+}
+Write-Error "所有下载线路均失败（最后错误：$lastErr）"
+exit 1
+"#;
+            let mut child = std::process::Command::new("powershell")
+                .args(["-NoProfile", "-NonInteractive", "-WindowStyle", "Hidden", "-Command", ps_dl])
+                .env("YKB_UPD_URL", &url_clone)
+                .env("YKB_UPD_OUT", &tmp_clone)
+                .stdout(Stdio::piped())
+                .stderr(Stdio::piped())
+                .creation_flags(CREATE_NO_WINDOW)
+                .spawn()
+                .map_err(|e| format!("无法启动下载器: {}", e))?;
+
+            if let Some(stdout) = child.stdout.take() {
+                let reader = BufReader::new(stdout);
+                for line in reader.lines().map_while(Result::ok) {
+                    let trimmed = line.trim();
+                    if trimmed.starts_with('{') {
+                        if let Ok(val) = serde_json::from_str::<serde_json::Value>(trimmed) {
+                            let _ = app_clone.emit("ykb_win_update_progress", val);
+                        }
+                    }
+                }
+            }
+            let output = child
+                .wait_with_output()
+                .map_err(|e| format!("等待下载结果失败: {}", e))?;
+            if !output.status.success() {
+                let err_txt = String::from_utf8_lossy(&output.stderr).trim().to_string();
+                return Err(if err_txt.is_empty() {
+                    "下载更新失败，请检查网络".to_string()
+                } else {
+                    err_txt
+                });
+            }
+            Ok(())
+        })
+        .await
+        .map_err(|e| format!("更新任务异常: {}", e))?;
+
+        dl_result?;
+
+        // Clean up background helper processes/windows before replacing the running EXE
+        stop_windows_focus_guard_inner();
+        if let Some(w) = app.get_webview_window("floating_widget") {
+            let _ = w.destroy();
+        }
+
+        // Launch detached PowerShell script to wait for this process to exit, replace EXE, and relaunch
+        let ps_apply = r#"
+Start-Sleep -Milliseconds 1200
+$src = $env:YKB_UPD_SRC
+$dst = $env:YKB_UPD_DST
+for ($i = 0; $i -lt 30; $i++) {
+    try {
+        Copy-Item -Path $src -Destination $dst -Force -ErrorAction Stop
+        break
+    } catch {
+        Start-Sleep -Milliseconds 500
+    }
+}
+Remove-Item -Path $src -Force -ErrorAction SilentlyContinue
+Start-Process -FilePath $dst
+"#;
+        std::process::Command::new("powershell")
+            .args(["-NoProfile", "-NonInteractive", "-WindowStyle", "Hidden", "-Command", ps_apply])
+            .env("YKB_UPD_SRC", &tmp_exe_str)
+            .env("YKB_UPD_DST", &current_exe_str)
+            .creation_flags(CREATE_NO_WINDOW)
+            .spawn()
+            .map_err(|e| format!("启动自动覆盖脚本失败: {}", e))?;
+
+        app.exit(0);
+        return Ok(());
+    }
+    #[cfg(not(target_os = "windows"))]
+    {
+        let _ = (app, url);
+        Err("当前平台不支持 Windows 自动更新".to_string())
+    }
+}
+
 fn get_cache_dir() -> Result<PathBuf, String> {
     let base_dir = std::env::current_exe()
         .ok()
@@ -594,7 +781,8 @@ pub fn run() {
             get_active_browser_domain,
             pick_app_file,
             start_windows_focus_guard,
-            stop_windows_focus_guard
+            stop_windows_focus_guard,
+            download_and_install_windows_update
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

@@ -127,7 +127,7 @@
       // =========================================================================
       // IN-APP AUTO UPDATE CHECK (GitHub Releases latest-build)
       // =========================================================================
-      window.__YAKAOBANG_APP_VERSION__ = "1.3.9";
+      window.__YAKAOBANG_APP_VERSION__ = "1.4.0";
       window.__YAKAOBANG_BUILD_TIME__ = "2026-12-09T17:04:05.221Z";
       try {
         const _initUpdater = window.Capacitor?.Plugins?.AppUpdater;
@@ -144,6 +144,8 @@
           const isNative = !!(window.__YaKaoBangFS && window.__YaKaoBangFS.isNative());
           const apkUpdater = window.Capacitor?.Plugins?.AppUpdater;
           const canInAppApk = !!(apkUpdater && typeof apkUpdater.downloadAndInstall === "function");
+          const tauriInvokeFn = window.__ykbGetTauriInvoke?.() || null;
+          const canInAppWin = !!tauriInvokeFn;
           const base = window.__YaKaoBangFS?.getStaticBase?.() || ".";
           if (base === "." && window.location.protocol === "file:") return "skip";
 
@@ -166,6 +168,7 @@
           const remoteTimeText = remote.updatedAt ? new Date(remote.updatedAt).toLocaleString("zh-CN", { hour12: false }) : "刚刚";
           const downloadUrl = remote.downloadUrl || "https://github.com/YangRuoChen1/Yakaobang/releases/tag/latest-build";
           const apkDirectUrl = remote.apkUrl || "https://github.com/YangRuoChen1/Yakaobang/releases/download/latest-build/YaKaoBang-Android.apk";
+          const exeDirectUrl = remote.exeUrl || "https://github.com/YangRuoChen1/Yakaobang/releases/download/latest-build/YaKaoBang-Windows-Portable.exe";
           const notes = remote.notes ? String(remote.notes) : "";
 
           return await new Promise((resolve) => {
@@ -190,7 +193,7 @@
                 </div>
                 <div id="ykb-upd-hint" style="display:none;margin-bottom:12px;padding:8px 10px;border-radius:10px;font-size:11px;line-height:1.5;text-align:left;"></div>
                 <div style="display:flex;flex-direction:column;gap:8px;">
-                  <button id="ykb-upd-go" style="width:100%;padding:11px;border:none;border-radius:12px;background:#1d4ed8;color:#fff;font-size:13px;font-weight:800;cursor:pointer;">${canInAppApk ? "⬇️ 应用内一键下载并覆盖安装" : (isNative ? "⬇️ 立即前往下载最新版本" : "↻ 立即刷新加载最新版本")}</button>
+                  <button id="ykb-upd-go" style="width:100%;padding:11px;border:none;border-radius:12px;background:#1d4ed8;color:#fff;font-size:13px;font-weight:800;cursor:pointer;">${canInAppApk ? "⬇️ 应用内一键下载并覆盖安装" : (canInAppWin ? "🚀 立即自动下载并重启更新" : (isNative ? "⬇️ 立即前往下载最新版本" : "↻ 立即刷新加载最新版本"))}</button>
                   <button id="ykb-upd-browser" style="display:none;width:100%;padding:10px;border:1px solid #93c5fd;border-radius:12px;background:#eff6ff;color:#1d4ed8;font-size:12px;font-weight:700;cursor:pointer;">🌐 改用浏览器打开下载页</button>
                   <button id="ykb-upd-later" style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:12px;background:#fff;color:#475569;font-size:12px;font-weight:700;cursor:pointer;">暂不更新，继续同步并进入</button>
                 </div>
@@ -199,7 +202,13 @@
             document.body.appendChild(overlay);
             let cachedReady = false;
             let progHandle = null;
-            const cleanupListener = () => { try { progHandle?.remove?.(); } catch {} progHandle = null; };
+            let winUnlisten = null;
+            const cleanupListener = () => {
+              try { progHandle?.remove?.(); } catch {}
+              progHandle = null;
+              try { if (typeof winUnlisten === "function") winUnlisten(); } catch {}
+              winUnlisten = null;
+            };
             const finish = (choice) => {
               cleanupListener();
               try { overlay.remove(); } catch {}
@@ -296,6 +305,49 @@
                   btnGo.textContent = "🔄 重试应用内下载";
                   btnBrowser.style.display = "block";
                   showHint((err?.message || "下载受阻") + "（若当前网络访问 GitHub 较慢，可点下方改用浏览器下载）", "err");
+                } finally {
+                  btnGo.disabled = false;
+                  btnGo.style.opacity = "1";
+                }
+                return;
+              }
+              if (canInAppWin) {
+                btnGo.disabled = true;
+                btnGo.style.opacity = "0.7";
+                try {
+                  progWrap.style.display = "block";
+                  progTxt.textContent = "正在自动选择国内加速线路下载更新包...";
+                  progBar.style.width = "6%";
+                  btnGo.textContent = "⏳ 正在自动下载并准备重启...";
+                  if (window.__TAURI__?.event?.listen) {
+                    winUnlisten = await window.__TAURI__.event.listen("ykb_win_update_progress", (event) => {
+                      const ev = event?.payload || {};
+                      const srcLabel = ev.source ? `[${ev.source}] ` : "";
+                      if (ev.statusText && (!ev.loaded || ev.pct === 100)) {
+                        progTxt.textContent = ev.statusText;
+                        if (ev.pct === 100) progBar.style.width = "100%";
+                        return;
+                      }
+                      const pct = typeof ev.pct === "number" ? ev.pct : -1;
+                      const mbL = ((ev.loaded || 0) / 1048576).toFixed(1);
+                      const mbT = ev.total > 0 ? (ev.total / 1048576).toFixed(1) : "";
+                      const spd = ev.speedBps > 0 ? (ev.speedBps >= 1048576 ? ` · ${(ev.speedBps / 1048576).toFixed(2)} MB/s` : ` · ${(ev.speedBps / 1024).toFixed(0)} KB/s`) : "";
+                      if (pct >= 0) {
+                        progBar.style.width = Math.max(6, pct) + "%";
+                        progTxt.textContent = `${srcLabel}正在下载 ${pct}% (${mbL}${mbT ? " / " + mbT : ""} MB)${spd}`;
+                      } else {
+                        progTxt.textContent = `${srcLabel}已下载 ${mbL} MB${spd}`;
+                      }
+                    });
+                  }
+                  await tauriInvokeFn("download_and_install_windows_update", { url: exeDirectUrl });
+                  cleanupListener();
+                  showHint("✅ 下载完成，正在自动覆盖并重启新版...", "ok");
+                } catch (err) {
+                  cleanupListener();
+                  btnGo.textContent = "🔄 重试自动下载更新";
+                  btnBrowser.style.display = "block";
+                  showHint((err?.message || err || "自动更新失败") + "（可点击下方改用浏览器打开下载页）", "err");
                 } finally {
                   btnGo.disabled = false;
                   btnGo.style.opacity = "1";
