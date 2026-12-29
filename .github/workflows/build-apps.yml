@@ -47,6 +47,7 @@ jobs:
           mkdir -p www
           cp index.html widget.html icon-192.png icon-512.png www/
           cp -r vendor www/
+          node scripts/precompile_www.js
 
       - name: Build OmniRead Reader MVP
         run: |
@@ -115,6 +116,7 @@ jobs:
           New-Item -ItemType Directory -Force -Path www | Out-Null
           Copy-Item -Path index.html, widget.html, icon-192.png, icon-512.png -Destination www\ -Force
           Copy-Item -Path vendor -Destination www\ -Recurse -Force
+          node scripts/precompile_www.js
 
       - name: Build OmniRead Reader MVP
         shell: pwsh

@@ -2280,6 +2280,16 @@
       const [newResetPassword, setNewResetPassword] = useState("");
       const [recoveryToken, setRecoveryToken] = useState("");
       const [showAuthModal, setShowAuthModal] = useState(false);
+      const [showReaderOverlay, setShowReaderOverlay] = useState(false);
+      const [readerMounted, setReaderMounted] = useState(false);
+      const readerIframeRef = useRef(null);
+      useEffect(() => {
+        const onReaderMsg = (ev) => {
+          if (ev?.data?.type === "YKB_CLOSE_READER") setShowReaderOverlay(false);
+        };
+        window.addEventListener("message", onReaderMsg);
+        return () => window.removeEventListener("message", onReaderMsg);
+      }, []);
       const [cloudBusy, setCloudBusy] = useState(false);
 
       // Calendar & Stats States (Monthly / Yearly + Clickable Day)
@@ -6474,7 +6484,7 @@
                         <button onClick={() => setView("FOCUS")} className="px-3 py-1.5 rounded-lg bg-rose-400 hover:bg-rose-300 text-slate-950 text-xs font-extrabold shadow flex items-center gap-1">
                           ⏱️ 专注
                         </button>
-                        <button onClick={() => { window.location.href = "./omniread/index.html"; }} className="px-3 py-1.5 rounded-lg bg-indigo-400 hover:bg-indigo-300 text-slate-950 text-xs font-extrabold shadow flex items-center gap-1" title="OmniRead PDF 阅读与批注工作台">
+                        <button onClick={() => { setReaderMounted(true); setShowReaderOverlay(true); }} className="px-3 py-1.5 rounded-lg bg-indigo-400 hover:bg-indigo-300 text-slate-950 text-xs font-extrabold shadow flex items-center gap-1" title="OmniRead PDF 阅读与批注工作台">
                           📖 阅读器
                         </button>
                         <button onClick={() => runFullSync(false)} title="已开启自动静默实时同步，点击可立即全量校验" className="px-2.5 py-1 rounded-full bg-blue-950/50 hover:bg-blue-800/70 border border-blue-500/30 text-[11px] font-semibold flex items-center gap-1.5 text-blue-100 transition">
@@ -10660,6 +10670,34 @@
                       })()}
                     </div>
                   </div>
+                </div>
+              )}
+
+              {/* PERSISTENT ZERO-RELOAD OMNIREAD OVERLAY */}
+              {readerMounted && (
+                <div
+                  style={{ display: showReaderOverlay ? "block" : "none" }}
+                  className="fixed inset-0 z-[9990] bg-slate-950"
+                >
+                  <iframe
+                    ref={readerIframeRef}
+                    src="./omniread/index.html"
+                    title="OmniRead"
+                    className="w-full h-full border-0"
+                    onLoad={() => {
+                      try {
+                        if (currentUser && currentUser !== "guest") {
+                          readerIframeRef.current?.contentWindow?.postMessage({
+                            type: "YKB_SYNC_AUTH",
+                            email: currentUser,
+                            anonKey: DEFAULT_CLOUD_CFG.anonKey,
+                            token: userToken || "",
+                            baseUrl: DEFAULT_CLOUD_CFG.url
+                          }, "*");
+                        }
+                      } catch {}
+                    }}
+                  />
                 </div>
               )}
 

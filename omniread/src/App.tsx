@@ -22,6 +22,7 @@ import { UndoManager } from "./core/undoManager";
 import { PageBitmapLRU } from "./core/lruCache";
 import {
   buildSidecarMarkdown,
+  deleteDocumentFromLibrary,
   downloadTextFile,
   exportSidecarJson,
   loadAllDocuments,
@@ -53,7 +54,7 @@ import { FsrsView } from "./components/FsrsView";
 import { ToolsDrawer } from "./components/ToolsDrawer";
 import { OcclusionModal } from "./components/OcclusionModal";
 import { searchPdfAllPages } from "./core/pdfSearch";
-import { syncWithYakaobangSupabase } from "./core/supabaseSync";
+import { loadSupabaseCfg, saveSupabaseCfg, syncWithYakaobangSupabase } from "./core/supabaseSync";
 import { SyncDeltaItem, enqueueDelta, loadDeltaQueue } from "./core/syncEngine";
 import { QuickCaptureItem, SavedWorkspace, loadQuickInbox, loadWorkspaces, saveQuickInbox, saveWorkspaces } from "./core/workspaceStore";
 import { DictEntry } from "./core/offlineDict";
@@ -632,6 +633,51 @@ export default function App() {
     };
   }, []);
 
+  // Listen for auth credentials pushed by parent Yakaobang app for silent zero-setup cloud sync
+  const silentSyncTimerRef = useRef<number | null>(null);
+  const silentSyncReadyRef = useRef<boolean>(false);
+
+  useEffect(() => {
+    const onMsg = (ev: MessageEvent) => {
+      const msg = ev.data;
+      if (msg && msg.type === "YKB_SYNC_AUTH" && msg.email && msg.anonKey) {
+        saveSupabaseCfg({
+          baseUrl: String(msg.baseUrl || "https://kcmiyysstrpyeqqskxbh.supabase.co"),
+          anonKey: String(msg.anonKey),
+          token: String(msg.token || ""),
+          email: String(msg.email)
+        });
+        silentSyncReadyRef.current = true;
+      }
+    };
+    window.addEventListener("message", onMsg);
+    return () => window.removeEventListener("message", onMsg);
+  }, []);
+
+  // Silent debounced cloud sync (2s after any block/stroke/flashcard edit, no progress popup)
+  useEffect(() => {
+    const cfg = loadSupabaseCfg();
+    if (!cfg.email || !cfg.anonKey) return;
+    if (!silentSyncReadyRef.current) {
+      silentSyncReadyRef.current = true;
+      return;
+    }
+    if (silentSyncTimerRef.current) window.clearTimeout(silentSyncTimerRef.current);
+    silentSyncTimerRef.current = window.setTimeout(() => {
+      silentSyncTimerRef.current = null;
+      syncWithYakaobangSupabase(cfg, {
+        schemaVersion: 1,
+        updatedAt: Date.now(),
+        blocks,
+        strokes,
+        flashcards
+      }).catch(() => {});
+    }, 2000);
+    return () => {
+      if (silentSyncTimerRef.current) window.clearTimeout(silentSyncTimerRef.current);
+    };
+  }, [blocks, strokes, flashcards]);
+
   // LRU bounding
   useEffect(() => {
     if (!activeDoc) return;
@@ -1136,7 +1182,18 @@ export default function App() {
       {/* Topbar */}
       <header className="or-topbar">
         <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-          <a href="../index.html" className="or-btn" style={{ textDecoration: "none" }}>← {t(locale, "backToYkb")}</a>
+          <button
+            className="or-btn"
+            onClick={() => {
+              if (window.parent && window.parent !== window) {
+                window.parent.postMessage({ type: "YKB_CLOSE_READER" }, "*");
+              } else {
+                window.location.href = "../index.html";
+              }
+            }}
+          >
+            ← {t(locale, "backToYkb")}
+          </button>
           <button className="or-btn or-btn-touch" onClick={() => setLeftOpen((v) => !v)}>{t(locale, "library")}</button>
           <button className="or-btn or-btn-primary or-btn-touch" onClick={handleOpenFileViaPicker}>{t(locale, "openPdf")}</button>
           <button className={`or-btn ${showInkBar ? "or-btn-primary" : ""}`} onClick={() => setShowInkBar((v) => !v)}>✎ 笔刷栏</button>
@@ -1277,13 +1334,36 @@ export default function App() {
             {leftTab === "docs" ? (
               <div style={{ flex: 1, overflowY: "auto", padding: 8, display: "flex", flexDirection: "column", gap: 6 }}>
                 {docs.map((d) => (
-                  <button key={d.id} onClick={async () => {
-                    const cached = await loadLocalBlob(d.id);
-                    if (cached) await openPdfBytes(cached, d.fileName, d.lastMtimeMs, false);
-                  }} style={{ textAlign: "left", padding: 9, borderRadius: 10, border: `1px solid ${activeDoc?.id === d.id ? "var(--accent-brand)" : "var(--border-subtle)"}`, background: activeDoc?.id === d.id ? "var(--accent-soft)" : "var(--surface-elevated)", color: "var(--text-primary)", cursor: "pointer" }}>
-                    <div style={{ fontSize: 12, fontWeight: 700, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{d.fileName}</div>
-                    <div className="tabular-nums" style={{ fontSize: 10, color: "var(--text-secondary)", marginTop: 3 }}>{d.physicalPageCount}p · SHA {d.fingerprint.slice(0, 8)}</div>
-                  </button>
+                  <div key={d.id} style={{ display: "flex", alignItems: "center", gap: 4, padding: 7, borderRadius: 10, border: `1px solid ${activeDoc?.id === d.id ? "var(--accent-brand)" : "var(--border-subtle)"}`, background: activeDoc?.id === d.id ? "var(--accent-soft)" : "var(--surface-elevated)" }}>
+                    <button onClick={async () => {
+                      const cached = await loadLocalBlob(d.id);
+                      if (cached) await openPdfBytes(cached, d.fileName, d.lastMtimeMs, false);
+                      else flashStatus("本地未缓存原件，请重新打开该 PDF 文件");
+                    }} style={{ flex: 1, minWidth: 0, textAlign: "left", border: "none", background: "transparent", color: "var(--text-primary)", cursor: "pointer", padding: 2 }}>
+                      <div style={{ fontSize: 12, fontWeight: 700, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{d.fileName}</div>
+                      <div className="tabular-nums" style={{ fontSize: 10, color: "var(--text-secondary)", marginTop: 2 }}>{d.physicalPageCount}p · SHA {d.fingerprint.slice(0, 8)}</div>
+                    </button>
+                    <button
+                      title="仅从列表移除（不删除原文件）"
+                      onClick={async (e) => {
+                        e.stopPropagation();
+                        await deleteDocumentFromLibrary(d.id);
+                        const remain = await loadAllDocuments();
+                        setDocs(remain);
+                        if (activeDoc?.id === d.id) {
+                          setPdfDoc((old) => { old?.destroy().catch(() => {}); return null; });
+                          setActiveDoc(null);
+                          setBlocks([]);
+                          setStrokes([]);
+                          setFlashcards([]);
+                        }
+                        flashStatus("已从文档库移除（原文件未删除）");
+                      }}
+                      style={{ border: "none", background: "transparent", color: "var(--text-secondary)", cursor: "pointer", fontSize: 12, padding: "2px 4px", flexShrink: 0 }}
+                    >
+                      ✕
+                    </button>
+                  </div>
                 ))}
               </div>
             ) : (

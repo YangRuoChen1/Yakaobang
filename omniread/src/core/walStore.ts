@@ -93,6 +93,36 @@ export async function saveLocalBlob(docId: string, bytes: Uint8Array): Promise<v
   db.close();
 }
 
+export async function deleteLocalBlob(docId: string): Promise<void> {
+  const db = await openDb();
+  await new Promise<void>((resolve, reject) => {
+    const tx = db.transaction(STORE_BLOBS, "readwrite");
+    tx.objectStore(STORE_BLOBS).delete(docId);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+  db.close();
+}
+
+export async function deleteDocumentFromLibrary(docId: string): Promise<void> {
+  const db = await openDb();
+  await new Promise<void>((resolve, reject) => {
+    const tx = db.transaction([STORE_DOCS, STORE_BLOBS], "readwrite");
+    const docsStore = tx.objectStore(STORE_DOCS);
+    const getReq = docsStore.get(docId);
+    getReq.onsuccess = () => {
+      const rec = getReq.result as DocumentRecord | undefined;
+      if (rec) {
+        docsStore.put({ ...rec, deletedAt: Date.now(), updatedAt: Date.now() });
+      }
+    };
+    tx.objectStore(STORE_BLOBS).delete(docId);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+  db.close();
+}
+
 export async function loadLocalBlob(docId: string): Promise<Uint8Array | null> {
   const db = await openDb();
   const res = await new Promise<Uint8Array | null>((resolve, reject) => {
