@@ -1,7 +1,7 @@
 {
-  "version": "1.4.1",
-  "updatedAt": "2026-12-28",
-  "notes": "修复下载进度条在 gzip/br 压缩响应下「已下载超过总大小」（如 86.93 MB / 68.26 MB）的显示问题",
+  "version": "1.4.2",
+  "updatedAt": "2026-12-30",
+  "notes": "1. 打包预编译 JSX 并移除 2.98MB babel.min.js，大幅缩短手机/平板冷启动时间；2. 集成 OmniRead PDF 阅读与知识内化工作台（顶栏「📖 阅读器」，常驻覆盖层 0ms 切换不重载鸭考帮）；3. PDF 文档库支持仅移除显示不删原文件，并自动继承鸭考帮账号静默云端同步",
   "downloadUrl": "https://github.com/YangRuoChen1/Yakaobang/releases/tag/latest-build",
   "apkUrl": "https://github.com/YangRuoChen1/Yakaobang/releases/download/latest-build/YaKaoBang-Android.apk",
   "exeUrl": "https://github.com/YangRuoChen1/Yakaobang/releases/download/latest-build/YaKaoBang-Windows-Portable.exe"
