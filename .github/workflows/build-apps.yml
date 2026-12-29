@@ -48,6 +48,11 @@ jobs:
           cp index.html widget.html icon-192.png icon-512.png www/
           cp -r vendor www/
 
+      - name: Build OmniRead Reader MVP
+        run: |
+          npm --prefix omniread install
+          npm --prefix omniread run build
+
       - name: Sync Capacitor Android
         run: npx cap sync android
 
@@ -110,6 +115,12 @@ jobs:
           New-Item -ItemType Directory -Force -Path www | Out-Null
           Copy-Item -Path index.html, widget.html, icon-192.png, icon-512.png -Destination www\ -Force
           Copy-Item -Path vendor -Destination www\ -Recurse -Force
+
+      - name: Build OmniRead Reader MVP
+        shell: pwsh
+        run: |
+          npm --prefix omniread install
+          npm --prefix omniread run build
 
       - name: Build Tauri app
         run: npx tauri build
