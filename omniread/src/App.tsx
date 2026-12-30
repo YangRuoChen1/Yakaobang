@@ -61,6 +61,8 @@ import { DictEntry } from "./core/offlineDict";
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
 
+const WORKER_POLYFILL_HEADER = `if(typeof Promise.withResolvers!=="function"){Promise.withResolvers=function(){var r,j,p=new Promise(function(a,b){r=a;j=b});return{promise:p,resolve:r,reject:j}}}if(typeof Object.hasOwn!=="function"){Object.hasOwn=function(o,k){return Object.prototype.hasOwnProperty.call(o,k)}}if(typeof URL.parse!=="function"){URL.parse=function(u,b){try{return new URL(u,b)}catch(e){return null}}}\n`;
+
 let workerBlobUrlCache: string | null = null;
 async function ensureCompatiblePdfWorker(): Promise<void> {
   if (workerBlobUrlCache) {
@@ -68,12 +70,12 @@ async function ensureCompatiblePdfWorker(): Promise<void> {
     return;
   }
   try {
-    // Bypass Android Capacitor / WebView .mjs MIME-type issues by wrapping worker code as text/javascript Blob
+    // Bypass Android Capacitor / WebView .mjs MIME-type issues AND inject ES2024 polyfills into worker scope
     const res = await fetch(pdfWorkerUrl);
     if (res.ok) {
       const code = await res.text();
       if (code.length > 1000) {
-        const blob = new Blob([code], { type: "text/javascript" });
+        const blob = new Blob([WORKER_POLYFILL_HEADER + code], { type: "text/javascript" });
         workerBlobUrlCache = URL.createObjectURL(blob);
         pdfjsLib.GlobalWorkerOptions.workerSrc = workerBlobUrlCache;
       }
@@ -734,8 +736,8 @@ export default function App() {
     setBootError("");
     // Do NOT block PDF startup on storage persistence prompt
     requestStoragePersistence().catch(() => {});
-    // Pre-warm Blob worker on Android / mobile WebView to avoid .mjs MIME issues
-    if (/Android|Mobile|Capacitor/i.test(navigator.userAgent)) {
+    // Pre-warm Blob worker with ES2024 polyfills on Android / mobile WebView or older Chromium
+    if (/Android|Mobile|Capacitor/i.test(navigator.userAgent) || !("withResolvers" in Promise)) {
       await ensureCompatiblePdfWorker();
     }
     const all = await loadAllDocuments();

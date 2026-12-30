@@ -1,7 +1,7 @@
 {
-  "version": "1.4.6",
+  "version": "1.4.7",
   "updatedAt": "2026-12-30",
-  "notes": "1. 修复移动端打开 OmniRead 本地 PDF 卡在「正在加载 OmniRead...」或过慢（Blob Worker 兼容、crypto.subtle 降级、后台异步写缓存、超时与重试提示）；2. 新增 Android「用其他应用打开 / 分享到鸭考帮」：可在微信/QQ/文件管理中直接选择鸭考帮打开并导入 PDF",
+  "notes": "彻底修复移动端/低版本 Android WebView 打开本地 PDF 及微信导入 PDF 报错 Promise.withResolvers is not a function 的问题（主线程与 PDF Worker 双端注入 Promise.withResolvers / Object.hasOwn / URL.parse polyfill）",
   "downloadUrl": "https://github.com/YangRuoChen1/Yakaobang/releases/tag/latest-build",
   "apkUrl": "https://github.com/YangRuoChen1/Yakaobang/releases/download/latest-build/YaKaoBang-Android.apk",
   "exeUrl": "https://github.com/YangRuoChen1/Yakaobang/releases/download/latest-build/YaKaoBang-Windows-Portable.exe"
