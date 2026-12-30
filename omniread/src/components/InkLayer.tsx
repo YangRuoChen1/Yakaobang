@@ -110,6 +110,8 @@ export const InkLayer: React.FC<InkLayerProps> = ({
 }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const activePtsRef = useRef<InkPoint[]>([]);
+  const laserTrailsRef = useRef<Array<{ points: Array<{ x: number; y: number }>; endedAt: number | null }>>([]);
+  const laserRafRef = useRef<number | null>(null);
   const startTimeRef = useRef<number>(0);
   const isDrawingRef = useRef<boolean>(false);
 
@@ -153,9 +155,66 @@ export const InkLayer: React.FC<InkLayerProps> = ({
         };
         drawStrokeOnCtx(ctx, preview, width, height, pressureGamma);
       }
+
+      // Draw ephemeral fading laser pen trails (disappear ~1.4s after pen lift)
+      const nowMs = Date.now();
+      const FADE_DELAY_MS = 500;
+      const FADE_DUR_MS = 900;
+      laserTrailsRef.current = laserTrailsRef.current.filter((tr) => {
+        if (tr.endedAt === null) return true;
+        return nowMs - tr.endedAt < FADE_DELAY_MS + FADE_DUR_MS;
+      });
+      for (const tr of laserTrailsRef.current) {
+        if (tr.points.length < 2) continue;
+        let alpha = 1;
+        if (tr.endedAt !== null) {
+          const elapsed = nowMs - tr.endedAt;
+          if (elapsed > FADE_DELAY_MS) {
+            alpha = Math.max(0, 1 - (elapsed - FADE_DELAY_MS) / FADE_DUR_MS);
+          }
+        }
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.strokeStyle = "#ef4444";
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.shadowColor = "rgba(239, 68, 68, 0.9)";
+        ctx.shadowBlur = 10;
+        ctx.lineWidth = Math.max(3, penSize * 1.15);
+        ctx.beginPath();
+        ctx.moveTo(tr.points[0].x * width, tr.points[0].y * height);
+        for (let i = 1; i < tr.points.length; i++) {
+          ctx.lineTo(tr.points[i].x * width, tr.points[i].y * height);
+        }
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+        ctx.strokeStyle = "#fff5f5";
+        ctx.lineWidth = Math.max(1.2, penSize * 0.42);
+        ctx.stroke();
+        ctx.restore();
+      }
     },
     [width, height, visible, strokes, pressureGamma, tool, docId, pageNumber, color, penSize]
   );
+
+  const kickLaserLoop = useCallback(() => {
+    if (laserRafRef.current !== null) return;
+    const step = () => {
+      redraw();
+      if (laserTrailsRef.current.length > 0) {
+        laserRafRef.current = window.requestAnimationFrame(step);
+      } else {
+        laserRafRef.current = null;
+      }
+    };
+    laserRafRef.current = window.requestAnimationFrame(step);
+  }, [redraw]);
+
+  useEffect(() => {
+    return () => {
+      if (laserRafRef.current !== null) window.cancelAnimationFrame(laserRafRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     redraw();
@@ -244,6 +303,11 @@ export const InkLayer: React.FC<InkLayerProps> = ({
     isDrawingRef.current = true;
     startTimeRef.current = Date.now();
     const first = toNormPoint(native);
+    if (tool === "laser") {
+      laserTrailsRef.current.push({ points: [{ x: first.x, y: first.y }], endedAt: null });
+      kickLaserLoop();
+      return;
+    }
     activePtsRef.current = [first];
     redraw(activePtsRef.current);
   };
@@ -261,6 +325,19 @@ export const InkLayer: React.FC<InkLayerProps> = ({
       const ny = (native.clientY - rect.top) / Math.max(1, rect.height);
       const hit = hitTestStroke(nx, ny, eraserMode === "highlighter_only");
       if (hit) onDeleteStroke(hit);
+      return;
+    }
+
+    if (tool === "laser") {
+      const curTrail = laserTrailsRef.current[laserTrailsRef.current.length - 1];
+      if (curTrail && curTrail.endedAt === null) {
+        const coalesced = typeof native.getCoalescedEvents === "function" ? native.getCoalescedEvents() : [native];
+        for (const ev of coalesced) {
+          const pt = toNormPoint(ev);
+          curTrail.points.push({ x: pt.x, y: pt.y });
+        }
+        kickLaserLoop();
+      }
       return;
     }
 
@@ -282,7 +359,13 @@ export const InkLayer: React.FC<InkLayerProps> = ({
     } catch {
       // Ignore if already released
     }
-    if (tool === "eraser" || tool === "select" || tool === "excerpt" || tool === "laser") return;
+    if (tool === "laser") {
+      const curTrail = laserTrailsRef.current[laserTrailsRef.current.length - 1];
+      if (curTrail && curTrail.endedAt === null) curTrail.endedAt = Date.now();
+      kickLaserLoop();
+      return;
+    }
+    if (tool === "eraser" || tool === "select" || tool === "excerpt") return;
 
     const rawPts = activePtsRef.current;
     activePtsRef.current = [];
@@ -321,10 +404,10 @@ export const InkLayer: React.FC<InkLayerProps> = ({
         inset: 0,
         width: "100%",
         height: "100%",
-        pointerEvents: tool === "excerpt" || tool === "laser" ? "none" : "auto",
-        touchAction: tool === "select" || tool === "excerpt" || tool === "laser" ? "auto" : "none",
-        cursor: tool === "select" ? "default" : tool === "eraser" ? "cell" : "crosshair",
-        zIndex: 8
+        pointerEvents: tool === "excerpt" || tool === "select" ? "none" : "auto",
+        touchAction: tool === "select" || tool === "excerpt" ? "auto" : "none",
+        cursor: tool === "select" ? "text" : tool === "eraser" ? "cell" : tool === "laser" ? "none" : "crosshair",
+        zIndex: tool === "select" ? 4 : 8
       }}
     />
   );

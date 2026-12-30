@@ -120,6 +120,17 @@ export async function loadAudioBlob(docId: string): Promise<Blob | null> {
   return res;
 }
 
+export async function deleteAudioBlob(docId: string): Promise<void> {
+  const db = await openStudioDb();
+  await new Promise<void>((resolve, reject) => {
+    const tx = db.transaction(STORE_AUDIO, "readwrite");
+    tx.objectStore(STORE_AUDIO).delete(docId);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+  db.close();
+}
+
 /**
  * Ramer-Douglas-Peucker simplification for lightweight normalized ink storage.
  */

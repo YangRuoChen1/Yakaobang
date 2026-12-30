@@ -196,6 +196,29 @@ body,
   box-shadow: 0 6px 20px -10px rgba(15, 23, 42, 0.25);
 }
 
+.or-text-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  line-height: 1;
+  user-select: text;
+  -webkit-user-select: text;
+  z-index: 6;
+}
+
+.or-text-layer span {
+  position: absolute;
+  color: transparent;
+  white-space: pre;
+  transform-origin: 0% 0%;
+  cursor: text;
+}
+
+.or-text-layer span::selection {
+  background: rgba(59, 130, 246, 0.32);
+  color: transparent;
+}
+
 .or-hl-rect {
   position: absolute;
   pointer-events: auto;

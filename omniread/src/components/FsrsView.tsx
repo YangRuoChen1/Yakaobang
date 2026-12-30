@@ -6,11 +6,13 @@ interface FsrsViewProps {
   cards: FlashcardRecord[];
   onRateCard: (card: FlashcardRecord, rating: FsrsRating) => void;
   onJumpToCard: (card: FlashcardRecord) => void;
+  onDeleteCard: (card: FlashcardRecord) => void;
 }
 
-export const FsrsView: React.FC<FsrsViewProps> = ({ cards, onRateCard, onJumpToCard }) => {
+export const FsrsView: React.FC<FsrsViewProps> = ({ cards, onRateCard, onJumpToCard, onDeleteCard }) => {
   const [showBack, setShowBack] = useState(false);
   const [revealedMasks, setRevealedMasks] = useState<Set<number>>(() => new Set());
+  const [showAllList, setShowAllList] = useState(false);
   const now = Date.now();
   const dueCards = cards.filter((c) => c.fsrs.due <= now);
   const active = dueCards[0] ?? null;
@@ -25,11 +27,27 @@ export const FsrsView: React.FC<FsrsViewProps> = ({ cards, onRateCard, onJumpToC
 
   if (!active) {
     return (
-      <div style={{ padding: 24, textAlign: "center", fontSize: 12, color: "var(--success)", fontWeight: 700, lineHeight: 1.7 }}>
-        🎉 今日到期闪卡已全部复习完成！<br />
-        <span style={{ color: "var(--text-secondary)", fontWeight: 400 }}>
-          共 {cards.length} 张闪卡正在 FSRS 间隔调度中
-        </span>
+      <div style={{ padding: 14, display: "flex", flexDirection: "column", gap: 10 }}>
+        <div style={{ padding: 14, textAlign: "center", fontSize: 12, color: "var(--success)", fontWeight: 700, lineHeight: 1.7 }}>
+          🎉 今日到期闪卡已全部复习完成！<br />
+          <span style={{ color: "var(--text-secondary)", fontWeight: 400 }}>
+            共 {cards.length} 张闪卡正在 FSRS 间隔调度中
+          </span>
+        </div>
+        <button className="or-btn" onClick={() => setShowAllList((v) => !v)}>
+          {showAllList ? "收起卡片管理" : `管理全部闪卡 (${cards.length})`}
+        </button>
+        {showAllList && (
+          <div style={{ display: "flex", flexDirection: "column", gap: 6, maxHeight: 340, overflowY: "auto" }}>
+            {cards.map((c) => (
+              <div key={c.id} style={{ display: "flex", alignItems: "center", gap: 6, padding: "6px 8px", borderRadius: 8, border: "1px solid var(--border-subtle)", background: "var(--surface-elevated)", fontSize: 11 }}>
+                <span style={{ flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{c.front}</span>
+                <button className="or-btn" style={{ height: 22, padding: "0 6px", fontSize: 10 }} onClick={() => onJumpToCard(c)}>p.{c.physicalPage}</button>
+                <button className="or-btn" style={{ height: 22, padding: "0 6px", fontSize: 10, color: "var(--danger)" }} onClick={() => { if (window.confirm("确定删除这张闪卡吗？")) onDeleteCard(c); }}>删除</button>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     );
   }
@@ -48,14 +66,28 @@ export const FsrsView: React.FC<FsrsViewProps> = ({ cards, onRateCard, onJumpToC
 
   return (
     <div style={{ padding: 12, display: "flex", flexDirection: "column", gap: 10 }}>
-      <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11, color: "var(--text-secondary)" }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 11, color: "var(--text-secondary)", gap: 6 }}>
         <span className="tabular-nums">待复习：{dueCards.length} / {cards.length}</span>
-        <button
-          onClick={() => onJumpToCard(active)}
-          style={{ border: "none", background: "var(--accent-soft)", color: "var(--accent-brand)", borderRadius: 6, padding: "2px 6px", fontWeight: 700, fontSize: 10, cursor: "pointer" }}
-        >
-          回源 p.{active.physicalPage} ↗
-        </button>
+        <div style={{ display: "flex", gap: 4 }}>
+          <button
+            onClick={() => onJumpToCard(active)}
+            style={{ border: "none", background: "var(--accent-soft)", color: "var(--accent-brand)", borderRadius: 6, padding: "2px 6px", fontWeight: 700, fontSize: 10, cursor: "pointer" }}
+          >
+            回源 p.{active.physicalPage} ↗
+          </button>
+          <button
+            onClick={() => {
+              if (window.confirm("确定删除当前闪卡吗？")) {
+                setShowBack(false);
+                setRevealedMasks(new Set());
+                onDeleteCard(active);
+              }
+            }}
+            style={{ border: "1px solid var(--border-subtle)", background: "var(--surface-elevated)", color: "var(--danger)", borderRadius: 6, padding: "2px 6px", fontWeight: 700, fontSize: 10, cursor: "pointer" }}
+          >
+            🗑 删除
+          </button>
+        </div>
       </div>
 
       <div
@@ -164,6 +196,20 @@ export const FsrsView: React.FC<FsrsViewProps> = ({ cards, onRateCard, onJumpToC
               </button>
             );
           })}
+        </div>
+      )}
+      <button className="or-btn" style={{ fontSize: 11 }} onClick={() => setShowAllList((v) => !v)}>
+        {showAllList ? "收起卡片列表" : `管理全部闪卡 (${cards.length})`}
+      </button>
+      {showAllList && (
+        <div style={{ display: "flex", flexDirection: "column", gap: 6, maxHeight: 240, overflowY: "auto" }}>
+          {cards.map((c) => (
+            <div key={c.id} style={{ display: "flex", alignItems: "center", gap: 6, padding: "6px 8px", borderRadius: 8, border: "1px solid var(--border-subtle)", background: "var(--surface-elevated)", fontSize: 11 }}>
+              <span style={{ flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{c.front}</span>
+              <button className="or-btn" style={{ height: 22, padding: "0 6px", fontSize: 10 }} onClick={() => onJumpToCard(c)}>p.{c.physicalPage}</button>
+              <button className="or-btn" style={{ height: 22, padding: "0 6px", fontSize: 10, color: "var(--danger)" }} onClick={() => { if (window.confirm("确定删除这张闪卡吗？")) onDeleteCard(c); }}>删除</button>
+            </div>
+          ))}
         </div>
       )}
     </div>

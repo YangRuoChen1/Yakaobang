@@ -34,6 +34,7 @@ import {
   saveLocalBlob
 } from "./core/walStore";
 import {
+  deleteAudioBlob,
   loadAudioBlob,
   loadCanvasNodes,
   loadFlashcards,
@@ -207,18 +208,21 @@ const PdfPageView: React.FC<PdfPageCanvasProps> = ({
   onUpdateLruLabel
 }) => {
   const hostCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const textLayerRef = useRef<HTMLDivElement | null>(null);
+  const renderTaskRef = useRef<pdfjsLib.RenderTask | null>(null);
   const [size, setSize] = useState<{ w: number; h: number }>({ w: Math.round(612 * zoom), h: Math.round(792 * zoom) });
   const [excerptBox, setExcerptBox] = useState<{ x: number; y: number; w: number; h: number } | null>(null);
   const excerptStartRef = useRef<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
+    // Do NOT call pdfDoc.getPage for far off-screen pages (prevents massive lag on large PDF jumps!)
+    if (!isNearViewport) return;
     let cancelled = false;
     const draw = async () => {
       const page = await pdfDoc.getPage(pageNumber);
       if (cancelled) return;
       const vp = page.getViewport({ scale: zoom });
       setSize({ w: Math.round(vp.width), h: Math.round(vp.height) });
-      if (!isNearViewport) return;
 
       const cacheKey = `${docId}::${pageNumber}@${zoom.toFixed(2)}@${smartDark ? theme : "norm"}`;
       let offscreen = lru.get(cacheKey);
@@ -230,7 +234,11 @@ const PdfPageView: React.FC<PdfPageCanvasProps> = ({
         offscreen.height = Math.round(renderVp.height);
         const ctx = offscreen.getContext("2d");
         if (!ctx) return;
-        await page.render({ canvasContext: ctx, viewport: renderVp }).promise;
+        try { renderTaskRef.current?.cancel(); } catch {}
+        const task = page.render({ canvasContext: ctx, viewport: renderVp });
+        renderTaskRef.current = task;
+        await task.promise;
+        if (renderTaskRef.current === task) renderTaskRef.current = null;
         if (cancelled) return;
         if (smartDark) {
           const isOled = theme === "oled-dark";
@@ -250,10 +258,36 @@ const PdfPageView: React.FC<PdfPageCanvasProps> = ({
       host.height = offscreen.height;
       const hctx = host.getContext("2d");
       if (hctx) hctx.drawImage(offscreen, 0, 0);
+
+      // Build lightweight selectable transparent text layer (allows mouse drag-select & copy)
+      const tl = textLayerRef.current;
+      if (tl && !cancelled) {
+        const textContent = await page.getTextContent().catch(() => null);
+        if (!textContent || cancelled) return;
+        tl.innerHTML = "";
+        const frag = document.createDocumentFragment();
+        for (const item of textContent.items) {
+          if (!("str" in item) || !item.str) continue;
+          const tx = pdfjsLib.Util.transform(vp.transform, item.transform);
+          const fontH = Math.hypot(tx[2], tx[3]) || (item.height || 10) * zoom;
+          const span = document.createElement("span");
+          span.textContent = item.str;
+          span.style.left = `${tx[4]}px`;
+          span.style.top = `${tx[5] - fontH * 0.85}px`;
+          span.style.fontSize = `${Math.max(4, fontH)}px`;
+          span.style.lineHeight = "1";
+          if (item.width && item.width > 0) {
+            span.style.width = `${item.width * zoom}px`;
+          }
+          frag.appendChild(span);
+        }
+        tl.appendChild(frag);
+      }
     };
     draw().catch(() => {});
     return () => {
       cancelled = true;
+      try { renderTaskRef.current?.cancel(); } catch {}
     };
   }, [pdfDoc, docId, pageNumber, zoom, smartDark, theme, isNearViewport, lru, onUpdateLruLabel]);
 
@@ -295,6 +329,18 @@ const PdfPageView: React.FC<PdfPageCanvasProps> = ({
         >
           p.{pageNumber}
         </div>
+      )}
+
+      {isNearViewport && (
+        <div
+          ref={textLayerRef}
+          className="or-text-layer"
+          style={{
+            width: size.w,
+            height: size.h,
+            pointerEvents: tool === "select" ? "auto" : "none"
+          }}
+        />
       )}
 
       {blocks.map((b) =>
@@ -477,6 +523,7 @@ export default function App() {
   const [recordingSec, setRecordingSec] = useState<number>(0);
   const [micLevel, setMicLevel] = useState<number>(0);
   const [audioUrl, setAudioUrl] = useState<string | null>(null);
+  const [pendingAudio, setPendingAudio] = useState<{ blob: Blob; url: string } | null>(null);
   const mediaRecRef = useRef<MediaRecorder | null>(null);
   const audioChunksRef = useRef<Blob[]>([]);
   const audioElRef = useRef<HTMLAudioElement | null>(null);
@@ -623,7 +670,10 @@ export default function App() {
       setCurrentPage(clamped);
       setPageInput(getLogicalPageLabel(clamped, activeDoc.pageOffset));
       const el = document.getElementById(`or-page-${clamped}`);
-      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (el) {
+        const bigJump = Math.abs(clamped - currentPage) > 3;
+        el.scrollIntoView({ behavior: bigJump ? "auto" : "smooth", block: "start" });
+      }
       if (pulseId) {
         setPulseBlockId(pulseId);
         window.setTimeout(() => setPulseBlockId((cur) => (cur === pulseId ? null : cur)), 1700);
@@ -1107,6 +1157,13 @@ export default function App() {
     setFlashcards((prev) => prev.map((c) => (c.id === card.id ? updated : c)).sort((a, b) => a.fsrs.due - b.fsrs.due));
   }, []);
 
+  const handleDeleteFlashcard = useCallback(async (card: FlashcardRecord) => {
+    const deleted: FlashcardRecord = { ...card, deletedAt: Date.now(), updatedAt: Date.now() };
+    await saveFlashcard(deleted);
+    setFlashcards((prev) => prev.filter((c) => c.id !== card.id));
+    flashStatus("已删除闪卡");
+  }, [flashStatus]);
+
   const handleMoveCanvasNode = useCallback(
     (block: BlockRecord, x: number, y: number) => {
       if (!activeDoc) return;
@@ -1193,12 +1250,12 @@ export default function App() {
       rec.onstop = async () => {
         stream.getTracks().forEach((tr) => tr.stop());
         const blob = new Blob(audioChunksRef.current, { type: rec.mimeType || "audio/webm" });
-        if (activeDoc) await saveAudioBlob(activeDoc.id, blob);
-        setAudioUrl((old) => {
-          if (old) URL.revokeObjectURL(old);
-          return URL.createObjectURL(blob);
+        const previewUrl = URL.createObjectURL(blob);
+        setPendingAudio((old) => {
+          if (old) URL.revokeObjectURL(old.url);
+          return { blob, url: previewUrl };
         });
-        flashStatus("课堂录音已保存，笔迹已绑定时间戳");
+        flashStatus("录音已停止，请试听并选择保留或丢弃");
       };
       recStartRef.current = Date.now();
       setRecordingSec(0);
@@ -1467,7 +1524,59 @@ export default function App() {
                 <button className="or-btn" onClick={handleStarAudioMarker}>★ 星标</button>
               </>
             )}
-            {audioUrl && !isRecording && <audio ref={audioElRef} src={audioUrl} controls style={{ height: 26, maxWidth: 180 }} />}
+            {pendingAudio && !isRecording && (
+              <div style={{ display: "flex", alignItems: "center", gap: 4, background: "var(--accent-soft)", padding: "2px 6px", borderRadius: 8, border: "1px solid var(--accent-brand)" }}>
+                <audio src={pendingAudio.url} controls style={{ height: 24, maxWidth: 140 }} />
+                <button
+                  className="or-btn or-btn-primary"
+                  style={{ height: 24, padding: "0 8px", fontSize: 11 }}
+                  onClick={async () => {
+                    const p = pendingAudio;
+                    setPendingAudio(null);
+                    if (activeDoc) await saveAudioBlob(activeDoc.id, p.blob);
+                    setAudioUrl((old) => {
+                      if (old) URL.revokeObjectURL(old);
+                      return p.url;
+                    });
+                    flashStatus("已保留录音并绑定当前文档");
+                  }}
+                >
+                  ✓ 保留
+                </button>
+                <button
+                  className="or-btn"
+                  style={{ height: 24, padding: "0 8px", fontSize: 11, color: "var(--danger)" }}
+                  onClick={() => {
+                    URL.revokeObjectURL(pendingAudio.url);
+                    setPendingAudio(null);
+                    flashStatus("已丢弃本次录音");
+                  }}
+                >
+                  丢弃
+                </button>
+              </div>
+            )}
+            {audioUrl && !isRecording && !pendingAudio && (
+              <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
+                <audio ref={audioElRef} src={audioUrl} controls style={{ height: 26, maxWidth: 165 }} />
+                <button
+                  className="or-btn"
+                  style={{ height: 24, padding: "0 6px", fontSize: 11, color: "var(--danger)" }}
+                  title="删除已保存的录音"
+                  onClick={async () => {
+                    if (!window.confirm("确定删除当前文档已保存的录音吗？")) return;
+                    if (activeDoc) await deleteAudioBlob(activeDoc.id);
+                    setAudioUrl((old) => {
+                      if (old) URL.revokeObjectURL(old);
+                      return null;
+                    });
+                    flashStatus("已删除录音");
+                  }}
+                >
+                  🗑
+                </button>
+              </div>
+            )}
           </div>
         </div>
       )}
@@ -1588,7 +1697,9 @@ export default function App() {
           onPointerDown={(e) => {
             if (lockHorizontal) return;
             const isMiddle = e.button === 1;
-            const isPrimarySelect = e.button === 0 && penTool === "select";
+            const targetEl = e.target as HTMLElement | null;
+            const onSelectableText = Boolean(targetEl?.closest(".or-text-layer span"));
+            const isPrimarySelect = e.button === 0 && penTool === "select" && !onSelectableText;
             if (!isMiddle && !isPrimarySelect) return;
             const vp = viewportRef.current;
             if (!vp) return;
@@ -1861,6 +1972,7 @@ export default function App() {
                 cards={flashcards}
                 onRateCard={handleRateFlashcard}
                 onJumpToCard={(c) => scrollToPage(c.physicalPage, true, c.blockId)}
+                onDeleteCard={handleDeleteFlashcard}
               />
             )}
           </aside>
