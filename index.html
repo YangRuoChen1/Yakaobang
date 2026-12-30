@@ -127,7 +127,7 @@
       // =========================================================================
       // IN-APP AUTO UPDATE CHECK (GitHub Releases latest-build)
       // =========================================================================
-      window.__YAKAOBANG_APP_VERSION__ = "1.4.3";
+      window.__YAKAOBANG_APP_VERSION__ = "1.4.4";
       window.__YAKAOBANG_BUILD_TIME__ = "2026-12-09T17:04:05.221Z";
       try {
         const _initUpdater = window.Capacitor?.Plugins?.AppUpdater;
@@ -2219,7 +2219,6 @@
       useEffect(() => { if (idbReady && currentUser !== "guest") idbSet(getUserKey(currentUser, "dailyLogs"), dailyLogs); }, [dailyLogs, currentUser, idbReady]);
       useEffect(() => { if (idbReady && currentUser !== "guest") idbSet(getUserKey(currentUser, "lastPos"), lastPosMap); }, [lastPosMap, currentUser, idbReady]);
       useEffect(() => { if (idbReady) idbSet("ykb_global_exams_v1", exams); }, [exams, idbReady]);
-      useEffect(() => { if (idbReady) idbSet("ykb_global_knowledge_v1", knowledgeChapters); }, [knowledgeChapters, idbReady]);
       useEffect(() => { if (idbReady && currentUser !== "guest" && loadedUserRef.current === normalizeUserId(currentUser)) idbSet(getUserKey(currentUser, "examRooms"), examRoomsMap); }, [examRoomsMap, currentUser, idbReady]);
       useEffect(() => { if (idbReady && loadedUserRef.current === normalizeUserId(currentUser)) idbSet(getUserKey(currentUser, "scheduleMeta"), scheduleMeta); }, [scheduleMeta, currentUser, idbReady]);
       useEffect(() => { if (idbReady && loadedUserRef.current === normalizeUserId(currentUser)) idbSet(getUserKey(currentUser, "courseTable"), courseTable); }, [courseTable, currentUser, idbReady]);
@@ -2691,6 +2690,7 @@
       const allowTauriCloseRef = useRef(false);
       const knowledgeChaptersRef = useRef([]);
       useEffect(() => { knowledgeChaptersRef.current = knowledgeChapters; }, [knowledgeChapters]);
+      useEffect(() => { if (idbReady) idbSet("ykb_global_knowledge_v1", knowledgeChapters); }, [knowledgeChapters, idbReady]);
       const questionsRef = useRef([]);
       useEffect(() => { questionsRef.current = questions; }, [questions]);
       const slidesRef = useRef([]);

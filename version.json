@@ -1,7 +1,7 @@
 {
-  "version": "1.4.3",
+  "version": "1.4.4",
   "updatedAt": "2026-12-30",
-  "notes": "修复启动时报错 Cannot access 'view' before initialization（将切片/知识点懒加载监听移至 view 与拉取函数声明之后）",
+  "notes": "修复启动时报错 Cannot access 'knowledgeChapters' before initialization，并完成全文件 AST 静态 TDZ 扫描（0 处提前引用）",
   "downloadUrl": "https://github.com/YangRuoChen1/Yakaobang/releases/tag/latest-build",
   "apkUrl": "https://github.com/YangRuoChen1/Yakaobang/releases/download/latest-build/YaKaoBang-Android.apk",
   "exeUrl": "https://github.com/YangRuoChen1/Yakaobang/releases/download/latest-build/YaKaoBang-Windows-Portable.exe"
