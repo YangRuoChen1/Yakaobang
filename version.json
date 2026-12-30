@@ -1,7 +1,7 @@
 {
-  "version": "1.4.8",
+  "version": "1.4.9",
   "updatedAt": "2026-12-30",
-  "notes": "修复 OmniRead 阅读器 PDF 页面被纵向压扁成细条的问题（为 .or-page-shell 增加 flex-shrink: 0）",
+  "notes": "修复每日清单/日程多端静默实时同步延迟或漏同步的根因：1. auto_pull 改为精确比对云端 revision 时间戳（lastCloudMetaTs/ProgTs/NotesTs），彻底免疫手机与电脑系统时钟偏差；2. 静默推送前先拉取并合并云端最新每日清单/日程/课表/进度，杜绝旧设备覆盖新数据；3. 自动拉取频率提升至每 10 秒",
   "downloadUrl": "https://github.com/YangRuoChen1/Yakaobang/releases/tag/latest-build",
   "apkUrl": "https://github.com/YangRuoChen1/Yakaobang/releases/download/latest-build/YaKaoBang-Android.apk",
   "exeUrl": "https://github.com/YangRuoChen1/Yakaobang/releases/download/latest-build/YaKaoBang-Windows-Portable.exe"

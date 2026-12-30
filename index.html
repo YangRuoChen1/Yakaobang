@@ -127,7 +127,7 @@
       // =========================================================================
       // IN-APP AUTO UPDATE CHECK (GitHub Releases latest-build)
       // =========================================================================
-      window.__YAKAOBANG_APP_VERSION__ = "1.4.8";
+      window.__YAKAOBANG_APP_VERSION__ = "1.4.9";
       window.__YAKAOBANG_BUILD_TIME__ = "2026-12-09T17:04:05.221Z";
       try {
         const _initUpdater = window.Capacitor?.Plugins?.AppUpdater;
@@ -4478,13 +4478,18 @@
               setQuestionAccessUntil(rMeta.questionAccessUntil);
               safeSetLS(getUserKey(currentUser, "qAccessUntil"), rMeta.questionAccessUntil);
             }
-            const localSyncAt = safeGetLS(getUserKey(currentUser, "lastSyncAt"), 0);
-            if (mode === "auto_pull" && (rMeta.updatedAt || 0) <= localSyncAt) {
-              return; // Nothing changed on cloud! Skip download
+            const lastCloudMetaTs = Number(safeGetLS(getUserKey(currentUser, "lastCloudMetaTs"), 0) || 0);
+            const lastCloudProgTs = Number(safeGetLS(getUserKey(currentUser, "lastCloudProgTs"), 0) || 0);
+            const lastCloudNotesTs = Number(safeGetLS(getUserKey(currentUser, "lastCloudNotesTs"), 0) || 0);
+            const cloudMetaTs = Number(rMeta.updatedAt || 0);
+            const cloudProgTs = Number(rMeta.progUpdatedAt || 0);
+            const cloudNotesTs = Number(rMeta.notesUpdatedAt || 0);
+            if (mode === "auto_pull" && cloudMetaTs > 0 && cloudMetaTs === lastCloudMetaTs && cloudProgTs === lastCloudProgTs && cloudNotesTs === lastCloudNotesTs) {
+              return; // Exact same cloud revision already applied
             }
 
-            // Pull prog if newer (or forced pull)
-            if (mode === "pull" || (rMeta.progUpdatedAt || 0) > localSyncAt) {
+            // Pull prog whenever cloud revision changed (immune to phone/PC clock skew!)
+            if (mode === "pull" || cloudProgTs !== lastCloudProgTs || cloudProgTs === 0) {
               const pRes = await fetch(`${baseUrl}/rest/v1/${TABLE_NAME}?username=eq.${encodeURIComponent(uProgKey)}&select=data`, { headers: getAuthHeaders(false) });
               if (pRes.ok) {
                 const pRows = await pRes.json();
@@ -4590,8 +4595,8 @@
               }
             }
 
-            // Pull notes ONLY if notesUpdatedAt changed (or forced pull)
-            if (mode === "pull" || (rMeta.notesUpdatedAt || 0) > localSyncAt) {
+            // Pull notes ONLY if cloud revision changed (or forced pull)
+            if (mode === "pull" || cloudNotesTs !== lastCloudNotesTs || cloudNotesTs === 0) {
               const nRes = await fetch(`${baseUrl}/rest/v1/${TABLE_NAME}?username=eq.${encodeURIComponent(uNotesKey)}&select=data`, { headers: getAuthHeaders(false) });
               if (nRes.ok) {
                 const nRows = await nRes.json();
@@ -4609,6 +4614,9 @@
               }
             }
             const syncDoneAt = Date.now();
+            safeSetLS(getUserKey(currentUser, "lastCloudMetaTs"), cloudMetaTs);
+            safeSetLS(getUserKey(currentUser, "lastCloudProgTs"), cloudProgTs);
+            safeSetLS(getUserKey(currentUser, "lastCloudNotesTs"), cloudNotesTs);
             safeSetLS(getUserKey(currentUser, "lastSyncAt"), syncDoneAt);
             setLastSyncAtState(syncDoneAt);
             if (!silent) {
@@ -4625,23 +4633,83 @@
             setIsSyncing(true);
             if (!silent && !useKeepalive) setSyncProgress({ label: "正在上传个人做题进度...", pct: 30, detail: "增量上传中" });
 
-            const curAtt = attemptedMapRef.current || attemptedMap;
-            const curMis = mistakesRef.current || mistakes;
-            const curMrk = markedIdsRef.current || markedIds;
-            const curHl = highlightsMapRef.current || highlightsMap;
-            const curLogs = dailyLogsRef.current || dailyLogs;
-            const curPos = lastPosMapRef.current || lastPosMap;
-            const curRooms = examRoomsMapRef.current || examRoomsMap;
-            const curNotes = notesMapRef.current || notesMap;
-            const curSchMeta = scheduleMetaRef.current || scheduleMeta;
-            const curCourses = courseTableRef.current || courseTable;
-            const curEvents = customEventsRef.current || customEvents;
-            const curTodos = dailyTodosRef.current || dailyTodos;
-            const curKnMastered = knowledgeMasteredMapRef.current || knowledgeMasteredMap;
-            const curFav = favoriteMapRef.current || favoriteMap;
-            const curFP = focusPresetsRef.current || focusPresets;
-            const curFL = focusLogsRef.current || focusLogs;
-            const curFW = focusWhitelistRef.current || focusWhitelist;
+            let curAtt = attemptedMapRef.current || attemptedMap;
+            let curMis = mistakesRef.current || mistakes;
+            let curMrk = markedIdsRef.current || markedIds;
+            let curHl = highlightsMapRef.current || highlightsMap;
+            let curLogs = dailyLogsRef.current || dailyLogs;
+            let curPos = lastPosMapRef.current || lastPosMap;
+            let curRooms = examRoomsMapRef.current || examRoomsMap;
+            let curNotes = notesMapRef.current || notesMap;
+            let curSchMeta = scheduleMetaRef.current || scheduleMeta;
+            let curCourses = courseTableRef.current || courseTable;
+            let curEvents = customEventsRef.current || customEvents;
+            let curTodos = dailyTodosRef.current || dailyTodos;
+            let curKnMastered = knowledgeMasteredMapRef.current || knowledgeMasteredMap;
+            let curFav = favoriteMapRef.current || favoriteMap;
+            let curFP = focusPresetsRef.current || focusPresets;
+            let curFL = focusLogsRef.current || focusLogs;
+            let curFW = focusWhitelistRef.current || focusWhitelist;
+
+            // Before pushing (non-keepalive), pull & merge latest cloud prog so a stale device never overwrites another device's new todos/events
+            if (!useKeepalive && dirtyProgRef.current) {
+              try {
+                const preRes = await fetch(`${baseUrl}/rest/v1/${TABLE_NAME}?username=eq.${encodeURIComponent(uProgKey)}&select=data`, { headers: getAuthHeaders(false) });
+                if (preRes.ok) {
+                  const preRows = await preRes.json();
+                  const pd = preRows?.[0]?.data;
+                  if (pd && typeof pd === "object") {
+                    if (pd.dailyTodos && typeof pd.dailyTodos === "object") {
+                      curTodos = mergeDailyTodos(curTodos, pd.dailyTodos);
+                      dailyTodosRef.current = curTodos;
+                      setDailyTodos(curTodos);
+                    }
+                    if (Array.isArray(pd.customEvents)) {
+                      curEvents = mergeScheduleItemsById(curEvents, pd.customEvents);
+                      customEventsRef.current = curEvents;
+                      setCustomEvents(curEvents);
+                    }
+                    if (Array.isArray(pd.courseTable)) {
+                      const cloudClearedAt = Number(pd.scheduleMeta?.courseClearedAt || 0);
+                      const localUpdatedAt = Number(curSchMeta?.courseUpdatedAt || 0);
+                      curCourses = (cloudClearedAt > localUpdatedAt && pd.courseTable.length === 0) ? [] : mergeScheduleItemsById(curCourses, pd.courseTable);
+                      courseTableRef.current = curCourses;
+                      setCourseTable(curCourses);
+                    }
+                    if (pd.attemptedMap) {
+                      curAtt = mergeAttemptedMaps(curAtt, pd.attemptedMap);
+                      attemptedMapRef.current = curAtt;
+                      setAttemptedMap(curAtt);
+                    }
+                    if (pd.dailyLogs) {
+                      curLogs = mergeDailyLogs(curLogs, pd.dailyLogs);
+                      dailyLogsRef.current = curLogs;
+                      setDailyLogs(curLogs);
+                    }
+                    if (pd.favoriteMap && typeof pd.favoriteMap === "object") {
+                      curFav = mergeFavoriteMap(curFav, pd.favoriteMap);
+                      favoriteMapRef.current = curFav;
+                      setFavoriteMap(curFav);
+                    }
+                    if (pd.knowledgeMasteredMap && typeof pd.knowledgeMasteredMap === "object") {
+                      curKnMastered = mergeKnowledgeMastered(curKnMastered, pd.knowledgeMasteredMap);
+                      knowledgeMasteredMapRef.current = curKnMastered;
+                      setKnowledgeMasteredMap(curKnMastered);
+                    }
+                    if (Array.isArray(pd.mistakes)) {
+                      curMis = mergeMistakesList(curMis, pd.mistakes);
+                      mistakesRef.current = curMis;
+                      setMistakes(curMis);
+                    }
+                    if (Array.isArray(pd.markedIds)) {
+                      curMrk = Array.from(new Set([...(curMrk || []), ...pd.markedIds]));
+                      markedIdsRef.current = curMrk;
+                      setMarkedIds(curMrk);
+                    }
+                  }
+                }
+              } catch {}
+            }
 
             if (dirtyProgRef.current || !useKeepalive) {
               const pr = await fetch(`${baseUrl}/rest/v1/${TABLE_NAME}`, {
@@ -4677,6 +4745,9 @@
             });
             if (!mr.ok && !useKeepalive) throw new Error(await readErrMsg(mr));
             lastSelfPushAtRef.current = nowMs;
+            safeSetLS(getUserKey(currentUser, "lastCloudMetaTs"), nowMs);
+            safeSetLS(getUserKey(currentUser, "lastCloudProgTs"), nowMs);
+            safeSetLS(getUserKey(currentUser, "lastCloudNotesTs"), nowMs);
             safeSetLS(getUserKey(currentUser, "lastSyncAt"), nowMs);
             setLastSyncAtState(nowMs);
             setHasUnsynced(dirtyProgRef.current || dirtyNotesRef.current);
@@ -4857,7 +4928,7 @@
           } else {
             syncUserProgress("auto_pull", true);
           }
-        }, 15000);
+        }, 10000);
         const onFocusOrVisible = () => {
           if (document.visibilityState === "visible") {
             drainAndroidWidgetToggles();
