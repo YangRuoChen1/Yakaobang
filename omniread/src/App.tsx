@@ -372,6 +372,15 @@ export default function App() {
   const [pageInput, setPageInput] = useState<string>("1");
   const [zoom, setZoom] = useState<number>(1.2);
   const [lockHorizontal, setLockHorizontal] = useState<boolean>(false);
+  const [isPanning, setIsPanning] = useState<boolean>(false);
+  const panDragRef = useRef<{ active: boolean; started: boolean; startX: number; startY: number; startLeft: number; startTop: number }>({
+    active: false,
+    started: false,
+    startX: 0,
+    startY: 0,
+    startLeft: 0,
+    startTop: 0
+  });
   const [cropEnabled, setCropEnabled] = useState<boolean>(false);
   const [virtualMargin, setVirtualMargin] = useState<boolean>(false);
   const [occlusionBlock, setOcclusionBlock] = useState<BlockRecord | null>(null);
@@ -451,6 +460,47 @@ export default function App() {
   useEffect(() => {
     return undoRef.current.subscribe(() => setUndoVersion((v) => v + 1));
   }, []);
+
+  // Native wheel zoom (Ctrl/Meta + Wheel or trackpad pinch) with scroll-position compensation
+  useEffect(() => {
+    const vp = viewportRef.current;
+    if (!vp) return;
+    const onWheel = (e: WheelEvent) => {
+      if (!(e.ctrlKey || e.metaKey)) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const factor = e.deltaY < 0 ? 1.1 : 1 / 1.1;
+      setZoom((prev) => {
+        const next = Math.max(0.5, Math.min(3.5, Number((prev * factor).toFixed(2))));
+        if (next === prev) return prev;
+        const ratio = next / prev;
+        window.requestAnimationFrame(() => {
+          const el = viewportRef.current;
+          if (!el) return;
+          el.scrollTop = Math.max(0, (el.scrollTop + el.clientHeight / 2) * ratio - el.clientHeight / 2);
+          if (lockHorizontal) {
+            el.scrollLeft = Math.max(0, (el.scrollWidth - el.clientWidth) / 2);
+          } else {
+            el.scrollLeft = Math.max(0, (el.scrollLeft + el.clientWidth / 2) * ratio - el.clientWidth / 2);
+          }
+        });
+        return next;
+      });
+    };
+    vp.addEventListener("wheel", onWheel, { passive: false });
+    return () => vp.removeEventListener("wheel", onWheel);
+  }, [lockHorizontal]);
+
+  // Keep page horizontally centered when switching into fixed-center mode or changing zoom
+  useEffect(() => {
+    if (!lockHorizontal) return;
+    const vp = viewportRef.current;
+    if (!vp) return;
+    const raf = window.requestAnimationFrame(() => {
+      vp.scrollLeft = Math.max(0, (vp.scrollWidth - vp.clientWidth) / 2);
+    });
+    return () => window.cancelAnimationFrame(raf);
+  }, [lockHorizontal, zoom, activeDoc?.id, splitMode]);
 
   // Idle detection & real study timer
   useEffect(() => {
@@ -1296,7 +1346,13 @@ export default function App() {
           <button className={`or-btn ${palmGuard ? "or-btn-primary" : ""}`} onClick={() => setPalmGuard((v) => !v)}>🛡 防误触</button>
           <button className={`or-btn ${cropEnabled ? "or-btn-primary" : ""}`} onClick={() => setCropEnabled((v) => !v)}>✂ 白边裁切</button>
           <button className={`or-btn ${virtualMargin ? "or-btn-primary" : ""}`} onClick={() => setVirtualMargin((v) => !v)}>📄 留白</button>
-          <button className={`or-btn ${lockHorizontal ? "or-btn-primary" : ""}`} onClick={() => setLockHorizontal((v) => !v)}>🔒 锁横轴</button>
+          <button
+            className={`or-btn ${lockHorizontal ? "or-btn-primary" : ""}`}
+            onClick={() => setLockHorizontal((v) => !v)}
+            title="点击切换：固定居中（仅上下滚动） / 自由移动（可上下左右拖动平移）。按住 Ctrl+滚轮 可缩放画面"
+          >
+            {lockHorizontal ? "🔒 固定居中" : "✋ 自由移动"}
+          </button>
 
           <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: 6 }}>
             <button className={`or-btn ${isRecording ? "or-btn-primary" : ""}`} onClick={toggleRecording} style={isRecording ? { background: "var(--danger)", borderColor: "var(--danger)" } : undefined}>
@@ -1401,10 +1457,10 @@ export default function App() {
                 <span>{t(locale, "pageOffset")}</span>
                 <input type="number" value={activeDoc?.pageOffset.manualOffset ?? 0} onChange={(e) => handleOffsetChange(Number(e.target.value) || 0)} style={{ width: 46, textAlign: "center", borderRadius: 6, border: "1px solid var(--border-subtle)", background: "var(--surface-elevated)", color: "var(--text-primary)" }} />
               </label>
-              <div style={{ display: "flex", gap: 6 }}>
-                <button className="or-btn" style={{ flex: 1 }} onClick={() => setZoom((z) => Math.max(0.6, Number((z - 0.15).toFixed(2))))}>－</button>
+              <div style={{ display: "flex", gap: 6 }} title="也支持按住 Ctrl + 鼠标滚轮无级缩放">
+                <button className="or-btn" style={{ flex: 1 }} onClick={() => setZoom((z) => Math.max(0.5, Number((z - 0.15).toFixed(2))))}>－</button>
                 <span className="tabular-nums" style={{ fontSize: 11, display: "flex", alignItems: "center" }}>{Math.round(zoom * 100)}%</span>
-                <button className="or-btn" style={{ flex: 1 }} onClick={() => setZoom((z) => Math.min(3.0, Number((z + 0.15).toFixed(2))))}>＋</button>
+                <button className="or-btn" style={{ flex: 1 }} onClick={() => setZoom((z) => Math.min(3.5, Number((z + 0.15).toFixed(2))))}>＋</button>
               </div>
             </div>
           </aside>
@@ -1413,12 +1469,75 @@ export default function App() {
         <main
           ref={viewportRef}
           className="or-viewport"
-          style={{ overflowX: lockHorizontal ? "hidden" : "auto", cursor: penTool === "laser" ? "none" : undefined }}
+          style={{
+            overflowX: lockHorizontal ? "hidden" : "auto",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: lockHorizontal ? "center" : "stretch",
+            cursor:
+              penTool === "laser"
+                ? "none"
+                : !lockHorizontal && penTool === "select"
+                  ? isPanning
+                    ? "grabbing"
+                    : "grab"
+                  : undefined
+          }}
           onScroll={handleViewportScroll}
+          onPointerDown={(e) => {
+            if (lockHorizontal) return;
+            const isMiddle = e.button === 1;
+            const isPrimarySelect = e.button === 0 && penTool === "select";
+            if (!isMiddle && !isPrimarySelect) return;
+            const vp = viewportRef.current;
+            if (!vp) return;
+            panDragRef.current = {
+              active: true,
+              started: false,
+              startX: e.clientX,
+              startY: e.clientY,
+              startLeft: vp.scrollLeft,
+              startTop: vp.scrollTop
+            };
+          }}
           onPointerMove={(e) => {
             if (penTool === "laser") setLaserPos({ x: e.clientX, y: e.clientY });
+            const st = panDragRef.current;
+            if (!st.active) return;
+            const dx = e.clientX - st.startX;
+            const dy = e.clientY - st.startY;
+            if (!st.started && Math.hypot(dx, dy) > 3) {
+              st.started = true;
+              setIsPanning(true);
+            }
+            if (st.started && viewportRef.current) {
+              e.preventDefault();
+              viewportRef.current.scrollLeft = st.startLeft - dx;
+              viewportRef.current.scrollTop = st.startTop - dy;
+            }
           }}
-          onPointerLeave={() => setLaserPos(null)}
+          onPointerUp={() => {
+            if (panDragRef.current.active) {
+              panDragRef.current.active = false;
+              panDragRef.current.started = false;
+              setIsPanning(false);
+            }
+          }}
+          onPointerCancel={() => {
+            if (panDragRef.current.active) {
+              panDragRef.current.active = false;
+              panDragRef.current.started = false;
+              setIsPanning(false);
+            }
+          }}
+          onPointerLeave={() => {
+            setLaserPos(null);
+            if (panDragRef.current.active) {
+              panDragRef.current.active = false;
+              panDragRef.current.started = false;
+              setIsPanning(false);
+            }
+          }}
         >
           {pdfDoc && activeDoc ? (() => {
             const annotatedPages = new Set([
