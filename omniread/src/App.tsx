@@ -1009,26 +1009,75 @@ export default function App() {
 
   const handleAddHighlightOrNote = useCallback(() => {
     if (!activeDoc) return;
-    const rawSel = window.getSelection()?.toString() ?? "";
+    const sel = window.getSelection();
+    const rawSel = sel?.toString() ?? "";
     const cleaned = cleanExtractedText(rawSel) || noteDraft.trim();
     if (!cleaned) {
       flashStatus("请先输入笔记内容或选中文本");
       return;
     }
-    const rect: NormalizedRect = {
-      x: 0.08,
-      y: Math.min(0.84, 0.14 + (blocks.filter((b) => b.physicalPage === currentPage).length % 7) * 0.09),
-      w: 0.84,
-      h: 0.045
-    };
+
+    // Read the EXACT page & bounding rectangles from the real browser text selection
+    let targetPage = currentPage;
+    let computedRects: NormalizedRect[] = [];
+    if (sel && sel.rangeCount > 0 && rawSel.trim()) {
+      const range = sel.getRangeAt(0);
+      const startEl = (range.startContainer.nodeType === 1 ? range.startContainer : range.startContainer.parentElement) as HTMLElement | null;
+      const pageShell = startEl?.closest(".or-page-shell") as HTMLElement | null;
+      if (pageShell) {
+        const parsedPage = Number(pageShell.dataset.page);
+        if (Number.isFinite(parsedPage) && parsedPage >= 1) targetPage = parsedPage;
+        const shellRect = pageShell.getBoundingClientRect();
+        if (shellRect.width > 0 && shellRect.height > 0) {
+          const rawBoxes = Array.from(range.getClientRects())
+            .filter((r) => r.width > 1 && r.height > 1)
+            .map((r) => ({
+              x: Math.max(0, Math.min(1, (r.left - shellRect.left) / shellRect.width)),
+              y: Math.max(0, Math.min(1, (r.top - shellRect.top) / shellRect.height)),
+              w: Math.max(0, Math.min(1, r.width / shellRect.width)),
+              h: Math.max(0, Math.min(1, r.height / shellRect.height))
+            }))
+            .filter((r) => r.x < 1 && r.y < 1 && r.w > 0.002 && r.h > 0.002);
+
+          // Merge adjacent boxes on the same line so multi-line highlights look crisp & clean
+          rawBoxes.sort((a, b) => (Math.abs(a.y - b.y) > 0.008 ? a.y - b.y : a.x - b.x));
+          const merged: NormalizedRect[] = [];
+          for (const b of rawBoxes) {
+            const prev = merged[merged.length - 1];
+            if (prev && Math.abs(prev.y - b.y) <= 0.008 && b.x <= prev.x + prev.w + 0.025) {
+              const right = Math.max(prev.x + prev.w, b.x + b.w);
+              const bottom = Math.max(prev.y + prev.h, b.y + b.h);
+              prev.y = Math.min(prev.y, b.y);
+              prev.w = right - prev.x;
+              prev.h = bottom - prev.y;
+            } else {
+              merged.push({ ...b });
+            }
+          }
+          computedRects = merged;
+        }
+      }
+    }
+
+    if (computedRects.length === 0) {
+      computedRects = [
+        {
+          x: 0.08,
+          y: Math.min(0.84, 0.14 + (blocks.filter((b) => b.physicalPage === targetPage).length % 7) * 0.09),
+          w: 0.84,
+          h: 0.045
+        }
+      ];
+    }
+
     const newBlock: BlockRecord = {
       schemaVersion: 1,
       id: makeId("blk"),
       docId: activeDoc.id,
       kind: rawSel.trim() ? "highlight" : "note",
-      physicalPage: currentPage,
-      logicalPageLabel: getLogicalPageLabel(currentPage, activeDoc.pageOffset),
-      rects: [rect],
+      physicalPage: targetPage,
+      logicalPageLabel: getLogicalPageLabel(targetPage, activeDoc.pageOffset),
+      rects: computedRects,
       anchor: { exact: cleaned.slice(0, 120), prefix: "", suffix: "" },
       color: activeColor,
       text: cleaned,
@@ -1042,6 +1091,9 @@ export default function App() {
     };
     addBlockWithUndo(newBlock);
     setNoteDraft("");
+    if (rawSel.trim()) {
+      try { sel?.removeAllRanges(); } catch {}
+    }
     setPulseBlockId(newBlock.id);
     window.setTimeout(() => setPulseBlockId((cur) => (cur === newBlock.id ? null : cur)), 1500);
     setRightOpen(true);

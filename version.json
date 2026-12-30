@@ -1,7 +1,7 @@
 {
-  "version": "1.5.0",
+  "version": "1.5.1",
   "updatedAt": "2026-12-30",
-  "notes": "OmniRead 阅读器体验大升级：1. 新增透明可选中 PDF 文字层，在「选择」模式下可直接用鼠标拖选复制文字；2. 激光笔支持直接书写并在松笔约 1.4 秒后平滑淡出消失；3. 闪卡支持删除（含复习中删除与管理全部闪卡列表）；4. 大幅优化跳页速度（大跨度瞬跳、取消过期渲染、远端页不再抢先请求）；5. 录音结束后可试听并选择「保留 / 丢弃」，已保存录音也支持删除",
+  "notes": "修复 OmniRead 划词高亮位置错位的问题（改为从真实浏览器选区 getClientRects() 精确计算多行高亮坐标与页码，并自动合并同行选框）",
   "downloadUrl": "https://github.com/YangRuoChen1/Yakaobang/releases/tag/latest-build",
   "apkUrl": "https://github.com/YangRuoChen1/Yakaobang/releases/download/latest-build/YaKaoBang-Android.apk",
   "exeUrl": "https://github.com/YangRuoChen1/Yakaobang/releases/download/latest-build/YaKaoBang-Windows-Portable.exe"
