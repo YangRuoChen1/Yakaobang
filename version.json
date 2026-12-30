@@ -1,7 +1,7 @@
 {
-  "version": "1.4.7",
+  "version": "1.4.8",
   "updatedAt": "2026-12-30",
-  "notes": "彻底修复移动端/低版本 Android WebView 打开本地 PDF 及微信导入 PDF 报错 Promise.withResolvers is not a function 的问题（主线程与 PDF Worker 双端注入 Promise.withResolvers / Object.hasOwn / URL.parse polyfill）",
+  "notes": "修复 OmniRead 阅读器 PDF 页面被纵向压扁成细条的问题（为 .or-page-shell 增加 flex-shrink: 0）",
   "downloadUrl": "https://github.com/YangRuoChen1/Yakaobang/releases/tag/latest-build",
   "apkUrl": "https://github.com/YangRuoChen1/Yakaobang/releases/download/latest-build/YaKaoBang-Android.apk",
   "exeUrl": "https://github.com/YangRuoChen1/Yakaobang/releases/download/latest-build/YaKaoBang-Windows-Portable.exe"

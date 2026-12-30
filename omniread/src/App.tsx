@@ -1574,7 +1574,7 @@ export default function App() {
             overflowX: lockHorizontal ? "hidden" : "auto",
             display: "flex",
             flexDirection: "column",
-            alignItems: lockHorizontal ? "center" : "stretch",
+            alignItems: "stretch",
             cursor:
               penTool === "laser"
                 ? "none"
