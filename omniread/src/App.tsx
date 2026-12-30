@@ -551,8 +551,59 @@ export default function App() {
   const viewportRef = useRef<HTMLDivElement | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const activeFileHandleRef = useRef<FileSystemFileHandle | null>(null);
+  const lastSelectionRef = useRef<{ text: string; page: number; rects: NormalizedRect[]; at: number } | null>(null);
   const lruRef = useRef<PageBitmapLRU>(new PageBitmapLRU());
   const undoRef = useRef<UndoManager>(new UndoManager(200));
+
+  // Snapshot real PDF text selection continuously so clicking toolbar/sidebar buttons never loses exact highlight coordinates
+  useEffect(() => {
+    const captureSelection = () => {
+      const sel = window.getSelection();
+      if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return;
+      const raw = sel.toString();
+      if (!raw || !raw.trim()) return;
+      const range = sel.getRangeAt(0);
+      const startEl = (range.startContainer.nodeType === 1 ? range.startContainer : range.startContainer.parentElement) as HTMLElement | null;
+      const pageShell = startEl?.closest(".or-page-shell") as HTMLElement | null;
+      if (!pageShell) return;
+      const pageNum = Number(pageShell.dataset.page);
+      if (!Number.isFinite(pageNum) || pageNum < 1) return;
+      const shellRect = pageShell.getBoundingClientRect();
+      if (shellRect.width <= 0 || shellRect.height <= 0) return;
+
+      const list = Array.from(range.getClientRects()).filter((r) => r.width > 1 && r.height > 1);
+      const source = list.length > 0 ? list : [range.getBoundingClientRect()].filter((r) => r.width > 1 && r.height > 1);
+      const rawBoxes: NormalizedRect[] = source
+        .map((r) => ({
+          x: Math.max(0, Math.min(1, (r.left - shellRect.left) / shellRect.width)),
+          y: Math.max(0, Math.min(1, (r.top - shellRect.top) / shellRect.height)),
+          w: Math.max(0, Math.min(1, r.width / shellRect.width)),
+          h: Math.max(0, Math.min(1, r.height / shellRect.height))
+        }))
+        .filter((r) => r.x < 1 && r.y < 1 && r.w > 0.002 && r.h > 0.002);
+
+      if (rawBoxes.length === 0) return;
+      rawBoxes.sort((a, b) => (Math.abs(a.y - b.y) > 0.008 ? a.y - b.y : a.x - b.x));
+      const merged: NormalizedRect[] = [];
+      for (const b of rawBoxes) {
+        const prev = merged[merged.length - 1];
+        if (prev && Math.abs(prev.y - b.y) <= 0.008 && b.x <= prev.x + prev.w + 0.025) {
+          const right = Math.max(prev.x + prev.w, b.x + b.w);
+          const bottom = Math.max(prev.y + prev.h, b.y + b.h);
+          prev.y = Math.min(prev.y, b.y);
+          prev.w = right - prev.x;
+          prev.h = bottom - prev.y;
+        } else {
+          merged.push({ ...b });
+        }
+      }
+      if (merged.length > 0) {
+        lastSelectionRef.current = { text: raw, page: pageNum, rects: merged, at: Date.now() };
+      }
+    };
+    document.addEventListener("selectionchange", captureSelection);
+    return () => document.removeEventListener("selectionchange", captureSelection);
+  }, []);
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
@@ -1010,17 +1061,21 @@ export default function App() {
   const handleAddHighlightOrNote = useCallback(() => {
     if (!activeDoc) return;
     const sel = window.getSelection();
-    const rawSel = sel?.toString() ?? "";
+    const liveRaw = sel?.toString() ?? "";
+    const snap = lastSelectionRef.current && Date.now() - lastSelectionRef.current.at < 30000
+      ? lastSelectionRef.current
+      : null;
+    const rawSel = liveRaw.trim() ? liveRaw : (snap?.text ?? "");
     const cleaned = cleanExtractedText(rawSel) || noteDraft.trim();
     if (!cleaned) {
       flashStatus("请先输入笔记内容或选中文本");
       return;
     }
 
-    // Read the EXACT page & bounding rectangles from the real browser text selection
-    let targetPage = currentPage;
+    // Read the EXACT page & bounding rectangles from live selection or the snapshot captured before button click
+    let targetPage = snap?.page ?? currentPage;
     let computedRects: NormalizedRect[] = [];
-    if (sel && sel.rangeCount > 0 && rawSel.trim()) {
+    if (sel && sel.rangeCount > 0 && liveRaw.trim()) {
       const range = sel.getRangeAt(0);
       const startEl = (range.startContainer.nodeType === 1 ? range.startContainer : range.startContainer.parentElement) as HTMLElement | null;
       const pageShell = startEl?.closest(".or-page-shell") as HTMLElement | null;
@@ -1029,8 +1084,9 @@ export default function App() {
         if (Number.isFinite(parsedPage) && parsedPage >= 1) targetPage = parsedPage;
         const shellRect = pageShell.getBoundingClientRect();
         if (shellRect.width > 0 && shellRect.height > 0) {
-          const rawBoxes = Array.from(range.getClientRects())
-            .filter((r) => r.width > 1 && r.height > 1)
+          const list = Array.from(range.getClientRects()).filter((r) => r.width > 1 && r.height > 1);
+          const source = list.length > 0 ? list : [range.getBoundingClientRect()].filter((r) => r.width > 1 && r.height > 1);
+          const rawBoxes = source
             .map((r) => ({
               x: Math.max(0, Math.min(1, (r.left - shellRect.left) / shellRect.width)),
               y: Math.max(0, Math.min(1, (r.top - shellRect.top) / shellRect.height)),
@@ -1039,7 +1095,6 @@ export default function App() {
             }))
             .filter((r) => r.x < 1 && r.y < 1 && r.w > 0.002 && r.h > 0.002);
 
-          // Merge adjacent boxes on the same line so multi-line highlights look crisp & clean
           rawBoxes.sort((a, b) => (Math.abs(a.y - b.y) > 0.008 ? a.y - b.y : a.x - b.x));
           const merged: NormalizedRect[] = [];
           for (const b of rawBoxes) {
@@ -1059,7 +1114,13 @@ export default function App() {
       }
     }
 
-    if (computedRects.length === 0) {
+    if (computedRects.length === 0 && snap && snap.rects.length > 0) {
+      computedRects = snap.rects;
+      targetPage = snap.page;
+    }
+
+    // Only draw a placeholder bar for pure typed notes (never misplace a text highlight!)
+    if (computedRects.length === 0 && !rawSel.trim()) {
       computedRects = [
         {
           x: 0.08,
@@ -1091,7 +1152,8 @@ export default function App() {
     };
     addBlockWithUndo(newBlock);
     setNoteDraft("");
-    if (rawSel.trim()) {
+    lastSelectionRef.current = null;
+    if (liveRaw.trim()) {
       try { sel?.removeAllRanges(); } catch {}
     }
     setPulseBlockId(newBlock.id);
@@ -2004,7 +2066,13 @@ export default function App() {
                 </div>
                 <div style={{ padding: 10, borderTop: "1px solid var(--border-subtle)", display: "flex", flexDirection: "column", gap: 6 }}>
                   <textarea rows={2} value={noteDraft} onChange={(e) => setNoteDraft(e.target.value)} placeholder={t(locale, "addNotePlaceholder")} style={{ width: "100%", borderRadius: 8, border: "1px solid var(--border-subtle)", background: "var(--surface-elevated)", color: "var(--text-primary)", padding: 8, fontSize: 12, resize: "none" }} />
-                  <button className="or-btn or-btn-primary or-btn-touch" onClick={handleAddHighlightOrNote}>{t(locale, "newPageNote")} / {t(locale, "addHighlight")}</button>
+                  <button
+                    className="or-btn or-btn-primary or-btn-touch"
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={handleAddHighlightOrNote}
+                  >
+                    {t(locale, "newPageNote")} / {t(locale, "addHighlight")}
+                  </button>
                 </div>
               </>
             )}

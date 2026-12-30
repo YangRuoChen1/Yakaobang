@@ -1,7 +1,7 @@
 {
-  "version": "1.5.1",
+  "version": "1.5.2",
   "updatedAt": "2026-12-30",
-  "notes": "修复 OmniRead 划词高亮位置错位的问题（改为从真实浏览器选区 getClientRects() 精确计算多行高亮坐标与页码，并自动合并同行选框）",
+  "notes": "彻底修复 OmniRead 点击「新增高亮摘录」时选区被按钮清空导致高亮框落到固定占位位置的问题（新增 selectionchange 实时快照 + onMouseDown preventDefault 保选区）",
   "downloadUrl": "https://github.com/YangRuoChen1/Yakaobang/releases/tag/latest-build",
   "apkUrl": "https://github.com/YangRuoChen1/Yakaobang/releases/download/latest-build/YaKaoBang-Android.apk",
   "exeUrl": "https://github.com/YangRuoChen1/Yakaobang/releases/download/latest-build/YaKaoBang-Windows-Portable.exe"
