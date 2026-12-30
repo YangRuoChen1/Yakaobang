@@ -127,7 +127,7 @@
       // =========================================================================
       // IN-APP AUTO UPDATE CHECK (GitHub Releases latest-build)
       // =========================================================================
-      window.__YAKAOBANG_APP_VERSION__ = "1.4.5";
+      window.__YAKAOBANG_APP_VERSION__ = "1.4.6";
       window.__YAKAOBANG_BUILD_TIME__ = "2026-12-09T17:04:05.221Z";
       try {
         const _initUpdater = window.Capacitor?.Plugins?.AppUpdater;
@@ -2269,12 +2269,39 @@
       const [showReaderOverlay, setShowReaderOverlay] = useState(false);
       const [readerMounted, setReaderMounted] = useState(false);
       const readerIframeRef = useRef(null);
+      const pendingIncomingPdfRef = useRef(null);
+      const readerLoadedRef = useRef(false);
       useEffect(() => {
         const onReaderMsg = (ev) => {
           if (ev?.data?.type === "YKB_CLOSE_READER") setShowReaderOverlay(false);
         };
+        const dispatchIncomingPdf = (fileUrl, fileName) => {
+          if (!fileUrl) return;
+          pendingIncomingPdfRef.current = { fileUrl, fileName: fileName || "导入文档.pdf" };
+          setReaderMounted(true);
+          setShowReaderOverlay(true);
+          if (readerLoadedRef.current && readerIframeRef.current?.contentWindow) {
+            try {
+              readerIframeRef.current.contentWindow.postMessage({
+                type: "YKB_OPEN_PDF_URL",
+                fileUrl,
+                fileName: fileName || "导入文档.pdf"
+              }, "*");
+              pendingIncomingPdfRef.current = null;
+            } catch {}
+          }
+        };
+        window.__YKB_OPEN_PDF__ = dispatchIncomingPdf;
+        if (window.__YKB_PENDING_PDF__?.fileUrl) {
+          const p = window.__YKB_PENDING_PDF__;
+          window.__YKB_PENDING_PDF__ = null;
+          dispatchIncomingPdf(p.fileUrl, p.fileName);
+        }
         window.addEventListener("message", onReaderMsg);
-        return () => window.removeEventListener("message", onReaderMsg);
+        return () => {
+          window.removeEventListener("message", onReaderMsg);
+          if (window.__YKB_OPEN_PDF__ === dispatchIncomingPdf) delete window.__YKB_OPEN_PDF__;
+        };
       }, []);
       const [cloudBusy, setCloudBusy] = useState(false);
 
@@ -10686,6 +10713,7 @@
                     title="OmniRead"
                     className="w-full h-full border-0"
                     onLoad={() => {
+                      readerLoadedRef.current = true;
                       try {
                         if (currentUser && currentUser !== "guest") {
                           readerIframeRef.current?.contentWindow?.postMessage({
@@ -10694,6 +10722,15 @@
                             anonKey: DEFAULT_CLOUD_CFG.anonKey,
                             token: userToken || "",
                             baseUrl: DEFAULT_CLOUD_CFG.url
+                          }, "*");
+                        }
+                        if (pendingIncomingPdfRef.current?.fileUrl) {
+                          const p = pendingIncomingPdfRef.current;
+                          pendingIncomingPdfRef.current = null;
+                          readerIframeRef.current?.contentWindow?.postMessage({
+                            type: "YKB_OPEN_PDF_URL",
+                            fileUrl: p.fileUrl,
+                            fileName: p.fileName || "导入文档.pdf"
                           }, "*");
                         }
                       } catch {}

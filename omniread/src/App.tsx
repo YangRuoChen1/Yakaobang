@@ -61,6 +61,63 @@ import { DictEntry } from "./core/offlineDict";
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
 
+let workerBlobUrlCache: string | null = null;
+async function ensureCompatiblePdfWorker(): Promise<void> {
+  if (workerBlobUrlCache) {
+    pdfjsLib.GlobalWorkerOptions.workerSrc = workerBlobUrlCache;
+    return;
+  }
+  try {
+    // Bypass Android Capacitor / WebView .mjs MIME-type issues by wrapping worker code as text/javascript Blob
+    const res = await fetch(pdfWorkerUrl);
+    if (res.ok) {
+      const code = await res.text();
+      if (code.length > 1000) {
+        const blob = new Blob([code], { type: "text/javascript" });
+        workerBlobUrlCache = URL.createObjectURL(blob);
+        pdfjsLib.GlobalWorkerOptions.workerSrc = workerBlobUrlCache;
+      }
+    }
+  } catch {
+    // Keep original pdfWorkerUrl
+  }
+}
+
+async function loadPdfDocumentFast(bytes: Uint8Array, timeoutMs = 20000): Promise<pdfjsLib.PDFDocumentProxy> {
+  const attempt = async () => {
+    const task = pdfjsLib.getDocument({
+      data: bytes,
+      useSystemFonts: true,
+      disableAutoFetch: true
+    });
+    let timer: number | undefined;
+    try {
+      return await Promise.race([
+        task.promise,
+        new Promise<never>((_, reject) => {
+          timer = window.setTimeout(() => {
+            try { task.destroy(); } catch {}
+            reject(new Error("PDF 解析超时，请重试或换用较小文件"));
+          }, timeoutMs);
+        })
+      ]);
+    } finally {
+      if (timer !== undefined) window.clearTimeout(timer);
+    }
+  };
+  try {
+    return await attempt();
+  } catch (err) {
+    // Retry once after ensuring Blob JS worker (fixes Android WebView .mjs MIME issues)
+    await ensureCompatiblePdfWorker();
+    try {
+      return await attempt();
+    } catch {
+      throw err;
+    }
+  }
+}
+
 const HIGHLIGHT_COLORS = [
   { key: "yellow", css: "rgba(253, 224, 71, 0.45)", ink: "#eab308" },
   { key: "green", css: "rgba(134, 239, 172, 0.45)", ink: "#16a34a" },
@@ -395,6 +452,7 @@ export default function App() {
   const [blockColorFilter, setBlockColorFilter] = useState<string>("all");
   const [cmdOpen, setCmdOpen] = useState<boolean>(false);
   const [statusMsg, setStatusMsg] = useState<string>("");
+  const [bootError, setBootError] = useState<string>("");
   const [lruMb, setLruMb] = useState<string>("0.0");
   const [externalUpdated, setExternalUpdated] = useState<boolean>(false);
   const [undoVersion, setUndoVersion] = useState<number>(0);
@@ -574,8 +632,11 @@ export default function App() {
 
   const openPdfBytes = useCallback(
     async (bytes: Uint8Array, fileName: string, mtimeMs = Date.now(), persistBlob = true) => {
+      setBootError("");
+      // Keep a lightweight copy only if we need to persist to IndexedDB in background (pdf.js may detach buffer)
+      const blobCopy = persistBlob ? bytes.slice() : null;
       const fingerprint = await computeFileFingerprint(bytes);
-      const loadedPdf = await pdfjsLib.getDocument({ data: bytes.slice() }).promise;
+      const loadedPdf = await loadPdfDocumentFast(bytes.slice());
       const existingDocs = await loadAllDocuments();
       const matched = existingDocs.find((d) => d.fingerprint === fingerprint);
 
@@ -599,9 +660,7 @@ export default function App() {
             updatedAt: Date.now()
           };
 
-      await saveDocumentRecord(docRec);
-      if (persistBlob) await saveLocalBlob(docRec.id, bytes);
-
+      // Render PDF immediately without blocking on large IndexedDB blob writes (huge speedup on mobile!)
       lruRef.current.clear();
       setPdfDoc((old) => {
         old?.destroy().catch(() => {});
@@ -610,6 +669,18 @@ export default function App() {
       setActiveDoc(docRec);
       setCurrentPage(Math.min(loadedPdf.numPages, docRec.lastPhysicalPage || 1));
       setPageInput(getLogicalPageLabel(docRec.lastPhysicalPage || 1, docRec.pageOffset));
+
+      // Save document metadata & large blob asynchronously in background
+      saveDocumentRecord(docRec)
+        .then(() => {
+          loadAllDocuments().then(setDocs).catch(() => {});
+        })
+        .catch(() => {});
+      if (blobCopy) {
+        saveLocalBlob(docRec.id, blobCopy).catch(() => {
+          flashStatus("本地缓存空间不足，本次仅临时打开");
+        });
+      }
 
       const [docBlocks, docStrokes, docNodes, docCards, storedAudio] = await Promise.all([
         loadBlocksForDoc(docRec.id),
@@ -658,26 +729,41 @@ export default function App() {
     [zoom, updateLruLabel]
   );
 
-  // Bootstrap
-  useEffect(() => {
-    let mounted = true;
-    (async () => {
-      await requestStoragePersistence();
-      const all = await loadAllDocuments();
-      if (!mounted) return;
-      setDocs(all);
-      if (all.length > 0) {
+  // Bootstrap (non-blocking persistence + visible error fallback so mobile never hangs silently)
+  const runBootstrap = useCallback(async (isMounted: () => boolean) => {
+    setBootError("");
+    // Do NOT block PDF startup on storage persistence prompt
+    requestStoragePersistence().catch(() => {});
+    // Pre-warm Blob worker on Android / mobile WebView to avoid .mjs MIME issues
+    if (/Android|Mobile|Capacitor/i.test(navigator.userAgent)) {
+      await ensureCompatiblePdfWorker();
+    }
+    const all = await loadAllDocuments();
+    if (!isMounted()) return;
+    setDocs(all);
+    if (all.length > 0) {
+      try {
         const cachedBytes = await loadLocalBlob(all[0].id);
-        if (cachedBytes && mounted) {
+        if (cachedBytes && cachedBytes.byteLength > 0 && isMounted()) {
           await openPdfBytes(cachedBytes, all[0].fileName, all[0].lastMtimeMs, false);
           return;
         }
+      } catch (err) {
+        console.warn("Failed to reopen cached PDF, falling back to sample:", err);
       }
-      if (mounted) {
-        await openPdfBytes(buildSamplePdfBytes(), "OmniRead-Sample-3Pages.pdf", Date.now(), true);
-        flashStatus(t(locale, "sampleLoaded"));
-      }
-    })().catch(() => {});
+    }
+    if (isMounted()) {
+      await openPdfBytes(buildSamplePdfBytes(), "OmniRead-Sample-3Pages.pdf", Date.now(), true);
+      flashStatus(t(locale, "sampleLoaded"));
+    }
+  }, [openPdfBytes, flashStatus, locale]);
+
+  useEffect(() => {
+    let mounted = true;
+    runBootstrap(() => mounted).catch((err) => {
+      if (!mounted) return;
+      setBootError(String(err?.message || err || "未知加载错误"));
+    });
     return () => {
       mounted = false;
     };
@@ -698,11 +784,24 @@ export default function App() {
           email: String(msg.email)
         });
         silentSyncReadyRef.current = true;
+      } else if (msg && msg.type === "YKB_OPEN_PDF_URL" && msg.fileUrl) {
+        const fname = String(msg.fileName || "导入文档.pdf");
+        flashStatus(`正在导入：${fname}...`);
+        fetch(String(msg.fileUrl))
+          .then((res) => {
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            return res.arrayBuffer();
+          })
+          .then((buf) => openPdfBytes(new Uint8Array(buf), fname, Date.now(), true))
+          .then(() => flashStatus(`已导入并打开：${fname}`))
+          .catch((err) => {
+            setBootError(`外部 PDF 导入失败：${String(err?.message || err)}`);
+          });
       }
     };
     window.addEventListener("message", onMsg);
     return () => window.removeEventListener("message", onMsg);
-  }, []);
+  }, [openPdfBytes, flashStatus]);
 
   // Silent debounced cloud sync (2s after any block/stroke/flashcard edit, no progress popup)
   useEffect(() => {
@@ -1668,7 +1767,16 @@ export default function App() {
                 onUpdateLruLabel={updateLruLabel}
               />
             ));
-          })() : (
+          })() : bootError ? (
+            <div style={{ textAlign: "center", padding: 36, maxWidth: 420, margin: "40px auto", background: "var(--surface-panel)", borderRadius: 12, border: "1px solid var(--border-subtle)" }}>
+              <div style={{ fontSize: 15, fontWeight: 700, color: "var(--danger)", marginBottom: 8 }}>PDF 加载失败</div>
+              <div style={{ fontSize: 12, color: "var(--text-secondary)", marginBottom: 16, wordBreak: "break-word" }}>{bootError}</div>
+              <div style={{ display: "flex", gap: 8, justifyContent: "center" }}>
+                <button className="or-btn or-btn-primary" onClick={() => { runBootstrap(() => true).catch((e) => setBootError(String(e?.message || e))); }}>重试加载</button>
+                <button className="or-btn" onClick={() => fileInputRef.current?.click()}>打开其他 PDF</button>
+              </div>
+            </div>
+          ) : (
             <div style={{ textAlign: "center", padding: 48, color: "var(--text-secondary)", fontSize: 13 }}>正在加载 OmniRead...</div>
           )}
         </main>

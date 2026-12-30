@@ -29,8 +29,28 @@ export async function computeFileFingerprint(data: Blob | Uint8Array): Promise<s
     offset += part.byteLength;
   }
 
-  const digest = await crypto.subtle.digest("SHA-256", combined);
-  return Array.from(new Uint8Array(digest))
-    .map((b) => b.toString(16).padStart(2, "0"))
-    .join("");
+  if (globalThis.crypto && globalThis.crypto.subtle && typeof globalThis.crypto.subtle.digest === "function") {
+    try {
+      const digest = await globalThis.crypto.subtle.digest("SHA-256", combined);
+      return Array.from(new Uint8Array(digest))
+        .map((b) => b.toString(16).padStart(2, "0"))
+        .join("");
+    } catch {
+      // Fallback below for restricted WebViews
+    }
+  }
+  // Safe deterministic FNV-1a fallback when crypto.subtle is unavailable
+  let h1 = 0x811c9dc5;
+  let h2 = 0x01000193;
+  for (let i = 0; i < combined.length; i++) {
+    h1 ^= combined[i];
+    h1 = Math.imul(h1, 0x01000193);
+    h2 ^= combined[combined.length - 1 - i];
+    h2 = Math.imul(h2, 0x85ebca6b);
+  }
+  return (
+    (h1 >>> 0).toString(16).padStart(8, "0") +
+    (h2 >>> 0).toString(16).padStart(8, "0") +
+    (size >>> 0).toString(16).padStart(8, "0")
+  );
 }
