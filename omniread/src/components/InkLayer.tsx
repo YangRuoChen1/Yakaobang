@@ -124,7 +124,9 @@ export const InkLayer: React.FC<InkLayerProps> = ({
         c.width = targetW;
         c.height = targetH;
       }
-      const ctx = c.getContext("2d", { desynchronized: true });
+      // Do not use { desynchronized: true } on transparent overlay canvases:
+      // on Windows WebView2 / some GPUs it renders an opaque solid-black surface hiding the PDF.
+      const ctx = c.getContext("2d", { alpha: true });
       if (!ctx) return;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, width, height);

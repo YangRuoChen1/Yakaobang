@@ -1,7 +1,7 @@
 {
   "version": "1.4.4",
   "updatedAt": "2026-12-30",
-  "notes": "修复启动时报错 Cannot access 'knowledgeChapters' before initialization，并完成全文件 AST 静态 TDZ 扫描（0 处提前引用）",
+  "notes": "1. 修复启动时报错 Cannot access 'knowledgeChapters' before initialization（全文件 AST 静态 TDZ 扫描 0 处提前引用）；2. 修复 OmniRead 阅读器在 Windows WebView2 下打开 PDF 显示黑屏的问题（移除透明手写层 canvas 的 desynchronized: true）",
   "downloadUrl": "https://github.com/YangRuoChen1/Yakaobang/releases/tag/latest-build",
   "apkUrl": "https://github.com/YangRuoChen1/Yakaobang/releases/download/latest-build/YaKaoBang-Android.apk",
   "exeUrl": "https://github.com/YangRuoChen1/Yakaobang/releases/download/latest-build/YaKaoBang-Windows-Portable.exe"
