@@ -127,7 +127,7 @@
       // =========================================================================
       // IN-APP AUTO UPDATE CHECK (GitHub Releases latest-build)
       // =========================================================================
-      window.__YAKAOBANG_APP_VERSION__ = "1.4.2";
+      window.__YAKAOBANG_APP_VERSION__ = "1.4.3";
       window.__YAKAOBANG_BUILD_TIME__ = "2026-12-09T17:04:05.221Z";
       try {
         const _initUpdater = window.Capacitor?.Plugins?.AppUpdater;
@@ -2194,20 +2194,7 @@
       const slidesLazyLoadedRef = useRef(false);
       const knowledgeLazyLoadedRef = useRef(false);
       /* 启动同步已统一由 runStartupForcedSync 强同步门禁接管 */
-
-      useEffect(() => {
-        if (idbReady && String(view).startsWith("SLIDE") && !slidesLazyLoadedRef.current) {
-          slidesLazyLoadedRef.current = true;
-          pullStaticManifestSlides(true);
-        }
-      }, [idbReady, view, pullStaticManifestSlides]);
-
-      useEffect(() => {
-        if (idbReady && isAdmin && String(view).startsWith("KNOWLEDGE") && !knowledgeLazyLoadedRef.current) {
-          knowledgeLazyLoadedRef.current = true;
-          pullStaticKnowledgeManifest(true);
-        }
-      }, [idbReady, isAdmin, view, pullStaticKnowledgeManifest]);
+      /* 懒加载监听已移至 pullStaticKnowledgeManifest 定义之后，避免 TDZ 报错 */
 
       useEffect(() => {
         safeSetLS(CURRENT_USER_KEY, currentUser);
@@ -4100,6 +4087,20 @@
           return false;
         }
       }, [isAdmin, canAccessModule, accessCtrl]);
+
+      useEffect(() => {
+        if (idbReady && String(view).startsWith("SLIDE") && !slidesLazyLoadedRef.current) {
+          slidesLazyLoadedRef.current = true;
+          pullStaticManifestSlides(true);
+        }
+      }, [idbReady, view, pullStaticManifestSlides]);
+
+      useEffect(() => {
+        if (idbReady && isAdmin && String(view).startsWith("KNOWLEDGE") && !knowledgeLazyLoadedRef.current) {
+          knowledgeLazyLoadedRef.current = true;
+          pullStaticKnowledgeManifest(true);
+        }
+      }, [idbReady, isAdmin, view, pullStaticKnowledgeManifest]);
 
       const handleDetectTestFilesForManifest = async (fileList) => {
         const files = Array.from(fileList || []).filter(f => /\.json$/i.test(f.name) && f.name.toLowerCase() !== "manifest.json");
